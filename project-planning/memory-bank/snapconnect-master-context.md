@@ -116,8 +116,8 @@ proj2-react-native test/
 ## ⚠️ CRITICAL: Known Issues & Setup
 1. **Video Recording in React Native**: Recent API changes since Expo 49 causing issues
 2. **MUST DO**: Add versioned docs to Cursor to avoid outdated code
-   - Add Expo SDK 50 docs
-   - Add React Native 0.73 docs
+   - Add Expo SDK 53 docs
+   - Add React Native 0.79.4 docs
    - Add Supabase JS v2 docs
 3. **NEW: MCP Supabase Integration**: Direct database access from Cursor
    - Get personal access token

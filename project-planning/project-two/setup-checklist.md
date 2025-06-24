@@ -6,10 +6,10 @@
 - [ ] Open Cursor Settings (Cmd+,)
 - [ ] Navigate to Features → Docs
 - [ ] Add these documentation sources:
-  - [ ] Expo SDK 50
-  - [ ] React Native 0.73
+  - [ ] Expo SDK 53
+  - [ ] React Native 0.79.4
   - [ ] Supabase JS v2
-  - [ ] NativeBase v3
+  - [ ] Gluestack UI
 - [ ] Save settings
 
 ### 2. 🗄️ Create Supabase Project

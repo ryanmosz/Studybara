@@ -11,12 +11,12 @@
 1. Open Cursor and press `Cmd + ,` to open settings
 2. Navigate to "Features" → "Docs"
 3. Click "Add new doc" and add these sources:
-   - URL: `https://docs.expo.dev/versions/v50.0.0/`
-   - Name: "Expo SDK 50"
+   - URL: `https://docs.expo.dev/versions/v53.0.0/`
+   - Name: "Expo SDK 53"
    - Enable for project: ✅
 4. Add React Native docs:
-   - URL: `https://reactnative.dev/docs/0.73/getting-started`
-   - Name: "React Native 0.73"
+   - URL: `https://reactnative.dev/docs/0.79/getting-started`
+   - Name: "React Native 0.79.4"
    - Enable for project: ✅
 5. Add Supabase docs:
    - URL: `https://supabase.com/docs/reference/javascript/introduction`
@@ -37,8 +37,8 @@
 
 **Steps**:
 1. In Cursor, open a new chat
-2. Ask: "Show me the current Expo Camera video recording API for SDK 50"
-3. Verify the response references SDK 50 syntax, not older versions
+2. Ask: "Show me the current Expo Camera video recording API for SDK 53"
+3. Verify the response references SDK 53 syntax, not older versions
 4. If outdated syntax appears, restart Cursor and repeat test
 
 **Definition of Done**: Cursor provides current API syntax when asked about documented libraries

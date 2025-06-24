@@ -3,14 +3,14 @@
 ## Core Technologies
 
 ### React Native
-- **Version**: 0.73.x (Latest stable)
+- **Version**: 0.79.4 (Latest stable)
 - **Architecture**: New Architecture enabled (Fabric + TurboModules)
 - **Purpose**: Cross-platform mobile development with native performance
 
 ### Development Environment
 
 #### Expo (Development Build)
-- **Version**: SDK 50
+- **Version**: SDK 53.0.12
 - **Purpose**: Modern development tools, OTA updates, and managed workflow
 - **Why**: Provides excellent DX while maintaining full native code access
 
@@ -21,55 +21,69 @@
 ### Language & Type Safety
 
 #### TypeScript
-- **Version**: 5.3+
+- **Version**: 5.8.3
 - **Purpose**: Type safety, better IDE support, and improved developer experience
 - **Config**: Strict mode enabled
 
 ### State Management
 
 #### Zustand
-- **Version**: 4.5+
+- **Version**: ^5.0.5
 - **Purpose**: Lightweight, TypeScript-first state management
 - **Why**: Simple API, minimal boilerplate, excellent performance
 
 ### Navigation
 
 #### React Navigation
-- **Version**: 6.x
+- **Version**: @react-navigation/native@^7.1.14, @react-navigation/native-stack@^7.3.21
 - **Purpose**: Native navigation with gesture support
 - **Stack**: Native Stack Navigator for iOS-native transitions
+- **Dependencies**: react-native-screens@^4.11.1
 
-### Styling
+### Backend & Database
+
+#### Supabase
+- **Version**: @supabase/supabase-js@^2.50.0
+- **Purpose**: Backend as a Service - Authentication, Database, Realtime, Storage
+- **Why**: Complete backend solution with excellent React Native support
+
+### Styling & UI Components
+
+#### Gluestack UI
+- **Version**: @gluestack-ui/themed@^1.1.73, @gluestack-style/react@^1.0.57
+- **Purpose**: Modern component library with theme support
+- **Why**: Excellent theming capabilities for Study/Social modes
 
 #### NativeWind (TailwindCSS for React Native)
 - **Version**: 4.x
 - **Purpose**: Utility-first styling with excellent DX
-- **Why**: Consistent with web development, rapid prototyping
+- **Why**: Rapid prototyping, works alongside Gluestack for custom styling
 
 ### API & Data Fetching
 
 #### TanStack Query (React Query)
-- **Version**: 5.x
+- **Version**: @tanstack/react-query@^5.81.2
 - **Purpose**: Server state management, caching, and synchronization
 - **Why**: Excellent caching, background refetching, optimistic updates
 
 #### Axios
 - **Version**: 1.6+
 - **Purpose**: HTTP client with interceptors and better error handling
+- **Why**: Useful for non-Supabase APIs (OCR services, external integrations)
 
 ### Forms & Validation
 
 #### React Hook Form
-- **Version**: 7.x
+- **Version**: react-hook-form@^7.58.1
 - **Purpose**: Performant forms with minimal re-renders
-- **Validation**: Zod for schema validation
+- **Validation**: zod@^3.25.67 for schema validation
 
-### UI Components
+### Media & Camera
 
-#### React Native Elements
-- **Version**: 4.x
-- **Purpose**: Customizable UI toolkit
-- **Why**: Good defaults, highly customizable
+#### Expo Camera & Media Libraries
+- **Version**: expo-camera@^16.1.8, expo-media-library@^17.1.7, expo-image-picker@^16.1.4
+- **Purpose**: Camera functionality and media management
+- **Why**: Core feature for Study/Social mode photo capture
 
 ### Testing
 
@@ -138,36 +152,42 @@
 ### Additional Libraries
 
 #### React Native Reanimated
-- **Version**: 3.x
+- **Version**: react-native-reanimated@^3.18.0
 - **Purpose**: Smooth animations at 60fps
 - **Why**: Declarative API, runs on UI thread
 
 #### React Native Gesture Handler
-- **Version**: 2.x
+- **Version**: react-native-gesture-handler@^2.26.0
 - **Purpose**: Native gesture management
 - **Why**: Better performance than JS-based gestures
 
 #### React Native Safe Area Context
-- **Version**: 4.x
+- **Version**: react-native-safe-area-context@^5.5.0
 - **Purpose**: Handle safe areas (notch, home indicator)
 
 #### React Native SVG
-- **Version**: 14.x
+- **Version**: react-native-svg@^15.12.0
 - **Purpose**: SVG support for icons and graphics
 
 #### AsyncStorage
-- **Version**: 1.x
+- **Version**: @react-native-async-storage/async-storage@^2.2.0
 - **Purpose**: Persistent storage
 - **Alternative**: MMKV for better performance
+
+#### React Native UUID
+- **Version**: react-native-uuid@^2.0.3
+- **Purpose**: Generate unique identifiers
+- **Why**: Essential for message and group IDs
 
 ## Development Workflow
 
 1. **Expo Development Build** for rapid development
 2. **TypeScript** for type safety
-3. **NativeWind** for rapid UI development
+3. **Gluestack UI** for themed UI components + **NativeWind** for utility styling
 4. **Zustand** for state management
 5. **TanStack Query** for server state
-6. **Jest + Detox** for comprehensive testing
+6. **Supabase** for backend services
+7. **Jest + Detox** for comprehensive testing
 
 ## Why This Stack?
 

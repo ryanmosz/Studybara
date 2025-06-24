@@ -4,7 +4,7 @@
 1. **User Stories**: Dual-mode camera system (photo/video/text)
 2. **Data Model**: Unified messages table with mode field
 3. **UI/UX**: Snapchat-style with dual color themes
-4. **Tech Stack**: React Native + Supabase + NativeBase
+4. **Tech Stack**: React Native + Supabase + Gluestack UI
 
 ## 🎨 Your Color Palettes
 
@@ -42,10 +42,10 @@ npm install react-native-safe-area-context react-native-svg
 1. Open Cursor Settings
 2. Go to Features → Docs
 3. Add documentation:
-   - Expo SDK 50
-   - React Native 0.73
+   - Expo SDK 53
+   - React Native 0.79.4
    - Supabase JS v2
-   - NativeBase v3
+   - Gluestack UI
 
 ### 3. Set up Supabase (10 mins)
 1. Create project at supabase.com

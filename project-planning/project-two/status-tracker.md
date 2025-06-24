@@ -18,10 +18,10 @@
 - [x] UI/UX design decisions (Snapchat-style + custom color themes)
 - [ ] **NEW StudySnap project created** (in clean directory, no spaces)
 - [ ] **Cursor docs configured** → Settings > Features > Docs > Add:
-  - Expo SDK 50
-  - React Native 0.73
+  - Expo SDK 53
+  - React Native 0.79.4
   - Supabase JS v2
-  - NativeBase v3
+  - Gluestack UI
 - [ ] **MCP Supabase integration** → Create mcp.json with:
   - Supabase token from dashboard
   - Project URL

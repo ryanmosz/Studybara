@@ -11,16 +11,16 @@ Recent API changes (especially video recording since Expo 49) mean AI assistants
 
 ### Step 2: Add These Documentation Sources
 
-1. **Expo SDK 50 (or your version)**
+1. **Expo SDK 53 (or your version)**
    - Click "Add new doc"
-   - URL: `https://docs.expo.dev/versions/v50.0.0/`
-   - Name: "Expo SDK 50"
+   - URL: `https://docs.expo.dev/versions/v53.0.0/`
+   - Name: "Expo SDK 53"
    - ✅ Enable for your project
 
-2. **React Native 0.73 (or your version)**
+2. **React Native 0.79.4 (or your version)**
    - Click "Add new doc"
-   - URL: `https://reactnative.dev/docs/0.73/getting-started`
-   - Name: "React Native 0.73"
+   - URL: `https://reactnative.dev/docs/0.79/getting-started`
+   - Name: "React Native 0.79.4"
    - ✅ Enable for your project
 
 3. **Supabase JS v2**
@@ -30,19 +30,19 @@ Recent API changes (especially video recording since Expo 49) mean AI assistants
    - ✅ Enable for your project
 
 4. **Expo Camera (Critical for Video)**
-   - URL: `https://docs.expo.dev/versions/v50.0.0/sdk/camera/`
-   - Name: "Expo Camera SDK 50"
+   - URL: `https://docs.expo.dev/versions/v53.0.0/sdk/camera/`
+   - Name: "Expo Camera SDK 53"
 
 ### Step 3: Add to .cursorrules
 Create `.cursorrules` in your project root:
 
 ```
 When using React Native or Expo APIs, ALWAYS reference the documentation for:
-- Expo SDK 50
-- React Native 0.73
+- Expo SDK 53
+- React Native 0.79.4
 - Supabase JS v2
 
-For camera/video functionality, use the Expo Camera SDK 50 documentation.
+For camera/video functionality, use the Expo Camera SDK 53 documentation.
 Do not use deprecated APIs or syntax from older versions.
 ```
 
@@ -61,7 +61,7 @@ cat package.json | grep "@supabase/supabase-js"
 ```
 
 ### Video Recording Gotcha
-For video recording in Expo SDK 50+:
+For video recording in Expo SDK 53+:
 ```typescript
 // OLD (pre-49) - This won't work!
 camera.recordAsync()
@@ -80,7 +80,7 @@ Watch for these outdated patterns:
 
 ## Quick Test
 After adding docs, test by asking Cursor:
-"Show me the current Expo Camera video recording API for SDK 50"
+"Show me the current Expo Camera video recording API for SDK 53"
 
 If it shows old syntax, the docs aren't properly loaded.
 

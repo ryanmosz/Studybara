@@ -81,9 +81,9 @@ StudySnap is a Snapchat clone with education-first features designed for college
 ## Technical Specifications
 
 ### Frontend
-- **Framework**: React Native with Expo SDK 50
+- **Framework**: React Native with Expo SDK 53
 - **Language**: TypeScript
-- **UI Library**: NativeBase v3
+- **UI Library**: Gluestack UI
 - **State Management**: React Context/Hooks
 
 ### Backend

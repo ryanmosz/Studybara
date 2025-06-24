@@ -11,7 +11,7 @@ StudySnap is a dual-mode camera app that intelligently separates academic conten
 ┌─────────────────────────────────────────────────────────────┐
 │                        Frontend (Mobile)                      │
 ├─────────────────────────────────────────────────────────────┤
-│  React Native + Expo SDK 50 + TypeScript + NativeBase       │
+│  React Native + Expo SDK 53 + TypeScript + Gluestack UI     │
 │  ├── Screens (Auth, Camera, Groups, Vault, Social)          │
 │  ├── Components (ModeToggle, CameraView, MessageCard)       │
 │  └── Services (OCR, Supabase Client, Image Processing)      │
@@ -39,7 +39,7 @@ StudySnap is a dual-mode camera app that intelligently separates academic conten
 - **React Native + Expo**: Fastest path to cross-platform MVP, developer already familiar
 - **Supabase**: All-in-one backend with auth, database, storage, realtime - perfect for rapid development
 - **TypeScript**: Type safety reduces bugs, better IDE support
-- **NativeBase**: Pre-built components accelerate UI development
+- **Gluestack UI**: Pre-built components with excellent theming support
 - **Google Vision API**: Reliable OCR with good accuracy for whiteboards/notes
 
 ## 3. Data Model & Schemas
@@ -327,7 +327,7 @@ POST https://vision.googleapis.com/v1/images:annotate
 | T001 | Create Expo project with TypeScript | Project runs on simulator, TypeScript configured | S |
 | T002 | Install and configure Supabase client | Can connect to Supabase instance | S |
 | T003 | Set up navigation structure | Tab navigation working with placeholder screens | M |
-| T004 | Configure NativeBase theme | Dual themes (study/social) switchable | M |
+| T004 | Configure Gluestack UI theme | Dual themes (study/social) switchable | M |
 | T005 | Set up environment variables | .env.local with Supabase keys | S |
 
 ### Authentication Tasks
@@ -590,7 +590,7 @@ analytics.track('group_created', {
 1. Create new Expo project with TypeScript template
 2. Set up Supabase project and run schema SQL
 3. Configure environment variables
-4. Install dependencies (NativeBase, expo-camera, etc.)
+4. Install dependencies (Gluestack UI, expo-camera, etc.)
 5. Create basic navigation structure
 6. Begin with auth implementation
 
@@ -622,7 +622,7 @@ Based on the comprehensive planning documents provided, all major questions have
 
 1. **Project Name**: StudySnap (not SnapConnect)
 2. **Primary User**: College students
-3. **Tech Stack**: React Native + Supabase + NativeBase
+3. **Tech Stack**: React Native + Supabase + Gluestack UI
 4. **Core Feature**: Dual-mode camera with OCR
 5. **Viral Mechanism**: Class groups
 6. **Color Schemes**: Defined for both modes

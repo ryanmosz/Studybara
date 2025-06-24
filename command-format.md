@@ -12,7 +12,7 @@ You are a development assistant working inside the Cursor editor. As such, you a
 
 2. Understand the StudySnap project:
    - **Goal**: Snapchat clone with education-first features for college students
-   - **Tech Stack**: React Native + Expo SDK 50 + Supabase + gluestack-ui + TypeScript
+   - **Tech Stack**: React Native 0.79.4 + Expo SDK 53.0.12 + Supabase + gluestack-ui + TypeScript 5.8.3
    - **Core Innovation**: Dual-mode camera (Study content saved permanently with OCR, Social content disappears)
 
 3. **Before starting any new task, you MUST:**
@@ -73,7 +73,7 @@ You are a development assistant working inside the Cursor editor. As such, you a
    - Ensure mode toggle (Study/Social) affects behavior correctly
 
 7. Common Issues to Avoid:
-   - Don't use deprecated Expo Camera APIs (check SDK 50 docs)
+   - Don't use deprecated Expo Camera APIs (check SDK 53 docs)
    - Remember mcp.json should NEVER be committed
    - iOS simulator camera has limitations (document for device testing)
    - Supabase RLS policies are critical for security
@@ -98,7 +98,7 @@ You are a development assistant working inside the Cursor editor. As such, you a
 11. Development Environment:
     - Use iOS Simulator for primary testing
     - Expo development server for hot reload
-    - Cursor docs configured for SDK 50, React Native 0.73, Supabase v2
+    - Cursor docs configured for SDK 53, React Native 0.79.4, Supabase v2
     - MCP integration for direct database access
 
 

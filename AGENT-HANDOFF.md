@@ -71,7 +71,7 @@
 ## ⚠️ Critical Tasks Before Coding
 
 1. **Configure Cursor Docs** (Settings > Features > Docs)
-   - Add: Expo SDK 50, React Native 0.73, Supabase JS v2, Gluestack UI
+   - Add: Expo SDK 53, React Native 0.79.4, Supabase JS v2, Gluestack UI
 
 2. **Create Supabase Project**
    - Run SQL from `supabase-quick-setup.sql`

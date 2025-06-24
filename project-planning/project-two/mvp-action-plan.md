@@ -8,7 +8,7 @@
 1. **Add Versioned Docs** (see `cursor-docs-setup.md`):
    - Open Cursor Settings (Cmd + ,)
    - Go to Features → Docs
-   - Add: Expo SDK 50, React Native 0.73, Supabase JS v2
+   - Add: Expo SDK 53, React Native 0.79.4, Supabase JS v2
    
 2. **Setup MCP for Supabase** (see `mcp-supabase-setup.md`):
    - Get personal access token from Supabase

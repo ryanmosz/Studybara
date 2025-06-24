@@ -41,7 +41,7 @@ SnapConnect is a full Snapchat clone enhanced with RAG (Retrieval-Augmented Gene
 - **Note**: No RAG implementation needed for Tuesday MVP
 
 ## Technology Stack
-- **Frontend**: React Native + Expo SDK 50
+- **Frontend**: React Native + Expo SDK 53
 - **Backend**: Supabase (auth, database, storage, real-time)
 - **RAG/AI**: TBD for Phase 2 (likely OpenAI API)
 - **Database**: PostgreSQL (via Supabase)
