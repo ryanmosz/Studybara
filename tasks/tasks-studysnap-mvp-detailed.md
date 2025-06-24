@@ -404,23 +404,36 @@
 **Definition of Done**: Supabase client connects without errors
 
 ### T201.2 - Build login screen component
-**Description**: Create user login interface
+**Description**: Create user login interface with test user bypass
 **Prerequisites**: T201.1 completed
-**Estimated Time**: 20 minutes
+**Estimated Time**: 25 minutes (updated for test user feature)
 
 **Steps**:
 1. Create `src/screens/auth/LoginScreen.tsx`
 2. Build form with email and password fields
 3. Add login button and validation
-4. Include navigation to signup screen
-5. Use NativeBase components for UI
-6. Add proper TypeScript types
-7. Include JSDoc documentation
+4. **ADD: Test User Login Button for Demo**:
+   ```typescript
+   const handleTestUserLogin = () => {
+     // Mock authentication for demo purposes
+     setUser({
+       id: 'test-user-123',
+       email: 'demo@studysnap.app',
+       username: 'DemoStudent',
+       display_name: 'Demo Student'
+     });
+     navigation.navigate('MainTabs');
+   };
+   ```
+5. Include navigation to signup screen
+6. Use NativeBase components for UI
+7. Add proper TypeScript types
+8. Include JSDoc documentation
 
 **Files Created/Modified**:
 - `src/screens/auth/LoginScreen.tsx`
 
-**Definition of Done**: Login screen renders with form fields and navigation
+**Definition of Done**: Login screen renders with form fields, navigation, and test user bypass button
 
 ### T201.3 - Build signup screen component
 **Description**: Create user registration interface
