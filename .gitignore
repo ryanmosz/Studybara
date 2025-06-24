@@ -35,3 +35,7 @@ yarn-error.*
 
 # typescript
 *.tsbuildinfo
+
+# IDE and configuration
+.cursor/
+mcp.json

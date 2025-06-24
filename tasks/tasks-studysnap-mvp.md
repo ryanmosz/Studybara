@@ -1,0 +1,106 @@
+# StudySnap MVP Task List
+
+## Relevant Files
+
+- `App.tsx` - Main application entry point with navigation setup
+- `lib/supabase.ts` - Supabase client configuration and initialization
+- `constants/themes.ts` - Color theme definitions for Study/Social modes
+- `components/auth/LoginScreen.tsx` - User login interface
+- `components/auth/SignupScreen.tsx` - User registration interface
+- `components/camera/CameraView.tsx` - Main camera interface component
+- `components/camera/ModeToggle.tsx` - Study/Social mode switching component
+- `components/groups/GroupsList.tsx` - Display user's class groups
+- `components/groups/CreateGroup.tsx` - Interface for creating new class groups
+- `components/groups/JoinGroup.tsx` - Interface for joining groups via invite code
+- `components/messages/MessagesList.tsx` - Display messages/content for groups
+- `hooks/useAuth.ts` - Authentication state management hook
+- `hooks/useCamera.ts` - Camera functionality hook
+- `hooks/useGroups.ts` - Groups data management hook
+- `services/ocrService.ts` - OCR text extraction service
+- `services/storageService.ts` - File upload and storage service
+- `.env.local` - Environment variables for API keys
+- `mcp.json` - Cursor MCP configuration (NEVER commit)
+- `.gitignore` - Git ignore rules including mcp.json
+
+### Notes
+
+- All components should be under 500 lines per AI-first coding standards
+- Use TypeScript with strict mode enabled
+- Follow JSDoc documentation for all functions
+- Test each feature on iOS simulator before proceeding to next task
+
+## Tasks
+
+- [ ] T101 Configure Development Environment
+  - [ ] T101.1 Configure Cursor documentation sources
+  - [ ] T101.2 Test Cursor docs configuration
+- [ ] T102 Set Up Backend Infrastructure
+  - [ ] T102.1 Create Supabase project
+  - [ ] T102.2 Run database schema setup
+  - [ ] T102.3 Configure Supabase storage buckets
+  - [ ] T102.4 Test database connection
+- [ ] T103 Configure MCP Integration
+  - [ ] T103.1 Create personal access token
+  - [ ] T103.2 Set up mcp.json configuration
+  - [ ] T103.3 Test MCP database access
+- [ ] T104 Initialize Project Structure
+  - [ ] T104.1 Create GitHub repository
+  - [ ] T104.2 Create React Native project
+  - [ ] T104.3 Install core dependencies
+  - [ ] T104.4 Set up environment variables
+  - [ ] T104.5 Configure project structure
+  - [ ] T104.6 Test initial project setup
+- [ ] T201 Implement Authentication System
+  - [ ] T201.1 Create Supabase auth client
+  - [ ] T201.2 Build login screen component
+  - [ ] T201.3 Build signup screen component
+  - [ ] T201.4 Implement auth state management
+  - [ ] T201.5 Add auth navigation flow
+  - [ ] T201.6 Test authentication system
+- [ ] T202 Create Theme System
+  - [ ] T202.1 Define color themes for Study/Social modes
+  - [ ] T202.2 Create theme context provider
+  - [ ] T202.3 Implement theme switching logic
+  - [ ] T202.4 Test theme system
+- [ ] T301 Build Camera Module
+  - [ ] T301.1 Set up expo-camera permissions
+  - [ ] T301.2 Create basic camera view component
+  - [ ] T301.3 Implement photo capture functionality
+  - [ ] T301.4 Add camera preview and controls
+  - [ ] T301.5 Test camera functionality
+- [ ] T302 Implement Mode Toggle System
+  - [ ] T302.1 Create mode toggle UI component
+  - [ ] T302.2 Add visual mode indicators
+  - [ ] T302.3 Connect mode to theme system
+  - [ ] T302.4 Test mode switching
+- [ ] T401 Build Groups Feature
+  - [ ] T401.1 Create groups list screen
+  - [ ] T401.2 Implement create group functionality
+  - [ ] T401.3 Build join group interface
+  - [ ] T401.4 Add group invite code system
+  - [ ] T401.5 Test groups functionality
+- [ ] T501 Implement Storage and Messaging
+  - [ ] T501.1 Set up file upload service
+  - [ ] T501.2 Create message creation logic
+  - [ ] T501.3 Implement study mode message storage
+  - [ ] T501.4 Build social mode ephemeral messaging
+  - [ ] T501.5 Add message display components
+  - [ ] T501.6 Test messaging system
+- [ ] T601 Add OCR Processing
+  - [ ] T601.1 Set up Google Vision API
+  - [ ] T601.2 Implement OCR text extraction
+  - [ ] T601.3 Add OCR results to study messages
+  - [ ] T601.4 Create search functionality
+  - [ ] T601.5 Test OCR system
+- [ ] T701 Navigation and Polish
+  - [ ] T701.1 Implement tab navigation
+  - [ ] T701.2 Add loading states and error handling
+  - [ ] T701.3 Implement real-time subscriptions
+  - [ ] T701.4 Add final UI polish
+  - [ ] T701.5 Test complete user flow
+- [ ] T801 Deployment and Final Testing
+  - [ ] T801.1 Build for iOS deployment
+  - [ ] T801.2 Deploy to Expo platform
+  - [ ] T801.3 Perform end-to-end testing
+  - [ ] T801.4 Update documentation
+  - [ ] T801.5 Final MVP validation
