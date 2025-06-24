@@ -39,3 +39,6 @@ yarn-error.*
 # IDE and configuration
 .cursor/
 mcp.json
+
+# Working files
+plan-prompt.txt
