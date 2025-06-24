@@ -28,31 +28,32 @@
 - Use TypeScript with strict mode enabled
 - Follow JSDoc documentation for all functions
 - Test each feature on iOS simulator before proceeding to next task
+- Using gluestack-ui instead of NativeBase for UI components
 
 ## Tasks
 
-- [ ] T101 Configure Development Environment
-  - [ ] T101.1 Configure Cursor documentation sources
-  - [ ] T101.2 Test Cursor docs configuration
-- [ ] T102 Set Up Backend Infrastructure
-  - [ ] T102.1 Create Supabase project
-  - [ ] T102.2 Run database schema setup
-  - [ ] T102.3 Configure Supabase storage buckets
-  - [ ] T102.4 Test database connection
-- [ ] T103 Configure MCP Integration
-  - [ ] T103.1 Create personal access token
-  - [ ] T103.2 Set up mcp.json configuration
-  - [ ] T103.3 Test MCP database access
+- [x] T101 Configure Development Environment
+  - [x] T101.1 Configure Cursor documentation sources
+  - [x] T101.2 Test Cursor docs configuration
+- [x] T102 Set Up Backend Infrastructure
+  - [x] T102.1 Create Supabase project
+  - [x] T102.2 Run database schema setup
+  - [x] T102.3 Configure Supabase storage buckets
+  - [x] T102.4 Test database connection
+- [x] T103 Configure MCP Integration
+  - [x] T103.1 Create personal access token
+  - [x] T103.2 Set up mcp.json configuration
+  - [x] T103.3 Test MCP database access
 - [ ] T104 Initialize Project Structure
   - [ ] T104.1 Create GitHub repository
   - [ ] T104.2 Create React Native project
-  - [ ] T104.3 Install core dependencies
+  - [ ] T104.3 Install core dependencies (with gluestack-ui)
   - [ ] T104.4 Set up environment variables
   - [ ] T104.5 Configure project structure
   - [ ] T104.6 Test initial project setup
 - [ ] T201 Implement Authentication System
   - [ ] T201.1 Create Supabase auth client
-  - [ ] T201.2 Build login screen component
+  - [ ] T201.2 Build login screen component (with test user bypass)
   - [ ] T201.3 Build signup screen component
   - [ ] T201.4 Implement auth state management
   - [ ] T201.5 Add auth navigation flow

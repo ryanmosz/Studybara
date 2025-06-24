@@ -22,9 +22,9 @@
    - URL: `https://supabase.com/docs/reference/javascript/introduction`
    - Name: "Supabase JS v2"
    - Enable for project: ✅
-6. Add NativeBase docs:
-   - URL: `https://docs.nativebase.io/3.4.x`
-   - Name: "NativeBase v3"
+6. Add Gluestack UI docs:
+   - URL: `https://gluestack.io/ui/docs/overview/introduction`
+   - Name: "Gluestack UI"
    - Enable for project: ✅
 
 **Files Created/Modified**: None
@@ -264,8 +264,8 @@
    # Core backend
    npm install @supabase/supabase-js
    
-   # UI framework
-   npm install native-base react-native-safe-area-context react-native-svg
+   # UI framework - Using gluestack-ui instead of NativeBase
+   npm install @gluestack-ui/themed @gluestack-style/react react-native-svg react-native-safe-area-context
    
    # Camera and media
    npm install expo-camera expo-media-library expo-image-picker
@@ -426,7 +426,7 @@
    };
    ```
 5. Include navigation to signup screen
-6. Use NativeBase components for UI
+6. Use gluestack-ui components for UI
 7. Add proper TypeScript types
 8. Include JSDoc documentation
 
@@ -446,7 +446,7 @@
 3. Add signup button and validation
 4. Include navigation to login screen
 5. Create profile record after auth signup
-6. Use NativeBase components for UI
+6. Use gluestack-ui components for UI
 7. Add proper TypeScript types and JSDoc
 
 **Files Created/Modified**:

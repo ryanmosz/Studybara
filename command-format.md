@@ -12,7 +12,7 @@ You are a development assistant working inside the Cursor editor. As such, you a
 
 2. Understand the StudySnap project:
    - **Goal**: Snapchat clone with education-first features for college students
-   - **Tech Stack**: React Native + Expo SDK 50 + Supabase + NativeBase + TypeScript
+   - **Tech Stack**: React Native + Expo SDK 50 + Supabase + gluestack-ui + TypeScript
    - **Core Innovation**: Dual-mode camera (Study content saved permanently with OCR, Social content disappears)
 
 3. **Before starting any new task, you MUST:**
