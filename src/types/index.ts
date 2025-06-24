@@ -4,9 +4,10 @@
  * @module types
  */
 
-// Type definitions will be added as needed throughout development
+// Export database types
+export * from './database'
 
-// User types
+// User types (extending database profile)
 export interface User {
   id: string;
   email: string;
@@ -14,7 +15,7 @@ export interface User {
   display_name?: string;
 }
 
-// Message types
+// Message types (deprecated - use database types instead)
 export interface Message {
   id: string;
   sender_id: string;
@@ -23,7 +24,7 @@ export interface Message {
   // Additional properties will be added
 }
 
-// Group types
+// Group types (deprecated - use database types instead)
 export interface Group {
   id: string;
   name: string;
