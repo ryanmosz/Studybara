@@ -141,6 +141,43 @@ All in `project-planning/project-two/`:
 - `education-first-strategy.md` - Growth strategy
 - Plus many other planning documents
 
+## 🚨 CRITICAL TECH STACK UPDATE - USE THESE VERSIONS
+
+The project documentation references older versions. Use these ACTUAL versions:
+
+### Core Framework
+- **Expo SDK**: 53.0.12 (NOT SDK 50)
+- **React Native**: 0.79.4 (NOT 0.73)
+- **React**: 19.1.0 (latest stable)
+- **TypeScript**: 5.8.3
+
+### Core Dependencies to Install
+```bash
+# After creating React Native project, install these exact versions:
+npm install react@19.1.0 --save-exact  # Update React first if needed
+
+# Core dependencies
+npm install @supabase/supabase-js@^2.50.0
+npm install @gluestack-ui/themed@^1.1.73 @gluestack-style/react@^1.0.57
+npm install react-native-svg@^15.12.0 react-native-safe-area-context@^5.5.0
+npm install expo-camera@^16.1.8 expo-media-library@^17.1.7 expo-image-picker@^16.1.4
+npm install @react-navigation/native@^7.1.14 @react-navigation/native-stack@^7.3.21
+npm install react-native-screens@^4.11.1 react-native-gesture-handler@^2.26.0
+npm install react-native-uuid@^2.0.3
+
+# State management and forms (as per original plan)
+npm install zustand@^5.0.5
+npm install @tanstack/react-query@^5.81.2
+npm install react-hook-form@^7.58.1 zod@^3.25.67
+npm install react-native-reanimated@^3.18.0
+npm install @react-native-async-storage/async-storage@^2.2.0
+```
+
+### Documentation Updates Needed
+- All references to "Expo SDK 50" should be "Expo SDK 53"
+- All references to "React Native 0.73" should be "React Native 0.79.4"
+- Gluestack UI is used instead of NativeBase
+
 ## 🧠 Memory Bank Note
 User is aware of Cursor's memory bank system for AI continuity. The project planning structure was designed with this in mind. Key context documents exist but memory bank files themselves were not created yet.
 
