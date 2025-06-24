@@ -1,0 +1,72 @@
+I'm about to start implementing a new app. I've done a lot of planning already. Which you can see in the Memory Bank and Project 2 folders. If you look at the agent-handoff.md file, that was where I left off my planning session with the last agent. if you look at status-tracker.md that's where I am about to pick up. 
+What I would like you to do is ingest all of these planning documents. Using these planning documents as context, I would like you to write me a new file containing a project requirements document or PRD.md. Then given that PRD as context, produce a complete, actionable MVP-development plan that a junior developer—or an implementation-focused AI—can follow from zero to a working demo. 
+
+When building the plan, **strictly cover each numbered section**:
+
+1. **Executive Summary**
+   • One concise paragraph restating the product vision and MVP goal.
+
+2. **Technical Architecture Overview**
+   • Diagram or descriptive outline of frontend, backend, AI/ML components, data stores, third-party services, and hosting.
+   • Justify tech-stack choices (libraries, frameworks, cloud services).
+
+3. **Data Model & Schemas**
+   • List every major entity, attributes, relationships, and indexes.
+   • Provide SQL (for relational) or JSON examples (for NoSQL) where helpful.
+
+4. **API & Integration Contracts**
+   • Table of all REST/GraphQL/WebSocket endpoints (method, path, request, response, auth).
+   • Include AI-service interaction flows (prompt formats, expected outputs).
+
+5. **Epic & Milestone Breakdown (Roadmap)**
+   • Split work into 2-week (or appropriate) iterations mapped to the PRD’s timeline.
+   • For each milestone list:
+     – Goals & deliverables
+     – User stories with acceptance criteria
+     – Key technical tasks
+     – Estimated story points or effort (S, M, L)
+     – Prerequisites / dependencies
+
+6. **Detailed Task Board (Backlog Grooming)**
+   • Convert user stories into atomic developer tasks ready for a Kanban board.
+   • Each task: description, definition of done, estimated effort.
+
+7. **AI/ML Component Specification** (if applicable)
+   • Model selection or API used, training or fine-tuning needs, prompt engineering, evaluation metrics, latency/throughput expectations.
+
+8. **Testing Strategy**
+   • Unit, integration, end-to-end, and load-testing plans.
+   • Tool recommendations and code-coverage targets.
+
+9. **DevOps & Deployment Pipeline**
+   • Branching model, CI/CD flow, environments (dev/stage/prod), infrastructure-as-code outline, secret management, monitoring & logging.
+
+10. **Risk Register & Mitigations**
+    • Identify top technical/product risks with mitigation strategies.
+
+11. **Success Metrics Alignment**
+    • Map the PRD’s success metrics to measurable checkpoints in the roadmap.
+
+12. **Next Steps & Open Questions**
+    • List decisions still required, research spikes, and stakeholder approvals.
+
+13. **Clarifying Questions**
+    • If any new uncertainties remain *after* considering the provided context, list them here; otherwise write "None outstanding."
+
+Formatting rules:
+• Use H2/H3 headings.
+• Tables or code blocks where clarity improves.
+• Keep language concise yet instructional; assume a junior developer audience.
+• All items must be actionable and sequenced logically.
+
+----
+Now based on the format found in generate-tasks.mdc please make me a detailed, granular task list, based on AGENT-HANDOFF.md, 
+status-tracker.md and the mvp-development-plan.md you just created. Keep in mind that this task list will be completed by a 
+junior developer for his first project on the job. We want to set him up for success, so we have to spell out every step of the way. 
+Once a task is completed, we need to test it to the best of our ability to make sure that the work that was just done is complete, 
+appropriate, and without error. So make the individual tasks as granular and straightforward as possible, communicate them in a clear,
+ concise way. Also, we will only be developing this app for iOS. There is no Android version. Write this task list out into two 
+ different files. The first file will contain the task list with checkboxes one task and one checkbox per line. Each task will have a 
+ code attached  in the format T101, which would stand for the first task in parent group one. The second file will have all the task 
+ codes, but we'll have a all information related to the completion of that task the developer or agent may need to review prior to 
+ completing the task. Testing tasks should receive their own line on the task list and their own section in the expanded task document. 

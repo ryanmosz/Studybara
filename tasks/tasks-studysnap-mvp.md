@@ -45,11 +45,11 @@
   - [x] T103.2 Set up mcp.json configuration
   - [x] T103.3 Test MCP database access
 - [ ] T104 Initialize Project Structure
-  - [ ] T104.1 Create GitHub repository
-  - [ ] T104.2 Create React Native project
-  - [ ] T104.3 Install core dependencies (with gluestack-ui)
-  - [ ] T104.4 Set up environment variables
-  - [ ] T104.5 Configure project structure
+  - [x] T104.1 Create GitHub repository
+  - [x] T104.2 Create React Native project
+  - [x] T104.3 Install core dependencies (with gluestack-ui)
+  - [x] T104.4 Set up environment variables
+  - [x] T104.5 Configure project structure
   - [ ] T104.6 Test initial project setup
 - [ ] T201 Implement Authentication System
   - [ ] T201.1 Create Supabase auth client
