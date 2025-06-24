@@ -53,7 +53,7 @@
   - [x] T104.6 Test initial project setup
 - [ ] T201 Implement Authentication System
   - [x] T201.1 Create Supabase auth client
-  - [ ] T201.2 Build login screen component (with test user bypass)
+  - [x] T201.2 Build login screen component (with test user bypass)
   - [ ] T201.3 Build signup screen component
   - [ ] T201.4 Implement auth state management
   - [ ] T201.5 Add auth navigation flow

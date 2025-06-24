@@ -1,0 +1,402 @@
+/**
+ * @file LoginScreen.tsx - User login interface
+ * @description Login screen with email/password authentication and test user bypass
+ * @module screens/auth
+ */
+
+import React, { useState } from 'react';
+import {
+  StyleSheet,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  Alert,
+  TouchableOpacity,
+} from 'react-native';
+import {
+  Box,
+  VStack,
+  FormControl,
+  Input,
+  Button,
+  Text,
+  Heading,
+  HStack,
+  Divider,
+  useToast,
+  Toast,
+  ToastTitle,
+  InputField,
+} from '@gluestack-ui/themed';
+import { supabase } from '../../services/supabase';
+import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
+import { LoginScreenProps } from '../../types/navigation';
+import { useNavigation } from '@react-navigation/native';
+import { RootNavigationProp } from '../../types/navigation';
+
+/**
+ * LoginScreen component for user authentication
+ * @param {LoginScreenProps} props - Navigation props
+ * @returns {React.ReactElement} Login screen component
+ */
+export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
+  const toast = useToast();
+  const rootNavigation = useNavigation<RootNavigationProp>();
+
+  /**
+   * Validates email format using regex
+   * @param {string} email - Email to validate
+   * @returns {boolean} True if valid email format
+   */
+  const validateEmail = (email: string): boolean => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  /**
+   * Validates form inputs before submission
+   * @returns {boolean} True if form is valid
+   */
+  const validateForm = (): boolean => {
+    const newErrors: { email?: string; password?: string } = {};
+
+    if (!email.trim()) {
+      newErrors.email = 'Email is required';
+    } else if (!validateEmail(email)) {
+      newErrors.email = 'Please enter a valid email';
+    }
+
+    if (!password) {
+      newErrors.password = 'Password is required';
+    } else if (password.length < 6) {
+      newErrors.password = 'Password must be at least 6 characters';
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  /**
+   * Handles user login with email and password
+   */
+  const handleLogin = async () => {
+    console.log('Login attempt with email:', email);
+
+    if (!validateForm()) {
+      console.log('Form validation failed');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
+
+      if (error) {
+        console.error('Login error:', error);
+        toast.show({
+          placement: 'top',
+          render: ({ id }) => (
+            <Toast nativeID={`toast-${id}`} variant="accent" action="error">
+              <ToastTitle>Login failed: {error.message}</ToastTitle>
+            </Toast>
+          ),
+        });
+        return;
+      }
+
+      if (data.user) {
+        console.log('Login successful, user ID:', data.user.id);
+        
+        // Check if user has a profile
+        const { data: profile, error: profileError } = await supabase
+          .from('profiles')
+          .select('*')
+          .eq('id', data.user.id)
+          .single();
+
+        if (profileError || !profile) {
+          console.warn('User profile not found, may need to complete signup');
+        }
+
+        // Navigate to main app
+        rootNavigation.reset({
+          index: 0,
+          routes: [{ name: 'MainTabs' }],
+        });
+      }
+    } catch (error) {
+      console.error('Unexpected error during login:', error);
+      Alert.alert('Error', 'An unexpected error occurred. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  /**
+   * Handles test user login for demo purposes
+   */
+  const handleTestUserLogin = async () => {
+    console.log('Demo user login activated');
+    
+    // Use real demo credentials
+    const demoEmail = 'demo@studysnap.app';
+    const demoPassword = 'DemoUser123!';
+    
+    setLoading(true);
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: demoEmail,
+        password: demoPassword,
+      });
+
+      if (error) {
+        console.error('Demo login error:', error);
+        toast.show({
+          placement: 'top',
+          render: ({ id }) => (
+            <Toast nativeID={`toast-${id}`} variant="accent" action="error">
+              <ToastTitle>Demo user not set up. Please create demo user in Supabase.</ToastTitle>
+            </Toast>
+          ),
+        });
+        return;
+      }
+
+      if (data.user) {
+        console.log('Demo login successful, user ID:', data.user.id);
+        
+        // Show success message
+        toast.show({
+          placement: 'top',
+          render: ({ id }) => (
+            <Toast nativeID={`toast-${id}`} variant="accent" action="success">
+              <ToastTitle>Welcome, Demo Student! 🎓</ToastTitle>
+            </Toast>
+          ),
+        });
+
+        // Navigate to main app
+        rootNavigation.reset({
+          index: 0,
+          routes: [{ name: 'MainTabs' }],
+        });
+      }
+    } catch (error) {
+      console.error('Unexpected error during demo login:', error);
+      Alert.alert('Error', 'Demo user is not set up. Please follow the setup instructions.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+    >
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        keyboardShouldPersistTaps="handled"
+      >
+        <Box style={styles.content}>
+          <VStack space="4xl" style={styles.formContainer}>
+            {/* Logo and Title */}
+            <VStack space="md" style={styles.header}>
+              <Heading size="3xl" style={styles.title}>
+                StudySnap
+              </Heading>
+              <Text size="lg" style={styles.subtitle}>
+                Your educational camera companion
+              </Text>
+            </VStack>
+
+            {/* Login Form */}
+            <VStack space="xl">
+              <FormControl isInvalid={!!errors.email}>
+                <FormControl.Label>
+                  <Text>Email</Text>
+                </FormControl.Label>
+                <Input size="lg" variant="outline">
+                  <InputField
+                    placeholder="student@university.edu"
+                    value={email}
+                    onChangeText={setEmail}
+                    keyboardType="email-address"
+                    autoCapitalize="none"
+                    autoComplete="email"
+                  />
+                </Input>
+                {errors.email && (
+                  <FormControl.Error>
+                    <Text size="sm" style={styles.errorText}>
+                      {errors.email}
+                    </Text>
+                  </FormControl.Error>
+                )}
+              </FormControl>
+
+              <FormControl isInvalid={!!errors.password}>
+                <FormControl.Label>
+                  <Text>Password</Text>
+                </FormControl.Label>
+                <Input size="lg" variant="outline">
+                  <InputField
+                    placeholder="Enter your password"
+                    value={password}
+                    onChangeText={setPassword}
+                    secureTextEntry
+                    autoComplete="password"
+                  />
+                </Input>
+                {errors.password && (
+                  <FormControl.Error>
+                    <Text size="sm" style={styles.errorText}>
+                      {errors.password}
+                    </Text>
+                  </FormControl.Error>
+                )}
+              </FormControl>
+            </VStack>
+
+            {/* Login Button */}
+            <VStack space="md">
+              <Button
+                size="lg"
+                onPress={handleLogin}
+                isDisabled={loading}
+                style={styles.loginButton}
+              >
+                {loading ? <LoadingSpinner size="small" color="#FFFFFF" /> : <Text style={styles.buttonText}>Log In</Text>}
+              </Button>
+
+              {/* Demo Login Button */}
+              <Button
+                size="lg"
+                variant="outline"
+                onPress={handleTestUserLogin}
+                isDisabled={loading}
+                style={styles.demoButton}
+              >
+                <Text style={styles.demoButtonText}>Demo Login</Text>
+              </Button>
+            </VStack>
+
+            {/* Divider */}
+            <HStack space="md" style={styles.dividerContainer}>
+              <Divider style={styles.divider} />
+              <Text size="sm" style={styles.dividerText}>
+                OR
+              </Text>
+              <Divider style={styles.divider} />
+            </HStack>
+
+            {/* Sign Up Link */}
+            <VStack space="sm" style={styles.footer}>
+              <Text size="md" style={styles.footerText}>
+                Don't have an account?
+              </Text>
+              <TouchableOpacity
+                onPress={() => navigation.navigate('SignupScreen')}
+                disabled={loading}
+              >
+                <Text size="md" style={styles.signupLink}>
+                  Sign up for StudySnap
+                </Text>
+              </TouchableOpacity>
+            </VStack>
+          </VStack>
+        </Box>
+      </ScrollView>
+      {loading && <LoadingSpinner fullScreen />}
+    </KeyboardAvoidingView>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+  },
+  scrollContent: {
+    flexGrow: 1,
+  },
+  content: {
+    flex: 1,
+    justifyContent: 'center',
+    paddingHorizontal: 24,
+    paddingVertical: 48,
+  },
+  formContainer: {
+    maxWidth: 400,
+    width: '100%',
+    alignSelf: 'center',
+  },
+  header: {
+    alignItems: 'center',
+    marginBottom: 32,
+  },
+  title: {
+    color: '#003459', // Study theme primary color
+    fontWeight: 'bold',
+  },
+  subtitle: {
+    color: '#666666',
+    textAlign: 'center',
+  },
+  loginButton: {
+    backgroundColor: '#007EA7', // Study theme secondary color
+    borderRadius: 8,
+    height: 52,
+  },
+  buttonText: {
+    color: '#FFFFFF',
+    fontWeight: '600',
+    fontSize: 16,
+  },
+  demoButton: {
+    backgroundColor: 'transparent',
+    borderColor: '#00A8E8', // Study theme accent color
+    borderWidth: 2,
+    borderRadius: 8,
+    height: 52,
+  },
+  demoButtonText: {
+    color: '#00A8E8',
+    fontWeight: '600',
+    fontSize: 16,
+  },
+  errorText: {
+    color: '#EF4444',
+    marginTop: 4,
+  },
+  dividerContainer: {
+    alignItems: 'center',
+    marginVertical: 24,
+  },
+  divider: {
+    flex: 1,
+    height: 1,
+    backgroundColor: '#E5E5E5',
+  },
+  dividerText: {
+    color: '#666666',
+    paddingHorizontal: 16,
+  },
+  footer: {
+    alignItems: 'center',
+  },
+  footerText: {
+    color: '#666666',
+  },
+  signupLink: {
+    color: '#007EA7',
+    fontWeight: '600',
+  },
+}); 
