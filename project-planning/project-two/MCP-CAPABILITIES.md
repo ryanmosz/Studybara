@@ -2,14 +2,25 @@
 
 ## 🎯 Quick Summary
 
-MCP provides **application-level access** to your Supabase database, NOT admin access.
-Think of it as having the same permissions as your React Native app.
+MCP provides **read-only access** to your Supabase database schema for the agent.
+- The agent CAN execute commands on your local machine (npm, git, etc.)
+- The agent CANNOT execute operations on Supabase servers (migrations, RLS changes, etc.)
+- Human must run SQL migrations and admin operations in Supabase Dashboard
 
-## ✅ Current MCP Capabilities
+## ✅ What MCP Allows the Agent to Do
 
-### 1. Database CRUD Operations
+### 1. Read Database Schema via MCP
+The agent can analyze your database structure via MCP to understand:
+- Table names and relationships
+- Column types and constraints
+- Existing indexes and keys
+- RLS policies in place
+
+### 2. Generate Database Operations
+The agent can **write code** for the human to execute:
+
 ```javascript
-// Examples of what you CAN do:
+// The agent can generate these for the human to run in the app:
 
 // SELECT - Query data
 await supabase.from('messages').select('*').eq('sender_id', userId)
@@ -27,7 +38,9 @@ await supabase.from('messages').delete().eq('id', messageId)
 await supabase.from('profiles').upsert({ id: userId, username: 'user123' })
 ```
 
-### 2. Complex Queries
+### 3. Generate Complex Queries
+The agent understands your schema via MCP and can write sophisticated queries:
+
 ```javascript
 // Joins
 await supabase
@@ -51,23 +64,25 @@ await supabase
   .textSearch('ocr_text', 'calculus formula')
 ```
 
-### 3. Real-time Subscriptions
-```javascript
-// Listen to changes
-const subscription = supabase
-  .channel('messages')
-  .on('postgres_changes', {
-    event: 'INSERT',
-    schema: 'public',
-    table: 'messages',
-    filter: `group_id=eq.${groupId}`
-  }, payload => {
-    console.log('New message:', payload.new)
-  })
-  .subscribe()
+### 4. Generate SQL Migrations
+The agent can write SQL for the human to run in Supabase Dashboard:
+
+```sql
+-- Add a new column
+ALTER TABLE messages 
+ADD COLUMN like_count INTEGER DEFAULT 0;
+
+-- Create an index
+CREATE INDEX idx_messages_group_id ON messages(group_id);
+
+-- Add RLS policy
+CREATE POLICY "Users can view their own messages"
+ON messages FOR SELECT
+TO authenticated
+USING (auth.uid() = sender_id OR auth.uid() = recipient_id);
 ```
 
-### 4. Storage Operations
+### 5. Generate Storage Operations
 ```javascript
 // Upload files
 await supabase.storage
@@ -85,7 +100,7 @@ await supabase.storage
   .list('notes', { limit: 100 })
 ```
 
-### 5. Authentication
+### 6. Generate Auth Code
 ```javascript
 // Sign up
 await supabase.auth.signUp({ email, password })
@@ -100,137 +115,94 @@ await supabase.auth.resetPasswordForEmail(email)
 await supabase.auth.updateUser({ data: { display_name: 'John' } })
 ```
 
-### 6. RPC Functions
-```javascript
-// Call custom database functions
-await supabase.rpc('get_study_statistics', { user_id: userId })
-await supabase.rpc('calculate_gpa', { student_id: studentId })
+## ❌ What the Agent CANNOT Do (on Supabase)
+
+The agent cannot execute operations on Supabase servers:
+- **Cannot run** SQL queries or migrations in Supabase Dashboard
+- **Cannot create** tables or modify schema on Supabase
+- **Cannot insert** data directly into Supabase (only via your app)
+- **Cannot modify** RLS policies on Supabase
+- **Cannot change** Supabase project settings
+- **Cannot access** Supabase admin functions
+
+## ✅ What the Agent CAN Do (Locally)
+
+The agent can execute on your local development machine:
+- **Run** `npm install` to add packages
+- **Execute** `npm run dev` to start servers
+- **Create** and edit files locally
+- **Run** git commands for version control
+- **Execute** database commands if you have local PostgreSQL
+- **Start** Docker containers
+- **Run** tests and linters
+
+## 🚀 The Workflow: Local Execution + Remote Guidance
+
+### Example: Adding a New Feature
+
+**Human:** "I need to add a favorites feature to StudySnap"
+
+**Agent executes locally:**
+```bash
+# Creates files
+touch src/services/favorites.ts
+touch src/components/FavoriteButton.tsx
+
+# Installs any needed packages
+npm install react-native-vector-icons
+
+# Commits changes
+git add .
+git commit -m "feat: add favorites feature structure"
 ```
 
-## ❌ What MCP CANNOT Do
-
-- **ALTER TABLE** - Change table structure
-- **CREATE/DROP** - Create or delete tables
-- **GRANT/REVOKE** - Change permissions
-- **CREATE POLICY** - Modify RLS policies
-- **CREATE FUNCTION** - Add database functions
-- **CREATE TRIGGER** - Add triggers
-- **CREATE INDEX** - Add indexes
-- **TRUNCATE** - Clear entire tables
-- **Database backups/restores**
-- **Access system tables**
-
-## 🚀 Recommended Enhancements
-
-### 1. Enable Vector Search (for AI features)
-```json
-// In mcp.json
-{
-  "mcpServers": {
-    "supabase": {
-      "args": [
-        // ... existing args
-        "--enable-vector-search"
-      ]
-    }
-  }
-}
-```
-
-Benefits:
-- Semantic search on study materials
-- Find similar notes/messages
-- AI-powered content recommendations
-
-### 2. Add Custom RPC Functions
-Create these in Supabase Dashboard:
-
+**Agent generates for Supabase:**
 ```sql
--- Get user's study statistics
-CREATE OR REPLACE FUNCTION get_study_stats(p_user_id UUID)
-RETURNS JSON AS $$
-DECLARE
-  stats JSON;
-BEGIN
-  SELECT json_build_object(
-    'total_messages', COUNT(*) FILTER (WHERE sender_id = p_user_id),
-    'study_sessions_attended', COUNT(DISTINCT sa.session_id),
-    'groups_joined', COUNT(DISTINCT gm.group_id)
-  ) INTO stats
-  FROM profiles p
-  LEFT JOIN messages m ON m.sender_id = p.id
-  LEFT JOIN session_attendees sa ON sa.user_id = p.id
-  LEFT JOIN group_members gm ON gm.user_id = p.id
-  WHERE p.id = p_user_id;
-  
-  RETURN stats;
-END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+-- Human runs this in Supabase Dashboard:
+CREATE TABLE favorites (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES profiles(id) ON DELETE CASCADE,
+  post_id UUID REFERENCES posts(id) ON DELETE CASCADE,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  UNIQUE(user_id, post_id)
+);
 
--- Search for study buddies
-CREATE OR REPLACE FUNCTION find_study_buddies(
-  p_user_id UUID,
-  p_course_code TEXT
-)
-RETURNS TABLE (
-  user_id UUID,
-  username TEXT,
-  shared_groups INT
-) AS $$
-BEGIN
-  RETURN QUERY
-  SELECT 
-    p.id,
-    p.username,
-    COUNT(DISTINCT gm2.group_id)::INT as shared_groups
-  FROM profiles p
-  JOIN group_members gm1 ON gm1.user_id = p.id
-  JOIN class_groups cg ON cg.id = gm1.group_id
-  JOIN group_members gm2 ON gm2.group_id = gm1.group_id
-  WHERE 
-    gm2.user_id = p_user_id
-    AND p.id != p_user_id
-    AND cg.course_code = p_course_code
-  GROUP BY p.id, p.username
-  ORDER BY shared_groups DESC;
-END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+CREATE POLICY "Users can manage own favorites"
+ON favorites FOR ALL
+TO authenticated
+USING (auth.uid() = user_id);
 ```
 
-### 3. Storage Buckets Configuration
-Set up in Supabase Dashboard:
-- `study-materials` - For notes and documents
-- `message-media` - For photo/video messages  
-- `profile-avatars` - For user avatars
+### Example: Debugging
 
-### 4. Database Functions for Complex Operations
-```sql
--- Batch operations
-CREATE OR REPLACE FUNCTION mark_messages_as_viewed(
-  p_user_id UUID,
-  p_message_ids UUID[]
-)
-RETURNS VOID AS $$
-BEGIN
-  UPDATE messages
-  SET viewed = true, viewed_at = NOW()
-  WHERE id = ANY(p_message_ids)
-  AND recipient_id = p_user_id;
-END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
-```
+**Human:** "Why am I getting a null error when fetching messages?"
+
+**Agent:**
+1. Reads message fetching code locally
+2. Analyzes database schema via MCP
+3. Identifies missing join or null field
+4. Updates code locally to fix the issue
+5. Runs tests locally to verify
 
 ## 📝 Best Practices
 
-1. **Always respect RLS** - MCP enforces it automatically
-2. **Use transactions** for multi-step operations
-3. **Leverage RPC functions** for complex logic
-4. **Cache frequently accessed data** client-side
-5. **Use real-time sparingly** - It has connection limits
-6. **Batch operations** when possible to reduce API calls
+### For the Human Developer:
+1. **Let agent handle local tasks** - It can run all local commands
+2. **Review SQL before running** in Supabase Dashboard
+3. **Understand the division** - Local = automated, Supabase = manual
+4. **Provide feedback** - Share errors from both local and Supabase
 
-## 🔗 Useful Resources
+### When Working with the Agent:
+1. **Be clear about location** - "Install locally" vs "Create in Supabase"
+2. **Leverage automation** - Let agent handle all local setup
+3. **Focus on Supabase tasks** - That's where human input is needed
+4. **Trust local execution** - Agent can handle complex local workflows
 
-- [Supabase JavaScript Client Docs](https://supabase.com/docs/reference/javascript/introduction)
-- [PostgREST API](https://postgrest.org/en/stable/api.html)
-- [Supabase RLS Guide](https://supabase.com/docs/guides/auth/row-level-security) 
+## 🎯 Key Takeaway
+
+The agent is a full development partner who can:
+- Execute everything on your local machine
+- Read and understand your Supabase structure via MCP
+- Generate perfect SQL and code based on that understanding
+
+But for security, Supabase operations require human execution. This creates an efficient workflow where most work is automated, and human intervention is only needed for database administration tasks. 

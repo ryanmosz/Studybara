@@ -179,21 +179,21 @@
 - `mcp.json` (project root)
 - `.gitignore` (add mcp.json if not present)
 
-**Definition of Done**: MCP configuration file exists and Cursor can access database
+**Definition of Done**: MCP configuration file exists and agent can read database schema via MCP
 
 ### T103.3 - Test MCP database access
-**Description**: Verify Cursor can interact with database
+**Description**: Verify agent can understand database structure via MCP
 **Prerequisites**: T103.2 completed
 **Estimated Time**: 2 minutes
 
 **Steps**:
 1. In Cursor, open new chat
 2. Ask: "Show me all tables in my StudySnap database"
-3. Should list: profiles, class_groups, messages, etc.
-4. Ask: "Create a test query to count profiles"
-5. Should generate and potentially execute SQL
+3. Agent should list: profiles, class_groups, messages, etc.
+4. Ask: "Generate a query to count profiles"
+5. Agent should provide SQL for human to run
 
-**Definition of Done**: Cursor successfully queries Supabase database through MCP
+**Definition of Done**: Agent successfully reads database schema via MCP and generates appropriate SQL
 
 ## T104 - Initialize Project Structure
 

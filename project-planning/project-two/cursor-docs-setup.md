@@ -85,9 +85,9 @@ After adding docs, test by asking Cursor:
 If it shows old syntax, the docs aren't properly loaded.
 
 ## Bonus: MCP Supabase Integration
-While you're configuring Cursor, also set up MCP for direct Supabase access:
+While you're configuring Cursor, also set up MCP for better database awareness:
 1. See `mcp-supabase-setup.md` for full instructions
-2. This allows Cursor to directly query/modify your database
+2. This allows the agent to read your schema via MCP and generate perfect queries
 3. Massive time saver during development!
 
 ---

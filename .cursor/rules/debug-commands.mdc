@@ -14,7 +14,7 @@ Debug commands provide a streamlined approach to troubleshooting applications by
 ## Core Commands
 
 ### `/debug` Command
-When you type `/debug` in the chat, the AI will automatically:
+When the human types `/debug` in the chat, the agent will automatically:
 1. Gather all console logs from the browser
 2. Collect any console errors
 3. Take a screenshot of the current application state
@@ -46,10 +46,10 @@ async function handleDebugCommand() {
 
 ### Example 1: Debugging a React Application
 ```
-User: My React app is showing a blank screen
-AI: Let me help you debug this issue. Type /debug to gather diagnostic information.
-User: /debug
-AI: [Executes debug command and analyzes results]
+Human: My React app is showing a blank screen
+Agent: Let me help you debug this issue. Type /debug to gather diagnostic information.
+Human: /debug
+Agent: [Executes debug command and analyzes results]
     I've found the following issues:
     1. Console error: "TypeError: Cannot read property 'map' of undefined"
     The screenshot shows a blank page with React's error boundary not properly configured.
@@ -57,10 +57,10 @@ AI: [Executes debug command and analyzes results]
 
 ### Example 2: Troubleshooting API Integration
 ```
-User: My API calls are failing and I'm not sure why
-AI: Let's investigate. Type /debug while the application is making the API call.
-User: /debug
-AI: [Executes debug command and analyzes results]
+Human: My API calls are failing and I'm not sure why
+Agent: Let's investigate. Type /debug while the application is making the API call.
+Human: /debug
+Agent: [Executes debug command and analyzes results]
     I've found the following issues:
     1. Console log shows the authorization header is missing
     Based on the screenshot, you need to add proper authentication to your API calls.
@@ -73,7 +73,7 @@ AI: [Executes debug command and analyzes results]
 - When there are no visible error messages
 - When troubleshooting network or API issues
 - When investigating performance problems
-- When helping users who can't easily access developer tools
+- When helping humans who can't easily access developer tools
 
 ### Interpreting Debug Results
 - Look for patterns in console errors
@@ -100,15 +100,15 @@ AI: [Executes debug command and analyzes results]
 ### `/debug:console`
 Focus specifically on console output:
 ```
-User: /debug:console
-AI: [Gathers console logs and errors]
+Human: /debug:console
+Agent: [Gathers console logs and errors]
 ```
 
 ### `/debug:visual`
 Focus specifically on visual issues:
 ```
-User: /debug:visual
-AI: [Takes screenshot and analyzes visual elements]
+Human: /debug:visual
+Agent: [Takes screenshot and analyzes visual elements]
 ```
 
 ## Resources
