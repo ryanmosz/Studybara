@@ -1,0 +1,150 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# MCP Development Workflow
+
+**Description**: Defines the operational model for Agent-Human collaboration using Model Context Protocol (MCP). MCP provides direct database access for queries and migrations, while the agent can also execute commands on the local development machine.
+
+## Core Understanding: What Agent Can and Cannot Do
+
+### ✅ Agent CAN Execute (Local Machine)
+- Run terminal commands: `npm install`, `yarn add`, `expo start`
+- Execute database commands: `psql` (if connected locally)
+- Run Docker: `docker-compose up`
+- Start dev servers: `npm run dev`
+- Run tests: `npm test`, `jest`
+- Git operations: `git add`, `git commit`, `git push`
+- File operations: create, edit, delete files locally
+
+### ✅ Agent CAN Execute (Supabase via MCP)
+- Execute SELECT queries via `mcp_supabase_execute_sql`
+- Create and apply migrations via `mcp_supabase_apply_migration`
+- List all database tables and schemas
+- View security advisors and logs
+- Generate TypeScript types from schema
+- Search Supabase documentation
+- Manage development branches
+
+### ❌ Agent CANNOT Do (Supabase Limitations)
+- Cannot execute DDL directly (must use apply_migration)
+- Cannot modify RLS policies directly (must be in migrations)
+- Cannot access Supabase dashboard UI
+- Cannot run UPDATE/INSERT/DELETE queries via execute_sql
+- Cannot change project settings or API keys
+
+## What MCP Provides
+
+MCP gives the agent **direct database access** to:
+- Query data with SELECT statements
+- Create and apply schema migrations
+- Monitor database health and security
+- Analyze table structures and relationships
+- View logs and debug issues
+
+## The Division of Labor
+
+### Fully Automated (Agent Handles)
+```bash
+# Local development
+npm install @supabase/supabase-js
+npm run dev
+
+# Database queries
+mcp_supabase_execute_sql("SELECT * FROM profiles")
+
+# Schema changes
+mcp_supabase_apply_migration({
+  name: "add_avatar_to_profiles",
+  query: "ALTER TABLE profiles ADD COLUMN avatar_url TEXT;"
+})
+```
+
+### Human Required (Dashboard Only)
+- Reviewing and approving production deployments
+- Managing API keys and secrets
+- Configuring authentication providers
+- Setting up custom domains
+- Managing billing and usage
+
+## Practical Workflow Examples
+
+### Example 1: Adding a New Feature
+**Human:** "Add a favorites feature to the app"
+
+**Agent executes directly:**
+1. Queries current schema via `mcp_supabase_execute_sql`
+2. Creates migration via `mcp_supabase_apply_migration`:
+   ```typescript
+   mcp_supabase_apply_migration({
+     name: "create_favorites_table",
+     query: `
+       CREATE TABLE favorites (
+         id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+         user_id UUID REFERENCES profiles(id),
+         message_id UUID REFERENCES messages(id),
+         created_at TIMESTAMPTZ DEFAULT NOW()
+       );
+       
+       CREATE POLICY "Users manage own favorites"
+       ON favorites FOR ALL
+       TO authenticated
+       USING (auth.uid() = user_id);
+     `
+   })
+   ```
+3. Verifies migration applied with `mcp_supabase_list_tables`
+4. Implements TypeScript code and UI
+5. Tests with direct queries
+6. Commits all changes
+
+### Example 2: Debugging Database Issues
+**Human:** "Why are messages not showing?"
+
+**Agent executes directly:**
+```typescript
+// Check table structure
+mcp_supabase_list_tables({ schemas: ["public"] })
+
+// Query for data
+mcp_supabase_execute_sql("SELECT COUNT(*) FROM messages")
+
+// Check RLS policies
+mcp_supabase_execute_sql(`
+  SELECT * FROM pg_policies 
+  WHERE tablename = 'messages'
+`)
+
+// View recent logs
+mcp_supabase_get_logs({ service: "postgres" })
+
+// Get security recommendations
+mcp_supabase_get_advisors({ type: "security" })
+```
+
+## Best Practices
+
+1. **Query Before Migrating**: Always check current schema before changes
+2. **Test Migrations**: Verify with SELECT queries after applying
+3. **Monitor Security**: Regularly check advisors for issues
+4. **Use Branches**: Create dev branches for testing major changes
+5. **Document Changes**: Keep migration names descriptive
+
+## Key Benefits
+
+- **Direct Database Access**: No manual SQL copy-paste needed
+- **Instant Verification**: Test changes immediately after applying
+- **Automated Workflows**: Most database operations are now automated
+- **Better Debugging**: Direct access to logs and query results
+- **Safer Development**: Security advisors catch issues early
+
+Remember: The agent can now handle most database operations directly through MCP. Only high-level administrative tasks require the Supabase dashboard.
+
+## Tool Documentation
+
+We maintain two living documents of actual tool usage:
+- **tools-cli.md** - Documents all CLI commands the agent successfully executes
+- **tools-mcp.md** - Documents all 34 MCP tools (19 Supabase + 15 RepoPrompt)
+
+These files are updated with real examples as tools are used, providing a practical reference of verified capabilities.
