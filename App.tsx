@@ -16,6 +16,8 @@ import { RootStackParamList, AuthStackParamList, RootNavigationProp } from './sr
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { signOut } from './src/services/supabase';
+import { ThemeProvider } from './src/contexts/ThemeContext';
+import { useTheme } from './src/hooks/useTheme';
 
 // Create navigation stacks
 const RootStack = createNativeStackNavigator<RootStackParamList>();
@@ -27,6 +29,7 @@ const AuthStack = createNativeStackNavigator<AuthStackParamList>();
  */
 const MainTabs = () => {
   const navigation = useNavigation<RootNavigationProp>();
+  const { theme, mode, toggleMode } = useTheme();
   
   const handleLogout = async () => {
     try {
@@ -42,9 +45,22 @@ const MainTabs = () => {
   };
 
   return (
-    <View style={styles.placeholder}>
-      <Text style={styles.placeholderText}>Main App - Camera, Groups, Profile</Text>
-      <Text style={styles.placeholderSubtext}>To be implemented</Text>
+    <View style={[styles.placeholder, { backgroundColor: theme.colors.background }]}>
+      <Text style={[styles.placeholderText, { color: theme.colors.primary }]}>
+        StudySnap Main App
+      </Text>
+      <Text style={[styles.placeholderSubtext, { color: theme.colors.text }]}>
+        Current Mode: {mode.charAt(0).toUpperCase() + mode.slice(1)}
+      </Text>
+      
+      <TouchableOpacity 
+        style={[styles.modeButton, { backgroundColor: theme.colors.primary }]} 
+        onPress={toggleMode}
+      >
+        <Text style={styles.modeButtonText}>
+          Switch to {mode === 'study' ? 'Social' : 'Study'} Mode
+        </Text>
+      </TouchableOpacity>
       
       <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
         <Text style={styles.logoutButtonText}>Logout</Text>
@@ -82,17 +98,19 @@ export default function App(): React.ReactElement {
   
   return (
     <GluestackUIProvider config={config}>
-      <NavigationContainer>
-        <RootStack.Navigator
-          screenOptions={{
-            headerShown: false,
-          }}
-        >
-          <RootStack.Screen name="Auth" component={AuthNavigator} />
-          <RootStack.Screen name="MainTabs" component={MainTabs} />
-        </RootStack.Navigator>
-        <StatusBar style="auto" />
-      </NavigationContainer>
+      <ThemeProvider>
+        <NavigationContainer>
+          <RootStack.Navigator
+            screenOptions={{
+              headerShown: false,
+            }}
+          >
+            <RootStack.Screen name="Auth" component={AuthNavigator} />
+            <RootStack.Screen name="MainTabs" component={MainTabs} />
+          </RootStack.Navigator>
+          <StatusBar style="auto" />
+        </NavigationContainer>
+      </ThemeProvider>
     </GluestackUIProvider>
   );
 }
@@ -113,9 +131,21 @@ const styles = StyleSheet.create({
   placeholderSubtext: {
     fontSize: 16,
     color: '#666666',
+    marginBottom: 20,
+  },
+  modeButton: {
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    borderRadius: 8,
+    marginBottom: 20,
+  },
+  modeButtonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '600',
   },
   logoutButton: {
-    marginTop: 40,
+    marginTop: 20,
     paddingHorizontal: 24,
     paddingVertical: 12,
     backgroundColor: '#EF4444',

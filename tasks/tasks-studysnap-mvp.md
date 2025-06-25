@@ -60,8 +60,8 @@
   - [ ] T201.6 Test authentication system
 - [ ] T202 Create Theme System
   - [x] T202.1 Define color themes for Study/Social modes
-  - [ ] T202.2 Create theme context provider
-  - [ ] T202.3 Implement theme switching logic
+  - [x] T202.2 Create theme context provider
+  - [x] T202.3 Implement theme switching logic
   - [ ] T202.4 Test theme system
 - [ ] T301 Build Camera Module
   - [ ] T301.1 Set up expo-camera permissions
