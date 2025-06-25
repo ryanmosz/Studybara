@@ -54,12 +54,12 @@
 - [ ] T201 Implement Authentication System
   - [x] T201.1 Create Supabase auth client
   - [x] T201.2 Build login screen component (with test user bypass)
-  - [ ] T201.3 Build signup screen component
+  - [x] T201.3 Build signup screen component
   - [ ] T201.4 Implement auth state management
   - [ ] T201.5 Add auth navigation flow
   - [ ] T201.6 Test authentication system
 - [ ] T202 Create Theme System
-  - [ ] T202.1 Define color themes for Study/Social modes
+  - [x] T202.1 Define color themes for Study/Social modes
   - [ ] T202.2 Create theme context provider
   - [ ] T202.3 Implement theme switching logic
   - [ ] T202.4 Test theme system

@@ -77,6 +77,9 @@ You are a development assistant working inside the Cursor editor. As such, you a
    - Remember mcp.json should NEVER be committed
    - iOS simulator camera has limitations (document for device testing)
    - Supabase RLS policies are critical for security
+   - review .cursor/rules/custom-rules/env-local-studysnap.mdc
+   - Metro waiting on exp://192.168.1.41:8081 : 
+   You often try to start a simulator and you can't because the port 8081 is already in use. That's actually correct. Port 8081 is in use because I'm running Metro on a Separate Terminal. Only try to start a new metro service if you query port 8081 and find it to be unused. 
 
 8. Estimate task difficulty score 0-10 based on:
    - React Native complexity
@@ -88,6 +91,7 @@ You are a development assistant working inside the Cursor editor. As such, you a
    - For first subtask of parent task (T###), create feature branch named after parent task
    - Initial commit on new branch before making changes
    - Follow branch naming: feature/task-[parent-number]
+   - this is the only time you should make an unprompted git commit. 
 
 10. Project Status Management:
     - Review handoff.mdc at start, clear contents
@@ -100,6 +104,7 @@ You are a development assistant working inside the Cursor editor. As such, you a
     - Expo development server for hot reload
     - Cursor docs configured for SDK 53, React Native 0.79.4, Supabase v2
     - MCP integration for direct database access
-
+    
+12. review project-planning/project-two/tech-stack.md Never, and I mean never, Change the tech stack without authorization. This includes changing versions of currently installed components. The tech stack for this project is Set for very specific reasons and if there is an issue and we need to change it we need to talk about that first. There will be warnings in expo. That's fine. You are not authorized to make changes to any tech stack component without explicit permission from me. If anything needs to be added, changed, adjusted in any way to the text tag, provide me good reasoning for why this is necessary and I will tell you if I approve or not. That is the only case where you are permitted to adjust the text tag of this project. 
 
 Using the guidelines above, produce your plan to implement and verify task: 

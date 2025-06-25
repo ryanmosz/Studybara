@@ -11,33 +11,47 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { GluestackUIProvider } from '@gluestack-ui/themed';
 import { config } from '@gluestack-ui/config';
 import { LoginScreen } from './src/screens/auth/LoginScreen';
-import { RootStackParamList, AuthStackParamList } from './src/types/navigation';
-import { View, Text, StyleSheet } from 'react-native';
+import { SignupScreen } from './src/screens/auth/SignupScreen';
+import { RootStackParamList, AuthStackParamList, RootNavigationProp } from './src/types/navigation';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { signOut } from './src/services/supabase';
 
 // Create navigation stacks
 const RootStack = createNativeStackNavigator<RootStackParamList>();
 const AuthStack = createNativeStackNavigator<AuthStackParamList>();
 
 /**
- * Placeholder for SignupScreen
- * TODO: Implement in T201.3
- */
-const SignupScreen = () => (
-  <View style={styles.placeholder}>
-    <Text>Signup Screen - To be implemented</Text>
-  </View>
-);
-
-/**
  * Placeholder for MainTabs
  * TODO: Implement main tab navigation
  */
-const MainTabs = () => (
-  <View style={styles.placeholder}>
-    <Text style={styles.placeholderText}>Main App - Camera, Groups, Profile</Text>
-    <Text style={styles.placeholderSubtext}>To be implemented</Text>
-  </View>
-);
+const MainTabs = () => {
+  const navigation = useNavigation<RootNavigationProp>();
+  
+  const handleLogout = async () => {
+    try {
+      await signOut();
+      // Reset navigation to auth stack
+      navigation.reset({
+        index: 0,
+        routes: [{ name: 'Auth' }],
+      });
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
+  };
+
+  return (
+    <View style={styles.placeholder}>
+      <Text style={styles.placeholderText}>Main App - Camera, Groups, Profile</Text>
+      <Text style={styles.placeholderSubtext}>To be implemented</Text>
+      
+      <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
+        <Text style={styles.logoutButtonText}>Logout</Text>
+      </TouchableOpacity>
+    </View>
+  );
+};
 
 /**
  * Auth stack navigator
@@ -99,5 +113,17 @@ const styles = StyleSheet.create({
   placeholderSubtext: {
     fontSize: 16,
     color: '#666666',
+  },
+  logoutButton: {
+    marginTop: 40,
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    backgroundColor: '#EF4444',
+    borderRadius: 8,
+  },
+  logoutButtonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '600',
   },
 });

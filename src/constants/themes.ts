@@ -4,17 +4,163 @@
  * @module constants/themes
  */
 
-// Theme definitions will be implemented in T202.1
-export const studyTheme = {
+/**
+ * Color properties for theme
+ */
+export interface ThemeColors {
+  // Primary Palette
+  background: string;
+  text: string;
+  primary: string;
+  secondary: string;
+  accent: string;
+  
+  // UI Elements
+  card: string;
+  cardBorder: string;
+  inputBackground: string;
+  
+  // Status Colors
+  success: string;
+  error: string;
+  warning: string;
+  info: string;
+  
+  // Neutral
+  disabled: string;
+  placeholder: string;
+  
+  // Shadows (iOS)
+  shadow: string;
+}
+
+/**
+ * Capture button theme properties
+ */
+export interface CaptureButtonTheme {
+  background: string;
+  border: string;
+  icon: string;
+}
+
+/**
+ * Mode toggle theme properties
+ */
+export interface ModeToggleTheme {
+  active: string;
+  inactive: string;
+  text: string;
+}
+
+/**
+ * Complete theme structure
+ */
+export interface Theme {
+  name: 'study' | 'social';
+  colors: ThemeColors;
+  captureButton: CaptureButtonTheme;
+  modeToggle: ModeToggleTheme;
+}
+
+/**
+ * Study mode theme - Professional blue palette
+ * Used when capturing educational content
+ */
+export const studyTheme: Theme = {
   name: 'study',
   colors: {
-    // To be implemented
+    // Primary Palette
+    background: '#FFFFFF',
+    text: '#00171F',
+    primary: '#003459',
+    secondary: '#007EA7',
+    accent: '#00A8E8',
+    
+    // UI Elements
+    card: '#FFFFFF',
+    cardBorder: '#E5E7EB',
+    inputBackground: '#F3F4F6',
+    
+    // Status Colors
+    success: '#10B981',
+    error: '#EF4444',
+    warning: '#F59E0B',
+    info: '#007EA7',
+    
+    // Neutral
+    disabled: '#6B7280',
+    placeholder: '#9CA3AF',
+    
+    // Shadows (iOS)
+    shadow: 'rgba(0, 23, 31, 0.1)',
+  },
+  
+  // Mode-specific UI
+  captureButton: {
+    background: '#003459',
+    border: '#00A8E8',
+    icon: '#FFFFFF'
+  },
+  
+  modeToggle: {
+    active: '#003459',
+    inactive: '#E5E7EB',
+    text: '#FFFFFF'
   }
 };
 
-export const socialTheme = {
+/**
+ * Social mode theme - Vibrant dark palette
+ * Used when capturing social content
+ */
+export const socialTheme: Theme = {
   name: 'social',
   colors: {
-    // To be implemented
+    // Primary Palette
+    background: '#0C0F0A',
+    text: '#FFFFFF',
+    primary: '#FF206E',
+    secondary: '#41EAD4',
+    accent: '#FBFF12',
+    
+    // UI Elements
+    card: '#1A1D18',
+    cardBorder: '#2A2D28',
+    inputBackground: '#1A1D18',
+    
+    // Status Colors
+    success: '#10B981',
+    error: '#EF4444',
+    warning: '#F59E0B',
+    info: '#41EAD4',
+    
+    // Neutral
+    disabled: '#6B7280',
+    placeholder: '#9CA3AF',
+    
+    // Shadows (iOS)
+    shadow: 'rgba(255, 32, 110, 0.2)',
+  },
+  
+  // Mode-specific UI
+  captureButton: {
+    background: '#FF206E',
+    border: '#FBFF12',
+    icon: '#0C0F0A'
+  },
+  
+  modeToggle: {
+    active: '#FF206E',
+    inactive: '#2A2D28',
+    text: '#FFFFFF'
   }
+};
+
+/**
+ * Get theme by mode
+ * @param mode - 'study' or 'social'
+ * @returns The corresponding theme object
+ */
+export const getThemeByMode = (mode: 'study' | 'social'): Theme => {
+  return mode === 'study' ? studyTheme : socialTheme;
 };

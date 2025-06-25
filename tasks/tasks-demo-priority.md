@@ -38,20 +38,20 @@
 *Estimated Time: 40 minutes*
 
 ### 🔥 T201 - Authentication with Test User Bypass (MODIFIED)
-- [ ] **T201.1** Create Supabase auth client (10 min)
-- [ ] **T201.2** Build login screen with TEST USER BUTTON (25 min)
+- [x] **T201.1** Create Supabase auth client (10 min)
+- [x] **T201.2** Build login screen with TEST USER BUTTON (25 min)
   ```typescript
   // This task now includes test user functionality as updated in detailed list
   const handleTestUserLogin = () => {
     setUser({
-      id: 'test-user-123',
-      email: 'demo@studysnap.app',
+      id: '2f0cb6d5-3a5d-4835-bbf6-8e95813ddb5b',
+      email: 'demo@university.edu',
       username: 'DemoStudent'
     });
     navigation.navigate('MainTabs');
   };
   ```
-- [ ] **T201.3** Build signup screen (UI only, non-functional) (5 min)
+- [x] **T201.3** Build signup screen (UI only, non-functional) (5 min)
 - [ ] ~~T201.4-T201.6~~ → **DEFER TO POST-DEMO**
 
 ---
@@ -60,7 +60,7 @@
 *Estimated Time: 30 minutes*
 
 ### 🎨 T202 - Theme System (COMPLETE ALL - HIGH VISUAL IMPACT)
-- [ ] **T202.1** Define color themes for Study/Social modes (10 min)
+- [x] **T202.1** Define color themes for Study/Social modes (10 min)
 - [ ] **T202.2** Create theme context provider (10 min)
 - [ ] **T202.3** Implement theme switching logic (5 min)
 - [ ] **T202.4** Test theme system (5 min)

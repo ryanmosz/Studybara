@@ -33,6 +33,7 @@ import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
 import { LoginScreenProps } from '../../types/navigation';
 import { useNavigation } from '@react-navigation/native';
 import { RootNavigationProp } from '../../types/navigation';
+import { studyTheme, socialTheme } from '../../constants/themes';
 
 /**
  * LoginScreen component for user authentication
@@ -146,7 +147,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
     console.log('Demo user login activated');
     
     // Use real demo credentials
-    const demoEmail = 'demo@studysnap.app';
+    const demoEmail = 'demo@university.edu';
     const demoPassword = 'DemoUser123!';
     
     setLoading(true);
@@ -212,9 +213,14 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
               <Heading size="3xl" style={styles.title}>
                 StudySnap
               </Heading>
-              <Text size="lg" style={styles.subtitle}>
-                Your educational camera companion
-              </Text>
+              <HStack space="xs" style={styles.subtitleContainer}>
+                <Text size="lg" style={[styles.subtitle, { color: studyTheme.colors.primary }]}>
+                  Study hard.
+                </Text>
+                <Text size="lg" style={[styles.subtitle, { color: socialTheme.colors.primary }]}>
+                  Have fun 🎉
+                </Text>
+              </HStack>
             </VStack>
 
             {/* Login Form */}
@@ -345,6 +351,9 @@ const styles = StyleSheet.create({
   title: {
     color: '#003459', // Study theme primary color
     fontWeight: 'bold',
+  },
+  subtitleContainer: {
+    alignItems: 'center',
   },
   subtitle: {
     color: '#666666',

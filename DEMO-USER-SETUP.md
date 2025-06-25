@@ -7,31 +7,45 @@ The StudySnap app includes a "Demo Login" button that allows users to quickly te
 - **Email**: `demo@studysnap.app`
 - **Password**: `DemoUser123!`
 
-## Setup Steps
+## Setup Methods
 
-### 1. Create Auth User in Supabase Dashboard
+### Method 1: Automated Setup (Recommended)
 
-1. Go to your [Supabase Dashboard](https://supabase.com/dashboard)
-2. Navigate to **Authentication** → **Users**
-3. Click **Add user** → **Create new user**
-4. Enter the following:
+1. **Get your Service Role Key**:
+   - Go to your [Supabase Dashboard](https://supabase.com/dashboard)
+   - Navigate to **Settings** → **API**
+   - Copy the `service_role` key (keep this secret!)
+
+2. **Add to Environment Variables**:
+   - Open `.env.local`
+   - Add: `SUPABASE_SERVICE_ROLE_KEY=your_service_role_key_here`
+
+3. **Run the Setup Script**:
+   ```bash
+   node scripts/setup-demo-user.js
+   ```
+
+The script will automatically:
+- Create the auth user
+- Set up the user profile
+- Create a demo class group
+- Add the user as admin
+
+### Method 2: Manual Setup
+
+1. **Create Auth User in Supabase Dashboard**:
+   - Go to **Authentication** → **Users**
+   - Click **Add user** → **Create new user**
    - Email: `demo@studysnap.app`
    - Password: `DemoUser123!`
-   - Auto Confirm User: ✅ (checked)
-5. Click **Create user**
-6. **Copy the User ID** (you'll need this for the next step)
+   - Auto Confirm User: ✅
+   - Copy the User ID
 
-### 2. Create User Profile and Demo Data
-
-1. In Supabase Dashboard, go to **SQL Editor**
-2. Open the file `scripts/create-demo-user.sql`
-3. Replace all instances of `YOUR_DEMO_USER_ID` with the actual User ID you copied
-4. Run the SQL script
-
-This will create:
-- A user profile with username `demo_student`
-- A demo class group "Calculus II Demo" 
-- The demo user as admin of this group
+2. **Run SQL Script**:
+   - Go to **SQL Editor**
+   - Open `scripts/create-demo-user.sql`
+   - Replace `YOUR_DEMO_USER_ID` with the copied ID
+   - Run the script
 
 ### 3. Verify Setup
 

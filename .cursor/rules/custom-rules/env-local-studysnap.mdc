@@ -1,0 +1,190 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+Description: StudySnap environment configuration (.env.local) is correctly set up
+Globs: "**/*.{js,ts,tsx}", ".env*", "scripts/**", "mcp.json"
+
+# StudySnap Environment Configuration & MCP Limitations
+
+## ✅ FACT: .env.local IS Properly Configured
+
+The StudySnap project has a correctly configured `.env.local` file with:
+- `EXPO_PUBLIC_SUPABASE_URL` - The Supabase project URL (✓ SET)
+- `EXPO_PUBLIC_SUPABASE_ANON_KEY` - The anonymous/public key for client-side operations (✓ SET)
+
+These two variables are ALL that's needed for:
+- Running the React Native app
+- Client-side database queries
+- Authentication
+- Normal application functionality
+
+## 🔑 Understanding Supabase Keys & Access Levels
+
+### Three Types of Keys:
+
+1. **Anon/Public Key** (`EXPO_PUBLIC_SUPABASE_ANON_KEY`)
+   - Used in client-side code
+   - Respects Row Level Security (RLS)
+   - Safe to expose in frontend
+   - ✅ This is what StudySnap app uses
+
+2. **Service Role Key** (`SUPABASE_SERVICE_ROLE_KEY`)
+   - Bypasses ALL Row Level Security
+   - Full admin access to database
+   - Must NEVER be exposed to client
+   - Required for:
+     - Modifying RLS policies
+     - Database schema changes
+     - Admin operations
+   - ❌ NOT in .env.local for security
+   - ❌ NOT available through MCP
+
+3. **Access Token** (used by MCP)
+   - Limited scope token for MCP server
+   - Cannot modify RLS policies
+   - Read/write data within RLS constraints
+
+## ✅ What IS Possible Over MCP
+
+The Supabase MCP server with access token CAN:
+
+### Database Operations
+- **SELECT**: Query all tables (respecting RLS)
+  - Filter with complex conditions
+  - Join tables
+  - Aggregate functions (COUNT, SUM, AVG, etc.)
+  - Order and limit results
+  - Full-text search
+- **INSERT**: Add new records (respecting RLS)
+  - Single or bulk inserts
+  - Return inserted data
+- **UPDATE**: Modify existing records (respecting RLS)
+  - Update single or multiple rows
+  - Conditional updates
+- **DELETE**: Remove records (respecting RLS)
+  - Soft deletes if configured
+- **UPSERT**: Insert or update based on conflicts
+
+### Real-time Features
+- Subscribe to table changes
+- Listen for INSERT/UPDATE/DELETE events
+- Filter real-time subscriptions
+
+### Storage Operations
+- Upload files to storage buckets
+- Download/retrieve files
+- List files in buckets
+- Delete files
+- Generate signed URLs for temporary access
+- Manage file metadata
+
+### Authentication Operations
+- Sign up new users
+- Sign in users (email/password)
+- Sign out users
+- Reset passwords
+- Verify email addresses
+- Update user metadata
+- Get current user info
+- Refresh auth tokens
+
+### RPC (Remote Procedure Calls)
+- Call custom PostgreSQL functions
+- Execute stored procedures
+- Run database functions with parameters
+
+### Edge Functions
+- Invoke Supabase Edge Functions
+- Pass parameters to serverless functions
+- Handle async operations
+
+## 🚫 What's Impossible Over MCP
+
+MCP (Model Context Protocol) in this project CANNOT:
+- Modify Row Level Security policies
+- Change database schema (CREATE/ALTER/DROP tables)
+- Create/modify database functions
+- Bypass RLS restrictions
+- Access service role operations
+- Modify database triggers
+- Change user roles/permissions
+- Access database logs
+- Perform database backups
+
+This is BY DESIGN for security. The MCP server uses a limited access token that respects RLS, not the service role key.
+
+## 🚀 Potential MCP Enhancements (Without Admin Rights)
+
+We could enhance the MCP setup with:
+
+### 1. **Vector/Embedding Operations**
+```json
+{
+  "mcpServers": {
+    "supabase": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supabase/mcp-server-supabase@latest",
+        "--project-ref=hordiavathuwzaggjuwy",
+        "--enable-vector"
+      ]
+    }
+  }
+}
+```
+- Semantic search on OCR text
+- Find similar study materials
+- Content recommendations
+
+### 2. **PostGIS Geographic Features**
+- Location-based study session search
+- Find nearby study groups
+- Campus mapping features
+
+### 3. **Full-Text Search Enhancement**
+- Better search in messages
+- Study material search
+- Note searching with rankings
+
+### 4. **Custom RPC Functions**
+Create safe, user-scoped functions in Supabase:
+```sql
+CREATE OR REPLACE FUNCTION get_study_stats(user_id UUID)
+RETURNS JSON AS $$
+BEGIN
+  -- Returns user's study statistics
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+```
+
+### 5. **Scheduled Jobs (via pg_cron)**
+- Clean up expired messages
+- Send study reminders
+- Generate weekly summaries
+
+## 📝 Important Rules
+
+1. **NEVER** assume .env.local is misconfigured when you see database errors
+2. **ALWAYS** remember that MCP cannot perform admin operations like RLS changes
+3. If an operation requires service role key, it MUST be done manually in Supabase Dashboard
+4. Database errors could be:
+   - RLS policy issues (fix in Dashboard)
+   - Data issues
+   - NOT environment configuration issues
+
+## ✅ Correct Responses
+
+When asked to modify RLS policies or perform admin operations:
+1. Explain it's impossible over MCP for security reasons
+2. Provide SQL scripts for manual execution in Supabase Dashboard
+3. NEVER suggest adding service role key to the codebase
+4. NEVER blame .env.local configuration
+
+When asked about data operations:
+1. Use MCP for all CRUD operations within RLS constraints
+2. Leverage RPC functions for complex operations
+3. Use real-time subscriptions for live features
+4. Implement storage operations for media handling
