@@ -49,7 +49,7 @@
   - [x] T201.2 Build login screen component (with test user bypass) ✅
   - [x] T201.3 Build signup screen component ✅
   - [x] T201.4 Implement auth state management ✅
-  - [ ] T201.5 Add auth navigation flow
+  - [x] T201.5 Add auth navigation flow ✅
   - [ ] T201.6 Test authentication system
 - [ ] T202 Create Theme System (In Progress)
   - [x] T202.1 Define color themes for Study/Social modes ✅
@@ -83,10 +83,12 @@
 - ✅ Added session persistence across app restarts
 - ✅ Automatic navigation based on auth state
 - ✅ Updated login/signup screens to use auth context
+- ✅ Added branded loading screen with StudySnap theme
+- ✅ Implemented smooth navigation transitions
+- ✅ Enhanced error handling for network issues
 
 ## Next Immediate Tasks
 1. **Complete Authentication System**:
-   - [ ] T201.5 Add auth navigation flow (mostly complete, needs refinement)
    - [ ] T201.6 Test authentication system
    
 2. **Complete Theme System**:

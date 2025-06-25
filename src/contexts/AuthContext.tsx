@@ -64,6 +64,14 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         
         if (error) {
           console.error('AuthContext: Error getting session:', error);
+          // Check if it's a network error
+          if (error.message?.includes('fetch')) {
+            Alert.alert(
+              'Connection Error',
+              'Unable to connect to the server. Please check your internet connection.',
+              [{ text: 'OK' }]
+            );
+          }
         } else if (currentSession) {
           console.log('AuthContext: Found existing session for user:', currentSession.user.id);
           setSession(currentSession);
@@ -73,6 +81,12 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         }
       } catch (error) {
         console.error('AuthContext: Unexpected error during initialization:', error);
+        // Network error fallback
+        Alert.alert(
+          'Network Error',
+          'Failed to initialize. Please check your connection and restart the app.',
+          [{ text: 'OK' }]
+        );
       } finally {
         setLoading(false);
       }
@@ -83,6 +97,22 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     // Set up auth state change listener
     const { data: authListener } = supabase.auth.onAuthStateChange(async (event, currentSession) => {
       console.log('AuthContext: Auth state changed:', event);
+      
+      // Handle specific auth events
+      switch (event) {
+        case 'SIGNED_IN':
+          console.log('AuthContext: User signed in');
+          break;
+        case 'SIGNED_OUT':
+          console.log('AuthContext: User signed out');
+          break;
+        case 'TOKEN_REFRESHED':
+          console.log('AuthContext: Token refreshed');
+          break;
+        case 'USER_UPDATED':
+          console.log('AuthContext: User updated');
+          break;
+      }
       
       if (currentSession) {
         setSession(currentSession);

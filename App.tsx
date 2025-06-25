@@ -94,12 +94,11 @@ const AuthNavigator = () => (
 const AppNavigator = () => {
   const { user, loading } = useAuth();
   
-  // Show loading screen while checking auth state
+  // Show simple loading screen while checking auth state
   if (loading) {
     return (
       <View style={styles.loadingContainer}>
         <ActivityIndicator size="large" color="#007EA7" />
-        <Text style={styles.loadingText}>Loading StudySnap...</Text>
       </View>
     );
   }
@@ -109,14 +108,28 @@ const AppNavigator = () => {
       <RootStack.Navigator
         screenOptions={{
           headerShown: false,
+          animation: 'fade', // Add smooth transition
+          animationDuration: 200,
         }}
       >
         {user ? (
           // User is authenticated - show main app
-          <RootStack.Screen name="MainTabs" component={MainTabs} />
+          <RootStack.Screen 
+            name="MainTabs" 
+            component={MainTabs}
+            options={{
+              animation: 'slide_from_right',
+            }}
+          />
         ) : (
           // User is not authenticated - show auth screens
-          <RootStack.Screen name="Auth" component={AuthNavigator} />
+          <RootStack.Screen 
+            name="Auth" 
+            component={AuthNavigator}
+            options={{
+              animation: 'slide_from_left',
+            }}
+          />
         )}
       </RootStack.Navigator>
       <StatusBar style="auto" />
@@ -197,10 +210,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
-  },
-  loadingText: {
-    marginTop: 16,
-    fontSize: 16,
-    color: '#666666',
   },
 });

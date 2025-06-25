@@ -89,10 +89,7 @@ You are a development assistant working inside the Cursor editor. As such, you a
    - UI/theme implementation
 
 9. Git Workflow:
-   - For first subtask of parent task (T###), create feature branch named after parent task
-   - Initial commit on new branch before making changes
-   - Follow branch naming: feature/task-[parent-number]
-   - this is the only time you should make an unprompted git commit. 
+   - never make any commits without being directed to
 
 10. Project Status Management:
     - Review AGENT-HANDOFF.md at start, clear contents
@@ -107,5 +104,7 @@ You are a development assistant working inside the Cursor editor. As such, you a
     - MCP integration for direct database access
     
 12. review project-planning/project-two/tech-stack.md Never, and I mean never, Change the tech stack without authorization. This includes changing versions of currently installed components. The tech stack for this project is Set for very specific reasons and if there is an issue and we need to change it we need to talk about that first. There will be warnings in expo. That's fine. You are not authorized to make changes to any tech stack component without explicit permission from me. If anything needs to be added, changed, adjusted in any way to the text tag, provide me good reasoning for why this is necessary and I will tell you if I approve or not. That is the only case where you are permitted to adjust the text tag of this project. 
+
+13. review aliases.mdc for command aliases i will issue
 
 Using the guidelines above, produce your plan to implement and verify task: 

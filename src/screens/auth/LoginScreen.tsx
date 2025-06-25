@@ -12,6 +12,7 @@ import {
   ScrollView,
   Alert,
   TouchableOpacity,
+  Pressable,
 } from 'react-native';
 import {
   Box,
@@ -27,7 +28,10 @@ import {
   Toast,
   ToastTitle,
   InputField,
+  InputSlot,
+  Icon,
 } from '@gluestack-ui/themed';
+import { EyeIcon, EyeOffIcon } from 'lucide-react-native';
 import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
 import { LoginScreenProps } from '../../types/navigation';
 import { studyTheme, socialTheme } from '../../constants/themes';
@@ -41,7 +45,9 @@ import { useAuth } from '../../hooks/useAuth';
 export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [loginLoading, setLoginLoading] = useState(false);
+  const [demoLoading, setDemoLoading] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
   const toast = useToast();
   const { signIn } = useAuth();
@@ -90,7 +96,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
       return;
     }
 
-    setLoading(true);
+    setLoginLoading(true);
     try {
       const { user, error } = await signIn(email.trim(), password);
 
@@ -126,7 +132,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
       console.error('Unexpected error during login:', error);
       Alert.alert('Error', 'An unexpected error occurred. Please try again.');
     } finally {
-      setLoading(false);
+      setLoginLoading(false);
     }
   };
 
@@ -140,7 +146,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
     const demoEmail = 'demo@university.edu';
     const demoPassword = 'DemoUser123!';
     
-    setLoading(true);
+    setDemoLoading(true);
     try {
       const { user, error } = await signIn(demoEmail, demoPassword);
 
@@ -176,7 +182,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
       console.error('Unexpected error during demo login:', error);
       Alert.alert('Error', 'Demo user is not set up. Please follow the setup instructions.');
     } finally {
-      setLoading(false);
+      setDemoLoading(false);
     }
   };
 
@@ -240,9 +246,18 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
                     placeholder="Enter your password"
                     value={password}
                     onChangeText={setPassword}
-                    secureTextEntry
+                    secureTextEntry={!showPassword}
                     autoComplete="password"
                   />
+                  <InputSlot pr="$3">
+                    <Pressable onPress={() => setShowPassword(!showPassword)}>
+                      <Icon
+                        as={showPassword ? EyeIcon : EyeOffIcon}
+                        size="lg"
+                        color="$textLight500"
+                      />
+                    </Pressable>
+                  </InputSlot>
                 </Input>
                 {errors.password && (
                   <FormControl.Error>
@@ -259,10 +274,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
               <Button
                 size="lg"
                 onPress={handleLogin}
-                isDisabled={loading}
+                isDisabled={loginLoading || demoLoading}
                 style={styles.loginButton}
               >
-                {loading ? <LoadingSpinner size="small" color="#FFFFFF" /> : <Text style={styles.buttonText}>Log In</Text>}
+                {loginLoading ? <LoadingSpinner size="small" color="#FFFFFF" /> : <Text style={styles.buttonText}>Log In</Text>}
               </Button>
 
               {/* Demo Login Button */}
@@ -270,10 +285,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
                 size="lg"
                 variant="outline"
                 onPress={handleTestUserLogin}
-                isDisabled={loading}
+                isDisabled={loginLoading || demoLoading}
                 style={styles.demoButton}
               >
-                <Text style={styles.demoButtonText}>Demo Login</Text>
+                {demoLoading ? <LoadingSpinner size="small" color="#00A8E8" /> : <Text style={styles.demoButtonText}>Demo Login</Text>}
               </Button>
             </VStack>
 
@@ -293,7 +308,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
               </Text>
               <TouchableOpacity
                 onPress={() => navigation.navigate('SignupScreen')}
-                disabled={loading}
+                disabled={loginLoading || demoLoading}
               >
                 <Text size="md" style={styles.signupLink}>
                   Sign up for StudySnap
@@ -303,7 +318,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
           </VStack>
         </Box>
       </ScrollView>
-      {loading && <LoadingSpinner fullScreen />}
     </KeyboardAvoidingView>
   );
 };

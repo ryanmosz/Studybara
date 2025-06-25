@@ -1,0 +1,10 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+p = proceed
+h = update AGENT-HANDOFF.md
+g = git commit on current branch leaving no files unstaged
+gm = g + merge current branch with main
+gb = git create new feature branch

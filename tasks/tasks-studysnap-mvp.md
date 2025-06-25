@@ -56,7 +56,7 @@
   - [x] T201.2 Build login screen component (with test user bypass)
   - [x] T201.3 Build signup screen component
   - [x] T201.4 Implement auth state management
-  - [ ] T201.5 Add auth navigation flow
+  - [x] T201.5 Add auth navigation flow
   - [ ] T201.6 Test authentication system
 - [ ] T202 Create Theme System
   - [x] T202.1 Define color themes for Study/Social modes

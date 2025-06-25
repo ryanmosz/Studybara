@@ -389,7 +389,6 @@ export const SignupScreen: React.FC<SignupScreenProps> = ({ navigation }) => {
           </VStack>
         </Box>
       </ScrollView>
-      {loading && <LoadingSpinner fullScreen />}
     </KeyboardAvoidingView>
   );
 };

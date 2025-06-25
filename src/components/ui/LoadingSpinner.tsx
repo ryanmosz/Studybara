@@ -1,52 +1,36 @@
 /**
- * @file LoadingSpinner.tsx - Loading indicator component
- * @description Reusable loading spinner with theme-aware colors
+ * @file LoadingSpinner.tsx - Simple loading spinner component
+ * @description Provides a simple activity indicator for loading states
  * @module components/ui
  */
 
 import React from 'react';
-import { ActivityIndicator, View, StyleSheet } from 'react-native';
+import { ActivityIndicator, ActivityIndicatorProps } from 'react-native';
 
-interface LoadingSpinnerProps {
-  /** Size of the spinner */
-  size?: 'small' | 'large';
-  /** Color of the spinner (defaults to theme primary) */
+interface LoadingSpinnerProps extends ActivityIndicatorProps {
+  /** Custom color (defaults to white for buttons) */
   color?: string;
-  /** Whether to show full screen overlay */
-  fullScreen?: boolean;
+  /** Size of the spinner */
+  size?: 'small' | 'large' | number;
 }
 
 /**
- * LoadingSpinner component for showing loading states
+ * Simple loading spinner component
  * @param {LoadingSpinnerProps} props - Component props
- * @returns {React.ReactElement} Loading spinner component
+ * @returns {React.ReactElement} Loading spinner
  */
 export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
-  size = 'large',
-  color = '#007EA7', // Study theme secondary color
-  fullScreen = false,
+  color = '#FFFFFF',
+  size = 'small',
+  ...props
 }) => {
-  if (fullScreen) {
-    return (
-      <View style={styles.fullScreenContainer}>
-        <ActivityIndicator size={size} color={color} />
-      </View>
-    );
-  }
-
-  return <ActivityIndicator size={size} color={color} />;
+  return (
+    <ActivityIndicator 
+      size={size} 
+      color={color}
+      {...props}
+    />
+  );
 };
 
-const styles = StyleSheet.create({
-  fullScreenContainer: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.8)',
-    zIndex: 1000,
-  },
-}); 
+export default LoadingSpinner; 
