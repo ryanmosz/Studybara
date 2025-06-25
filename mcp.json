@@ -10,6 +10,10 @@
               "env": {
           "SUPABASE_ACCESS_TOKEN": "sbp_651aa61f23fd41ba5c4e249c81d1db5fece86531"
         }
-    }
+    },
+    "RepoPrompt": {
+			"command": "/Users/ryan/RepoPrompt/repoprompt_cli",
+			"args": []
+		}
   }
 } 

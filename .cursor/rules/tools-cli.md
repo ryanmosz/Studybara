@@ -90,6 +90,97 @@ Hello from the agent!
 
 ---
 
+## Version Control
+
+### git status - Check Repository Status
+**Description**: Shows the state of the working directory and staging area.
+
+**Example Usage:**
+```bash
+# Command sent:
+git status
+
+# Response received (partial):
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   .cursor/rules/create-feature-prd.mdc
+        modified:   AGENT-HANDOFF.md
+        deleted:    handoff.mdc
+        modified:   mcp.json
+        [... more files ...]
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .cursor/rules/mcp-quick-patterns.mdc
+        .cursor/rules/tools-cli.md
+```
+
+### git add - Stage Files for Commit
+**Description**: Adds file contents to the index (staging area) for the next commit.
+
+**Example Usage:**
+```bash
+# Command sent:
+git add .cursor/rules/*.mdc .cursor/rules/*.md AGENT-HANDOFF.md
+
+# Response received:
+# (No output on success)
+```
+
+### git rm - Remove Files from Repository
+**Description**: Removes files from the working tree and from the index.
+
+**Example Usage:**
+```bash
+# Command sent:
+git rm handoff.mdc
+
+# Response received:
+rm 'handoff.mdc'
+```
+
+### git commit - Create a Commit
+**Description**: Records changes to the repository with a descriptive message.
+
+**Example Usage:**
+```bash
+# Command sent:
+git commit -m "docs: clarify MCP workflow and agent capabilities
+
+- Updated terminology to use 'agent' and 'human' consistently
+- Clarified agent CAN execute local commands, CANNOT execute Supabase operations
+- Created comprehensive documentation in .cursor/rules/:
+  - mcp-workflow.mdc: Agent/Human collaboration model
+  - mcp-quick-patterns.mdc: Common usage patterns
+  - tools-cli.md: Verified CLI commands
+  - tools-mcp.md: MCP capabilities documentation
+- Updated AGENT-HANDOFF.md with MCP configuration details
+- Removed outdated handoff.mdc file
+- Fixed all MCP-related documentation to reflect correct understanding"
+
+# Response received:
+[main 3bdfa2a] docs: clarify MCP workflow and agent capabilities
+ 14 files changed, 993 insertions(+), 253 deletions(-)
+ create mode 100644 .cursor/rules/mcp-quick-patterns.mdc
+ create mode 100644 .cursor/rules/mcp-workflow.mdc
+ create mode 100644 .cursor/rules/tools-cli.md
+ create mode 100644 .cursor/rules/tools-mcp.md
+ delete mode 100644 handoff.mdc
+```
+
+**Working Directory**: `/Users/ryan/Dropbox/gauntlet/cohort2/G2P2-StudySnap`
+
+**Related Commands:**
+- `git add <files>` - Stage files for commit
+- `git status` - Check current repository status
+- `git rm <file>` - Remove files from repository
+
+---
+
 ## Notes
 
 - This file will be updated as new CLI tools are successfully used

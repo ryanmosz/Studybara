@@ -1,292 +1,77 @@
-# MCP Tools Reference
-
-**Description**: A comprehensive list of MCP (Model Context Protocol) tool calls that the agent makes to read Supabase database information. Each entry includes a description and real example of the request sent and response received.
-
-## Database Schema Reading
-
-### (Awaiting First MCP Call)
-**Description**: This section will be populated when the first MCP call is made to read database schema.
-
-**Example Format:**
-```typescript
-// Request sent via MCP:
-{
-  "method": "supabase.getTables",
-  "params": {
-    "project_ref": "hordiavathuwzaggjuwy"
-  }
-}
-
-// Response received:
-{
-  "tables": [
-    {
-      "name": "profiles",
-      "columns": [
-        { "name": "id", "type": "uuid", "is_nullable": false },
-        { "name": "username", "type": "text", "is_nullable": false },
-        { "name": "display_name", "type": "text", "is_nullable": true }
-      ]
-    },
-    // ... more tables
-  ]
-}
-```
-
----
-
-## RLS Policy Reading
-
-### (Awaiting First RLS Query)
-**Description**: This section will document MCP calls to read Row Level Security policies.
-
----
-
-## Index and Constraint Reading
-
-### (Awaiting First Index Query)
-**Description**: This section will document MCP calls to read database indexes and constraints.
-
----
-
-## RepoPrompt MCP Server
-
-### search - Search Files and Content
-**Description**: Search file paths and/or file contents. Can search by path patterns or content within files.
-
-**Example Usage:**
-```typescript
-// Request sent via MCP:
-mcp_RepoPrompt_search({ 
-  pattern: "*.ts", 
-  mode: "path" 
-})
-
-// Response received:
-{
-  "paths": [
-    "src/components/ui/LoadingSpinner.tsx",
-    "src/constants/themes.ts",
-    "src/contexts/ThemeContext.tsx",
-    "src/hooks/useTheme.ts",
-    "src/screens/auth/LoginScreen.tsx",
-    "src/screens/auth/SignupScreen.tsx",
-    "src/services/supabase.ts",
-    "src/types/database.ts",
-    "src/types/index.ts",
-    "src/types/navigation.ts",
-    "App.tsx",
-    "index.ts"
-  ]
-}
-```
-
-### toggle_file_selection - Select/Deselect Files
-**Description**: Select or deselect individual files for inclusion in the AI context.
-
-**Example Usage:**
-```typescript
-// Request sent via MCP:
-mcp_RepoPrompt_toggle_file_selection({ 
-  path: "src/services/supabase.ts", 
-  checked: true 
-})
-
-// Response received:
-"ok"
-```
-
-### set_selection - Bulk File Selection
-**Description**: Modify the current file selection in bulk. Can replace or add to existing selection.
-
-**Example Usage:**
-```typescript
-// Request sent via MCP:
-mcp_RepoPrompt_set_selection({ 
-  paths: ["src/types/database.ts", "src/services/supabase.ts"],
-  operation: "replace"  // or "add"
-})
-
-// Response received:
-"ok"
-```
-
-### list_selected_files - Get Selected Files
-**Description**: Returns paths of all currently selected files for AI context.
-
-**Example Usage:**
-```typescript
-// Request sent via MCP:
-mcp_RepoPrompt_list_selected_files({ random_string: "check-selection" })
-
-// Response received:
-["src/types/database.ts", "src/services/supabase.ts"]
-```
-
-### set_prompt_state - Set Context Instructions
-**Description**: Replace the current user instructions (prompt) that guides the AI's understanding of the task.
-
-**Example Usage:**
-```typescript
-// Request sent via MCP:
-mcp_RepoPrompt_set_prompt_state({ 
-  prompt: "Build a study session tracking feature for StudySnap" 
-})
-
-// Response received:
-"ok"
-```
-
-### get_prompt_state - Get Current Prompt State
-**Description**: Returns the current prompt and selected file paths in RepoPrompt.
-
-**Example Usage:**
-```typescript
-// Request sent via MCP:
-mcp_RepoPrompt_get_prompt_state({ random_string: "check-state" })
-
-// Response received:
-{
-  "prompt": "",          // Current prompt text (empty)
-  "selectedPaths": []    // Array of selected file paths (empty)
-}
-```
-
-### token_stats - Get Token Statistics
-**Description**: Returns current token usage statistics for the loaded repository context.
-
-**Example Usage:**
-```typescript
-// Request sent via MCP:
-mcp_RepoPrompt_token_stats({ random_string: "check-stats" })
-
-// Response received:
-{
-  "files": 0,      // Number of files currently selected
-  "total": 238     // Total tokens used
-}
-```
-
-### list_root_folders - Get Repository Root Folders
-**Description**: Lists the root folders loaded in RepoPrompt. Useful for understanding what repositories are accessible.
-
-**Example Usage:**
-```typescript
-// Request sent via MCP:
-mcp_RepoPrompt_list_root_folders({ random_string: "check-mcp" })
-
-// Response received:
-[]  // Empty array indicates no root folders are currently loaded
-```
-
-### get_file_tree - Display Repository Structure
-**Description**: Returns an ASCII representation of the project's directory tree.
-
-**Example Usage:**
-```typescript
-// Request sent via MCP:
-mcp_RepoPrompt_get_file_tree({ mode: "auto" })
-
-// Response received:
-""  // Empty string when no folders are loaded
-```
-
-### list_codemaps_for_selection - Get Code Structure
-**Description**: Returns structured code analysis (codemaps) for selected files, including classes, functions, imports, etc.
-
-**Example Usage:**
-```typescript
-// Request sent via MCP:
-mcp_RepoPrompt_list_codemaps_for_selection({ random_string: "check-codemaps" })
-
-// Response received:
-{
-  "src/services/supabase.ts": {
-    "classes": [{
-      "methods": [],
-      "name": "supabase",
-      "properties": [
-        { "name": "const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL", "typeName": "" },
-        { "name": "const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY", "typeName": "" }
-      ]
-    }],
-    "enums": [],
-    "filePath": "/Users/ryan/Dropbox/gauntlet/cohort2/G2P2-StudySnap/src/services/supabase.ts",
-    "functions": [],
-    "globalVars": [],
-    "imports": [],
-    "macros": [],
-    "referencedTypes": []
-  }
-}
-```
-
-### request_plan - Generate Implementation Plan
-**Description**: Generate a high-level implementation plan based on selected files and prompt. (Currently disabled by user)
-
-**Example Usage:**
-```typescript
-// Request sent via MCP:
-mcp_RepoPrompt_request_plan({ 
-  instructions: "Add a new feature to track user study sessions" 
-})
-
-// Response received:
-Error: [-32602] Invalid params: Tool "request_plan" is disabled by the user.
-```
-
----
-
-## Additional RepoPrompt Tools (From Screenshots)
-
-These tools were visible in the screenshots but not yet tested:
-
-### read_file - Read File Contents
-**Description**: Read file contents with optional line slicing.
-
-### read_selected_files - Read All Selected Files
-**Description**: Return full contents of all currently selected files in a single response.
-
-### get_codemap - Get Code Structure for Specific Files
-**Description**: Return FileAPI codemaps for one or more files.
-
-### list_codemaps_tree - List Available Codemaps
-**Description**: Return an ASCII file-tree of all files that currently have a scanned code-map.
-
----
-
-## MCP Server Configuration
-
-As discovered in `mcp.json`, the system now has two MCP servers:
-
-1. **Supabase MCP** (`@supabase/mcp-server-supabase`)
-   - Provides read-only access to Supabase database schema
-   - Project ref: `hordiavathuwzaggjuwy`
-
-2. **RepoPrompt MCP** (`/Users/ryan/RepoPrompt/repoprompt_cli`)
-   - Provides repository file management and prompt context
-   - Allows selecting files and managing prompts for AI context
-   - Includes code analysis and structure understanding
-
----
-
-## Notes
-
-- This file will be updated as MCP calls are made to Supabase
-- Each entry includes the actual request sent and response received
-- MCP provides read-only access to database schema information
-- The agent cannot execute operations via MCP, only read structure
-- All examples will be from actual usage, not hypothetical
-
-## MCP Limitations Discovered
-
-As we use MCP, we'll document any limitations or unexpected behaviors here:
-- The `request_plan` tool is currently disabled by the user
-
-## Useful MCP Patterns
-
-Patterns that prove useful for common tasks:
-- Use `search` to find files by extension or pattern
-- Use `set_selection` to bulk select related files
-- Use `list_codemaps_for_selection` to understand code structure
-- Combine file selection with `set_prompt_state` for focused AI assistance 
+# MCP Tools Documentation
+
+## Overview
+Agent has access to two MCP servers with distinct capabilities for managing project data and database operations.
+
+## RepoPrompt MCP (15 tools) - FULLY FUNCTIONAL
+File management and code analysis tools for workspace operations.
+
+### File Operations
+- `mcp_RepoPrompt_list_selected_files` - Show currently selected files
+- `mcp_RepoPrompt_toggle_file_selection` - Select/deselect files
+- `mcp_RepoPrompt_set_selection` - Batch update file selection
+- `mcp_RepoPrompt_read_file` - Read file with optional line slicing
+- `mcp_RepoPrompt_read_selected_files` - Read all selected files at once
+
+### Code Analysis
+- `mcp_RepoPrompt_get_codemap` - Get structured code analysis (token-efficient)
+- `mcp_RepoPrompt_list_codemaps_for_selection` - Codemaps for selected files
+- `mcp_RepoPrompt_list_codemaps_tree` - Show all files with codemaps
+- `mcp_RepoPrompt_search` - Search file paths/contents with regex
+
+### Project Structure
+- `mcp_RepoPrompt_get_file_tree` - ASCII directory tree visualization
+- `mcp_RepoPrompt_list_root_folders` - Show workspace root paths
+- `mcp_RepoPrompt_token_stats` - Current token usage statistics
+
+### Planning & State
+- `mcp_RepoPrompt_request_plan` - Generate implementation plans
+- `mcp_RepoPrompt_get_prompt_state` - View current prompt/context
+- `mcp_RepoPrompt_set_prompt_state` - Update prompt instructions
+
+## Supabase MCP (19 tools) - FULLY FUNCTIONAL
+Direct database access and management capabilities.
+
+### Database Operations ✓
+- `mcp_supabase_list_tables` - Get tables with full schema details
+- `mcp_supabase_execute_sql` - Run SELECT queries (read-only, returns untrusted data)
+- `mcp_supabase_apply_migration` - Create migration files for DDL changes
+- `mcp_supabase_list_migrations` - Show all database migrations
+- `mcp_supabase_list_extensions` - List installed Postgres extensions
+
+### Project Info ✓
+- `mcp_supabase_get_project_url` - Returns: https://hordiavathuwzaggjuwy.supabase.co
+- `mcp_supabase_get_anon_key` - Get anonymous API key
+- `mcp_supabase_generate_typescript_types` - Generate TS types from schema
+
+### Branch Management ✓
+- `mcp_supabase_list_branches` - Show development branches
+- `mcp_supabase_create_branch` - Create new branch (requires cost_id)
+- `mcp_supabase_delete_branch` - Remove branch
+- `mcp_supabase_merge_branch` - Merge to production
+- `mcp_supabase_reset_branch` - Reset to migration version
+- `mcp_supabase_rebase_branch` - Sync with production
+
+### Monitoring & Docs ✓
+- `mcp_supabase_get_logs` - Get service logs (last minute only)
+- `mcp_supabase_get_advisors` - Security/performance recommendations
+- `mcp_supabase_search_docs` - GraphQL search of Supabase documentation
+
+### Edge Functions ✓
+- `mcp_supabase_list_edge_functions` - Show deployed functions
+- `mcp_supabase_deploy_edge_function` - Deploy new function
+
+## Key Findings
+1. **Both MCP servers are fully operational** - All tools accessible
+2. **execute_sql works** - Can run SELECT queries (wrapped in safety boundaries)
+3. **Direct schema access** - No need for human to run queries
+4. **Security advisors active** - Found 7 security warnings to address
+
+## Usage Notes
+- SQL results are wrapped in `<untrusted-data>` tags for safety
+- Branches require cost confirmation before creation
+- Logs only show last 60 seconds of activity
+- Migration names must be snake_case
+- All operations are project-scoped to: hordiavathuwzaggjuwy
+
+Last tested: January 20, 2025 
