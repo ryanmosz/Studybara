@@ -28,12 +28,10 @@ import {
   ToastTitle,
   InputField,
 } from '@gluestack-ui/themed';
-import { supabase } from '../../services/supabase';
 import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
 import { LoginScreenProps } from '../../types/navigation';
-import { useNavigation } from '@react-navigation/native';
-import { RootNavigationProp } from '../../types/navigation';
 import { studyTheme, socialTheme } from '../../constants/themes';
+import { useAuth } from '../../hooks/useAuth';
 
 /**
  * LoginScreen component for user authentication
@@ -46,7 +44,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
   const toast = useToast();
-  const rootNavigation = useNavigation<RootNavigationProp>();
+  const { signIn } = useAuth();
 
   /**
    * Validates email format using regex
@@ -94,10 +92,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
 
     setLoading(true);
     try {
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email: email.trim(),
-        password,
-      });
+      const { user, error } = await signIn(email.trim(), password);
 
       if (error) {
         console.error('Login error:', error);
@@ -112,25 +107,20 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
         return;
       }
 
-      if (data.user) {
-        console.log('Login successful, user ID:', data.user.id);
+      if (user) {
+        console.log('Login successful, user ID:', user.id);
         
-        // Check if user has a profile
-        const { data: profile, error: profileError } = await supabase
-          .from('profiles')
-          .select('*')
-          .eq('id', data.user.id)
-          .single();
-
-        if (profileError || !profile) {
-          console.warn('User profile not found, may need to complete signup');
-        }
-
-        // Navigate to main app
-        rootNavigation.reset({
-          index: 0,
-          routes: [{ name: 'MainTabs' }],
+        // Show success message
+        toast.show({
+          placement: 'top',
+          render: ({ id }) => (
+            <Toast nativeID={`toast-${id}`} variant="accent" action="success">
+              <ToastTitle>Welcome back!</ToastTitle>
+            </Toast>
+          ),
         });
+        
+        // Navigation will be handled automatically by auth state change
       }
     } catch (error) {
       console.error('Unexpected error during login:', error);
@@ -152,10 +142,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
     
     setLoading(true);
     try {
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email: demoEmail,
-        password: demoPassword,
-      });
+      const { user, error } = await signIn(demoEmail, demoPassword);
 
       if (error) {
         console.error('Demo login error:', error);
@@ -170,8 +157,8 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
         return;
       }
 
-      if (data.user) {
-        console.log('Demo login successful, user ID:', data.user.id);
+      if (user) {
+        console.log('Demo login successful, user ID:', user.id);
         
         // Show success message
         toast.show({
@@ -183,11 +170,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
           ),
         });
 
-        // Navigate to main app
-        rootNavigation.reset({
-          index: 0,
-          routes: [{ name: 'MainTabs' }],
-        });
+        // Navigation will be handled automatically by auth state change
       }
     } catch (error) {
       console.error('Unexpected error during demo login:', error);

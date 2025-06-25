@@ -48,7 +48,7 @@
   - [x] T201.1 Create Supabase auth client ✅
   - [x] T201.2 Build login screen component (with test user bypass) ✅
   - [x] T201.3 Build signup screen component ✅
-  - [ ] T201.4 Implement auth state management
+  - [x] T201.4 Implement auth state management ✅
   - [ ] T201.5 Add auth navigation flow
   - [ ] T201.6 Test authentication system
 - [ ] T202 Create Theme System (In Progress)
@@ -78,11 +78,15 @@
 - ✅ Added mode persistence with AsyncStorage
 - ✅ Theme automatically switches when toggling between study/social modes
 - ✅ Added theme switching demonstration in MainTabs placeholder
+- ✅ Created AuthContext for global authentication state management
+- ✅ Implemented useAuth hook with helper functions
+- ✅ Added session persistence across app restarts
+- ✅ Automatic navigation based on auth state
+- ✅ Updated login/signup screens to use auth context
 
 ## Next Immediate Tasks
 1. **Complete Authentication System**:
-   - [ ] T201.4 Implement auth state management
-   - [ ] T201.5 Add auth navigation flow
+   - [ ] T201.5 Add auth navigation flow (mostly complete, needs refinement)
    - [ ] T201.6 Test authentication system
    
 2. **Complete Theme System**:

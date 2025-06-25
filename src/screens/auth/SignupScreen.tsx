@@ -31,8 +31,7 @@ import {
 import { supabase } from '../../services/supabase';
 import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
 import { SignupScreenProps } from '../../types/navigation';
-import { useNavigation } from '@react-navigation/native';
-import { RootNavigationProp } from '../../types/navigation';
+import { useAuth } from '../../hooks/useAuth';
 
 /**
  * SignupScreen component for user registration
@@ -53,7 +52,7 @@ export const SignupScreen: React.FC<SignupScreenProps> = ({ navigation }) => {
     username?: string;
   }>({});
   const toast = useToast();
-  const rootNavigation = useNavigation<RootNavigationProp>();
+  const { signUp } = useAuth();
 
   /**
    * Validates email format using regex
@@ -183,110 +182,41 @@ export const SignupScreen: React.FC<SignupScreenProps> = ({ navigation }) => {
         return;
       }
 
-      // Step 1: Create auth user
-      console.log('Creating auth user...');
-      const { data: authData, error: authError } = await supabase.auth.signUp({
-        email: email.trim(),
+      // Create auth user and profile
+      console.log('Creating user account...');
+      const { user, error: signUpError } = await signUp(
+        email.trim(),
         password,
-        options: {
-          data: {
-            username: username.toLowerCase(),
-            display_name: displayName.trim() || username,
-          },
-        },
-      });
+        username.toLowerCase()
+      );
 
-      if (authError) {
-        console.error('Auth signup error:', authError);
+      if (signUpError) {
+        console.error('Signup error:', signUpError);
         toast.show({
           placement: 'top',
           render: ({ id }) => (
             <Toast nativeID={`toast-${id}`} variant="accent" action="error">
-              <ToastTitle>Signup failed: {authError.message}</ToastTitle>
+              <ToastTitle>Signup failed: {signUpError.message}</ToastTitle>
             </Toast>
           ),
         });
         return;
       }
 
-      if (authData.user) {
-        console.log('Auth user created successfully, ID:', authData.user.id);
-        console.log('Session status:', authData.session ? 'Active' : 'Not active');
-
-        // Step 2: Create profile record using service role pattern
-        console.log('Creating user profile...');
+      if (user) {
+        console.log('Account created successfully, ID:', user.id);
         
-        let profileError = null;
-        
-        // If we have a session, use it
-        if (authData.session) {
-          const { error } = await supabase
-            .from('profiles')
-            .insert({
-              id: authData.user.id,
-              username: username.toLowerCase(),
-              display_name: displayName.trim() || username,
-              avatar_url: null,
-            });
-          profileError = error;
-        } else {
-          // No session, which might be the issue - try alternative approach
-          console.warn('No session available, profile creation may fail due to RLS');
-          const { error } = await supabase
-            .from('profiles')
-            .insert({
-              id: authData.user.id,
-              username: username.toLowerCase(),
-              display_name: displayName.trim() || username,
-              avatar_url: null,
-            });
-          profileError = error;
-        }
-
-        if (profileError) {
-          console.error('Profile creation error:', profileError);
-          
-          // Try to clean up auth user if profile creation fails
-          await supabase.auth.signOut();
-          
-          toast.show({
-            placement: 'top',
-            render: ({ id }) => (
-              <Toast nativeID={`toast-${id}`} variant="accent" action="error">
-                <ToastTitle>Failed to create profile. Please try again.</ToastTitle>
-              </Toast>
-            ),
-          });
-          return;
-        }
-
-        console.log('Profile created successfully');
-
-        // Sign out immediately to prevent auto-login
-        await supabase.auth.signOut();
-        
-        // Show success alert
-        Alert.alert(
-          'Account Created Successfully! 🎉',
-          `Welcome to StudySnap, ${displayName || username}! Your account has been created. Please log in to continue.`,
-          [
-            {
-              text: 'Go to Login',
-              onPress: () => navigation.navigate('LoginScreen'),
-            },
-          ],
-          { cancelable: false }
-        );
-
-        // Also show a toast for additional feedback
+        // Show success message
         toast.show({
           placement: 'top',
           render: ({ id }) => (
             <Toast nativeID={`toast-${id}`} variant="accent" action="success">
-              <ToastTitle>Account created! Please log in.</ToastTitle>
+              <ToastTitle>Welcome to StudySnap! 🎉</ToastTitle>
             </Toast>
           ),
         });
+        
+        // Navigation will be handled automatically by auth state change
       }
     } catch (error) {
       console.error('Unexpected error during signup:', error);

@@ -55,7 +55,7 @@
   - [x] T201.1 Create Supabase auth client
   - [x] T201.2 Build login screen component (with test user bypass)
   - [x] T201.3 Build signup screen component
-  - [ ] T201.4 Implement auth state management
+  - [x] T201.4 Implement auth state management
   - [ ] T201.5 Add auth navigation flow
   - [ ] T201.6 Test authentication system
 - [ ] T202 Create Theme System

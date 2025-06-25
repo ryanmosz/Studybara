@@ -13,10 +13,11 @@ import { config } from '@gluestack-ui/config';
 import { LoginScreen } from './src/screens/auth/LoginScreen';
 import { SignupScreen } from './src/screens/auth/SignupScreen';
 import { RootStackParamList, AuthStackParamList, RootNavigationProp } from './src/types/navigation';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { signOut } from './src/services/supabase';
 import { ThemeProvider } from './src/contexts/ThemeContext';
+import { AuthProvider } from './src/contexts/AuthContext';
+import { useAuth } from './src/hooks/useAuth';
 import { useTheme } from './src/hooks/useTheme';
 
 // Create navigation stacks
@@ -28,17 +29,13 @@ const AuthStack = createNativeStackNavigator<AuthStackParamList>();
  * TODO: Implement main tab navigation
  */
 const MainTabs = () => {
-  const navigation = useNavigation<RootNavigationProp>();
   const { theme, mode, toggleMode } = useTheme();
+  const { signOut, user } = useAuth();
   
   const handleLogout = async () => {
     try {
       await signOut();
-      // Reset navigation to auth stack
-      navigation.reset({
-        index: 0,
-        routes: [{ name: 'Auth' }],
-      });
+      // Navigation will be handled by auth state change
     } catch (error) {
       console.error('Logout error:', error);
     }
@@ -52,6 +49,11 @@ const MainTabs = () => {
       <Text style={[styles.placeholderSubtext, { color: theme.colors.text }]}>
         Current Mode: {mode.charAt(0).toUpperCase() + mode.slice(1)}
       </Text>
+      {user?.email && (
+        <Text style={[styles.userText, { color: theme.colors.text }]}>
+          Logged in as: {user.email}
+        </Text>
+      )}
       
       <TouchableOpacity 
         style={[styles.modeButton, { backgroundColor: theme.colors.primary }]} 
@@ -86,6 +88,43 @@ const AuthNavigator = () => (
 );
 
 /**
+ * App navigator with auth state handling
+ * @returns {React.ReactElement} Navigation based on auth state
+ */
+const AppNavigator = () => {
+  const { user, loading } = useAuth();
+  
+  // Show loading screen while checking auth state
+  if (loading) {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color="#007EA7" />
+        <Text style={styles.loadingText}>Loading StudySnap...</Text>
+      </View>
+    );
+  }
+  
+  return (
+    <NavigationContainer>
+      <RootStack.Navigator
+        screenOptions={{
+          headerShown: false,
+        }}
+      >
+        {user ? (
+          // User is authenticated - show main app
+          <RootStack.Screen name="MainTabs" component={MainTabs} />
+        ) : (
+          // User is not authenticated - show auth screens
+          <RootStack.Screen name="Auth" component={AuthNavigator} />
+        )}
+      </RootStack.Navigator>
+      <StatusBar style="auto" />
+    </NavigationContainer>
+  );
+};
+
+/**
  * Main App component for StudySnap
  * @returns {React.ReactElement} The root application component
  */
@@ -98,19 +137,11 @@ export default function App(): React.ReactElement {
   
   return (
     <GluestackUIProvider config={config}>
-      <ThemeProvider>
-        <NavigationContainer>
-          <RootStack.Navigator
-            screenOptions={{
-              headerShown: false,
-            }}
-          >
-            <RootStack.Screen name="Auth" component={AuthNavigator} />
-            <RootStack.Screen name="MainTabs" component={MainTabs} />
-          </RootStack.Navigator>
-          <StatusBar style="auto" />
-        </NavigationContainer>
-      </ThemeProvider>
+      <AuthProvider>
+        <ThemeProvider>
+          <AppNavigator />
+        </ThemeProvider>
+      </AuthProvider>
     </GluestackUIProvider>
   );
 }
@@ -130,6 +161,11 @@ const styles = StyleSheet.create({
   },
   placeholderSubtext: {
     fontSize: 16,
+    color: '#666666',
+    marginBottom: 8,
+  },
+  userText: {
+    fontSize: 14,
     color: '#666666',
     marginBottom: 20,
   },
@@ -155,5 +191,16 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '600',
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+  },
+  loadingText: {
+    marginTop: 16,
+    fontSize: 16,
+    color: '#666666',
   },
 });

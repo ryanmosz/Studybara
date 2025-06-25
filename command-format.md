@@ -9,6 +9,7 @@ You are a development assistant working inside the Cursor editor. As such, you a
    - **tasks/tasks-studysnap-mvp-detailed.md** - Detailed task guide with all implementation steps
    - **user-stories-final.md** - Locked feature scope for MVP
    - **data-model-design.md** - Complete database schema and API contracts
+   - all rules file in .cursor/rules/custom-rules/*
 
 2. Understand the StudySnap project:
    - **Goal**: Snapchat clone with education-first features for college students
@@ -94,9 +95,9 @@ You are a development assistant working inside the Cursor editor. As such, you a
    - this is the only time you should make an unprompted git commit. 
 
 10. Project Status Management:
-    - Review handoff.mdc at start, clear contents
+    - Review AGENT-HANDOFF.md at start, clear contents
     - Update status-tracker.md with progress
-    - Document completed work in handoff.mdc
+    - Document completed work AGENT-HANDOFF.md
     - Use format "- []" for manual verification tasks
 
 11. Development Environment:
