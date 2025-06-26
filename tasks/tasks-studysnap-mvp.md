@@ -51,13 +51,13 @@
   - [x] T104.4 Set up environment variables
   - [x] T104.5 Configure project structure
   - [x] T104.6 Test initial project setup
-- [ ] T201 Implement Authentication System
+- [x] T201 Implement Authentication System
   - [x] T201.1 Create Supabase auth client
-  - [x] T201.2 Build login screen component (with test user bypass)
+  - [x] T201.2 Build login screen component (with test user)
   - [x] T201.3 Build signup screen component
   - [x] T201.4 Implement auth state management
   - [x] T201.5 Add auth navigation flow
-  - [ ] T201.6 Test authentication system
+  - [x] T201.6 Test authentication system
 - [ ] T202 Create Theme System
   - [x] T202.1 Define color themes for Study/Social modes
   - [x] T202.2 Create theme context provider

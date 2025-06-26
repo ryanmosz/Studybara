@@ -77,9 +77,8 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
 
     if (!password) {
       newErrors.password = 'Password is required';
-    } else if (password.length < 6) {
-      newErrors.password = 'Password must be at least 6 characters';
     }
+    // Note: No password length validation on login - only on signup
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -102,11 +101,21 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
 
       if (error) {
         console.error('Login error:', error);
+        
+        // Check if it's a network error
+        const isNetworkError = error.message?.toLowerCase().includes('fetch') || 
+                              error.message?.toLowerCase().includes('network') ||
+                              error.message?.toLowerCase().includes('internet');
+        
+        const errorMessage = isNetworkError 
+          ? 'Network request failed. Please check your internet connection.' 
+          : `Login failed: ${error.message}`;
+        
         toast.show({
           placement: 'top',
           render: ({ id }) => (
             <Toast nativeID={`toast-${id}`} variant="accent" action="error">
-              <ToastTitle>Login failed: {error.message}</ToastTitle>
+              <ToastTitle>{errorMessage}</ToastTitle>
             </Toast>
           ),
         });
@@ -152,11 +161,21 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
 
       if (error) {
         console.error('Demo login error:', error);
+        
+        // Check if it's a network error
+        const isNetworkError = error.message?.toLowerCase().includes('fetch') || 
+                              error.message?.toLowerCase().includes('network') ||
+                              error.message?.toLowerCase().includes('internet');
+        
+        const errorMessage = isNetworkError 
+          ? 'Network request failed. Please check your internet connection.'
+          : 'Demo user not set up. Please create demo user in Supabase.';
+        
         toast.show({
           placement: 'top',
           render: ({ id }) => (
             <Toast nativeID={`toast-${id}`} variant="accent" action="error">
-              <ToastTitle>Demo user not set up. Please create demo user in Supabase.</ToastTitle>
+              <ToastTitle>{errorMessage}</ToastTitle>
             </Toast>
           ),
         });
@@ -178,9 +197,19 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
 
         // Navigation will be handled automatically by auth state change
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error('Unexpected error during demo login:', error);
-      Alert.alert('Error', 'Demo user is not set up. Please follow the setup instructions.');
+      
+      // Check if it's a network error
+      const isNetworkError = error?.message?.toLowerCase().includes('fetch') || 
+                            error?.message?.toLowerCase().includes('network') ||
+                            error?.message?.toLowerCase().includes('internet');
+      
+      const errorMessage = isNetworkError 
+        ? 'Network request failed. Please check your internet connection.'
+        : 'Demo user is not set up. Please follow the setup instructions.';
+      
+      Alert.alert('Error', errorMessage);
     } finally {
       setDemoLoading(false);
     }
