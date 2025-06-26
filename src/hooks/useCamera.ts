@@ -8,7 +8,6 @@
 import { useCallback } from 'react';
 import {
   PermissionStatus,
-  requestCameraPermissionsAsync,
   useCameraPermissions,
 } from 'expo-camera';
 
@@ -31,8 +30,7 @@ export interface UseCameraResponse {
 
 /**
  * React hook that exposes camera permission state and helper utilities. It leverages the
- * `useCameraPermissions` hook and `requestCameraPermissionsAsync` function from `expo-camera`,
- * both of which are the recommended APIs for Expo SDK 53 and later.
+ * `useCameraPermissions` hook from `expo-camera`, which is the recommended API for Expo SDK 53.
  *
  * @example
  * ```tsx
@@ -60,10 +58,10 @@ export const useCamera = (): UseCameraResponse => {
    * Proxy that awaits the native permission request and returns a simple boolean.
    */
   const requestPermission = useCallback(async (): Promise<boolean> => {
-    // The hook provides a callback, but we invoke the direct API to ensure fresh status.
-    const { status } = await requestCameraPermissionsAsync();
-    return status === 'granted';
-  }, []);
+    // Use the hook's request function
+    const result = await requestPermissionNative();
+    return result.granted;
+  }, [requestPermissionNative]);
 
   const status = permission?.status ?? 'undetermined';
 

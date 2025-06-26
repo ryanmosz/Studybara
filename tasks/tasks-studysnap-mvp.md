@@ -65,8 +65,8 @@
   - [x] T202.4 Test theme system
 - [ ] T301 Build Camera Module
   - [x] T301.1 Set up expo-camera permissions
-  - [ ] T301.2 Create basic camera view component
-  - [ ] T301.3 Implement photo capture functionality
+  - [x] T301.2 Create basic camera view component
+  - [x] T301.3 Implement photo capture functionality
   - [ ] T301.4 Add camera preview and controls
   - [ ] T301.5 Test camera functionality
 - [ ] T302 Implement Mode Toggle System

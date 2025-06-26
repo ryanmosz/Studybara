@@ -13,12 +13,13 @@ import { config } from '@gluestack-ui/config';
 import { LoginScreen } from './src/screens/auth/LoginScreen';
 import { SignupScreen } from './src/screens/auth/SignupScreen';
 import { RootStackParamList, AuthStackParamList, RootNavigationProp } from './src/types/navigation';
-import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator, ScrollView, Platform } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator, ScrollView, Platform, SafeAreaView } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { ThemeProvider } from './src/contexts/ThemeContext';
 import { AuthProvider } from './src/contexts/AuthContext';
 import { useAuth } from './src/hooks/useAuth';
 import { useTheme } from './src/hooks/useTheme';
+import { CameraView } from './src/components/camera/CameraView';
 
 // Create navigation stacks
 const RootStack = createNativeStackNavigator<RootStackParamList>();
@@ -31,6 +32,8 @@ const AuthStack = createNativeStackNavigator<AuthStackParamList>();
 const MainTabs = () => {
   const { theme, mode, toggleMode } = useTheme();
   const { signOut, user } = useAuth();
+  const [isTestMode, setIsTestMode] = React.useState(false);
+  const [activeTest, setActiveTest] = React.useState<string | null>(null);
   
   const handleLogout = async () => {
     try {
@@ -41,27 +44,138 @@ const MainTabs = () => {
     }
   };
 
-  // Log theme testing info
-  console.log('Theme Test - Current mode:', mode);
-  console.log('Theme Test - Primary color:', theme.colors.primary);
-  console.log('Theme Test - Background color:', theme.colors.background);
+  // Render test content based on active test
+  const renderTestContent = () => {
+    switch (activeTest) {
+      case 'theme':
+        return <ThemeTestScreen onBack={() => setActiveTest(null)} />;
+      default:
+        return (
+          <View style={styles.testButtonsContainer}>
+            <Text style={[styles.testModeTitle, { color: theme.colors.text }]}>
+              Test Mode
+            </Text>
+            
+            <TouchableOpacity 
+              style={[styles.testButton, { backgroundColor: theme.colors.primary }]}
+              onPress={() => setActiveTest('theme')}
+            >
+              <Text style={styles.testButtonText}>Theme Colors Test</Text>
+            </TouchableOpacity>
+            
+            <TouchableOpacity 
+              style={[styles.testButton, { backgroundColor: theme.colors.primary }]}
+              onPress={() => setActiveTest('camera')}
+            >
+              <Text style={styles.testButtonText}>Camera Test</Text>
+            </TouchableOpacity>
+            
+            {/* Add more test buttons here as features are developed */}
+          </View>
+        );
+    }
+  };
 
+  // Handle fullscreen camera case first
+  if (isTestMode && activeTest === 'camera') {
+    // Let CameraTestScreen handle its own rendering
+    return <CameraTestScreen onBack={() => {
+      setActiveTest(null);
+      setIsTestMode(false);
+    }} />;
+  }
+
+  // Test mode interface (non-camera tests)
+  if (isTestMode) {
+    return (
+      <SafeAreaView style={[styles.mainContainer, { backgroundColor: theme.colors.background }]}>
+        {/* Test mode header */}
+        <View style={[styles.testModeHeader, { backgroundColor: theme.colors.card }]}>
+          <TouchableOpacity 
+            style={styles.exitTestMode}
+            onPress={() => {
+              setIsTestMode(false);
+              setActiveTest(null);
+            }}
+          >
+            <Text style={[styles.exitTestModeText, { color: theme.colors.primary }]}>
+              ← Exit Test Mode
+            </Text>
+          </TouchableOpacity>
+        </View>
+        
+        {/* Test content */}
+        {renderTestContent()}
+      </SafeAreaView>
+    );
+  }
+
+  // Main interface (currently minimal)
   return (
-    <ScrollView style={[styles.mainContainer, { backgroundColor: theme.colors.background }]}>
-      <View style={[styles.placeholder, { backgroundColor: theme.colors.background }]}>
-        <Text style={[styles.placeholderText, { color: theme.colors.primary }]}>
-          Studybara
-        </Text>
-        <Text style={[styles.placeholderSubtext, { color: theme.colors.text }]}>
-          Current Mode: {mode.charAt(0).toUpperCase() + mode.slice(1)}
+    <SafeAreaView style={[styles.mainContainer, { backgroundColor: theme.colors.background }]}>
+      <View style={styles.mainContent}>
+        <Text style={[styles.appTitle, { color: theme.colors.text }]}>
+          StudySnap
         </Text>
         {user?.email && (
-          <Text style={[styles.userText, { color: theme.colors.text }]}>
-            Logged in as: {user.email}
+          <Text style={[styles.userInfo, { color: theme.colors.placeholder }]}>
+            {user.email}
           </Text>
         )}
         
-        {/* Improved Mode Toggle Button */}
+        {/* Main interface will be built here later */}
+        <View style={styles.mainInterfacePlaceholder}>
+          <Text style={[styles.placeholderText, { color: theme.colors.placeholder }]}>
+            Main interface coming soon...
+          </Text>
+        </View>
+      </View>
+      
+      {/* Test Mode Toggle */}
+      <TouchableOpacity 
+        style={[styles.testModeToggle, { backgroundColor: theme.colors.secondary }]}
+        onPress={() => setIsTestMode(true)}
+      >
+        <Text style={[styles.testModeToggleText, { color: theme.colors.background }]}>
+          Enter Test Mode
+        </Text>
+      </TouchableOpacity>
+      
+      {/* Logout button */}
+      <TouchableOpacity 
+        style={[styles.logoutButton, styles.mainLogoutButton]} 
+        onPress={handleLogout}
+      >
+        <Text style={styles.logoutButtonText}>Logout</Text>
+      </TouchableOpacity>
+    </SafeAreaView>
+  );
+};
+
+/**
+ * Theme test screen component
+ */
+const ThemeTestScreen = ({ onBack }: { onBack: () => void }) => {
+  const { theme, mode, toggleMode } = useTheme();
+  
+  return (
+    <ScrollView style={styles.testScreenContainer}>
+      <TouchableOpacity style={styles.backButton} onPress={onBack}>
+        <Text style={[styles.backButtonText, { color: theme.colors.primary }]}>
+          ← Back to Tests
+        </Text>
+      </TouchableOpacity>
+      
+      <View style={styles.themeTestSection}>
+        <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
+          Theme Colors Test
+        </Text>
+        
+        <Text style={[styles.placeholderSubtext, { color: theme.colors.text }]}>
+          Current Mode: {mode.charAt(0).toUpperCase() + mode.slice(1)}
+        </Text>
+        
+        {/* Mode Toggle Button */}
         <View style={[styles.mainModeToggle, { 
           backgroundColor: mode === 'study' ? '#E5E7EB' : 'rgba(255, 255, 255, 0.1)'
         }]}>
@@ -97,119 +211,142 @@ const MainTabs = () => {
           </TouchableOpacity>
         </View>
         
-        {/* Theme Color Test Grid */}
-        <View style={styles.themeTestSection}>
-          <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
-            Theme Colors Test
-          </Text>
-          
-          {/* Primary Colors */}
-          <View style={styles.colorRow}>
-            <ColorSwatch label="Background" color={theme.colors.background} />
-            <ColorSwatch label="Text" color={theme.colors.text} />
-          </View>
-          
-          <View style={styles.colorRow}>
-            <ColorSwatch label="Primary" color={theme.colors.primary} />
-            <ColorSwatch label="Secondary" color={theme.colors.secondary} />
-          </View>
-          
-          <View style={styles.colorRow}>
-            <ColorSwatch label="Accent" color={theme.colors.accent} />
-            <ColorSwatch label="Card" color={theme.colors.card} />
-          </View>
-          
-          {/* UI Elements */}
-          <Text style={[styles.subsectionTitle, { color: theme.colors.text }]}>
-            UI Element Colors
-          </Text>
-          
-          <View style={styles.colorRow}>
-            <ColorSwatch label="Success" color={theme.colors.success} />
-            <ColorSwatch label="Error" color={theme.colors.error} />
-          </View>
-          
-          <View style={styles.colorRow}>
-            <ColorSwatch label="Warning" color={theme.colors.warning} />
-            <ColorSwatch label="Info" color={theme.colors.info} />
-          </View>
-          
-          {/* Mode-Specific UI */}
-          <Text style={[styles.subsectionTitle, { color: theme.colors.text }]}>
-            Mode-Specific Elements
-          </Text>
-          
-          <View style={[styles.captureButtonExample, { 
-            backgroundColor: theme.captureButton.background,
-            borderColor: theme.captureButton.border,
-          }]}>
-            <Text style={{ color: theme.captureButton.icon }}>
-              Capture Button
-            </Text>
-          </View>
-          
-          {/* Theme Example Components */}
-          <View style={[styles.exampleCard, { 
-            backgroundColor: theme.colors.card,
-            borderColor: theme.colors.cardBorder,
-          }]}>
-            <Text style={[styles.cardTitle, { color: theme.colors.text }]}>
-              Example Card Component
-            </Text>
-            <Text style={[styles.cardContent, { color: theme.colors.placeholder }]}>
-              This card demonstrates theme colors
-            </Text>
-          </View>
-          
-          <View style={[styles.inputExample, { 
-            backgroundColor: theme.colors.inputBackground,
-            borderColor: theme.colors.cardBorder,
-          }]}>
-            <Text style={{ color: theme.colors.placeholder }}>
-              Example Input Field
-            </Text>
-          </View>
-          
-          {/* Mode Toggle Example */}
-          <View style={[styles.modeToggleContainer, { 
-            backgroundColor: mode === 'study' ? '#E5E7EB' : 'rgba(255, 255, 255, 0.1)'
-          }]}>
-            <View 
-              style={[
-                styles.modeToggleOption, 
-                mode === 'study' && styles.modeToggleActive,
-                { backgroundColor: mode === 'study' ? theme.colors.primary : 'transparent' }
-              ]}
-            >
-              <Text style={[
-                styles.modeToggleText,
-                { color: mode === 'study' ? '#FFFFFF' : 'rgba(255, 255, 255, 0.4)' }
-              ]}>
-                Study
-              </Text>
-            </View>
-            <View 
-              style={[
-                styles.modeToggleOption, 
-                mode === 'social' && styles.modeToggleActive,
-                { backgroundColor: mode === 'social' ? theme.colors.primary : 'transparent' }
-              ]}
-            >
-              <Text style={[
-                styles.modeToggleText,
-                { color: mode === 'social' ? '#0C0F0A' : 'rgba(0, 0, 0, 0.4)' }
-              ]}>
-                Social
-              </Text>
-            </View>
-          </View>
+        {/* Primary Colors */}
+        <View style={styles.colorRow}>
+          <ColorSwatch label="Background" color={theme.colors.background} />
+          <ColorSwatch label="Text" color={theme.colors.text} />
         </View>
         
-        <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
-          <Text style={styles.logoutButtonText}>Logout</Text>
-        </TouchableOpacity>
+        <View style={styles.colorRow}>
+          <ColorSwatch label="Primary" color={theme.colors.primary} />
+          <ColorSwatch label="Secondary" color={theme.colors.secondary} />
+        </View>
+        
+        <View style={styles.colorRow}>
+          <ColorSwatch label="Accent" color={theme.colors.accent} />
+          <ColorSwatch label="Card" color={theme.colors.card} />
+        </View>
+        
+        {/* UI Elements */}
+        <Text style={[styles.subsectionTitle, { color: theme.colors.text }]}>
+          UI Element Colors
+        </Text>
+        
+        <View style={styles.colorRow}>
+          <ColorSwatch label="Success" color={theme.colors.success} />
+          <ColorSwatch label="Error" color={theme.colors.error} />
+        </View>
+        
+        <View style={styles.colorRow}>
+          <ColorSwatch label="Warning" color={theme.colors.warning} />
+          <ColorSwatch label="Info" color={theme.colors.info} />
+        </View>
+        
+        {/* Mode-Specific UI */}
+        <Text style={[styles.subsectionTitle, { color: theme.colors.text }]}>
+          Mode-Specific Elements
+        </Text>
+        
+        <View style={[styles.captureButtonExample, { 
+          backgroundColor: theme.captureButton.background,
+          borderColor: theme.captureButton.border,
+        }]}>
+          <Text style={{ color: theme.captureButton.icon }}>
+            Capture Button
+          </Text>
+        </View>
+        
+        {/* Theme Example Components */}
+        <View style={[styles.exampleCard, { 
+          backgroundColor: theme.colors.card,
+          borderColor: theme.colors.cardBorder,
+        }]}>
+          <Text style={[styles.cardTitle, { color: theme.colors.text }]}>
+            Example Card Component
+          </Text>
+          <Text style={[styles.cardContent, { color: theme.colors.placeholder }]}>
+            This card demonstrates theme colors
+          </Text>
+        </View>
+        
+        <View style={[styles.inputExample, { 
+          backgroundColor: theme.colors.inputBackground,
+          borderColor: theme.colors.cardBorder,
+        }]}>
+          <Text style={{ color: theme.colors.placeholder }}>
+            Example Input Field
+          </Text>
+        </View>
       </View>
     </ScrollView>
+  );
+};
+
+/**
+ * Camera test screen component
+ */
+const CameraTestScreen = ({ onBack }: { onBack: () => void }) => {
+  const { theme } = useTheme();
+  const [capturedPhoto, setCapturedPhoto] = React.useState<string | null>(null);
+  const [showCamera, setShowCamera] = React.useState(true);
+  
+  const handlePhotoCaptured = (photoUri: string) => {
+    console.log('Photo captured:', photoUri);
+    setCapturedPhoto(photoUri);
+    setShowCamera(false);
+  };
+  
+  const handleRetake = () => {
+    setCapturedPhoto(null);
+    setShowCamera(true);
+  };
+  
+  // If showing camera, render fullscreen camera view
+  if (showCamera) {
+    return (
+      <View style={{ flex: 1 }}>
+        <CameraView 
+          onPhotoCaptured={handlePhotoCaptured}
+          style={{ flex: 1 }}
+        />
+        {/* Back button overlay */}
+        <TouchableOpacity 
+          style={[styles.cameraBackButton, { backgroundColor: theme.colors.background + 'CC' }]} 
+          onPress={onBack}
+        >
+          <Text style={[styles.backButtonText, { color: theme.colors.primary }]}>
+            ← Back
+          </Text>
+        </TouchableOpacity>
+      </View>
+    );
+  }
+  
+  // Photo preview screen
+  return (
+    <View style={styles.testScreenContainer}>
+      <TouchableOpacity style={styles.backButton} onPress={onBack}>
+        <Text style={[styles.backButtonText, { color: theme.colors.primary }]}>
+          ← Back to Tests
+        </Text>
+      </TouchableOpacity>
+      
+      <View style={styles.photoPreviewContainer}>
+        <Text style={[styles.capturedPhotoText, { color: theme.colors.text }]}>
+          Photo captured successfully!
+        </Text>
+        <Text style={[styles.photoUriText, { color: theme.colors.placeholder }]}>
+          URI: {capturedPhoto?.substring(capturedPhoto.lastIndexOf('/') + 1)}
+        </Text>
+        
+        <TouchableOpacity 
+          style={[styles.retakeButton, { backgroundColor: theme.colors.primary }]}
+          onPress={handleRetake}
+        >
+          <Text style={styles.retakeButtonText}>Take Another Photo</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
   );
 };
 
@@ -480,6 +617,142 @@ const styles = StyleSheet.create({
   modeToggleText: {
     fontSize: 16,
     fontWeight: '600',
+  },
+  testModeToggle: {
+    padding: 12,
+    borderRadius: 8,
+    alignSelf: 'center',
+    marginBottom: 20,
+  },
+  testModeToggleText: {
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  testModeHeader: {
+    padding: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    borderBottomWidth: 1,
+    borderBottomColor: '#E5E7EB',
+  },
+  exitTestMode: {
+    padding: 8,
+    borderRadius: 8,
+  },
+  exitTestModeText: {
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  testScreenContainer: {
+    flex: 1,
+  },
+  backButton: {
+    padding: 12,
+    borderRadius: 8,
+    alignSelf: 'flex-start',
+    marginLeft: 16,
+    marginTop: 16,
+  },
+  backButtonText: {
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  testButtonsContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+  },
+  testModeTitle: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    marginBottom: 40,
+  },
+  testButton: {
+    paddingHorizontal: 32,
+    paddingVertical: 16,
+    borderRadius: 8,
+    marginBottom: 16,
+    minWidth: 200,
+    alignItems: 'center',
+  },
+  testButtonText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#FFFFFF',
+  },
+  mainContent: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+  },
+  appTitle: {
+    fontSize: 32,
+    fontWeight: 'bold',
+    marginBottom: 8,
+  },
+  userInfo: {
+    fontSize: 14,
+    marginBottom: 40,
+  },
+  mainInterfacePlaceholder: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  mainLogoutButton: {
+    alignSelf: 'center',
+    marginBottom: 40,
+  },
+  cameraTestContent: {
+    flex: 1,
+    paddingHorizontal: 20,
+  },
+  cameraContainer: {
+    flex: 1,
+    marginTop: 20,
+    borderRadius: 12,
+    overflow: 'hidden',
+  },
+  cameraView: {
+    width: '100%',
+    height: '100%',
+  },
+  photoPreviewContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  capturedPhotoText: {
+    fontSize: 18,
+    fontWeight: '600',
+    marginBottom: 8,
+  },
+  photoUriText: {
+    fontSize: 12,
+    marginBottom: 40,
+  },
+  retakeButton: {
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    borderRadius: 8,
+    marginTop: 20,
+  },
+  retakeButtonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  cameraBackButton: {
+    position: 'absolute',
+    top: 50,
+    left: 16,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 20,
   },
 });
 
