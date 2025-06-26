@@ -64,7 +64,7 @@
   - [x] T202.3 Implement theme switching logic
   - [x] T202.4 Test theme system
 - [ ] T301 Build Camera Module
-  - [ ] T301.1 Set up expo-camera permissions
+  - [x] T301.1 Set up expo-camera permissions
   - [ ] T301.2 Create basic camera view component
   - [ ] T301.3 Implement photo capture functionality
   - [ ] T301.4 Add camera preview and controls

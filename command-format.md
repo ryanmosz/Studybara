@@ -107,4 +107,6 @@ You are a development assistant working inside the Cursor editor. As such, you a
 
 13. review aliases.mdc for command aliases i will issue
 
+14. update AGENT-HANDOFF.md at the end of every chat response
+
 Using the guidelines above, produce your plan to implement and verify task: 

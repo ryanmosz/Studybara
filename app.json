@@ -37,6 +37,14 @@
       "eas": {
         "projectId": "ff680692-335a-4517-9eb3-43a16f005f09"
       }
-    }
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow StudySnap to access your camera to capture study materials and social content."
+        }
+      ]
+    ]
   }
 }
