@@ -13,6 +13,8 @@ import {
   Alert,
   TouchableOpacity,
   Pressable,
+  Image,
+  View,
 } from 'react-native';
 import {
   Box,
@@ -225,11 +227,16 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
         keyboardShouldPersistTaps="handled"
       >
         <Box style={styles.content}>
-          <VStack space="4xl" style={styles.formContainer}>
+          <VStack space="2xl" style={styles.formContainer}>
             {/* Logo and Title */}
-            <VStack space="md" style={styles.header}>
+            <VStack space="sm" style={styles.header}>
+              <Image 
+                source={require('../../../assets/studybara-logo.png')}
+                style={styles.logo}
+                resizeMode="contain"
+              />
               <Heading size="3xl" style={styles.title}>
-                StudySnap
+                Studybara
               </Heading>
               <HStack space="xs" style={styles.subtitleContainer}>
                 <Text size="lg" style={[styles.subtitle, { color: studyTheme.colors.primary }]}>
@@ -340,7 +347,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
                 disabled={loginLoading || demoLoading}
               >
                 <Text size="md" style={styles.signupLink}>
-                  Sign up for StudySnap
+                  Sign up for Studybara
                 </Text>
               </TouchableOpacity>
             </VStack>
@@ -372,7 +379,13 @@ const styles = StyleSheet.create({
   },
   header: {
     alignItems: 'center',
-    marginBottom: 32,
+    marginBottom: 10,
+  },
+  logo: {
+    width: 200,
+    height: 200,
+    alignSelf: 'center',
+    marginBottom: 4,
   },
   title: {
     color: '#003459', // Study theme primary color

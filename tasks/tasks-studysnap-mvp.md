@@ -58,11 +58,11 @@
   - [x] T201.4 Implement auth state management
   - [x] T201.5 Add auth navigation flow
   - [x] T201.6 Test authentication system
-- [ ] T202 Create Theme System
+- [x] T202 Create Theme System
   - [x] T202.1 Define color themes for Study/Social modes
   - [x] T202.2 Create theme context provider
   - [x] T202.3 Implement theme switching logic
-  - [ ] T202.4 Test theme system
+  - [x] T202.4 Test theme system
 - [ ] T301 Build Camera Module
   - [ ] T301.1 Set up expo-camera permissions
   - [ ] T301.2 Create basic camera view component

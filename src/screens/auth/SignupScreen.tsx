@@ -12,6 +12,9 @@ import {
   ScrollView,
   Alert,
   TouchableOpacity,
+  Pressable,
+  Image,
+  View,
 } from 'react-native';
 import {
   Box,
@@ -211,7 +214,7 @@ export const SignupScreen: React.FC<SignupScreenProps> = ({ navigation }) => {
           placement: 'top',
           render: ({ id }) => (
             <Toast nativeID={`toast-${id}`} variant="accent" action="success">
-              <ToastTitle>Welcome to StudySnap! 🎉</ToastTitle>
+              <ToastTitle>Welcome to Studybara! 🎉</ToastTitle>
             </Toast>
           ),
         });
@@ -236,14 +239,16 @@ export const SignupScreen: React.FC<SignupScreenProps> = ({ navigation }) => {
         keyboardShouldPersistTaps="handled"
       >
         <Box style={styles.content}>
-          <VStack space="3xl" style={styles.formContainer}>
-            {/* Logo and Title */}
+          <VStack space="xl" style={styles.formContainer}>
+            {/* Header */}
             <VStack space="sm" style={styles.header}>
-              <Heading size="2xl" style={styles.title}>
-                Join StudySnap
-              </Heading>
-              <Text size="md" style={styles.subtitle}>
-                Create your account to start studying smarter
+              <Image 
+                source={require('../../../assets/studybara-logo.png')}
+                style={styles.logo}
+                resizeMode="contain"
+              />
+              <Text size="xl" style={styles.title}>
+                Create your Studybara account
               </Text>
             </VStack>
 
@@ -382,7 +387,7 @@ export const SignupScreen: React.FC<SignupScreenProps> = ({ navigation }) => {
                 disabled={loading}
               >
                 <Text size="md" style={styles.loginLink}>
-                  Log in to StudySnap
+                  Log in to Studybara
                 </Text>
               </TouchableOpacity>
             </VStack>
@@ -414,15 +419,19 @@ const styles = StyleSheet.create({
   },
   header: {
     alignItems: 'center',
-    marginBottom: 24,
+    marginBottom: 10,
+  },
+  logo: {
+    width: 130,
+    height: 130,
+    alignSelf: 'center',
+    marginBottom: 4,
   },
   title: {
-    color: '#003459', // Study theme primary color
-    fontWeight: 'bold',
-  },
-  subtitle: {
-    color: '#666666',
+    color: '#003459', // Studybara primary blue
+    fontWeight: '600',
     textAlign: 'center',
+    fontSize: 24,
   },
   signupButton: {
     backgroundColor: '#007EA7', // Study theme secondary color

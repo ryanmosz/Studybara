@@ -30,7 +30,7 @@ interface ThemeProviderProps {
   children: ReactNode;
 }
 
-const MODE_STORAGE_KEY = '@StudySnap:mode';
+const MODE_STORAGE_KEY = '@Studybara:mode';
 
 /**
  * Theme provider component

@@ -1,5 +1,6 @@
 {
-  "name": "studysnap",
+  "name": "studybara",
+  "displayName": "Studybara",
   "version": "1.0.0",
   "main": "index.ts",
   "scripts": {
@@ -29,7 +30,8 @@
     "react-native-safe-area-context": "^5.5.0",
     "react-native-screens": "^4.11.1",
     "react-native-svg": "^15.12.0",
-    "react-native-uuid": "^2.0.3"
+    "react-native-uuid": "^2.0.3",
+    "@expo/metro-runtime": "~5.0.4"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",

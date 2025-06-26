@@ -1,6 +1,6 @@
-# React Native iOS App
+# Studybara
 
-A modern React Native application built with TypeScript and optimized for iOS development.
+Educational camera app for students - Study hard, have fun! 🎓🦫
 
 ## Prerequisites
 

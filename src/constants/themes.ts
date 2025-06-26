@@ -97,8 +97,8 @@ export const studyTheme: Theme = {
   
   // Mode-specific UI
   captureButton: {
-    background: '#003459',
-    border: '#00A8E8',
+    background: '#00A8E8',
+    border: '#003459',
     icon: '#FFFFFF'
   },
   
@@ -151,7 +151,7 @@ export const socialTheme: Theme = {
   
   modeToggle: {
     active: '#FF206E',
-    inactive: '#2A2D28',
+    inactive: 'rgba(255, 255, 255, 0.1)',
     text: '#FFFFFF'
   }
 };
