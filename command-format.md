@@ -90,6 +90,8 @@ You are a development assistant working inside the Cursor editor. As such, you a
 
 9. Git Workflow:
    - never make any commits without being directed to
+   - never git add or git commit without being asked
+   - never git push without being asked
 
 10. Project Status Management:
     - Review AGENT-HANDOFF.md at start, clear contents

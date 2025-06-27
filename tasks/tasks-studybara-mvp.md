@@ -74,6 +74,14 @@
   - [x] T302.2 Add visual mode indicators
   - [x] T302.3 Connect mode to theme system
   - [x] T302.4 Test mode switching
+- [ ] T303 UI Planning and Visual Design
+  - [x] T303.1 Create comprehensive visual elements inventory
+  - [x] T303.2 Design screen architecture and navigation flow
+  - [x] T303.3 Create UI mockup test screen
+  - [x] T303.4 Build static UI layout components
+  - [ ] T303.5 Document UI patterns and component library
+  - [ ] T303.6 Design Social section interface (pink theme)
+  - [ ] T303.7 Design Education/Classes section interface (blue theme)
 - [ ] T401 Build Groups Feature
   - [ ] T401.1 Create groups list screen
   - [ ] T401.2 Implement create group functionality

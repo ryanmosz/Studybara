@@ -1,5 +1,5 @@
 /**
- * SnapConnect Color Themes
+ * Studybara Color Themes
  * Ready to copy into your React Native project
  */
 

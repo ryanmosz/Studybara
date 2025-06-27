@@ -243,7 +243,7 @@ export const SignupScreen: React.FC<SignupScreenProps> = ({ navigation }) => {
             {/* Header */}
             <VStack space="sm" style={styles.header}>
               <Image 
-                source={require('../../../assets/studybara-logo.png')}
+                source={require('../../../assets/studybara-transparent.png')}
                 style={styles.logo}
                 resizeMode="contain"
               />

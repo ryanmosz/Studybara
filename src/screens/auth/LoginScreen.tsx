@@ -186,17 +186,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
 
       if (user) {
         console.log('Demo login successful, user ID:', user.id);
-        
-        // Show success message
-        toast.show({
-          placement: 'top',
-          render: ({ id }) => (
-            <Toast nativeID={`toast-${id}`} variant="accent" action="success">
-              <ToastTitle>Welcome, Demo Student! 🎓</ToastTitle>
-            </Toast>
-          ),
-        });
-
         // Navigation will be handled automatically by auth state change
       }
     } catch (error: any) {
@@ -231,7 +220,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
             {/* Logo and Title */}
             <VStack space="sm" style={styles.header}>
               <Image 
-                source={require('../../../assets/studybara-logo.png')}
+                source={require('../../../assets/studybara-transparent.png')}
                 style={styles.logo}
                 resizeMode="contain"
               />
