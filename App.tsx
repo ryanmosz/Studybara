@@ -14,7 +14,7 @@ import { config } from '@gluestack-ui/config';
 import { LoginScreen } from './src/screens/auth/LoginScreen';
 import { SignupScreen } from './src/screens/auth/SignupScreen';
 import { RootStackParamList, AuthStackParamList, RootNavigationProp } from './src/types/navigation';
-import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator, ScrollView, Platform, SafeAreaView, Alert } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator, ScrollView, Platform, SafeAreaView, Alert, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { ThemeProvider } from './src/contexts/ThemeContext';
 import { AuthProvider } from './src/contexts/AuthContext';
@@ -136,6 +136,13 @@ const MainTabs = () => {
   return (
     <SafeAreaView style={[styles.mainContainer, { backgroundColor: theme.colors.background }]}>
       <View style={styles.mainContent}>
+        {/* Transparent Logo */}
+        <Image 
+          source={require('./studybara-icon-transparent.png')}
+          style={styles.transparentLogo}
+          resizeMode="contain"
+        />
+        
         <Text style={[styles.appTitle, { color: theme.colors.text }]}>
           Studybara
         </Text>
@@ -534,19 +541,35 @@ const styles = StyleSheet.create({
   },
   mainContainer: {
     flex: 1,
+  },
+  mainContent: {
+    flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
     padding: 20,
   },
-  logo: {
-    fontSize: 48,
+  transparentLogo: {
+    width: 100,
+    height: 100,
+    marginBottom: 20,
+  },
+  appTitle: {
+    fontSize: 32,
     fontWeight: 'bold',
     marginBottom: 10,
   },
-  tagline: {
-    fontSize: 18,
-    textAlign: 'center',
+  userInfo: {
+    fontSize: 14,
     marginBottom: 40,
+  },
+  mainInterfacePlaceholder: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  mainLogoutButton: {
+    position: 'absolute',
+    bottom: 40,
   },
   testButton: {
     marginVertical: 8,
@@ -844,70 +867,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     color: '#FFFFFF',
-  },
-  mainContent: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 20,
-  },
-  appTitle: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    marginBottom: 8,
-  },
-  userInfo: {
-    fontSize: 14,
-    marginBottom: 40,
-  },
-  mainInterfacePlaceholder: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  mainLogoutButton: {
-    position: 'absolute',
-    bottom: 40,
-  },
-  cameraTestContent: {
-    flex: 1,
-    paddingHorizontal: 20,
-  },
-  cameraContainer: {
-    flex: 1,
-    marginTop: 20,
-    borderRadius: 12,
-    overflow: 'hidden',
-  },
-  cameraView: {
-    width: '100%',
-    height: '100%',
-  },
-  photoPreviewContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 20,
-  },
-  capturedPhotoText: {
-    fontSize: 18,
-    fontWeight: '600',
-    marginBottom: 8,
-  },
-  photoUriText: {
-    fontSize: 12,
-    marginBottom: 40,
-  },
-  retakeButton: {
-    paddingHorizontal: 24,
-    paddingVertical: 12,
-    borderRadius: 8,
-    marginTop: 20,
-  },
-  retakeButtonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '600',
   },
 });
 
