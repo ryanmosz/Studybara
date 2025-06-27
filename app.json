@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Studybara",
-    "slug": "studybara",
+    "slug": "studysnap",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -21,14 +21,24 @@
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSCameraUsageDescription": "Studybara needs access to your camera to capture study materials like whiteboards and notes in Study Mode, and to share moments with friends in Social Mode."
-      }
+      },
+      "runtimeVersion": "1.0.0"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#003459"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "runtimeVersion": {
+        "policy": "appVersion"
+      }
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -45,6 +55,10 @@
           "cameraPermission": "Allow Studybara to access your camera to capture study materials and social content."
         }
       ]
-    ]
+    ],
+    "owner": "ryan-m-2215",
+    "updates": {
+      "url": "https://u.expo.dev/ff680692-335a-4517-9eb3-43a16f005f09"
+    }
   }
 }
