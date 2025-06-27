@@ -1,6 +1,6 @@
-# StudySnap 📸📚
+# Studybara 📸📚
 
-A Snapchat clone with education-first features designed for college students. StudySnap intelligently separates academic content (preserved and searchable) from social content (ephemeral).
+A Snapchat clone with education-first features designed for college students. Studybara intelligently separates academic content (preserved and searchable) from social content (ephemeral).
 
 > **"Study notes are forever, party pics disappear."**
 
@@ -75,47 +75,4 @@ A Snapchat clone with education-first features designed for college students. St
 - **Backend**: Supabase (Auth, Database, Storage)
 - **Language**: TypeScript
 - **OCR**: Google Vision API (planned)
-- **State Management**: React Context + Hooks
-
-## 🏃‍♂️ Quick Start
-
-1. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-2. **Set up environment variables:**
-   Create `.env.local` with your Supabase credentials:
-   ```
-   EXPO_PUBLIC_SUPABASE_URL=your_supabase_url
-   EXPO_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
-   ```
-
-3. **Start development server:**
-   ```bash
-   npm start
-   ```
-
-4. **Run on iOS Simulator:**
-   Press `i` in the terminal or run `npm run ios`
-
-## 📱 Testing
-
-**Demo Account:**
-- Email: `demo@studysnap.app`
-- Password: `demo123456`
-
-## 🎨 Design
-
-- **Study Mode**: Blue palette (#00171F, #003459, #007EA7, #64B5F6)
-- **Social Mode**: Dark/vibrant (#0C0F0A, #FF206E, #FFFC00, #41EAD4)
-- **Navigation**: Snapchat-style swipe gestures
-- **Typography**: System fonts (SF Pro on iOS)
-
-## 🚦 Project Status
-
-Currently building MVP for college students. Target launch with core features operational, focusing on the education-first approach that sets StudySnap apart from traditional social platforms.
-
----
-
-Built with ❤️ for students who need their study notes forever 
+- **State Management**: React Context + Hooks 
