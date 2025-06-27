@@ -6,5 +6,5 @@ alwaysApply: false
 p = proceed
 h = update AGENT-HANDOFF.md
 g = git commit on current branch leaving no files unstaged
-gm = g + merge current branch with main
+gm = g + merge current branch with main + push to gh
 gb = git create new feature branch

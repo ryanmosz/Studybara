@@ -4,22 +4,25 @@
  * @module Studybara
  */
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { GluestackUIProvider } from '@gluestack-ui/themed';
 import { config } from '@gluestack-ui/config';
 import { LoginScreen } from './src/screens/auth/LoginScreen';
 import { SignupScreen } from './src/screens/auth/SignupScreen';
 import { RootStackParamList, AuthStackParamList, RootNavigationProp } from './src/types/navigation';
-import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator, ScrollView, Platform, SafeAreaView } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator, ScrollView, Platform, SafeAreaView, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { ThemeProvider } from './src/contexts/ThemeContext';
 import { AuthProvider } from './src/contexts/AuthContext';
 import { useAuth } from './src/hooks/useAuth';
 import { useTheme } from './src/hooks/useTheme';
 import { CameraView } from './src/components/camera/CameraView';
+import { PhotoPreview } from './src/components/camera/PhotoPreview';
+import * as MediaLibrary from 'expo-media-library';
 
 // Create navigation stacks
 const RootStack = createNativeStackNavigator<RootStackParamList>();
@@ -286,7 +289,7 @@ const ThemeTestScreen = ({ onBack }: { onBack: () => void }) => {
  * Camera test screen component
  */
 const CameraTestScreen = ({ onBack }: { onBack: () => void }) => {
-  const { theme } = useTheme();
+  const { theme, mode } = useTheme();
   const [capturedPhoto, setCapturedPhoto] = React.useState<string | null>(null);
   const [showCamera, setShowCamera] = React.useState(true);
   
@@ -301,8 +304,39 @@ const CameraTestScreen = ({ onBack }: { onBack: () => void }) => {
     setShowCamera(true);
   };
   
+  const handleBackToTests = () => {
+    // Reset camera state and go back to tests
+    setCapturedPhoto(null);
+    setShowCamera(true);
+    onBack();
+  };
+  
+  const handleConfirm = async (photoUri: string) => {
+    console.log('Photo confirmed:', photoUri);
+    
+    try {
+      // Save the photo to the device's media library
+      const asset = await MediaLibrary.createAssetAsync(photoUri);
+      console.log('Photo saved to gallery:', asset.uri);
+      
+      // Show success message
+      Alert.alert(
+        'Photo Saved',
+        'Photo saved to your photo gallery!',
+        [{ text: 'OK', onPress: handleRetake }]
+      );
+    } catch (error) {
+      console.error('Failed to save photo:', error);
+      Alert.alert(
+        'Save Failed',
+        'Failed to save photo to gallery. Please try again.',
+        [{ text: 'OK' }]
+      );
+    }
+  };
+  
   // If showing camera, render fullscreen camera view
-  if (showCamera) {
+  if (showCamera && !capturedPhoto) {
     return (
       <View style={{ flex: 1 }}>
         <CameraView 
@@ -311,43 +345,39 @@ const CameraTestScreen = ({ onBack }: { onBack: () => void }) => {
         />
         {/* Back button overlay */}
         <TouchableOpacity 
-          style={[styles.cameraBackButton, { backgroundColor: theme.colors.background + 'CC' }]} 
-          onPress={onBack}
+          style={{
+            position: 'absolute',
+            top: 50,
+            left: 20,
+            width: 44,
+            height: 44,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+          onPress={handleBackToTests}
         >
-          <Text style={[styles.backButtonText, { color: theme.colors.primary }]}>
-            ← Back
-          </Text>
+          <Text style={{ 
+            fontSize: 40, 
+            color: theme.colors.accent,
+            fontWeight: '600',
+          }}>‹</Text>
         </TouchableOpacity>
       </View>
     );
   }
   
-  // Photo preview screen
-  return (
-    <View style={styles.testScreenContainer}>
-      <TouchableOpacity style={styles.backButton} onPress={onBack}>
-        <Text style={[styles.backButtonText, { color: theme.colors.primary }]}>
-          ← Back to Tests
-        </Text>
-      </TouchableOpacity>
-      
-      <View style={styles.photoPreviewContainer}>
-        <Text style={[styles.capturedPhotoText, { color: theme.colors.text }]}>
-          Photo captured successfully!
-        </Text>
-        <Text style={[styles.photoUriText, { color: theme.colors.placeholder }]}>
-          URI: {capturedPhoto?.substring(capturedPhoto.lastIndexOf('/') + 1)}
-        </Text>
-        
-        <TouchableOpacity 
-          style={[styles.retakeButton, { backgroundColor: theme.colors.primary }]}
-          onPress={handleRetake}
-        >
-          <Text style={styles.retakeButtonText}>Take Another Photo</Text>
-        </TouchableOpacity>
-      </View>
-    </View>
-  );
+  // Photo preview screen using PhotoPreview component
+  if (capturedPhoto) {
+    return (
+      <PhotoPreview
+        photoUri={capturedPhoto}
+        onRetake={handleRetake}
+        onConfirm={handleConfirm}
+      />
+    );
+  }
+  
+  return null;
 };
 
 /**
@@ -481,6 +511,124 @@ const styles = StyleSheet.create({
   },
   mainContainer: {
     flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  logo: {
+    fontSize: 48,
+    fontWeight: 'bold',
+    marginBottom: 10,
+  },
+  tagline: {
+    fontSize: 18,
+    textAlign: 'center',
+    marginBottom: 40,
+  },
+  testButton: {
+    marginVertical: 8,
+    paddingVertical: 16,
+    paddingHorizontal: 32,
+    borderRadius: 8,
+    alignItems: 'center',
+    width: '100%',
+    maxWidth: 300,
+  },
+  testHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    paddingTop: 50,
+  },
+  testTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+  },
+  testContent: {
+    flex: 1,
+    padding: 20,
+  },
+  cameraBackButton: {
+    position: 'absolute',
+    top: 50,
+    left: 20,
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  cameraBackChevron: {
+    fontSize: 40,
+    fontWeight: '600',
+  },
+  container: {
+    flex: 1,
+  },
+  scrollContent: {
+    paddingBottom: 40,
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    marginBottom: 20,
+    textAlign: 'center',
+  },
+  modeDisplay: {
+    padding: 16,
+    borderRadius: 8,
+    marginBottom: 20,
+    alignItems: 'center',
+  },
+  modeText: {
+    fontSize: 18,
+    fontWeight: '600',
+    marginBottom: 12,
+  },
+  button: {
+    padding: 12,
+    paddingHorizontal: 24,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  buttonText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#FFFFFF',
+  },
+  resultsContainer: {
+    padding: 16,
+    borderRadius: 8,
+    marginBottom: 20,
+  },
+  subtitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginBottom: 12,
+  },
+  resultText: {
+    fontSize: 16,
+    marginBottom: 8,
+  },
+  checklistContainer: {
+    padding: 16,
+    borderRadius: 8,
+    marginBottom: 20,
+  },
+  checklistItem: {
+    fontSize: 16,
+    marginBottom: 8,
+    lineHeight: 24,
+  },
+  noteContainer: {
+    padding: 16,
+    borderRadius: 8,
+    marginBottom: 20,
+  },
+  noteText: {
+    fontSize: 14,
+    fontWeight: '600',
   },
   themeTestSection: {
     padding: 20,
@@ -669,14 +817,6 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginBottom: 40,
   },
-  testButton: {
-    paddingHorizontal: 32,
-    paddingVertical: 16,
-    borderRadius: 8,
-    marginBottom: 16,
-    minWidth: 200,
-    alignItems: 'center',
-  },
   testButtonText: {
     fontSize: 16,
     fontWeight: '600',
@@ -745,14 +885,6 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '600',
-  },
-  cameraBackButton: {
-    position: 'absolute',
-    top: 50,
-    left: 16,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 20,
   },
 });
 

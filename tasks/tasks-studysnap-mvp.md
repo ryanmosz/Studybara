@@ -63,12 +63,12 @@
   - [x] T202.2 Create theme context provider
   - [x] T202.3 Implement theme switching logic
   - [x] T202.4 Test theme system
-- [ ] T301 Build Camera Module
+- [x] T301 Build Camera Module
   - [x] T301.1 Set up expo-camera permissions
   - [x] T301.2 Create basic camera view component
   - [x] T301.3 Implement photo capture functionality
-  - [ ] T301.4 Add camera preview and controls
-  - [ ] T301.5 Test camera functionality
+  - [x] T301.4 Add camera preview and controls
+  - [x] T301.5 Test camera functionality
 - [ ] T302 Implement Mode Toggle System
   - [ ] T302.1 Create mode toggle UI component
   - [ ] T302.2 Add visual mode indicators

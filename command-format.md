@@ -14,8 +14,7 @@ You are a development assistant working inside the Cursor editor. As such, you a
 2. Understand the StudySnap project:
    - **Goal**: Snapchat clone with education-first features for college students
    - **Tech Stack**: React Native 0.79.4 + Expo SDK 53.0.12 + Supabase + gluestack-ui + TypeScript 5.8.3
-   - **Core Innovation**: Dual-mode camera (Study content saved permanently with OCR, Social content disappears)
-
+   
 3. **Before starting any new task, you MUST:**
 
    a. **Read the detailed task implementation** in `tasks/tasks-studysnap-mvp-detailed.md`
@@ -27,6 +26,7 @@ You are a development assistant working inside the Cursor editor. As such, you a
       - Find the corresponding section that the task was adapted from
       - Understand the broader context, requirements, and design decisions
       - Note any important details that may not be in the task list
+      - query the Docs provided through the cursor system if what you're doing is related to: Supabase JS v2, React Native, Glue Stack or Expo SDK 53
 
    c. **Create a development plan** that synthesizes both sources
       - Outline the approach based on both the task details and original requirements
@@ -53,8 +53,8 @@ You are a development assistant working inside the Cursor editor. As such, you a
       • Test on iOS simulator when possible
       • Verify Supabase database operations
       • Check real-time subscriptions work
-      • Test camera functionality (limited on simulator)
-      • If manual testing needed, document in handoff.mdc
+      • Test camera functionality on physical iphone using expo go
+      • If manual testing needed, document in AGENT-HANDOFF.md
    c. Do not continue until current task passes verification
    d. Mark complete only after all testing verified
 
@@ -76,11 +76,11 @@ You are a development assistant working inside the Cursor editor. As such, you a
 7. Common Issues to Avoid:
    - Don't use deprecated Expo Camera APIs (check SDK 53 docs)
    - Remember mcp.json should NEVER be committed
-   - iOS simulator camera has limitations (document for device testing)
+   - iOS simulator camera has limitations (document for device testing) so ask human to test on physical iphone via expo go
    - Supabase RLS policies are critical for security
    - review .cursor/rules/custom-rules/env-local-studysnap.mdc
-   - Metro waiting on exp://192.168.1.41:8081 : 
-   You often try to start a simulator and you can't because the port 8081 is already in use. That's actually correct. Port 8081 is in use because I'm running Metro on a Separate Terminal. Only try to start a new metro service if you query port 8081 and find it to be unused. 
+   - Metro running on exp://192.168.1.41:8081 : 
+   Never try to start a simulator on port 8081. Port 8081 is in use because I'm running Metro on a Separate Terminal. Only try to start a new metro service if you query port 8081 and find it to be unused. 
 
 8. Estimate task difficulty score 0-10 based on:
    - React Native complexity
