@@ -570,6 +570,7 @@ const styles = StyleSheet.create({
   mainLogoutButton: {
     position: 'absolute',
     bottom: 40,
+    alignSelf: 'center',
   },
   testButton: {
     marginVertical: 8,
