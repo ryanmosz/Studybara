@@ -3,6 +3,7 @@
 ## Current Status
 - Completed T302 - Implement Mode Toggle System ✅
 - Changed app name from StudySnap to Studybara throughout codebase
+- **Merged to main branch** - Ready to push to remote
 - Ready to begin T401 - Build Groups Feature
 
 ## Completed Work

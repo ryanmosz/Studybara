@@ -1,8 +1,23 @@
-# Studybara 📸📚
-
-A Snapchat clone with education-first features designed for college students. Studybara intelligently separates academic content (preserved and searchable) from social content (ephemeral).
-
-> **"Study notes are forever, party pics disappear."**
+<div align="center">
+  
+  # Studybara
+  
+  <img src="assets/studybara-logo.png" alt="Studybara Logo" width="250" height="250" />
+  
+  ### 📸 Study notes are forever, party pics disappear 📚
+  
+  **A Snapchat clone with education-first features designed for college students**
+  
+  [![React Native](https://img.shields.io/badge/React%20Native-0.79.4-blue.svg)](https://reactnative.dev/)
+  [![Expo SDK](https://img.shields.io/badge/Expo%20SDK-53-000.svg)](https://expo.dev/)
+  [![TypeScript](https://img.shields.io/badge/TypeScript-5.8.3-blue.svg)](https://www.typescriptlang.org/)
+  [![Supabase](https://img.shields.io/badge/Supabase-Backend-green.svg)](https://supabase.com/)
+  
+  ---
+  
+  Studybara intelligently separates academic content (preserved and searchable) from social content (ephemeral)
+  
+</div>
 
 ## 🎯 Project Goals
 
@@ -51,9 +66,12 @@ A Snapchat clone with education-first features designed for college students. St
   - [x] Photo capture with iOS-style button
   - [x] Photo preview with retake/confirm
   - [x] Save photos to device gallery
+- [x] **Mode Toggle System** - Smooth animated toggle between Study/Social modes
+  - [x] Visual mode indicators with theme integration
+  - [x] Mode persistence across app restarts
+  - [x] Clear visual differentiation (Study: blue, Social: vibrant)
 
 ### 🚧 In Progress
-- [ ] **Mode Toggle System** - Switch between Study/Social modes
 - [ ] **Groups Feature** - Create and join class groups
 - [ ] **Storage & Messaging** - Save study content, ephemeral social messages
 - [ ] **OCR Processing** - Extract text from photos
@@ -62,7 +80,7 @@ A Snapchat clone with education-first features designed for college students. St
 ### 📋 MVP Checklist
 - [x] User authentication
 - [x] Camera with capture functionality
-- [ ] Mode toggle (Study/Social)
+- [x] Mode toggle (Study/Social)
 - [ ] Basic group creation/joining
 - [ ] Content persistence based on mode
 - [ ] OCR text extraction
