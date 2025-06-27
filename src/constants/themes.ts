@@ -18,17 +18,21 @@ export interface ThemeColors {
   // UI Elements
   card: string;
   cardBorder: string;
+  border: string; // Alias for cardBorder
   inputBackground: string;
+  muted: string; // Muted background color
   
   // Status Colors
   success: string;
   error: string;
+  destructive: string; // Alias for error
   warning: string;
   info: string;
   
   // Neutral
   disabled: string;
   placeholder: string;
+  textSecondary: string; // Alias for placeholder
   
   // Shadows (iOS)
   shadow: string;
@@ -57,6 +61,7 @@ export interface ModeToggleTheme {
  */
 export interface Theme {
   name: 'study' | 'social';
+  mode: 'light' | 'dark'; // UI mode
   colors: ThemeColors;
   captureButton: CaptureButtonTheme;
   modeToggle: ModeToggleTheme;
@@ -68,6 +73,7 @@ export interface Theme {
  */
 export const studyTheme: Theme = {
   name: 'study',
+  mode: 'light',
   colors: {
     // Primary Palette
     background: '#FFFFFF',
@@ -79,17 +85,21 @@ export const studyTheme: Theme = {
     // UI Elements
     card: '#FFFFFF',
     cardBorder: '#E5E7EB',
+    border: '#E5E7EB', // Alias for cardBorder
     inputBackground: '#F3F4F6',
+    muted: '#F9FAFB', // Light gray background
     
     // Status Colors
     success: '#10B981',
     error: '#EF4444',
+    destructive: '#EF4444', // Alias for error
     warning: '#F59E0B',
     info: '#007EA7',
     
     // Neutral
     disabled: '#6B7280',
     placeholder: '#9CA3AF',
+    textSecondary: '#9CA3AF', // Alias for placeholder
     
     // Shadows (iOS)
     shadow: 'rgba(0, 23, 31, 0.1)',
@@ -115,6 +125,7 @@ export const studyTheme: Theme = {
  */
 export const socialTheme: Theme = {
   name: 'social',
+  mode: 'dark',
   colors: {
     // Primary Palette
     background: '#0C0F0A',
@@ -126,17 +137,21 @@ export const socialTheme: Theme = {
     // UI Elements
     card: '#1A1D18',
     cardBorder: '#2A2D28',
+    border: '#2A2D28', // Alias for cardBorder
     inputBackground: '#1A1D18',
+    muted: '#25282B', // Dark gray background
     
     // Status Colors
     success: '#10B981',
     error: '#EF4444',
+    destructive: '#EF4444', // Alias for error
     warning: '#F59E0B',
     info: '#41EAD4',
     
     // Neutral
     disabled: '#6B7280',
     placeholder: '#9CA3AF',
+    textSecondary: '#9CA3AF', // Alias for placeholder
     
     // Shadows (iOS)
     shadow: 'rgba(255, 32, 110, 0.2)',

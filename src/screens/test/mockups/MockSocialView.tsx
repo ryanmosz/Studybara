@@ -7,19 +7,24 @@ import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { socialTheme } from '../../../constants/themes';
 import { 
-  StoryRing, 
   SectionHeader,
   PlaceholderImage,
-  IconButton
 } from './MockupComponents';
+import { 
+  StoryRing as ProductionStoryRing,
+  MessageCard,
+  TimerDisplay,
+  ThemedButton,
+  EmptyState 
+} from '../../../components/ui';
 
 export const MockSocialView = () => {
   const stories = [
-    { emoji: '😊', username: 'You', isOwn: true },
-    { emoji: '📚', username: 'Sam' },
-    { emoji: '🎉', username: 'Alex' },
-    { emoji: '📷', username: 'Jo' },
-    { emoji: '➕', username: 'Add', hasStory: false },
+    { name: 'You', isOwnStory: true },
+    { name: 'Sam', avatar: '' },
+    { name: 'Alex', avatar: '' },
+    { name: 'Jo', avatar: '' },
+    { name: 'Add', isAddButton: true },
   ];
   
   return (
@@ -42,46 +47,72 @@ export const MockSocialView = () => {
         style={styles.storiesContainer}
       >
         {stories.map((story, index) => (
-          <StoryRing key={index} {...story} />
+          <ProductionStoryRing 
+            key={index} 
+            {...story}
+            onPress={() => console.log(`Pressed ${story.name}`)}
+          />
         ))}
       </ScrollView>
       
       {/* Feed */}
       <ScrollView style={styles.feed} showsVerticalScrollIndicator={false}>
-        {/* Social Post 1 */}
-        <View style={[styles.post, { backgroundColor: socialTheme.colors.card }]}>
-          <View style={styles.postHeader}>
-            <Text style={styles.username}>@alex</Text>
-            <Text style={styles.timer}>• 3h left</Text>
-          </View>
-          <View style={styles.postImage}>
-            <PlaceholderImage aspectRatio="square" theme="social" />
-          </View>
-          <Text style={styles.postCaption}>"Study break! ☕"</Text>
-          <View style={styles.postActions}>
-            <Text style={styles.actionButton}>💬 Reply</Text>
-            <Text style={styles.actionButton}>❤️ Like</Text>
+        {/* Social Messages using MessageCard */}
+        <MessageCard
+          mode="social"
+          thumbnailUrl=""
+          author="@alex"
+          timeInfo="3h left"
+          previewText="Study break! ☕"
+          onPress={() => console.log('Open snap')}
+          style={{ margin: 16 }}
+        />
+        
+        <MessageCard
+          mode="social"
+          thumbnailUrl=""
+          author="@sam"
+          timeInfo="5h left"
+          previewText="Weekend vibes 🎉"
+          onPress={() => console.log('Open snap')}
+          style={{ margin: 16 }}
+        />
+        
+        {/* Example TimerDisplay */}
+        <View style={styles.timerExample}>
+          <Text style={styles.exampleTitle}>Timer Display Examples:</Text>
+          <View style={styles.timerRow}>
+            <View style={styles.timerItem}>
+              <Text style={styles.timerLabel}>Short:</Text>
+              <TimerDisplay endTime={Date.now() + 3 * 60 * 60 * 1000} format="short" />
+            </View>
+            <View style={styles.timerItem}>
+              <Text style={styles.timerLabel}>Long:</Text>
+              <TimerDisplay endTime={Date.now() + 5 * 60 * 60 * 1000} format="long" />
+            </View>
+            <View style={styles.timerItem}>
+              <Text style={styles.timerLabel}>Clock:</Text>
+              <TimerDisplay endTime={Date.now() + 30 * 60 * 1000} format="clock" />
+            </View>
           </View>
         </View>
         
-        {/* Social Post 2 */}
-        <View style={[styles.post, { backgroundColor: socialTheme.colors.card }]}>
-          <View style={styles.postHeader}>
-            <Text style={styles.username}>@sam</Text>
-            <Text style={styles.timer}>• 5h left</Text>
-          </View>
-          <View style={styles.postImage}>
-            <PlaceholderImage aspectRatio="square" theme="social" />
-          </View>
-          <Text style={styles.postCaption}>"Weekend vibes 🎉"</Text>
-          <View style={styles.postActions}>
-            <Text style={styles.actionButton}>💬 Reply</Text>
-            <Text style={styles.actionButton}>❤️ Like</Text>
-          </View>
-        </View>
+        {/* Example Empty State */}
+        <EmptyState
+          icon="📸"
+          title="No more stories"
+          description="Check back later for new content from your friends!"
+          action={
+            <ThemedButton
+              title="Refresh"
+              variant="primary"
+              size="small"
+              onPress={() => console.log('Refresh')}
+            />
+          }
+          style={{ marginTop: 40, paddingBottom: 100 }}
+        />
         
-        {/* Add more space at bottom */}
-        <View style={{ height: 100 }} />
       </ScrollView>
     </View>
   );
@@ -149,5 +180,29 @@ const styles = StyleSheet.create({
   actionButton: {
     color: socialTheme.colors.text,
     fontSize: 16,
+  },
+  timerExample: {
+    margin: 16,
+    padding: 16,
+    backgroundColor: socialTheme.colors.card,
+    borderRadius: 16,
+  },
+  exampleTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: socialTheme.colors.text,
+    marginBottom: 16,
+  },
+  timerRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+  },
+  timerItem: {
+    alignItems: 'center',
+    gap: 8,
+  },
+  timerLabel: {
+    fontSize: 14,
+    color: socialTheme.colors.placeholder,
   },
 }); 

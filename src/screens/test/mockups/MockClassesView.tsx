@@ -3,8 +3,8 @@
  * @description Visual mockup of the classes interface with Discord-style sidebar
  */
 
-import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { studyTheme } from '../../../constants/themes';
 import { 
   ClassCard,
@@ -12,16 +12,25 @@ import {
   PlaceholderImage,
   IconButton
 } from './MockupComponents';
+import { 
+  GroupCard, 
+  MessageCard, 
+  ThemedButton,
+  FloatingActionButton,
+  OCRBadge 
+} from '../../../components/ui';
 
 export const MockClassesView = () => {
+  const [selectedGroup, setSelectedGroup] = useState(0);
+  
   const activeClasses = [
-    { icon: '📚', name: 'Math 101' },
-    { icon: '🧪', name: 'Chemistry' },
-    { icon: '📖', name: 'English Lit' },
+    { icon: '📚', name: 'Math 101', courseCode: 'MATH-101', memberCount: 45 },
+    { icon: '🧪', name: 'Chemistry', courseCode: 'CHEM-201', memberCount: 38 },
+    { icon: '📖', name: 'English Lit', courseCode: 'ENG-150', memberCount: 52 },
   ];
   
   const archivedClasses = [
-    { icon: '🎨', name: 'Art History' },
+    { icon: '🎨', name: 'Art History', courseCode: 'ART-100', memberCount: 30 },
   ];
   
   return (
@@ -43,56 +52,68 @@ export const MockClassesView = () => {
         <View style={[styles.sidebar, { backgroundColor: studyTheme.colors.inputBackground }]}>
           <Text style={styles.sectionLabel}>▼ ACTIVE</Text>
           {activeClasses.map((cls, index) => (
-            <ClassCard key={index} {...cls} isActive={index === 0} />
+            <GroupCard 
+              key={index} 
+              {...cls}
+              isActive={index === selectedGroup}
+              onPress={() => setSelectedGroup(index)}
+              style={{ marginBottom: 8 }}
+            />
           ))}
           
           <Text style={[styles.sectionLabel, { marginTop: 16 }]}>▼ ARCHIVED</Text>
           {archivedClasses.map((cls, index) => (
-            <ClassCard key={index} {...cls} />
+            <GroupCard 
+              key={index} 
+              {...cls}
+              isActive={false}
+              style={{ marginBottom: 8, opacity: 0.6 }}
+            />
           ))}
           
-          <View style={styles.joinClass}>
-            <Text style={styles.joinText}>+ Join Class</Text>
-          </View>
+          <ThemedButton
+            title="+ Join Class"
+            variant="outline"
+            onPress={() => console.log('Join class')}
+            style={{ marginTop: 20 }}
+          />
         </View>
         
         {/* Main Content */}
         <ScrollView style={styles.mainContent} showsVerticalScrollIndicator={false}>
-          <Text style={styles.className}>Math 101</Text>
+          <Text style={styles.className}>{activeClasses[selectedGroup].name}</Text>
           
-          {/* Study Post 1 */}
-          <View style={[styles.studyPost, { backgroundColor: studyTheme.colors.card }]}>
-            <View style={styles.postMeta}>
-              <Text style={styles.postType}>📸 Recent</Text>
-              <Text style={styles.postTime}>2 hours ago</Text>
-            </View>
-            <View style={styles.postContent}>
-              <PlaceholderImage aspectRatio="landscape" theme="study" />
-              <Text style={styles.postCaption}>"Chapter 5: Derivatives"</Text>
-              <View style={[styles.ocrBox, { backgroundColor: studyTheme.colors.inputBackground }]}>
-                <Text style={styles.ocrLabel}>📝 OCR Text:</Text>
-                <Text style={styles.ocrText}>
-                  "Find the derivative of f(x) = 3x² + 2x - 5..."
-                </Text>
-              </View>
-            </View>
-          </View>
+          {/* Study Messages using MessageCard */}
+          <MessageCard
+            mode="study"
+            thumbnailUrl=""
+            author="Sarah Chen"
+            timeInfo="2 hours ago"
+            previewText="Chapter 5: Derivatives - Find the derivative of f(x) = 3x² + 2x - 5..."
+            hasOCR={true}
+            onPress={() => console.log('Open message')}
+            style={{ marginBottom: 16 }}
+          />
           
-          {/* Study Post 2 */}
-          <View style={[styles.studyPost, { backgroundColor: studyTheme.colors.card }]}>
-            <View style={styles.postMeta}>
-              <Text style={styles.postType}>📝 Study mode</Text>
-              <Text style={styles.postTime}>Yesterday</Text>
-            </View>
-            <View style={styles.postContent}>
-              <PlaceholderImage aspectRatio="landscape" theme="study" />
-              <Text style={styles.postCaption}>"Problem Set 3"</Text>
-              <View style={[styles.ocrBox, { backgroundColor: studyTheme.colors.inputBackground }]}>
-                <Text style={styles.ocrLabel}>📝 OCR Text:</Text>
-                <Text style={styles.ocrText}>
-                  "1. Calculate the integral of sin(x)cos(x)dx..."
-                </Text>
-              </View>
+          <MessageCard
+            mode="study"
+            thumbnailUrl=""
+            author="Mike Johnson"
+            timeInfo="Yesterday"
+            previewText="Problem Set 3 - Calculate the integral of sin(x)cos(x)dx..."
+            hasOCR={true}
+            onPress={() => console.log('Open message')}
+            style={{ marginBottom: 16 }}
+          />
+          
+          {/* Show OCR badge examples */}
+          <View style={styles.ocrExamples}>
+            <Text style={styles.sectionTitle}>OCR Status Examples:</Text>
+            <View style={styles.badgeRow}>
+              <OCRBadge status="complete" />
+              <OCRBadge status="processing" />
+              <OCRBadge status="pending" />
+              <OCRBadge status="error" />
             </View>
           </View>
           
@@ -100,6 +121,15 @@ export const MockClassesView = () => {
           <View style={{ height: 100 }} />
         </ScrollView>
       </View>
+      
+      {/* Floating Action Button */}
+      <FloatingActionButton
+        onPress={() => console.log('Create new group')}
+        position="bottom-right"
+        size="large"
+      >
+        +
+      </FloatingActionButton>
     </View>
   );
 };
@@ -202,5 +232,22 @@ const styles = StyleSheet.create({
     color: studyTheme.colors.text,
     fontSize: 14,
     lineHeight: 20,
+  },
+  ocrExamples: {
+    marginTop: 24,
+    padding: 16,
+    backgroundColor: studyTheme.colors.card,
+    borderRadius: 12,
+  },
+  sectionTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: studyTheme.colors.text,
+    marginBottom: 12,
+  },
+  badgeRow: {
+    flexDirection: 'row',
+    gap: 8,
+    flexWrap: 'wrap',
   },
 }); 

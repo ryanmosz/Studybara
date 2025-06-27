@@ -279,11 +279,18 @@ const ThemeTestScreen = ({ onBack }: { onBack: () => void }) => {
           Mode-Specific Elements
         </Text>
         
-        <View style={[styles.captureButtonExample, { 
-          backgroundColor: theme.captureButton.background,
-          borderColor: theme.captureButton.border,
-        }]}>
-          <Text style={{ color: theme.captureButton.icon }}>
+        <View style={styles.captureButtonRow}>
+          <View style={[styles.captureButtonExample, { 
+            backgroundColor: 'transparent',
+            borderColor: mode === 'study' ? theme.colors.accent : '#FFFC00',
+            borderWidth: 6,
+          }]}>
+            <View style={[
+              styles.captureButtonInner,
+              { backgroundColor: mode === 'study' ? theme.colors.accent : '#FFFC00' }
+            ]} />
+          </View>
+          <Text style={[styles.captureButtonLabel, { color: theme.colors.text }]}>
             Capture Button
           </Text>
         </View>
@@ -725,14 +732,11 @@ const styles = StyleSheet.create({
     fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
   },
   captureButtonExample: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    borderWidth: 3,
+    width: 70,
+    height: 70,
+    borderRadius: 35,
     alignItems: 'center',
     justifyContent: 'center',
-    marginVertical: 20,
-    alignSelf: 'center',
   },
   mainModeToggle: {
     flexDirection: 'row',
@@ -868,6 +872,22 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     color: '#FFFFFF',
+  },
+  captureButtonRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginVertical: 20,
+    gap: 20,
+  },
+  captureButtonInner: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+  },
+  captureButtonLabel: {
+    fontSize: 16,
+    fontWeight: '600',
   },
 });
 

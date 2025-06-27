@@ -4,22 +4,16 @@
  */
 
 import React, { useState, useRef } from 'react';
-import { 
-  View, 
-  StyleSheet, 
-  ScrollView, 
-  Dimensions,
-  NativeScrollEvent,
-  NativeSyntheticEvent
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { View, StyleSheet } from 'react-native';
 import { MockCameraView } from './mockups/MockCameraView';
 import { MockSocialView } from './mockups/MockSocialView';
 import { MockClassesView } from './mockups/MockClassesView';
-import { PageDots } from './mockups/MockupComponents';
+import { 
+  ScreenContainer, 
+  SwipeableScreens, 
+  PageIndicator 
+} from '../../components/ui';
 import { studyTheme, socialTheme } from '../../constants/themes';
-
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 interface UIMockupScreenProps {
   onExit?: () => void;
@@ -28,18 +22,12 @@ interface UIMockupScreenProps {
 export default function UIMockupScreen({ onExit }: UIMockupScreenProps) {
   const [currentPage, setCurrentPage] = useState(1); // Start on camera (center)
   const [mode, setMode] = useState<'study' | 'social'>('study');
-  const scrollViewRef = useRef<ScrollView>(null);
-
-  // Handle scroll to update current page
-  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const offsetX = event.nativeEvent.contentOffset.x;
-    const newPage = Math.round(offsetX / SCREEN_WIDTH);
-    setCurrentPage(newPage);
-  };
+  const swipeableRef = useRef<any>(null);
 
   // Navigate to specific page
   const navigateToPage = (pageIndex: number) => {
-    scrollViewRef.current?.scrollTo({ x: pageIndex * SCREEN_WIDTH, animated: true });
+    // This will be handled by SwipeableScreens internally
+    setCurrentPage(pageIndex);
   };
 
   // Toggle between study and social modes
@@ -54,60 +42,44 @@ export default function UIMockupScreen({ onExit }: UIMockupScreenProps) {
     return '#000'; // Camera
   };
 
-  React.useEffect(() => {
-    // Start on camera screen (center)
-    scrollViewRef.current?.scrollTo({ x: SCREEN_WIDTH, animated: false });
-  }, []);
-
   return (
-    <SafeAreaView style={[styles.container, { backgroundColor: getBackgroundColor() }]}>
-      <ScrollView
-        ref={scrollViewRef}
-        horizontal
-        pagingEnabled
-        showsHorizontalScrollIndicator={false}
-        onScroll={handleScroll}
-        scrollEventThrottle={16}
-        decelerationRate="fast"
-        snapToInterval={SCREEN_WIDTH}
-        snapToAlignment="center"
+    <ScreenContainer 
+      backgroundColor={getBackgroundColor()} 
+      style={styles.container}
+    >
+      <SwipeableScreens
+        ref={swipeableRef}
+        initialIndex={1}
+        onPageChange={setCurrentPage}
       >
         {/* Social View (Left) */}
-        <View style={styles.screen}>
-          <MockSocialView />
-        </View>
+        <MockSocialView />
 
         {/* Camera View (Center) */}
-        <View style={styles.screen}>
-          <MockCameraView 
-            mode={mode} 
-            onModeToggle={handleModeToggle}
-            onNavigateLeft={() => navigateToPage(0)}
-            onNavigateRight={() => navigateToPage(2)}
-            onExit={onExit}
-          />
-        </View>
+        <MockCameraView 
+          mode={mode} 
+          onModeToggle={handleModeToggle}
+          onNavigateLeft={() => navigateToPage(0)}
+          onNavigateRight={() => navigateToPage(2)}
+          onExit={onExit}
+        />
 
         {/* Classes View (Right) */}
-        <View style={styles.screen}>
-          <MockClassesView />
-        </View>
-      </ScrollView>
+        <MockClassesView />
+      </SwipeableScreens>
 
       {/* Page Indicator */}
-      <View style={styles.pageIndicator}>
-        <PageDots currentIndex={currentPage} total={3} />
-      </View>
-    </SafeAreaView>
+      <PageIndicator 
+        currentIndex={currentPage} 
+        total={3}
+        style={styles.pageIndicator}
+      />
+    </ScreenContainer>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-  },
-  screen: {
-    width: SCREEN_WIDTH,
     flex: 1,
   },
   pageIndicator: {
