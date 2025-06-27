@@ -17,10 +17,10 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.ryanm2215.studysnap",
+      "bundleIdentifier": "com.ryanm2215.studybara",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "NSCameraUsageDescription": "StudySnap needs access to your camera to capture study materials like whiteboards and notes in Study Mode, and to share moments with friends in Social Mode."
+        "NSCameraUsageDescription": "Studybara needs access to your camera to capture study materials like whiteboards and notes in Study Mode, and to share moments with friends in Social Mode."
       }
     },
     "android": {
@@ -42,7 +42,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow StudySnap to access your camera to capture study materials and social content."
+          "cameraPermission": "Allow Studybara to access your camera to capture study materials and social content."
         }
       ]
     ]

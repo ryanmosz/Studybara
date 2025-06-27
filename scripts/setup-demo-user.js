@@ -35,7 +35,7 @@ async function setupDemoUser() {
     // Step 1: Create auth user
     console.log('1️⃣ Creating auth user...');
     const { data: authData, error: authError } = await supabaseAdmin.auth.admin.createUser({
-      email: 'demo@studysnap.app',
+      email: 'demo@studybara.app',
       password: 'DemoUser123!',
       email_confirm: true
     });
@@ -46,7 +46,7 @@ async function setupDemoUser() {
         
         // Get existing user
         const { data: { users }, error: listError } = await supabaseAdmin.auth.admin.listUsers({
-          filter: `email.eq.demo@studysnap.app`
+          filter: `email.eq.demo@studybara.app`
         });
         
         if (listError || !users || users.length === 0) {
@@ -140,7 +140,7 @@ async function setupDemoUser() {
     // Success!
     console.log('🎉 Demo user setup complete!\n');
     console.log('Demo User Credentials:');
-    console.log('   Email: demo@studysnap.app');
+    console.log('   Email: demo@studybara.app');
     console.log('   Password: DemoUser123!');
     console.log('\nDemo Data:');
     console.log('   Username: demo_student');

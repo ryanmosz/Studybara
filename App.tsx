@@ -119,7 +119,7 @@ const MainTabs = () => {
     <SafeAreaView style={[styles.mainContainer, { backgroundColor: theme.colors.background }]}>
       <View style={styles.mainContent}>
         <Text style={[styles.appTitle, { color: theme.colors.text }]}>
-          StudySnap
+          Studybara
         </Text>
         {user?.email && (
           <Text style={[styles.userInfo, { color: theme.colors.placeholder }]}>

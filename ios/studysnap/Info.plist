@@ -27,7 +27,7 @@
       <dict>
         <key>CFBundleURLSchemes</key>
         <array>
-          <string>com.ryanm2215.studysnap</string>
+          	<string>com.ryanm2215.studybara</string>
         </array>
       </dict>
     </array>
@@ -47,7 +47,7 @@
       <true/>
     </dict>
     <key>NSCameraUsageDescription</key>
-    <string>StudySnap needs access to your camera to capture study materials like whiteboards and notes in Study Mode, and to share moments with friends in Social Mode.</string>
+    	<string>Studybara needs access to your camera to capture study materials like whiteboards and notes in Study Mode, and to share moments with friends in Social Mode.</string>
     <key>UILaunchStoryboardName</key>
     <string>SplashScreen</string>
     <key>UIRequiredDeviceCapabilities</key>

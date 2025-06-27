@@ -3,14 +3,14 @@ description:
 globs: 
 alwaysApply: false
 ---
-Description: StudySnap environment configuration and MCP capabilities
+Description: Studybara environment configuration and MCP capabilities
 Globs: "**/*.{js,ts,tsx}", ".env*", "scripts/**", "mcp.json"
 
-# StudySnap Environment Configuration & MCP Capabilities
+# Studybara Environment Configuration & MCP Capabilities
 
 ## ✅ FACT: Full MCP Integration is Active
 
-The StudySnap project has TWO levels of database access:
+The Studybara project has TWO levels of database access:
 
 ### 1. Client-Side Access (.env.local)
 - `EXPO_PUBLIC_SUPABASE_URL` - The Supabase project URL (✓ SET)

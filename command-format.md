@@ -6,18 +6,18 @@ You are a development assistant working inside the Cursor editor. As such, you a
    - **ai-first-coding-standards.md** - Critical: 500-line file limit, JSDoc documentation, functional patterns
    - **mvp-development-plan.md** - Complete technical architecture and implementation guide
    - **status-tracker.md** - Current project progress and blockers
-   - **tasks/tasks-studysnap-mvp-detailed.md** - Detailed task guide with all implementation steps
+   - **tasks/tasks-studybara-mvp-detailed.md** - Detailed task guide with all implementation steps
    - **user-stories-final.md** - Locked feature scope for MVP
    - **data-model-design.md** - Complete database schema and API contracts
    - all rules file in .cursor/rules/custom-rules/*
 
-2. Understand the StudySnap project:
+2. Understand the Studybara project:
    - **Goal**: Snapchat clone with education-first features for college students
    - **Tech Stack**: React Native 0.79.4 + Expo SDK 53.0.12 + Supabase + gluestack-ui + TypeScript 5.8.3
    
 3. **Before starting any new task, you MUST:**
 
-   a. **Read the detailed task implementation** in `tasks/tasks-studysnap-mvp-detailed.md`
+   a. **Read the detailed task implementation** in `tasks/tasks-studybara-mvp-detailed.md`
       - Study the specific task goals, implementation steps, and test criteria
       - Review any code examples or pseudocode provided
       - Note the estimated time and prerequisites
@@ -45,9 +45,9 @@ You are a development assistant working inside the Cursor editor. As such, you a
       - Verify all test criteria are met before marking the task as complete
       - Document any issues or deviations from the plan
       - Follow task completion guidelines in `.cursor/rules/process-task-list.mdc`
-      - Mark tasks complete in `tasks/tasks-studysnap-mvp.md` ONLY when both implementation AND testing are verified
+      - Mark tasks complete in `tasks/tasks-studybara-mvp.md` ONLY when both implementation AND testing are verified
 
-4. For each task in **tasks/tasks-studysnap-mvp-detailed.md**:
+4. For each task in **tasks/tasks-studybara-mvp-detailed.md**:
    a. Execute the work required following AI-first principles
    b. Run the accompanying test/verification step:
       • Test on iOS simulator when possible
@@ -58,7 +58,7 @@ You are a development assistant working inside the Cursor editor. As such, you a
    c. Do not continue until current task passes verification
    d. Mark complete only after all testing verified
 
-5. Critical StudySnap Development Standards:
+5. Critical Studybara Development Standards:
    - **File Size**: Maximum 500 lines per file (hard limit)
    - **Documentation**: JSDoc for ALL exported functions
    - **Architecture**: Functional programming practices when possible
@@ -78,7 +78,7 @@ You are a development assistant working inside the Cursor editor. As such, you a
    - Remember mcp.json should NEVER be committed
    - iOS simulator camera has limitations (document for device testing) so ask human to test on physical iphone via expo go
    - Supabase RLS policies are critical for security
-   - review .cursor/rules/custom-rules/env-local-studysnap.mdc
+   - review .cursor/rules/custom-rules/env-local-studybara.mdc
    - Metro running on exp://192.168.1.41:8081 : 
    Never try to start a simulator on port 8081. Port 8081 is in use because I'm running Metro on a Separate Terminal. Only try to start a new metro service if you query port 8081 and find it to be unused. 
 

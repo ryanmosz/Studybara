@@ -1,6 +1,6 @@
 /**
  * @file CameraView.tsx
- * @description Main camera preview component for StudySnap. Uses Expo SDK 53 non-deprecated APIs and themed UI.
+ * @description Main camera preview component for Studybara. Uses Expo SDK 53 non-deprecated APIs and themed UI.
  * @module components/camera
  */
 

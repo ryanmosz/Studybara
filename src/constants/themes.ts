@@ -1,6 +1,6 @@
 /**
  * @file themes.ts - Color theme definitions
- * @description Defines Study and Social mode color palettes for StudySnap
+ * @description Defines Study and Social mode color palettes for Studybara
  * @module constants/themes
  */
 

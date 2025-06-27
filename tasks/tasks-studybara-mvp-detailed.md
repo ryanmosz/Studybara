@@ -1,4 +1,4 @@
-# StudySnap MVP Detailed Task Guide
+# Studybara MVP Detailed Task Guide
 
 ## T101 - Configure Development Environment
 
@@ -54,7 +54,7 @@
 1. Go to [supabase.com](https://supabase.com) and sign in
 2. Click "New Project"
 3. Organization: Select your organization
-4. Name: "StudySnap"
+4. Name: "Studybara"
 5. Database Password: Generate and save strong password
 6. Region: Choose closest to your location
 7. Pricing Plan: Free tier
@@ -137,7 +137,7 @@
 **Steps**:
 1. Go to Supabase Dashboard → Account → Access Tokens
 2. Click "Generate new token"
-3. Name: "StudySnap MCP Development"
+3. Name: "Studybara MCP Development"
 4. Click "Generate token"
 5. Copy token immediately (won't be shown again)
 6. Save token securely for next step
@@ -188,7 +188,7 @@
 
 **Steps**:
 1. In Cursor, open new chat
-2. Ask: "Show me all tables in my StudySnap database"
+2. Ask: "Show me all tables in my Studybara database"
 3. Agent should list: profiles, class_groups, messages, etc.
 4. Ask: "Generate a query to count profiles"
 5. Agent should provide SQL for human to run
@@ -204,7 +204,7 @@
 
 **Steps**:
 1. Go to [github.com/new](https://github.com/new)
-2. Repository name: "StudySnap"
+2. Repository name: "Studybara"
 3. Description: "Educational Snapchat clone with smart study features"
 4. Visibility: Public (required for submission)
 5. Do NOT initialize with README, .gitignore, or license
@@ -226,11 +226,11 @@
    ```
 2. Create new Expo project:
    ```bash
-   npx create-expo-app studysnap --template blank-typescript
+   npx create-expo-app studybara --template blank-typescript
    ```
 3. Navigate to project directory:
    ```bash
-   cd studysnap
+   cd studybara
    ```
 4. Verify project creation:
    ```bash
@@ -362,7 +362,7 @@
    git init
    git remote add origin [your-github-url]
    git add .
-   git commit -m "Initial StudySnap project setup"
+   git commit -m "Initial Studybara project setup"
    git branch -M main
    git push -u origin main
    ```
@@ -418,7 +418,7 @@
      // Mock authentication for demo purposes
      setUser({
        id: 'test-user-123',
-       email: 'demo@studysnap.app',
+       email: 'demo@studybara.app',
        username: 'DemoStudent',
        display_name: 'Demo Student'
      });
@@ -631,7 +631,7 @@
          [
            "expo-camera",
            {
-             "cameraPermission": "Allow StudySnap to access your camera to capture study materials and social content."
+             "cameraPermission": "Allow Studybara to access your camera to capture study materials and social content."
            }
          ]
        ]
@@ -1263,7 +1263,7 @@
 
 **Steps**:
 1. Update app.json with proper metadata:
-   - App name: "StudySnap"
+   - App name: "Studybara"
    - Version: "1.0.0"
    - iOS bundle identifier
    - App description

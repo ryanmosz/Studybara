@@ -67,7 +67,7 @@ const authNavigationTests = [
   }
 ];
 
-console.log("StudySnap Auth Navigation Test Plan");
+console.log("Studybara Auth Navigation Test Plan");
 console.log("===================================\n");
 
 authNavigationTests.forEach((test, index) => {

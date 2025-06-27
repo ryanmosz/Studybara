@@ -1,11 +1,11 @@
 /**
- * Verify StudySnap Environment Configuration
+ * Verify Studybara Environment Configuration
  * This script confirms that .env.local is properly configured
  */
 
 require('dotenv').config({ path: '.env.local' });
 
-console.log('🔍 Verifying StudySnap Environment Configuration\n');
+console.log('🔍 Verifying Studybara Environment Configuration\n');
 
 // Check required environment variables
 const requiredVars = {
@@ -42,7 +42,7 @@ for (const [name, value] of Object.entries(adminVars)) {
 console.log('\n📊 Summary:');
 console.log('─'.repeat(40));
 if (allRequiredPresent) {
-  console.log('✅ Your .env.local is properly configured for StudySnap!');
+  console.log('✅ Your .env.local is properly configured for Studybara!');
   console.log('   The app has everything it needs to run.\n');
   
   if (!adminVars.SUPABASE_SERVICE_ROLE_KEY) {

@@ -1,5 +1,5 @@
 /**
- * Show detailed database information for StudySnap
+ * Show detailed database information for Studybara
  * This script provides comprehensive database table information
  */
 
@@ -53,9 +53,9 @@ const tableInfo = {
 };
 
 async function showDatabaseInfo() {
-  console.log('📊 StudySnap Database Information\n');
+  console.log('📊 Studybara Database Information\n');
   console.log('🔗 MCP Configuration:');
-  console.log(`   Project: StudySnap`);
+  console.log(`   Project: Studybara`);
   console.log(`   Supabase URL: ${supabaseUrl}`);
   console.log(`   MCP Server: @supabase/mcp-server-supabase\n`);
   

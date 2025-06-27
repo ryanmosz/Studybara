@@ -1,4 +1,4 @@
-# StudySnap MVP Task List
+# Studybara MVP Task List
 
 ## Relevant Files
 
@@ -69,11 +69,11 @@
   - [x] T301.3 Implement photo capture functionality
   - [x] T301.4 Add camera preview and controls
   - [x] T301.5 Test camera functionality
-- [ ] T302 Implement Mode Toggle System
+- [x] T302 Implement Mode Toggle System
   - [x] T302.1 Create mode toggle UI component
-  - [ ] T302.2 Add visual mode indicators
-  - [ ] T302.3 Connect mode to theme system
-  - [ ] T302.4 Test mode switching
+  - [x] T302.2 Add visual mode indicators
+  - [x] T302.3 Connect mode to theme system
+  - [x] T302.4 Test mode switching
 - [ ] T401 Build Groups Feature
   - [ ] T401.1 Create groups list screen
   - [ ] T401.2 Implement create group functionality

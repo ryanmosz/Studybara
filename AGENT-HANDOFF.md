@@ -1,4 +1,50 @@
-# Agent Handoff Document
+# AGENT HANDOFF
+
+## Current Status
+- Completed T302 - Implement Mode Toggle System ✅
+- Changed app name from StudySnap to Studybara throughout codebase
+- Ready to begin T401 - Build Groups Feature
+
+## Completed Work
+
+### T302 - Mode Toggle System ✅
+- T302.1: Created ModeToggle UI component with smooth animations
+- T302.2: Added visual mode indicators (capture button colors, theme changes)
+- T302.3: Connected mode toggle to theme system with persistence
+- T302.4: Tested mode switching on iOS simulator
+
+### App Name Change: StudySnap → Studybara
+Updated all references across:
+- App.tsx - Main screen title
+- app.json - Bundle identifier, app name, camera permissions
+- iOS project files - Bundle identifiers (com.ryanm2215.studybara)
+- Database scripts - Demo email (demo@studybara.app)
+- Task files - Renamed to tasks-studybara-mvp*.md
+- Documentation - All comments and references
+- Cursor rules - Renamed env-local-studybara.mdc
+
+## Manual Testing Required
+- [ ] Test mode toggle on physical iPhone using Expo Go
+  - Verify smooth transitions between Study/Social modes
+  - Confirm visual indicators are clear
+  - Test mode persistence after app restart
+- [ ] Verify app name "Studybara" appears correctly everywhere
+- [ ] Test that bundle identifier change doesn't affect app functionality
+
+## Next Steps
+- Begin T401 - Build Groups Feature
+  - T401.1 Create groups list screen
+  - T401.2 Implement create group functionality
+  - T401.3 Build join group interface
+  - T401.4 Add group invite code system
+  - T401.5 Test groups functionality
+
+## Notes
+- Mode toggle system provides clear visual differentiation
+- Study mode: Blue theme with professional appearance
+- Social mode: Dark theme with vibrant pink/yellow accents
+- Mode preference persists via AsyncStorage
+- App name changed successfully throughout entire codebase
 
 ## Current State (Updated: after T301 Camera Module completion)
 
@@ -50,7 +96,7 @@ src/
 - Test mode switching
 
 ### Important Notes
-1. **Demo account**: demo@studysnap.app / demo123456
+1. **Demo account**: demo@studybara.app / demo123456
 2. **Metro**: Running on port 8081
 3. **Aliases**: Use without asking (p=proceed, h=handoff, g=commit, gm=commit+merge+push)
 4. **GitHub**: Keep only main branch, no feature branches on remote
@@ -146,3 +192,9 @@ src/
 - Fixed "Enter Test Mode" button being obscured by logout button
 - Increased marginBottom from 20 to 80 on testModeToggle style
 - Both buttons now visible and accessible on main screen
+
+### Git Status
+- Created feature branch: `feature/T302-mode-toggle-system`
+- All changes committed with message: "feat(T302): Implement mode toggle system"
+- Working tree clean - no unstaged files
+- Ready for further development or merging

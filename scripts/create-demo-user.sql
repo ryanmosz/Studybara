@@ -1,9 +1,9 @@
--- Create Demo User for StudySnap
+-- Create Demo User for Studybara
 -- Run this in Supabase SQL Editor
 
 -- First, create the auth user
 -- Note: You'll need to create the auth user through Supabase Dashboard > Authentication > Users
--- Email: demo@studysnap.app
+-- Email: demo@studybara.app
 -- Password: DemoUser123!
 
 -- After creating the auth user, get their ID and update it here:
@@ -46,7 +46,7 @@ ON CONFLICT (group_id, user_id) DO NOTHING;
 -- 1. Go to Supabase Dashboard > Authentication > Users
 -- 2. Click "Add user" > "Create new user"
 -- 3. Enter:
---    Email: demo@studysnap.app
+--    Email: demo@studybara.app
 --    Password: DemoUser123!
 -- 4. Copy the created user's ID
 -- 5. Replace 'YOUR_DEMO_USER_ID' in this script with the actual ID

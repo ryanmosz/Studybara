@@ -2,11 +2,11 @@
 
 /**
  * @file test-mode-toggle.js
- * @description Test script for verifying mode toggle functionality in StudySnap
+ * @description Test script for verifying mode toggle functionality in Studybara
  * @module scripts
  */
 
-console.log('📱 StudySnap Mode Toggle Test');
+console.log('📱 Studybara Mode Toggle Test');
 console.log('============================\n');
 
 console.log('This test verifies the mode toggle component functionality.\n');

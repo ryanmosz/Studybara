@@ -1,6 +1,6 @@
 /**
  * Comprehensive Authentication System Test
- * Tests all auth functionality for StudySnap MVP
+ * Tests all auth functionality for Studybara MVP
  */
 
 require('dotenv').config({ path: '.env.local' });
@@ -14,7 +14,7 @@ const supabase = createClient(
 // Test utilities
 const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 const timestamp = Date.now();
-const testEmail = `test_${timestamp}@studysnap.test`;
+const testEmail = `test_${timestamp}@studybara.test`;
 const testPassword = 'TestPass123!';
 const testUsername = `testuser_${timestamp}`;
 
@@ -183,7 +183,7 @@ async function testLogin() {
     // Test invalid email
     log.info('Testing invalid email...');
     const { error: badEmailError } = await supabase.auth.signInWithPassword({
-      email: 'nonexistent@studysnap.test',
+      email: 'nonexistent@studybara.test',
       password: testPassword
     });
     
@@ -273,7 +273,7 @@ async function testErrorHandling() {
     // Test weak password
     log.info('Testing weak password rejection...');
     const { error: weakPassError } = await supabase.auth.signUp({
-      email: `weak_${timestamp}@studysnap.test`,
+      email: `weak_${timestamp}@studybara.test`,
       password: '123' // Too short
     });
     
@@ -352,7 +352,7 @@ async function cleanupTestData() {
 
 async function runAllTests() {
   console.log('\n' + colors.blue + '═'.repeat(50) + colors.reset);
-  console.log(colors.blue + '     StudySnap Authentication Test Suite' + colors.reset);
+  console.log(colors.blue + '     Studybara Authentication Test Suite' + colors.reset);
   console.log(colors.blue + '═'.repeat(50) + colors.reset + '\n');
   
   const startTime = Date.now();

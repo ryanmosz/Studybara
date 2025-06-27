@@ -1,6 +1,6 @@
 /**
  * @file ThemeContext.tsx - Theme context provider
- * @description Manages global theme state and mode switching for StudySnap
+ * @description Manages global theme state and mode switching for Studybara
  * @module contexts
  */
 

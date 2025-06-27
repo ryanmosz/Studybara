@@ -149,7 +149,7 @@ CREATE INDEX idx_posts_like_count ON posts(like_count);
 - Invalid token → Generate a new one
 - Not seeing in Cursor → Restart Cursor completely
 
-## Benefits for StudySnap Development
+## Benefits for Studybara Development
 - Agent generates migrations that perfectly match your schema
 - Agent handles all local development automatically
 - Human only needs to handle Supabase admin tasks

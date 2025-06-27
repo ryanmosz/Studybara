@@ -1,6 +1,6 @@
 /**
  * @file database.ts - Supabase database type definitions
- * @description Complete TypeScript types for all StudySnap database tables
+ * @description Complete TypeScript types for all Studybara database tables
  * @module types/database
  */
 

@@ -1,4 +1,4 @@
-# StudySnap Setup Checklist
+# Studybara Setup Checklist
 
 ## 📋 Configuration Tasks (Do These First!)
 
@@ -14,7 +14,7 @@
 
 ### 2. 🗄️ Create Supabase Project
 - [ ] Go to [supabase.com](https://supabase.com)
-- [ ] Create new project named "StudySnap"
+- [ ] Create new project named "Studybara"
 - [ ] Wait for project to provision
 - [ ] Go to SQL Editor
 - [ ] Copy entire contents of `supabase-quick-setup.sql`
@@ -26,8 +26,8 @@
 
 ### 3. 🔌 Set Up MCP Supabase Integration
 - [ ] Go to Supabase Dashboard → Account → Access Tokens
-- [ ] Create new token named "StudySnap MCP"
-- [ ] In StudySnap project root, create `mcp.json`:
+- [ ] Create new token named "Studybara MCP"
+- [ ] In Studybara project root, create `mcp.json`:
 ```json
 {
   "mcpServers": {
@@ -47,19 +47,19 @@
 
 ### 4. 🐙 Create GitHub Repository
 - [ ] Go to [github.com/new](https://github.com/new)
-- [ ] Repository name: `StudySnap`
+- [ ] Repository name: `Studybara`
 - [ ] Description: "Snapchat clone with smart study features"
 - [ ] Public repository (required for submission)
 - [ ] Do NOT initialize with README (we'll push our own)
 - [ ] Create repository
 - [ ] Copy the git remote URL
 
-### 5. 💻 Create StudySnap Project
+### 5. 💻 Create Studybara Project
 - [ ] Open terminal in clean directory (no spaces!):
 ```bash
 cd ~/Desktop
-npx create-expo-app studysnap --template blank-typescript
-cd studysnap
+npx create-expo-app studybara --template blank-typescript
+cd studybara
 ```
 
 ### 6. 📦 Install Dependencies
@@ -79,10 +79,10 @@ npm install react-native-screens react-native-gesture-handler
 
 ### 7. 🔗 Connect to GitHub
 ```bash
-git remote add origin https://github.com/[your-username]/StudySnap.git
+git remote add origin https://github.com/[your-username]/Studybara.git
 git branch -M main
 git add .
-git commit -m "Initial commit: StudySnap project setup"
+git commit -m "Initial commit: Studybara project setup"
 git push -u origin main
 ```
 
@@ -102,4 +102,4 @@ EXPO_PUBLIC_SUPABASE_ANON_KEY=eyJ...
 - [ ] Supabase shows tables created
 
 ## 🎯 Ready to Code!
-Once all boxes are checked, you're ready to start building StudySnap! 
+Once all boxes are checked, you're ready to start building Studybara! 

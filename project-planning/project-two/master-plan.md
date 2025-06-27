@@ -1,4 +1,4 @@
-# StudySnap Master Plan
+# Studybara Master Plan
 
 ## 🎯 Project Vision
 Build a Snapchat clone with RAG-powered content generation that showcases AI enhancement in social media.
