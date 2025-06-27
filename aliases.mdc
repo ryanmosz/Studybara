@@ -3,6 +3,8 @@ description:
 globs: 
 alwaysApply: false
 ---
+these are instruction
+
 p = proceed
 h = update AGENT-HANDOFF.md
 g = git commit on current branch leaving no files unstaged
