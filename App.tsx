@@ -138,7 +138,7 @@ const MainTabs = () => {
       <View style={styles.mainContent}>
         {/* Transparent Logo */}
         <Image 
-          source={require('./studybara-icon-transparent.png')}
+          source={require('./assets/studybara-transparent.png')}
           style={styles.transparentLogo}
           resizeMode="contain"
         />

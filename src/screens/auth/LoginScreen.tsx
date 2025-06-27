@@ -231,7 +231,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
             {/* Logo and Title */}
             <VStack space="sm" style={styles.header}>
               <Image 
-                source={require('../../../assets/studybara-logo.png')}
+                source={require('../../../assets/studybara-transparent.png')}
                 style={styles.logo}
                 resizeMode="contain"
               />
