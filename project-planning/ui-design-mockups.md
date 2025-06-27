@@ -10,9 +10,9 @@
 ## Navigation Model
 ```
 [Social Feed] ← swipe → [Camera] ← swipe → [Classes/Education]
-   (Pink)                (Mode Toggle)         (Blue)
-   Auto-theme             Determines           Auto-theme
-                         photo destination
+   (Pink)                                      (Blue)
+   ‹ Yellow             Mode in menu           › Light Blue
+   Auto-theme          Controls destination     Auto-theme
 ```
 
 ## Section A: Complete Visual Elements Inventory
@@ -30,13 +30,14 @@
 | Element | Purpose | Implementation Options | Priority |
 |---------|---------|----------------------|----------|
 | Camera Viewfinder | Show camera feed | Full screen with UI overlay | MVP |
-| Capture Button | Take photo | Large circular button (Snapchat-style) | MVP |
-| Mode Toggle | Switch Study/Social | Sliding toggle or tap button | MVP |
-| Mode Indicator | Show current mode | Color theme + text label | MVP |
-| Flash Toggle | Control flash | Icon button with states | MVP |
-| Camera Flip | Front/back camera | Icon button | MVP |
-| Recent Thumbnail | Quick access to last photo | Small preview in corner | Nice-to-have |
-| Timer Option | Delayed capture | 3/10 second options | Future |
+| Capture Button | Take photo | Large circular button with mode colors | MVP |
+| Navigation Chevrons | Navigate sections | Minimal colored chevrons (‹ ›) | MVP |
+| Controls Menu Button | Access camera controls | Collapsible menu icon (≡) | MVP |
+| Mode Toggle | Switch Study/Social | Inside controls menu | MVP |
+| Flash Control | Flash settings | Inside controls menu | MVP |
+| Camera Flip | Front/back camera | Inside controls menu | MVP |
+| Zoom Slider | Adjust zoom | Inside controls menu | MVP |
+| Camera Roll | Access gallery | Inside controls menu | MVP |
 
 ### Groups/Classes Elements
 | Element | Purpose | Implementation Options | Priority |
@@ -97,25 +98,29 @@
 ### 1. Camera Screen (Default Home)
 ```
 ┌─────────────────────────────────┐
-│                    ⚡ 🔄         │  <- Flash, Flip
-│                                 │
-│  ← Social    Camera    Classes →│  <- Swipe indicators
+│  ‹                           ›  │  <- Yellow left, Blue right chevrons
 │                                 │
 │                                 │
 │         [CAMERA VIEW]           │  
 │                                 │
 │                                 │
-│        ╭─────────────╮          │
-│        │   STUDY  ●  │          │  <- Mode Toggle (determines destination)
-│        ╰─────────────╯          │
 │                                 │
-│           ┌─────┐               │
-│           │  ◉  │               │  <- Capture Button
-│           └─────┘               │
-│  ┌──┐                           │
-│  │▪️│                           │  <- Recent photo
-│  └──┘                           │
+│                                 │
+│                                 │
+│                                 │
+│                                 │
+│                                 │
+│  [≡]                     [◉]    │  <- Controls menu, Capture button
 └─────────────────────────────────┘
+
+Collapsible Menu (when ≡ is tapped):
+┌─────────────────┐
+│ [Study|Social]  │  <- Mode toggle
+│ ⚡ Flash: Off   │  <- Flash control
+│ 🔄 Flip Camera  │  <- Camera flip
+│ 🔍 Zoom: 0%     │  <- Zoom slider
+│ 📷 Camera Roll  │  <- Gallery access
+└─────────────────┘
 ```
 
 ### 2. Groups/Classes Screen (Auto-applies Blue Theme)

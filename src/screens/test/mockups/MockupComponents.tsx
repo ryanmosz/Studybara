@@ -4,8 +4,8 @@
  */
 
 import React from 'react';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { View, Text, StyleSheet, Pressable, TouchableOpacity } from 'react-native';
+import { Ionicons, MaterialIcons } from '@expo/vector-icons';
 import { studyTheme, socialTheme } from '../../../constants/themes';
 
 type ThemeMode = 'study' | 'social';
@@ -39,38 +39,22 @@ export const SwipeIndicator = ({
 /**
  * Page dots indicator for current screen position
  */
-export const PageDots = ({ 
-  currentIndex, 
-  total 
-}: { 
-  currentIndex: number;
-  total: number;
-}) => {
+export const PageDots = ({ currentIndex, total }: { currentIndex: number; total: number }) => {
   return (
     <View style={styles.pageDots}>
-      {Array.from({ length: total }, (_, i) => (
+      {Array.from({ length: total }).map((_, index) => (
         <View
-          key={i}
+          key={index}
           style={[
             styles.dot,
-            i === currentIndex && styles.activeDot
+            { 
+              backgroundColor: index === currentIndex ? '#FFFFFF' : 'rgba(255, 255, 255, 0.3)',
+              width: index === currentIndex ? 24 : 8,
+            }
           ]}
         />
       ))}
     </View>
-  );
-};
-
-/**
- * Large circular capture button
- */
-export const MockCaptureButton = ({ theme = 'study' }: { theme?: ThemeMode }) => {
-  const colors = theme === 'study' ? studyTheme.colors : socialTheme.colors;
-  
-  return (
-    <Pressable style={[styles.captureButton, { borderColor: colors.primary }]}>
-      <View style={[styles.captureInner, { backgroundColor: colors.primary }]} />
-    </Pressable>
   );
 };
 
@@ -266,21 +250,6 @@ const styles = StyleSheet.create({
   },
   activeDot: {
     backgroundColor: '#6B7280',
-  },
-  
-  // Capture Button
-  captureButton: {
-    width: 70,
-    height: 70,
-    borderRadius: 35,
-    borderWidth: 4,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  captureInner: {
-    width: 54,
-    height: 54,
-    borderRadius: 27,
   },
   
   // Icon Button

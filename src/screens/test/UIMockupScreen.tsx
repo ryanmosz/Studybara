@@ -21,7 +21,11 @@ import { studyTheme, socialTheme } from '../../constants/themes';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
-export default function UIMockupScreen() {
+interface UIMockupScreenProps {
+  onExit?: () => void;
+}
+
+export default function UIMockupScreen({ onExit }: UIMockupScreenProps) {
   const [currentPage, setCurrentPage] = useState(1); // Start on camera (center)
   const [mode, setMode] = useState<'study' | 'social'>('study');
   const scrollViewRef = useRef<ScrollView>(null);
@@ -31,6 +35,11 @@ export default function UIMockupScreen() {
     const offsetX = event.nativeEvent.contentOffset.x;
     const newPage = Math.round(offsetX / SCREEN_WIDTH);
     setCurrentPage(newPage);
+  };
+
+  // Navigate to specific page
+  const navigateToPage = (pageIndex: number) => {
+    scrollViewRef.current?.scrollTo({ x: pageIndex * SCREEN_WIDTH, animated: true });
   };
 
   // Toggle between study and social modes
@@ -70,7 +79,13 @@ export default function UIMockupScreen() {
 
         {/* Camera View (Center) */}
         <View style={styles.screen}>
-          <MockCameraView mode={mode} onModeToggle={handleModeToggle} />
+          <MockCameraView 
+            mode={mode} 
+            onModeToggle={handleModeToggle}
+            onNavigateLeft={() => navigateToPage(0)}
+            onNavigateRight={() => navigateToPage(2)}
+            onExit={onExit}
+          />
         </View>
 
         {/* Classes View (Right) */}

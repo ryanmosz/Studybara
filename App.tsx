@@ -55,7 +55,7 @@ const MainTabs = () => {
       case 'theme':
         return <ThemeTestScreen onBack={() => setActiveTest(null)} />;
       case 'uimockup':
-        return <UIMockupScreen />;
+        return <UIMockupScreen onExit={() => setActiveTest(null)} />;
       default:
         return (
           <View style={styles.testButtonsContainer}>
@@ -101,7 +101,10 @@ const MainTabs = () => {
   
   if (isTestMode && activeTest === 'uimockup') {
     // UI Mockup is fullscreen
-    return <UIMockupScreen />;
+    return <UIMockupScreen onExit={() => {
+      setActiveTest(null);
+      setIsTestMode(false);
+    }} />;
   }
 
   // Test mode interface (non-camera tests)
