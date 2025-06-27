@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
-import { studyTheme } from '../../../../constants/themes';
+import { studyTheme } from '../../../constants/themes';
 import { 
   ClassCard,
   SectionHeader,

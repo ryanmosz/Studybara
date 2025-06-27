@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
-import { socialTheme } from '../../../../constants/themes';
+import { socialTheme } from '../../../constants/themes';
 import { 
   StoryRing, 
   SectionHeader,
