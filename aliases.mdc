@@ -3,7 +3,7 @@ description:
 globs: 
 alwaysApply: false
 ---
-these are instruction
+these are instructions. directives. if i direct an lias, don't ask if i want it done, just do it!
 
 p = proceed
 h = update AGENT-HANDOFF.md
