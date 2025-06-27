@@ -3,14 +3,14 @@
 ## Design Philosophy
 - **Camera-first**: Like Snapchat, the camera is the default home screen
 - **Swipe navigation**: No bottom tabs - swipe left for Social, right for Classes
-- **Auto-theming**: Sections automatically apply their theme (Social=Orange, Classes=Purple)
+- **Auto-theming**: Sections automatically apply their theme (Social=Pink, Classes=Blue)
 - **Mode toggle on camera only**: Determines where photos are saved
 - **Minimal chrome**: Clean interface without persistent navigation elements
 
 ## Navigation Model
 ```
 [Social Feed] ← swipe → [Camera] ← swipe → [Classes/Education]
-   (Orange)              (Mode Toggle)         (Purple)
+   (Pink)                (Mode Toggle)         (Blue)
    Auto-theme             Determines           Auto-theme
                          photo destination
 ```
@@ -118,7 +118,7 @@
 └─────────────────────────────────┘
 ```
 
-### 2. Groups/Classes Screen (Auto-applies Purple Theme)
+### 2. Groups/Classes Screen (Auto-applies Blue Theme)
 ```
 ┌─────────────────────────────────┐
 │ ← Camera          My Classes ➕  │  <- Swipe back, Create
@@ -141,7 +141,7 @@
 └─────────────────────────────────┘
 ```
 
-### 3. Social Feed Screen (Auto-applies Orange Theme)
+### 3. Social Feed Screen (Auto-applies Pink Theme)
 ```
 ┌─────────────────────────────────┐
 │ Stories              Camera →   │  <- Swipe to camera
@@ -206,7 +206,7 @@
                 │                  │                  │
            Social Feed          Camera          Classes/Education
            (Swipe Right)        (Center)        (Swipe Left)
-           Orange Theme      Mode Toggle        Purple Theme
+           Pink Theme        Mode Toggle        Blue Theme
 ```
 
 ### Navigation Methods
