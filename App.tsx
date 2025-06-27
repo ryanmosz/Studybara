@@ -24,6 +24,7 @@ import { CameraView } from './src/components/camera/CameraView';
 import { PhotoPreview } from './src/components/camera/PhotoPreview';
 import { ModeToggle } from './src/components/camera/ModeToggle';
 import * as MediaLibrary from 'expo-media-library';
+import UIMockupScreen from './src/screens/test/UIMockupScreen';
 
 // Create navigation stacks
 const RootStack = createNativeStackNavigator<RootStackParamList>();
@@ -53,6 +54,8 @@ const MainTabs = () => {
     switch (activeTest) {
       case 'theme':
         return <ThemeTestScreen onBack={() => setActiveTest(null)} />;
+      case 'uimockup':
+        return <UIMockupScreen />;
       default:
         return (
           <View style={styles.testButtonsContainer}>
@@ -74,19 +77,31 @@ const MainTabs = () => {
               <Text style={styles.testButtonText}>Camera Test</Text>
             </TouchableOpacity>
             
+            <TouchableOpacity 
+              style={[styles.testButton, { backgroundColor: theme.colors.primary }]}
+              onPress={() => setActiveTest('uimockup')}
+            >
+              <Text style={styles.testButtonText}>UI Mockup Preview</Text>
+            </TouchableOpacity>
+            
             {/* Add more test buttons here as features are developed */}
           </View>
         );
     }
   };
 
-  // Handle fullscreen camera case first
+  // Handle fullscreen cases first
   if (isTestMode && activeTest === 'camera') {
     // Let CameraTestScreen handle its own rendering
     return <CameraTestScreen onBack={() => {
       setActiveTest(null);
       setIsTestMode(false);
     }} />;
+  }
+  
+  if (isTestMode && activeTest === 'uimockup') {
+    // UI Mockup is fullscreen
+    return <UIMockupScreen />;
   }
 
   // Test mode interface (non-camera tests)
