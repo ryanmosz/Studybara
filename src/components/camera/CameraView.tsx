@@ -23,6 +23,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 
 import { useCamera } from '../../hooks/useCamera';
 import { useTheme } from '../../hooks/useTheme';
+import { ModeToggle } from './ModeToggle';
 
 /**
  * Camera facing type
@@ -267,6 +268,15 @@ export const CameraView: React.FC<CameraViewProps> = ({ onCameraReady, onPhotoCa
       {showControls && (
         <View style={styles.expandedControlsContainer}>
           <View style={[styles.expandedControls, { backgroundColor: theme.colors.background + 'E6' }]}>
+            
+            {/* Mode toggle */}
+            <View style={styles.controlItem}>
+              <ModeToggle 
+                style={{ width: 140, height: 32 }}
+                disabled={isCapturing}
+              />
+            </View>
+            
             {/* Flash control */}
             <TouchableOpacity 
               style={styles.controlItem} 

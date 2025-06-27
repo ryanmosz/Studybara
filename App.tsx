@@ -22,6 +22,7 @@ import { useAuth } from './src/hooks/useAuth';
 import { useTheme } from './src/hooks/useTheme';
 import { CameraView } from './src/components/camera/CameraView';
 import { PhotoPreview } from './src/components/camera/PhotoPreview';
+import { ModeToggle } from './src/components/camera/ModeToggle';
 import * as MediaLibrary from 'expo-media-library';
 
 // Create navigation stacks
@@ -125,6 +126,9 @@ const MainTabs = () => {
             {user.email}
           </Text>
         )}
+        
+        {/* Mode Toggle */}
+        <ModeToggle style={{ marginTop: 20, marginBottom: 20 }} />
         
         {/* Main interface will be built here later */}
         <View style={styles.mainInterfacePlaceholder}>
@@ -353,6 +357,7 @@ const CameraTestScreen = ({ onBack }: { onBack: () => void }) => {
             height: 44,
             alignItems: 'center',
             justifyContent: 'center',
+            zIndex: 999,
           }}
           onPress={handleBackToTests}
         >
@@ -770,7 +775,7 @@ const styles = StyleSheet.create({
     padding: 12,
     borderRadius: 8,
     alignSelf: 'center',
-    marginBottom: 20,
+    marginBottom: 80, // Increased to avoid overlap with logout button
   },
   testModeToggleText: {
     fontSize: 16,
@@ -843,8 +848,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   mainLogoutButton: {
-    alignSelf: 'center',
-    marginBottom: 40,
+    position: 'absolute',
+    bottom: 40,
   },
   cameraTestContent: {
     flex: 1,

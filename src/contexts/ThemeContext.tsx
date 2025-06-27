@@ -64,6 +64,8 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
    * @param {('study' | 'social')} newMode - The mode to set
    */
   const setMode = async (newMode: 'study' | 'social') => {
+    console.log(`[ThemeContext] Setting mode to: ${newMode}`);
+    console.log(`🎨 THEME CHANGE: ${newMode.toUpperCase()} MODE`);
     try {
       // Update state
       setModeState(newMode);
@@ -71,8 +73,9 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
       
       // Persist to storage
       await AsyncStorage.setItem(MODE_STORAGE_KEY, newMode);
+      console.log(`[ThemeContext] Mode saved to storage: ${newMode}`);
     } catch (error) {
-      console.error('Error saving mode preference:', error);
+      console.error('[ThemeContext] Error saving mode preference:', error);
     }
   };
 
