@@ -1,13 +1,25 @@
 # AGENT HANDOFF
 
-## Current Status (Updated: after T303 UI Planning)
+## Current Status (Updated: after icon updates and UI fixes)
 - **Current Branch**: feature/T303-ui-planning
 - **Current Task**: T303 - UI Planning and Visual Design
 - **Completed Sub-tasks**: T303.1, T303.2, T303.3 ✅
 - **App Name**: Studybara (educational camera app)
-- **Latest Commit**: feat(T303): Complete UI mockup with functional camera interface
+- **Latest Commit**: fix: remove demo toast message and center logout button
 
 ## Recent Completed Work
+
+### Icon Management Updates
+**Icon Strategy Implemented:**
+- **App Icons** (iOS/Android): Using `assets/studybara-icon-ios.png` (opaque, no transparency)
+- **In-App Display**: Using `assets/studybara-transparent.png` (with transparent corners)
+- **Splash Screen**: Using transparent logo on blue background
+
+**Key Learning**: iOS app icons MUST be opaque - system applies rounded corners automatically
+
+### UI Fixes Applied
+1. **Demo Login Toast**: Removed "Welcome, Demo Student! 🎓" toast message
+2. **Logout Button**: Fixed center alignment on main screen (added `alignSelf: 'center'`)
 
 ### T303 - UI Planning and Visual Design (In Progress)
 **Completed Sub-tasks:**
@@ -33,10 +45,10 @@
    - Auto-theming based on screen location
    
 3. **Camera Interface**:
-   - Minimal colored chevrons for navigation (no text)
-   - Collapsible controls menu (bottom left)
+   - Minimal colored chevrons for navigation (‹ yellow, › light blue)
+   - Collapsible controls menu (bottom left ≡ button)
    - Camera submenu for flash/flip/zoom controls
-   - Transparent capture button with colored border
+   - Mode-specific capture button colors
 
 ### UI Mockup Implementation Details
 **Files Created/Modified:**
@@ -69,6 +81,9 @@
 - [x] Flash/Flip/Zoom controls functional
 - [x] Gallery button opens photo picker
 - [x] Exit button returns to test menu
+- [x] Demo login works without toast
+- [x] Logout button centered on main screen
+- [x] Icons display correctly (opaque for app, transparent in-app)
 
 ## Next Steps
 1. Begin T303.4 - Build static UI layout components
@@ -95,23 +110,34 @@ src/
 │       └── mockups/   # UI mockup components
 ├── services/          # Supabase client, API services
 └── types/            # TypeScript definitions
+
+assets/
+├── studybara-icon-ios.png     # Opaque icon for app stores
+├── studybara-transparent.png  # Transparent logo for in-app use
+├── icon.png                   # App icon (copy of iOS icon)
+├── adaptive-icon.png          # Android adaptive icon
+├── favicon.png                # Web favicon
+└── splash-icon.png            # Splash screen (transparent)
 ```
 
 ## Git Status
 - **Branch**: feature/T303-ui-planning
 - **Status**: Clean (all changes committed)
-- **Commit**: c39e729 - feat(T303): Complete UI mockup with functional camera interface
+- **Commit**: 30c2edd - fix: remove demo toast message and center logout button
+- **Important**: DO NOT push to GitHub without explicit permission
 
 ## Important Implementation Details
-1. **ModeToggle**: Using actual component from `src/components/camera/ModeToggle.tsx`
-2. **Themes**: Consistent with existing theme system in `src/constants/themes.ts`
-3. **Camera**: Full-screen implementation matching production camera test
-4. **Controls**: Semi-transparent gray menu (theme.colors.background + 'E6')
+1. **Icons**: iOS requires opaque icons - transparent areas will show white/background
+2. **ModeToggle**: Using actual component from `src/components/camera/ModeToggle.tsx`
+3. **Themes**: Consistent with existing theme system in `src/constants/themes.ts`
+4. **Camera**: Full-screen implementation matching production camera test
+5. **Controls**: Semi-transparent gray menu (theme.colors.background + 'E6')
 
 ## Known Issues & Solutions
 1. **Navigation Error**: Fixed by passing onExit prop instead of using navigation.goBack()
 2. **TouchableOpacity Error**: Fixed by clearing Metro cache with `npx expo start -c`
 3. **Black Bars**: Fixed by using StyleSheet.absoluteFill for camera view
+4. **Icon Transparency**: iOS app icons cannot have transparency - use separate files
 
 ## Previously Completed Tasks
 - T101-T104: Development environment, backend, MCP integration ✅
@@ -134,11 +160,12 @@ src/
 - gm = git commit + merge + push
 
 ## Demo Credentials
-- Email: demo@studybara.app
-- Password: demo123456
+- Email: demo@university.edu
+- Password: DemoUser123!
 
 ## Important Notes
 1. **Metro**: Running on port 8081
 2. **Test Mode**: Access UI mockup via Test Mode → UI Mockup Preview
 3. **Permissions**: Camera/Photo permissions already configured and working
 4. **Theme Persistence**: Mode preference saved via AsyncStorage
+5. **Git Workflow**: Always commit locally, NEVER push without permission
