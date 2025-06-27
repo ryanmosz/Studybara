@@ -2,20 +2,29 @@
 
 ## Design Philosophy
 - **Camera-first**: Like Snapchat, the camera is the default home screen
-- **Bottom navigation**: Instagram-style tab bar for main sections
-- **Mode distinction**: Clear visual difference between Study (purple) and Social (orange) modes
-- **Groups sidebar**: Discord-inspired navigation within the Classes section
+- **Swipe navigation**: No bottom tabs - swipe left for Social, right for Classes
+- **Auto-theming**: Sections automatically apply their theme (Social=Orange, Classes=Purple)
+- **Mode toggle on camera only**: Determines where photos are saved
+- **Minimal chrome**: Clean interface without persistent navigation elements
+
+## Navigation Model
+```
+[Social Feed] ← swipe → [Camera] ← swipe → [Classes/Education]
+   (Orange)              (Mode Toggle)         (Purple)
+   Auto-theme             Determines           Auto-theme
+                         photo destination
+```
 
 ## Section A: Complete Visual Elements Inventory
 
 ### Core Navigation Elements
 | Element | Purpose | Implementation Options | Priority |
 |---------|---------|----------------------|----------|
-| Bottom Tab Bar | Main app navigation | Fixed bottom bar with 4-5 icons | MVP |
-| Tab Icons | Visual navigation | Camera, Groups, Messages, Profile | MVP |
-| Active Tab Indicator | Show current section | Color highlight, underline, or fill | MVP |
-| Back Button | Navigate backwards | Top-left arrow or swipe gesture | MVP |
-| Modal Close Button | Exit overlays | X button or swipe down | MVP |
+| Swipe Gestures | Main app navigation | Horizontal swipe between sections | MVP |
+| Swipe Indicators | Show available sections | Dots or text labels at screen edges | MVP |
+| Section Transitions | Smooth navigation | Parallax or slide animations | MVP |
+| Pull-down gesture | Return to camera | From any screen, pull down returns home | Nice-to-have |
+| Page position dots | Show current section | Three dots showing position | Nice-to-have |
 
 ### Camera Screen Elements
 | Element | Purpose | Implementation Options | Priority |
@@ -70,11 +79,12 @@
 - **Swipe navigation**: Natural gestures between sections
 - **Ephemeral feel**: Light UI elements over camera
 
-### Instagram Bottom Bar Pattern
-- **5 persistent tabs**: Home, Search, Create(+), Reels, Profile
-- **Center prominence**: Create button slightly larger
-- **No text labels**: Icons only for cleaner look
-- **Haptic feedback**: Subtle vibration on tap
+### Instagram Stories Pattern
+- **Story rings**: Circular profile photos with gradient rings
+- **Story grouping**: Your story + friends' stories in row
+- **Ephemeral timer**: Visual countdown for content expiration
+- **Full-screen viewing**: Immersive story experience
+- **Quick reactions**: Swipe up to reply, tap to like
 
 ### Discord Sidebar Concepts
 - **Collapsible groups**: Minimize unused sections
@@ -87,17 +97,16 @@
 ### 1. Camera Screen (Default Home)
 ```
 ┌─────────────────────────────────┐
-│  ┌─┐                       ⚡ 🔄 │  <- Flash, Flip
-│  └─┘                            │
+│                    ⚡ 🔄         │  <- Flash, Flip
+│                                 │
+│  ← Social    Camera    Classes →│  <- Swipe indicators
 │                                 │
 │                                 │
 │         [CAMERA VIEW]           │  
 │                                 │
-│    "Point at your notes!"      │  <- Helper text
-│                                 │
 │                                 │
 │        ╭─────────────╮          │
-│        │   STUDY  ●  │          │  <- Mode Toggle
+│        │   STUDY  ●  │          │  <- Mode Toggle (determines destination)
 │        ╰─────────────╯          │
 │                                 │
 │           ┌─────┐               │
@@ -106,16 +115,13 @@
 │  ┌──┐                           │
 │  │▪️│                           │  <- Recent photo
 │  └──┘                           │
-├─────────────────────────────────┤
-│  📷    👥    💬    👤           │  <- Tab Bar
-│  ───                            │
 └─────────────────────────────────┘
 ```
 
-### 2. Groups/Classes Screen (Discord-inspired)
+### 2. Groups/Classes Screen (Auto-applies Purple Theme)
 ```
 ┌─────────────────────────────────┐
-│ Classes               🔍    ➕  │  <- Search, Create
+│ ← Camera          My Classes ➕  │  <- Swipe back, Create
 ├─────────────────────────────────┤
 │ ┌─────────────┬───────────────┐ │
 │ │ MY CLASSES  │               │ │
@@ -125,53 +131,20 @@
 │ │   🧪 Chem   │  [Photo]      │ │
 │ │   📖 Eng    │  "Chapter 5"  │ │
 │ │             │               │ │
-│ │ ▼ Archived  │  📝 2 hours   │ │
-│ │   🎨 Art    │  ago          │ │
+│ │ ▼ Archived  │  📝 Study mode│ │
+│ │   🎨 Art    │  2 hours ago  │ │
 │ │             │               │ │
 │ │             │  [Photo]      │ │
 │ │ + Join      │  "Problem 3"  │ │
 │ │   Class     │               │ │
 │ └─────────────┴───────────────┘ │
-├─────────────────────────────────┤
-│  📷    👥    💬    👤           │
-│        ───                      │
 └─────────────────────────────────┘
 ```
 
-### 3. Messages/Feed Screen (Study Mode)
+### 3. Social Feed Screen (Auto-applies Orange Theme)
 ```
 ┌─────────────────────────────────┐
-│ Messages          🔍      ⚙️    │
-├─────────────────────────────────┤
-│ [Study] [Social] [All]          │  <- Filter Pills
-├─────────────────────────────────┤
-│ ┌─────────────────────────────┐ │
-│ │ Math 101 • 2h ago           │ │
-│ │ ┌───────────────┐           │ │
-│ │ │               │ OCR:      │ │
-│ │ │  [Photo of    │ "Find the │ │
-│ │ │   notes]      │ derivative│ │
-│ │ │               │ of..."    │ │
-│ │ └───────────────┘           │ │
-│ └─────────────────────────────┘ │
-│ ┌─────────────────────────────┐ │
-│ │ Chemistry • 5h ago          │ │
-│ │ ┌───────────────┐           │ │
-│ │ │  [Formula     │ OCR:      │ │
-│ │ │   diagram]    │ "H2O +    │ │
-│ │ │               │ NaCl..."  │ │
-│ │ └───────────────┘           │ │
-│ └─────────────────────────────┘ │
-├─────────────────────────────────┤
-│  📷    👥    💬    👤           │
-│              ───                │
-└─────────────────────────────────┘
-```
-
-### 4. Messages/Feed Screen (Social Mode)
-```
-┌─────────────────────────────────┐
-│ Stories                    ➕   │
+│ Stories              Camera →   │  <- Swipe to camera
 ├─────────────────────────────────┤
 │  ┌──┐ ┌──┐ ┌──┐ ┌──┐ ┌──┐     │  <- Story rings
 │  │😊│ │📚│ │🎉│ │📷│ │+│      │
@@ -188,40 +161,8 @@
 │ │ │  "Study break! ☕"    │   │ │
 │ │ │                       │   │ │
 │ │ └───────────────────────┘   │ │
-│ │  💬 Reply                   │ │
+│ │  💬 Reply  ❤️ Like          │ │
 │ └─────────────────────────────┘ │
-├─────────────────────────────────┤
-│  📷    👥    💬    👤           │
-│              ───                │
-└─────────────────────────────────┘
-```
-
-### 5. Profile Screen
-```
-┌─────────────────────────────────┐
-│             Profile             │
-├─────────────────────────────────┤
-│      ┌────────────┐             │
-│      │            │             │
-│      │    👤      │             │
-│      │            │             │
-│      └────────────┘             │
-│        @username                │
-│                                 │
-│   📚 12 Classes  📸 48 Snaps   │
-├─────────────────────────────────┤
-│  Study Streak: 🔥 7 days        │
-├─────────────────────────────────┤
-│  > Notification Settings        │
-│  > Privacy                      │
-│  > Theme Preferences            │
-│  > Help & Support               │
-│  > About                        │
-│                                 │
-│  Sign Out                       │
-├─────────────────────────────────┤
-│  📷    👥    💬    👤           │
-│                    ───          │
 └─────────────────────────────────┘
 ```
 
@@ -257,25 +198,56 @@
               │                    │
          Login/Signup          Camera (Home)
                                    │
-    ┌──────────┬─────────┬────────┴────────┬──────────┐
-    │          │         │                  │          │
-  Camera    Groups   Messages            Profile    (Modal)
-             │          │                             Overlays
-    ┌────────┴───┐  ┌───┴────┐
-    │            │  │        │
-Group List   Group  Study  Social
-  View      Detail  Mode   Mode
+                          ┌────────┴────────┐
+                          │ Swipe Navigation │
+                          └────────┬────────┘
+                                   │
+                ┌──────────────────┼──────────────────┐
+                │                  │                  │
+           Social Feed          Camera          Classes/Education
+           (Swipe Right)        (Center)        (Swipe Left)
+           Orange Theme      Mode Toggle        Purple Theme
 ```
 
 ### Navigation Methods
-1. **Tab Bar**: Primary navigation between main sections
-2. **Swipe Gestures**: Quick navigation in camera view
-3. **Modal Overlays**: For creation/editing actions
-4. **Back Navigation**: Contextual back buttons or swipe-back
-5. **Deep Links**: Jump to specific group/message
+1. **Horizontal Swipes**: Primary navigation between main sections
+2. **Vertical Gestures**: Pull down to dismiss modals
+3. **Tap Actions**: Open modals, select items
+4. **Edge Swipes**: Quick peek at adjacent sections
+5. **Long Press**: Additional options (future)
 
 ### State Persistence
 - Current mode (Study/Social) persists across app sessions
-- Last viewed group remains selected
+- Last section viewed is remembered
 - Camera returns to last used (front/back)
-- Tab navigation remembers scroll position 
+- Theme automatically applies based on section
+
+## Section E: Interaction Patterns
+
+### Swipe Behavior
+- **Threshold**: 30% of screen width to commit to navigation
+- **Velocity**: Quick flicks trigger navigation regardless of distance
+- **Rubber band**: Elastic effect when at navigation boundaries
+- **Peek**: Partial swipe shows edge of next screen
+
+### Theme Transitions
+- **Duration**: 300ms fade between color themes
+- **Elements affected**: All UI elements except camera feed
+- **Trigger**: Automatic on entering section
+- **Mode toggle**: Only affects photo destination, not current theme
+
+### Photo Routing Logic
+```
+Camera Capture
+      │
+      ├─ Study Mode ON  → Save to Classes Feed
+      │                   (Persistent, searchable)
+      │
+      └─ Social Mode ON → Save to Social Feed
+                         (Ephemeral, 24 hours)
+```
+
+### Edge Cases
+- **Cross-mode capture**: If user is in Social section but mode is Study, photo saves to Classes
+- **Empty states**: Each section shows relevant empty state message
+- **Offline mode**: Photos queue for upload when connection returns 
