@@ -482,56 +482,6 @@ const AuthNavigator = () => (
 );
 
 /**
- * App navigator with auth state handling
- * @returns {React.ReactElement} Navigation based on auth state
- */
-const AppNavigator = () => {
-  const { user, loading } = useAuth();
-  
-  // Show simple loading screen while checking auth state
-  if (loading) {
-    return (
-      <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#007EA7" />
-      </View>
-    );
-  }
-  
-  return (
-    <NavigationContainer>
-      <RootStack.Navigator
-        screenOptions={{
-          headerShown: false,
-          animation: 'fade', // Add smooth transition
-          animationDuration: 200,
-        }}
-      >
-        {user ? (
-          // User is authenticated - show main app
-          <RootStack.Screen 
-            name="MainTabs" 
-            component={MainTabs}
-            options={{
-              animation: 'slide_from_right',
-            }}
-          />
-        ) : (
-          // User is not authenticated - show auth screens
-          <RootStack.Screen 
-            name="Auth" 
-            component={AuthNavigator}
-            options={{
-              animation: 'slide_from_left',
-            }}
-          />
-        )}
-      </RootStack.Navigator>
-      <StatusBar style="auto" />
-    </NavigationContainer>
-  );
-};
-
-/**
  * Main App component for Studybara
  * @returns {React.ReactElement} The root application component
  */
@@ -541,6 +491,56 @@ export default function App(): React.ReactElement {
   console.log('React Native version: 0.79.4');
   console.log('TypeScript version: 5.8.3');
   console.log('Navigation structure loaded');
+  
+  /**
+   * App navigator with auth state handling
+   * @returns {React.ReactElement} Navigation based on auth state
+   */
+  const AppNavigator = () => {
+    const { user, loading } = useAuth();
+    
+    // Show simple loading screen while checking auth state
+    if (loading) {
+      return (
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color="#007EA7" />
+        </View>
+      );
+    }
+    
+    return (
+      <NavigationContainer>
+        <RootStack.Navigator
+          screenOptions={{
+            headerShown: false,
+            animation: 'fade', // Add smooth transition
+            animationDuration: 200,
+          }}
+        >
+          {user ? (
+            // User is authenticated - show main app
+            <RootStack.Screen 
+              name="MainTabs" 
+              component={MainTabs}
+              options={{
+                animation: 'slide_from_right',
+              }}
+            />
+          ) : (
+            // User is not authenticated - show auth screens
+            <RootStack.Screen 
+              name="Auth" 
+              component={AuthNavigator}
+              options={{
+                animation: 'slide_from_left',
+              }}
+            />
+          )}
+        </RootStack.Navigator>
+        <StatusBar style="auto" />
+      </NavigationContainer>
+    );
+  };
   
   return (
     <GluestackUIProvider config={config}>
