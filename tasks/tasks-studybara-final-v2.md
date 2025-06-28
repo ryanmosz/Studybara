@@ -53,7 +53,7 @@
 - [ ] T101 Review and Clean Existing Code
   - [ ] T101.1 Remove social/study mode logic from components
   - [ ] T101.2 Update ThemeContext for manual toggle only
-  - [ ] T101.3 Remove ModeToggle component references
+  - [x] T101.3 Remove ModeToggle component references
   - [ ] T101.4 Update theme types and interfaces
   - [ ] T101.5 Test auth flow still works
 - [ ] T102 Update Database Schema
