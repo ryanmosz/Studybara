@@ -12,11 +12,28 @@
 Successfully created and applied all database migrations using MCP:
 - ✅ profiles table (with email and display_name)
 - ✅ groups table (unified for both group and 1-on-1 chats)
-- ✅ group_members table (with last_read tracking)
-- ✅ documents table (file metadata)
-- ✅ messages table (all content types)
+- ✅ group_members table (with admin and last_read tracking)
+- ✅ documents table (for text file uploads)
+- ✅ messages table (supports text, media, and document types)
+- ✅ All RLS policies configured
 - ✅ TypeScript types generated and updated
 - ✅ Existing test users preserved (rmm and testuser_649)
+
+### Database Testing Results
+Created comprehensive test script (`scripts/test-database-schema.js`) that verifies:
+- ✅ All 5 tables exist and are accessible
+- ✅ Groups can be created (both regular and direct message)
+- ✅ Members can join groups
+- ✅ Messages can be sent to groups
+- ✅ Documents can be uploaded to groups
+- ✅ CASCADE deletes work properly
+- ✅ 13/14 tests passing
+
+**Important Notes:**
+1. Profiles table has foreign key to auth.users (can't create profiles without auth)
+2. RLS policies initially had circular dependencies - fixed with simplified policies
+3. Supabase JS client has limitations with join syntax
+4. Test script works with existing authenticated users
 
 ## T103 - Next Steps
 Implement swipe navigation structure:
