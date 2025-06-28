@@ -45,15 +45,21 @@ mcp_supabase_execute_sql("SELECT * FROM messages WHERE created_at > NOW() - INTE
 
 // Create and apply schema changes
 mcp_supabase_apply_migration({
-  name: "add_study_preferences",
+  name: "add_document_embeddings",
   query: `
-    ALTER TABLE profiles 
-    ADD COLUMN study_mode text DEFAULT 'balanced';
+    ALTER TABLE documents 
+    ADD COLUMN embeddings vector(1536);
     
-    CREATE POLICY "Users can read own profile"
-    ON profiles FOR SELECT
+    CREATE POLICY "Users can read group documents"
+    ON documents FOR SELECT
     TO authenticated
-    USING (auth.uid() = id);
+    USING (
+      EXISTS (
+        SELECT 1 FROM group_members
+        WHERE group_members.group_id = documents.group_id
+        AND group_members.user_id = auth.uid()
+      )
+    );
   `
 })
 
@@ -99,18 +105,27 @@ mcp_supabase_list_tables()
 
 // 2. Create migration
 mcp_supabase_apply_migration({
-  name: "descriptive_name",
-  query: "ALTER TABLE ..."
+  name: "add_groups_table",
+  query: `
+    CREATE TABLE groups (
+      id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+      name TEXT,
+      description TEXT,
+      is_direct_message BOOLEAN DEFAULT FALSE,
+      created_by UUID REFERENCES auth.users(id),
+      created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+    );
+  `
 })
 
 // 3. Verify changes
-mcp_supabase_execute_sql("SELECT * FROM new_table LIMIT 1")
+mcp_supabase_execute_sql("SELECT * FROM groups LIMIT 1")
 ```
 
 ### For Debugging:
 ```typescript
 // 1. Query data
-mcp_supabase_execute_sql("SELECT * FROM messages WHERE error_condition")
+mcp_supabase_execute_sql("SELECT * FROM messages WHERE group_id = 'specific-id'")
 
 // 2. Check logs
 mcp_supabase_get_logs({ service: "postgres" })
@@ -122,7 +137,7 @@ mcp_supabase_get_advisors({ type: "security" })
 ### For Development:
 ```typescript
 // 1. Create branch
-mcp_supabase_create_branch({ name: "feature-x" })
+mcp_supabase_create_branch({ name: "feature-ai-assistant" })
 
 // 2. Test changes
 mcp_supabase_apply_migration({ ... })
@@ -138,5 +153,14 @@ mcp_supabase_merge_branch({ branch_id: "..." })
 - **Better error detection** through logs
 - **Automated type generation**
 - **Security monitoring** built into workflow
+
+## 📊 Current Database Tables
+
+The final Studybara schema includes:
+- `profiles` - User profiles extending auth.users
+- `groups` - All interactions (both group and 1-on-1)
+- `group_members` - Membership tracking with last_read
+- `messages` - All content types (text, photo, video, document)
+- `documents` - Metadata for uploaded .txt files
 
 Remember: The agent now has powerful database capabilities through MCP. Most operations that previously required human intervention in the Supabase Dashboard can now be automated!

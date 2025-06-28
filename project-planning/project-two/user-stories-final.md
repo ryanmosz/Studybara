@@ -1,132 +1,131 @@
-# SnapConnect User Stories - FINAL LOCKED ✅
+# Studybara User Stories - FINAL v2 ✅
 
-## 🎯 Core Principle: Build Once, Use Twice
-Every feature works in both Study Mode and Social Mode - same UI, different destination.
+## 🎯 Core Principle: Education-First Camera App
+A Snapchat-like interface focused on collaborative studying with AI-powered assistance.
 
-## 📋 Finalized User Stories
+## 📋 Finalized User Stories (Updated for Final Design)
 
-### 1. **Dual-Mode Camera System** ✅
-**User Story**: "As a user, I want to capture and share photos, videos, and text messages that either disappear (social mode) or get saved to the group vault (study mode)"
+### 1. **Camera-Based Content Sharing** ✅
+**User Story**: "As a student, I want to quickly capture and share photos/videos with my study groups to collaborate on academic content"
 
 **Features**:
 - Camera with photo AND video capture
-- Text messaging overlay on media
-- Study Mode → Content saved to group vault with OCR
-- Social Mode → Content disappears after viewing
-- 2-3 simple filters/effects
-- Clear mode toggle UI
+- Text caption overlay on media
+- Group selection from camera slider menu
+- All content is persistent (no disappearing messages)
+- Manual day/night theme toggle in camera menu
+- Respond button for quick camera access from groups
 
-### 2. **Class Groups & Study Vault** ✅
-**User Story**: "As a student, I want to join class-specific groups where study content is automatically organized and searchable"
-
-**Features**:
-- Create/join groups with invite codes
-- Shared vault for study-mode content
-- Search within each group
-- See who contributed what
-- Group member list
-
-### 3. **Ephemeral Social Messaging** ✅
-**User Story**: "As a user, I want to send disappearing photos, videos, and text messages to friends for social interactions"
+### 2. **Document Management** ✅
+**User Story**: "As a student, I want to upload and organize study documents for my groups"
 
 **Features**:
-- Send photos/videos/text to friends
-- Content disappears after viewing
-- Friend system (add/remove)
-- See who viewed your content
-- Uses same camera/messaging UI as study mode
+- Upload .txt documents with mandatory descriptions
+- Documents appear in chronological list
+- Auto-generates message notification when uploaded
+- Documents are group-specific
+- View document content in app
 
-### 4. **Smart Content Detection with OCR** ✅
-**User Story**: "As a student, I want the app to automatically detect and process academic content like whiteboards and notes"
-
-**Features**:
-- OCR for text extraction in study mode
-- Auto-detect whiteboards/notes
-- Make extracted text searchable
-- Tag content by type (whiteboard, notes, textbook)
-
-### 5. **Study Sessions Planning** ✅
-**User Story**: "As a student, I want to coordinate real-world study meetups with my classmates"
+### 3. **Real-Time Messaging** ✅
+**User Story**: "As a student, I want to see messages and content from my groups instantly"
 
 **Features**:
-- Create sessions with time/location
-- See upcoming sessions in groups
-- Join/leave sessions
-- Auto-hide past sessions
+- Real-time message updates via Supabase
+- All messages show sender name and timestamp
+- Support for text, photo, video, and document messages
+- Messages persist permanently
+- Chronological message display
 
-### 6. **Authentication & Profiles** ✅
-**User Story**: "As a user, I need to create an account and manage my profile"
+### 4. **Study Guide Generation** ✅
+**User Story**: "As a student, I want to create study guides from the collective knowledge of the group"
 
 **Features**:
-- Email/password auth
-- Username and profile setup
-- Friend management
-- Group management
+- Generate study guides from selected documents
+- All group documents checked by default
+- Exclude previous study guides from generation
+- Bullet outline + summary paragraph format
+- Generated guides saved as new documents
+- Available to all group members
 
-## 🔧 Shared Components Strategy
+### 5. **Conversational Learning Assistant** ✅
+**User Story**: "As a student, I want to learn through natural conversation with a virtual teaching assistant that helps me learn given the context of the knowledge base of my study group"
 
-### Camera Component
-```typescript
-// Same camera for both modes
-<Camera 
-  mode={currentMode} // 'study' | 'social'
-  onCapture={(media) => {
-    if (currentMode === 'study') {
-      saveToVault(media);
-      processOCR(media);
-    } else {
-      sendEphemeral(media);
-    }
-  }}
-/>
+**Features**:
+- Group-specific AI assistant (privacy maintained)
+- Natural Q&A based on group documents (RAG)
+- Practice questions with immediate feedback
+- Multiple question formats (MC, fill-blank, open)
+- Tutoring-style explanations
+- No tracking/grades - just practice
+
+### 6. **Simple User System** ✅
+**User Story**: "As a user, I need a simple way to join and interact with others"
+
+**Features**:
+- Email/password authentication
+- All users visible to all users (MVP simplicity)
+- Letter-based avatars (no profile pics)
+- Display name for identification
+
+## 🔧 Technical Architecture
+
+### Two-Screen Design
+```
+[Camera Screen] ←→ [Group List Screen]
+     ↓                    ↓
+ Capture/Send         Groups → Details (3 tabs)
+                               - Messages
+                               - Documents  
+                               - Assistant
 ```
 
-### Message Composer
-- Photo + Video + Text in one interface
-- Mode determines persistence
-- Filters work everywhere
+### Navigation Flow
+- Swipe between Camera and Group List
+- Tap group to see 3-tab detail view
+- Respond button → Camera with group pre-selected
+- All modals and overlays for additional features
 
-### Content Viewer
-- Unified viewing experience
-- Mode determines if deletable
-
-## 📱 Navigation Structure
-```
-[Camera] [Groups] [Friends] [Vault] [Profile]
-    ↓        ↓        ↓        ↓        ↓
-  Capture  My Groups  Friend   Study   Settings
-  Screen    + Join     List    Content
-```
+## 📱 Key UI Components
+- Group list with unread indicators
+- 3-tab group detail layout
+- Camera with group selection slider
+- Document upload interface
+- AI chat interface
+- Loading spinners (simple overlay style)
 
 ## 🎯 MVP Implementation Order
-1. **Auth System** - Foundation
-2. **Camera (Photo/Video/Text)** - Core feature
-3. **Mode Toggle** - Key differentiator  
-4. **Groups** - Viral mechanism
-5. **Friends** - Social features
-6. **OCR** - Study enhancement
-7. **Filters** - Polish
-8. **Study Sessions** - If time
+1. **Foundation** - Clean existing code, update schema
+2. **Core Features** - Groups, messaging, navigation
+3. **Content Sharing** - Camera integration, documents
+4. **AI Assistant** - RAG, study guides, practice questions
+5. **Polish & Testing** - UI refinement, error handling
 
-## 📊 Database Tables Needed
+## 📊 Database Tables (Simplified)
 - `profiles` (extends auth.users)
-- `class_groups`
+- `groups` (includes is_direct_message flag)
 - `group_members`
-- `study_content` (permanent storage)
-- `messages` (ephemeral content)
-- `friends`
-- `study_sessions`
-- `session_attendees`
+- `messages` (unified for all content types)
+- `documents` (metadata for uploaded files)
 
 ## ✅ Success Criteria for MVP
-- [ ] User can toggle between Study/Social modes
-- [ ] Camera captures photos, videos, text
-- [ ] Study content saved with OCR to group vault
-- [ ] Social content disappears after viewing
-- [ ] Groups are joinable and searchable
-- [ ] At least 2 filters/effects work
-- [ ] Clean, intuitive UI
+- [ ] Users can create and join groups
+- [ ] Camera captures and sends to groups
+- [ ] Messages appear in real-time
+- [ ] Documents upload and display correctly
+- [ ] AI assistant answers questions from documents
+- [ ] Study guides generate from documents
+- [ ] Practice questions work with feedback
+- [ ] Clean, intuitive swipe navigation
+
+## 🚫 Out of Scope for MVP
+- OCR text extraction (future feature)
+- Profile pictures
+- Video calls
+- File types beyond .txt
+- Grade tracking
+- Cross-group document access
+- Offline mode
 
 ---
 
-*These user stories are LOCKED. Next: Data Model Design.* 
+*These user stories reflect the final simplified design focused on educational collaboration.* 

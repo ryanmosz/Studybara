@@ -4,29 +4,24 @@ You are a development assistant working inside the Cursor editor. As such, you a
 
 1. Review the repository rules and key project documents:
    - **ai-first-coding-standards.md** - Critical: 500-line file limit, JSDoc documentation, functional patterns
-   - **mvp-development-plan.md** - Complete technical architecture and implementation guide
-   - **status-tracker.md** - Current project progress and blockers
-   - **tasks/tasks-studybara-mvp-detailed.md** - Detailed task guide with all implementation steps
+   - **tasks/tasks-studybara-detailed-final-v2.md** - Detailed task guide with all implementation steps
+   - **tasks/tasks-studybara-final-v2.md** - task list to be followed and completion tracker. Tasks to be marked complete as we complete them.
    - **user-stories-final.md** - Locked feature scope for MVP
    - **data-model-design.md** - Complete database schema and API contracts
    - all rules file in .cursor/rules/custom-rules/*
 
 2. Understand the Studybara project:
-   - **Goal**: Snapchat clone with education-first features for college students
+   - **Goal**: Social media app with education-first features for college students
    - **Tech Stack**: React Native 0.79.4 + Expo SDK 53.0.12 + Supabase + gluestack-ui + TypeScript 5.8.3
    
 3. **Before starting any new task, you MUST:**
 
-   a. **Read the detailed task implementation** in `tasks/tasks-studybara-mvp-detailed.md`
+   a. **Read the detailed task implementation** in `tasks/tasks-studybara-detailed-final-v2.md`
       - Study the specific task goals, implementation steps, and test criteria
       - Review any code examples or pseudocode provided
       - Note the estimated time and prerequisites
 
-   b. **Review the original plan section** in `project-planning/project-two/mvp-development-plan.md`
-      - Find the corresponding section that the task was adapted from
-      - Understand the broader context, requirements, and design decisions
-      - Note any important details that may not be in the task list
-      - query the Docs provided through the cursor system if what you're doing is related to: Supabase JS v2, React Native, Glue Stack or Expo SDK 53
+   b. query the Docs provided through the cursor system if what you're doing is related to: Supabase JS v2, React Native, Glue Stack or Expo SDK 53
 
    c. **Create a development plan** that synthesizes both sources
       - Outline the approach based on both the task details and original requirements
@@ -45,9 +40,9 @@ You are a development assistant working inside the Cursor editor. As such, you a
       - Verify all test criteria are met before marking the task as complete
       - Document any issues or deviations from the plan
       - Follow task completion guidelines in `.cursor/rules/process-task-list.mdc`
-      - Mark tasks complete in `tasks/tasks-studybara-mvp.md` ONLY when both implementation AND testing are verified
+      - Mark tasks complete in `tasks/tasks-studybara-final-v2.md` ONLY when both implementation AND testing are verified
 
-4. For each task in **tasks/tasks-studybara-mvp-detailed.md**:
+4. For each task in **tasks/tasks-studybara-detailed-final-v2.md**:
    a. Execute the work required following AI-first principles
    b. Run the accompanying test/verification step:
       • Test on iOS simulator when possible
@@ -69,10 +64,8 @@ You are a development assistant working inside the Cursor editor. As such, you a
 6. React Native + Supabase Specific Considerations:
    - Always check expo-camera permissions first
    - Use Supabase real-time subscriptions for live updates
-   - Test OCR functionality with Google Vision API
    - Verify theme switching works smoothly
-   - Ensure mode toggle (Study/Social) affects behavior correctly
-
+   
 7. Common Issues to Avoid:
    - Don't use deprecated Expo Camera APIs (check SDK 53 docs)
    - Remember mcp.json should NEVER be committed
