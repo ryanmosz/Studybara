@@ -1,6 +1,6 @@
 /**
  * @file ModeToggle.tsx - Mode switching component
- * @description Segmented control for toggling between Study and Social modes
+ * @description Segmented control for toggling between Day and Night modes
  * @module components/camera
  */
 
@@ -26,11 +26,11 @@ export interface ModeToggleProps {
   /** Whether the toggle is disabled */
   disabled?: boolean;
   /** Callback when mode changes */
-  onModeChange?: (mode: 'study' | 'social') => void;
+  onModeChange?: (mode: 'day' | 'night') => void;
 }
 
 /**
- * Mode toggle component for switching between Study and Social modes
+ * Mode toggle component for switching between Day and Night modes
  * @param {ModeToggleProps} props - Component props
  * @returns {React.ReactElement} Segmented control toggle
  */
@@ -40,9 +40,9 @@ export const ModeToggle: React.FC<ModeToggleProps> = ({
   onModeChange 
 }) => {
   const { theme, mode, toggleMode } = useTheme();
-  const slideAnim = useRef(new Animated.Value(mode === 'study' ? 0 : 1)).current;
-  const fadeAnimStudy = useRef(new Animated.Value(mode === 'study' ? 1 : 0.6)).current;
-  const fadeAnimSocial = useRef(new Animated.Value(mode === 'social' ? 1 : 0.6)).current;
+  const slideAnim = useRef(new Animated.Value(mode === 'day' ? 0 : 1)).current;
+  const fadeAnimDay = useRef(new Animated.Value(mode === 'day' ? 1 : 0.6)).current;
+  const fadeAnimNight = useRef(new Animated.Value(mode === 'night' ? 1 : 0.6)).current;
 
   /**
    * Animate slider position and text opacity when mode changes
@@ -50,22 +50,22 @@ export const ModeToggle: React.FC<ModeToggleProps> = ({
   useEffect(() => {
     Animated.parallel([
       Animated.timing(slideAnim, {
-        toValue: mode === 'study' ? 0 : 1,
+        toValue: mode === 'day' ? 0 : 1,
         duration: 250,
         useNativeDriver: false,
       }),
-      Animated.timing(fadeAnimStudy, {
-        toValue: mode === 'study' ? 1 : 0.6,
+      Animated.timing(fadeAnimDay, {
+        toValue: mode === 'day' ? 1 : 0.6,
         duration: 250,
         useNativeDriver: true,
       }),
-      Animated.timing(fadeAnimSocial, {
-        toValue: mode === 'social' ? 1 : 0.6,
+      Animated.timing(fadeAnimNight, {
+        toValue: mode === 'night' ? 1 : 0.6,
         duration: 250,
         useNativeDriver: true,
       }),
     ]).start();
-  }, [mode, slideAnim, fadeAnimStudy, fadeAnimSocial]);
+  }, [mode, slideAnim, fadeAnimDay, fadeAnimNight]);
 
   /**
    * Handle mode toggle
@@ -73,7 +73,7 @@ export const ModeToggle: React.FC<ModeToggleProps> = ({
   const handleToggle = () => {
     if (disabled) return;
 
-    const newMode = mode === 'study' ? 'social' : 'study';
+    const newMode = mode === 'day' ? 'night' : 'day';
     console.log(`[ModeToggle] Switching mode from ${mode} to ${newMode}`);
     console.log(`🔄 MODE TOGGLE: ${mode.toUpperCase()} → ${newMode.toUpperCase()}`);
 
@@ -90,7 +90,7 @@ export const ModeToggle: React.FC<ModeToggleProps> = ({
   /**
    * Handle direct mode selection
    */
-  const handleModeSelect = (selectedMode: 'study' | 'social') => {
+  const handleModeSelect = (selectedMode: 'day' | 'night') => {
     if (disabled || mode === selectedMode) return;
 
     console.log(`[ModeToggle] Direct selection: ${selectedMode} (from ${mode})`);
@@ -111,11 +111,11 @@ export const ModeToggle: React.FC<ModeToggleProps> = ({
   });
 
   // Dynamic styles based on theme
-  const containerBg = mode === 'study' 
+  const containerBg = mode === 'day' 
     ? theme.colors.inputBackground 
     : 'rgba(255, 255, 255, 0.1)';
 
-  const sliderBg = mode === 'study'
+  const sliderBg = mode === 'day'
     ? theme.modeToggle.active
     : theme.modeToggle.active;
 
@@ -144,10 +144,10 @@ export const ModeToggle: React.FC<ModeToggleProps> = ({
         ]}
       />
 
-      {/* Study button */}
+      {/* Day button */}
       <TouchableOpacity
         style={styles.modeButton}
-        onPress={() => handleModeSelect('study')}
+        onPress={() => handleModeSelect('day')}
         activeOpacity={0.8}
         disabled={disabled}
       >
@@ -155,19 +155,19 @@ export const ModeToggle: React.FC<ModeToggleProps> = ({
           style={[
             styles.modeText,
             {
-              color: mode === 'study' ? '#FFFFFF' : theme.colors.text,
-              opacity: fadeAnimStudy,
+              color: mode === 'day' ? '#FFFFFF' : theme.colors.text,
+              opacity: fadeAnimDay,
             },
           ]}
         >
-          Study
+          Day
         </Animated.Text>
       </TouchableOpacity>
 
-      {/* Social button */}
+      {/* Night button */}
       <TouchableOpacity
         style={styles.modeButton}
-        onPress={() => handleModeSelect('social')}
+        onPress={() => handleModeSelect('night')}
         activeOpacity={0.8}
         disabled={disabled}
       >
@@ -175,12 +175,12 @@ export const ModeToggle: React.FC<ModeToggleProps> = ({
           style={[
             styles.modeText,
             {
-              color: mode === 'social' ? '#FFFFFF' : theme.colors.text,
-              opacity: fadeAnimSocial,
+              color: mode === 'night' ? '#FFFFFF' : theme.colors.text,
+              opacity: fadeAnimNight,
             },
           ]}
         >
-          Social
+          Night
         </Animated.Text>
       </TouchableOpacity>
     </View>

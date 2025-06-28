@@ -257,36 +257,36 @@ const ThemeTestScreen = ({ onBack }: { onBack: () => void }) => {
         
         {/* Mode Toggle Button */}
         <View style={[styles.mainModeToggle, { 
-          backgroundColor: mode === 'study' ? '#E5E7EB' : 'rgba(255, 255, 255, 0.1)'
+          backgroundColor: mode === 'day' ? '#E5E7EB' : 'rgba(255, 255, 255, 0.1)'
         }]}>
           <TouchableOpacity 
             style={[
               styles.mainToggleOption, 
-              mode === 'study' && styles.mainToggleActive,
-              { backgroundColor: mode === 'study' ? theme.colors.primary : 'transparent' }
+              mode === 'day' && styles.mainToggleActive,
+              { backgroundColor: mode === 'day' ? theme.colors.primary : 'transparent' }
             ]}
-            onPress={() => mode !== 'study' && toggleMode()}
+            onPress={() => mode !== 'day' && toggleMode()}
           >
             <Text style={[
               styles.mainToggleText,
-              { color: mode === 'study' ? '#FFFFFF' : 'rgba(255, 255, 255, 0.4)' }
+              { color: mode === 'day' ? '#FFFFFF' : 'rgba(255, 255, 255, 0.4)' }
             ]}>
-              Study
+              Day
             </Text>
           </TouchableOpacity>
-          <TouchableOpacity 
+                    <TouchableOpacity 
             style={[
-              styles.mainToggleOption, 
-              mode === 'social' && styles.mainToggleActive,
-              { backgroundColor: mode === 'social' ? theme.colors.primary : 'transparent' }
+              styles.mainToggleOption,
+              mode === 'night' && styles.mainToggleActive,
+              { backgroundColor: mode === 'night' ? theme.colors.primary : 'transparent' }
             ]}
-            onPress={() => mode !== 'social' && toggleMode()}
+            onPress={() => mode !== 'night' && toggleMode()}
           >
             <Text style={[
               styles.mainToggleText,
-              { color: mode === 'social' ? '#0C0F0A' : 'rgba(0, 0, 0, 0.4)' }
+              { color: mode === 'night' ? '#0C0F0A' : 'rgba(0, 0, 0, 0.4)' }
             ]}>
-              Social
+              Night
             </Text>
           </TouchableOpacity>
         </View>
@@ -330,12 +330,12 @@ const ThemeTestScreen = ({ onBack }: { onBack: () => void }) => {
         <View style={styles.captureButtonRow}>
           <View style={[styles.captureButtonExample, { 
             backgroundColor: 'transparent',
-            borderColor: mode === 'study' ? theme.colors.accent : '#FFFC00',
+                          borderColor: mode === 'day' ? theme.colors.accent : '#FFFC00',
             borderWidth: 6,
           }]}>
             <View style={[
               styles.captureButtonInner,
-              { backgroundColor: mode === 'study' ? theme.colors.accent : '#FFFC00' }
+              { backgroundColor: mode === 'day' ? theme.colors.accent : '#FFFC00' }
             ]} />
           </View>
           <Text style={[styles.captureButtonLabel, { color: theme.colors.text }]}>

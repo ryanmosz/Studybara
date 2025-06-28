@@ -242,7 +242,7 @@ export const CameraView: React.FC<CameraViewProps> = ({ onCameraReady, onPhotoCa
             styles.captureButton, 
             { 
               backgroundColor: 'transparent',
-              borderColor: mode === 'study' ? theme.colors.accent : '#FFFC00',
+              borderColor: mode === 'day' ? theme.colors.accent : '#FFFC00',
               borderWidth: 6,
             }
           ]} 
@@ -251,11 +251,11 @@ export const CameraView: React.FC<CameraViewProps> = ({ onCameraReady, onPhotoCa
           activeOpacity={0.7}
         >
           {isCapturing ? (
-            <ActivityIndicator size="large" color={mode === 'study' ? theme.colors.accent : '#FFFC00'} />
+            <ActivityIndicator size="large" color={mode === 'day' ? theme.colors.accent : '#FFFC00'} />
           ) : (
             <View style={[
               styles.captureButtonInner,
-              { backgroundColor: mode === 'study' ? theme.colors.accent : '#FFFC00' }
+              { backgroundColor: mode === 'day' ? theme.colors.accent : '#FFFC00' }
             ]} />
           )}
         </TouchableOpacity>

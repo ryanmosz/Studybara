@@ -76,7 +76,7 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
             style={[
               styles.actionButton, 
               styles.confirmButton,
-              { backgroundColor: mode === 'study' ? theme.colors.primary : theme.colors.secondary }
+              { backgroundColor: mode === 'day' ? theme.colors.primary : theme.colors.secondary }
             ]}
             onPress={handleConfirm}
           >

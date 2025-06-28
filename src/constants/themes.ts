@@ -1,6 +1,6 @@
 /**
  * @file themes.ts - Color theme definitions
- * @description Defines Study and Social mode color palettes for Studybara
+ * @description Defines Day and Night mode color palettes for Studybara
  * @module constants/themes
  */
 
@@ -60,7 +60,7 @@ export interface ModeToggleTheme {
  * Complete theme structure
  */
 export interface Theme {
-  name: 'study' | 'social';
+  name: 'day' | 'night';
   mode: 'light' | 'dark'; // UI mode
   colors: ThemeColors;
   captureButton: CaptureButtonTheme;
@@ -68,11 +68,11 @@ export interface Theme {
 }
 
 /**
- * Study mode theme - Professional blue palette
- * Used when capturing educational content
+ * Day mode theme - Professional blue palette
+ * Light theme for daytime use
  */
-export const studyTheme: Theme = {
-  name: 'study',
+export const dayTheme: Theme = {
+  name: 'day',
   mode: 'light',
   colors: {
     // Primary Palette
@@ -120,11 +120,11 @@ export const studyTheme: Theme = {
 };
 
 /**
- * Social mode theme - Vibrant dark palette
- * Used when capturing social content
+ * Night mode theme - Vibrant dark palette
+ * Dark theme for nighttime use
  */
-export const socialTheme: Theme = {
-  name: 'social',
+export const nightTheme: Theme = {
+  name: 'night',
   mode: 'dark',
   colors: {
     // Primary Palette
@@ -173,9 +173,9 @@ export const socialTheme: Theme = {
 
 /**
  * Get theme by mode
- * @param mode - 'study' or 'social'
+ * @param mode - 'day' or 'night'
  * @returns The corresponding theme object
  */
-export const getThemeByMode = (mode: 'study' | 'social'): Theme => {
-  return mode === 'study' ? studyTheme : socialTheme;
+export const getThemeByMode = (mode: 'day' | 'night'): Theme => {
+  return mode === 'day' ? dayTheme : nightTheme;
 };

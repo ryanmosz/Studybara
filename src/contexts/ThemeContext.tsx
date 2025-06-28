@@ -6,15 +6,15 @@
 
 import React, { createContext, useState, useEffect, ReactNode } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Theme, studyTheme, socialTheme } from '../constants/themes';
+import { Theme, dayTheme, nightTheme } from '../constants/themes';
 
 /**
  * Theme context value interface
  */
 export interface ThemeContextValue {
   theme: Theme;
-  mode: 'study' | 'social';
-  setMode: (mode: 'study' | 'social') => void;
+  mode: 'day' | 'night';
+  setMode: (mode: 'day' | 'night') => void;
   toggleMode: () => void;
 }
 
@@ -38,8 +38,8 @@ const MODE_STORAGE_KEY = '@Studybara:mode';
  * @returns {React.ReactElement} Theme provider wrapping children
  */
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
-  const [mode, setModeState] = useState<'study' | 'social'>('study');
-  const [theme, setTheme] = useState<Theme>(studyTheme);
+  const [mode, setModeState] = useState<'day' | 'night'>('day');
+  const [theme, setTheme] = useState<Theme>(dayTheme);
 
   /**
    * Load saved mode preference from storage
@@ -48,9 +48,15 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
     const loadSavedMode = async () => {
       try {
         const savedMode = await AsyncStorage.getItem(MODE_STORAGE_KEY);
-        if (savedMode === 'social') {
-          setModeState('social');
-          setTheme(socialTheme);
+        // Handle migration from old values
+        if (savedMode === 'social' || savedMode === 'night') {
+          setModeState('night');
+          setTheme(nightTheme);
+        } else if (savedMode === 'study') {
+          // Migrate old 'study' to 'day'
+          setModeState('day');
+          setTheme(dayTheme);
+          await AsyncStorage.setItem(MODE_STORAGE_KEY, 'day');
         }
       } catch (error) {
         console.error('Error loading saved mode:', error);
@@ -61,15 +67,15 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
 
   /**
    * Set mode and update theme accordingly
-   * @param {('study' | 'social')} newMode - The mode to set
+   * @param {('day' | 'night')} newMode - The mode to set
    */
-  const setMode = async (newMode: 'study' | 'social') => {
+  const setMode = async (newMode: 'day' | 'night') => {
     console.log(`[ThemeContext] Setting mode to: ${newMode}`);
     console.log(`🎨 THEME CHANGE: ${newMode.toUpperCase()} MODE`);
     try {
       // Update state
       setModeState(newMode);
-      setTheme(newMode === 'study' ? studyTheme : socialTheme);
+      setTheme(newMode === 'day' ? dayTheme : nightTheme);
       
       // Persist to storage
       await AsyncStorage.setItem(MODE_STORAGE_KEY, newMode);
@@ -80,10 +86,10 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   };
 
   /**
-   * Toggle between study and social modes
+   * Toggle between day and night modes
    */
   const toggleMode = () => {
-    const newMode = mode === 'study' ? 'social' : 'study';
+    const newMode = mode === 'day' ? 'night' : 'day';
     setMode(newMode);
   };
 

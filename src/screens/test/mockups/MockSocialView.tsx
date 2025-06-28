@@ -5,114 +5,81 @@
 
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
-import { socialTheme } from '../../../constants/themes';
+import { nightTheme } from '../../../constants/themes';
 import { 
   SectionHeader,
+  StoryRing,
   PlaceholderImage,
+  IconButton
 } from './MockupComponents';
-import { 
-  StoryRing as ProductionStoryRing,
-  MessageCard,
-  TimerDisplay,
-  ThemedButton,
-  EmptyState 
-} from '../../../components/ui';
+import { MessageCard } from '../../../components/ui';
+
+// Story data
+const stories = [
+  { emoji: '📸', username: 'me', hasStory: true, isOwn: true },
+  { emoji: '🎮', username: 'alex_g', hasStory: true },
+  { emoji: '🏀', username: 'jordan23', hasStory: true },
+  { emoji: '🎵', username: 'maya_m', hasStory: false },
+  { emoji: '☕', username: 'coffeeluvr', hasStory: true },
+];
 
 export const MockSocialView = () => {
-  const stories = [
-    { name: 'You', isOwnStory: true },
-    { name: 'Sam', avatar: '' },
-    { name: 'Alex', avatar: '' },
-    { name: 'Jo', avatar: '' },
-    { name: 'Add', isAddButton: true },
-  ];
-  
   return (
-    <View style={[styles.container, { backgroundColor: socialTheme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: nightTheme.colors.background }]}>
       {/* Header */}
       <SectionHeader 
-        title="Stories" 
+        title="Social Feed" 
         rightElement={
           <View style={styles.headerRight}>
             <Text style={styles.swipeHint}>Camera →</Text>
+            <IconButton 
+              icon="paper-plane-outline" 
+              theme="night"
+              size={24}
+            />
           </View>
         }
-        theme="social"
       />
       
       {/* Stories Row */}
-      <ScrollView 
-        horizontal 
-        showsHorizontalScrollIndicator={false}
-        style={styles.storiesContainer}
-      >
-        {stories.map((story, index) => (
-          <ProductionStoryRing 
-            key={index} 
-            {...story}
-            onPress={() => console.log(`Pressed ${story.name}`)}
-          />
-        ))}
-      </ScrollView>
+      <View style={styles.storiesContainer}>
+        <ScrollView 
+          horizontal 
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.storiesScroll}
+        >
+          {stories.map((story, index) => (
+            <StoryRing key={index} {...story} />
+          ))}
+        </ScrollView>
+      </View>
       
-      {/* Feed */}
+      {/* Social Messages using MessageCard */}
       <ScrollView style={styles.feed} showsVerticalScrollIndicator={false}>
-        {/* Social Messages using MessageCard */}
         <MessageCard
-          mode="social"
+          mode="night"
           thumbnailUrl=""
-          author="@alex"
-          timeInfo="3h left"
+          author="Alex Garcia"
+          timeInfo="2h left"
           previewText="Study break! ☕"
-          onPress={() => console.log('Open snap')}
-          style={{ margin: 16 }}
+          onPress={() => console.log('Open message')}
+          style={{ marginBottom: 16 }}
         />
         
         <MessageCard
-          mode="social"
+          mode="night"
           thumbnailUrl=""
-          author="@sam"
+          author="Jordan Williams"
           timeInfo="5h left"
-          previewText="Weekend vibes 🎉"
-          onPress={() => console.log('Open snap')}
-          style={{ margin: 16 }}
+          previewText="Who's up for basketball after finals? 🏀"
+          onPress={() => console.log('Open message')}
+          style={{ marginBottom: 16 }}
         />
         
-        {/* Example TimerDisplay */}
-        <View style={styles.timerExample}>
-          <Text style={styles.exampleTitle}>Timer Display Examples:</Text>
-          <View style={styles.timerRow}>
-            <View style={styles.timerItem}>
-              <Text style={styles.timerLabel}>Short:</Text>
-              <TimerDisplay endTime={Date.now() + 3 * 60 * 60 * 1000} format="short" />
-            </View>
-            <View style={styles.timerItem}>
-              <Text style={styles.timerLabel}>Long:</Text>
-              <TimerDisplay endTime={Date.now() + 5 * 60 * 60 * 1000} format="long" />
-            </View>
-            <View style={styles.timerItem}>
-              <Text style={styles.timerLabel}>Clock:</Text>
-              <TimerDisplay endTime={Date.now() + 30 * 60 * 1000} format="clock" />
-            </View>
-          </View>
-        </View>
+        {/* Placeholder for more content */}
+        <PlaceholderImage aspectRatio="portrait" theme="night" />
         
-        {/* Example Empty State */}
-        <EmptyState
-          icon="📸"
-          title="No more stories"
-          description="Check back later for new content from your friends!"
-          action={
-            <ThemedButton
-              title="Refresh"
-              variant="primary"
-              size="small"
-              onPress={() => console.log('Refresh')}
-            />
-          }
-          style={{ marginTop: 40, paddingBottom: 100 }}
-        />
-        
+        <View style={{ height: 100 }} />
       </ScrollView>
     </View>
   );
@@ -125,84 +92,77 @@ const styles = StyleSheet.create({
   headerRight: {
     flexDirection: 'row',
     alignItems: 'center',
+    gap: 16,
   },
   swipeHint: {
-    color: socialTheme.colors.placeholder,
+    color: nightTheme.colors.placeholder,
     fontSize: 14,
   },
   storiesContainer: {
-    paddingHorizontal: 16,
-    paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: socialTheme.colors.cardBorder,
+    borderBottomColor: nightTheme.colors.cardBorder,
+    paddingBottom: 12,
+  },
+  storiesScroll: {
+    paddingHorizontal: 16,
+    gap: 4,
   },
   feed: {
     flex: 1,
+    padding: 16,
   },
   post: {
-    marginHorizontal: 16,
-    marginVertical: 8,
-    borderRadius: 16,
-    overflow: 'hidden',
+    marginBottom: 16,
   },
   postHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 16,
+    gap: 12,
+    marginBottom: 12,
   },
-  username: {
-    color: socialTheme.colors.text,
-    fontSize: 16,
+  avatar: {
+    fontSize: 24,
+  },
+  authorName: {
     fontWeight: '600',
+    color: nightTheme.colors.text,
   },
-  timer: {
-    color: socialTheme.colors.primary,
+  expiryTimer: {
     fontSize: 14,
-    marginLeft: 4,
+    color: nightTheme.colors.primary,
+    marginLeft: 'auto',
   },
   postImage: {
-    marginHorizontal: 16,
     borderRadius: 12,
-    overflow: 'hidden',
+    marginBottom: 12,
   },
   postCaption: {
-    color: socialTheme.colors.text,
-    fontSize: 18,
-    padding: 16,
-    textAlign: 'center',
+    fontSize: 16,
+    color: nightTheme.colors.text,
+    marginBottom: 8,
   },
   postActions: {
     flexDirection: 'row',
-    justifyContent: 'center',
-    gap: 40,
-    paddingBottom: 16,
+    gap: 16,
   },
   actionButton: {
-    color: socialTheme.colors.text,
-    fontSize: 16,
+    fontSize: 20,
   },
-  timerExample: {
-    margin: 16,
-    padding: 16,
-    backgroundColor: socialTheme.colors.card,
-    borderRadius: 16,
+  temporaryNotice: {
+    marginTop: 8,
+    padding: 12,
+    backgroundColor: nightTheme.colors.card,
+    borderRadius: 8,
   },
-  exampleTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: socialTheme.colors.text,
-    marginBottom: 16,
-  },
-  timerRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-  },
-  timerItem: {
-    alignItems: 'center',
-    gap: 8,
-  },
-  timerLabel: {
+  noticeText: {
     fontSize: 14,
-    color: socialTheme.colors.placeholder,
+    color: nightTheme.colors.text,
+    textAlign: 'center',
+  },
+  fadingIndicator: {
+    fontSize: 12,
+    color: nightTheme.colors.placeholder,
+    textAlign: 'center',
+    marginTop: 4,
   },
 }); 

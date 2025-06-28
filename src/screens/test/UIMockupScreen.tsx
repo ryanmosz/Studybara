@@ -13,7 +13,7 @@ import {
   SwipeableScreens, 
   PageIndicator 
 } from '../../components/ui';
-import { studyTheme, socialTheme } from '../../constants/themes';
+import { dayTheme, nightTheme } from '../../constants/themes';
 
 interface UIMockupScreenProps {
   onExit?: () => void;
@@ -21,7 +21,7 @@ interface UIMockupScreenProps {
 
 export default function UIMockupScreen({ onExit }: UIMockupScreenProps) {
   const [currentPage, setCurrentPage] = useState(1); // Start on camera (center)
-  const [mode, setMode] = useState<'study' | 'social'>('study');
+  const [mode, setMode] = useState<'day' | 'night'>('day');
   const swipeableRef = useRef<any>(null);
 
   // Navigate to specific page
@@ -30,15 +30,15 @@ export default function UIMockupScreen({ onExit }: UIMockupScreenProps) {
     setCurrentPage(pageIndex);
   };
 
-  // Toggle between study and social modes
+  // Toggle between day and night modes
   const handleModeToggle = () => {
-    setMode(prev => prev === 'study' ? 'social' : 'study');
+    setMode(prev => prev === 'day' ? 'night' : 'day');
   };
 
   // Get background color based on current page and mode
   const getBackgroundColor = () => {
-    if (currentPage === 0) return socialTheme.colors.background; // Social
-    if (currentPage === 2) return studyTheme.colors.background; // Classes
+    if (currentPage === 0) return nightTheme.colors.background; // Social
+    if (currentPage === 2) return dayTheme.colors.background; // Classes
     return '#000'; // Camera
   };
 

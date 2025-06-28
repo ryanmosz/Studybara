@@ -20,7 +20,7 @@ export interface Message {
   id: string;
   sender_id: string;
   content_type: 'photo' | 'video' | 'text';
-  message_mode: 'study' | 'social';
+  message_mode: 'day' | 'night';
   // Additional properties will be added
 }
 

@@ -5,7 +5,7 @@
 
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
-import { studyTheme } from '../../../constants/themes';
+import { dayTheme } from '../../../constants/themes';
 import { 
   ClassCard,
   SectionHeader,
@@ -34,22 +34,22 @@ export const MockClassesView = () => {
   ];
   
   return (
-    <View style={[styles.container, { backgroundColor: studyTheme.colors.background }]}>
+    <View style={[styles.container, { backgroundColor: dayTheme.colors.background }]}>
       {/* Header */}
       <SectionHeader 
         title="My Classes" 
         rightElement={
           <View style={styles.headerRight}>
             <Text style={styles.swipeHint}>← Camera</Text>
-            <IconButton icon="add-circle-outline" theme="study" size={28} />
+            <IconButton icon="add-circle-outline" theme="day" size={28} />
           </View>
         }
-        theme="study"
+        theme="day"
       />
       
       <View style={styles.content}>
         {/* Sidebar */}
-        <View style={[styles.sidebar, { backgroundColor: studyTheme.colors.inputBackground }]}>
+        <View style={[styles.sidebar, { backgroundColor: dayTheme.colors.inputBackground }]}>
           <Text style={styles.sectionLabel}>▼ ACTIVE</Text>
           {activeClasses.map((cls, index) => (
             <GroupCard 
@@ -85,7 +85,7 @@ export const MockClassesView = () => {
           
           {/* Study Messages using MessageCard */}
           <MessageCard
-            mode="study"
+            mode="day"
             thumbnailUrl=""
             author="Sarah Chen"
             timeInfo="2 hours ago"
@@ -96,7 +96,7 @@ export const MockClassesView = () => {
           />
           
           <MessageCard
-            mode="study"
+            mode="day"
             thumbnailUrl=""
             author="Mike Johnson"
             timeInfo="Yesterday"
@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   swipeHint: {
-    color: studyTheme.colors.placeholder,
+    color: dayTheme.colors.placeholder,
     fontSize: 14,
   },
   content: {
@@ -155,12 +155,12 @@ const styles = StyleSheet.create({
     width: 180,
     padding: 16,
     borderRightWidth: 1,
-    borderRightColor: studyTheme.colors.cardBorder,
+    borderRightColor: dayTheme.colors.cardBorder,
   },
   sectionLabel: {
     fontSize: 12,
     fontWeight: '600',
-    color: studyTheme.colors.placeholder,
+    color: dayTheme.colors.placeholder,
     marginBottom: 8,
   },
   joinClass: {
@@ -169,11 +169,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     borderRadius: 8,
     borderWidth: 2,
-    borderColor: studyTheme.colors.primary,
+    borderColor: dayTheme.colors.primary,
     borderStyle: 'dashed',
   },
   joinText: {
-    color: studyTheme.colors.primary,
+    color: dayTheme.colors.primary,
     fontWeight: '600',
     textAlign: 'center',
   },
@@ -184,14 +184,14 @@ const styles = StyleSheet.create({
   className: {
     fontSize: 24,
     fontWeight: '700',
-    color: studyTheme.colors.text,
+    color: dayTheme.colors.text,
     marginBottom: 16,
   },
   studyPost: {
     borderRadius: 12,
     padding: 16,
     marginBottom: 16,
-    shadowColor: studyTheme.colors.shadow,
+    shadowColor: dayTheme.colors.shadow,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -203,18 +203,18 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   postType: {
-    color: studyTheme.colors.text,
+    color: dayTheme.colors.text,
     fontWeight: '500',
   },
   postTime: {
-    color: studyTheme.colors.placeholder,
+    color: dayTheme.colors.placeholder,
     fontSize: 14,
   },
   postContent: {
     gap: 12,
   },
   postCaption: {
-    color: studyTheme.colors.text,
+    color: dayTheme.colors.text,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -223,26 +223,26 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   ocrLabel: {
-    color: studyTheme.colors.secondary,
+    color: dayTheme.colors.secondary,
     fontSize: 12,
     fontWeight: '600',
     marginBottom: 4,
   },
   ocrText: {
-    color: studyTheme.colors.text,
+    color: dayTheme.colors.text,
     fontSize: 14,
     lineHeight: 20,
   },
   ocrExamples: {
     marginTop: 24,
     padding: 16,
-    backgroundColor: studyTheme.colors.card,
+    backgroundColor: dayTheme.colors.card,
     borderRadius: 12,
   },
   sectionTitle: {
     fontSize: 16,
     fontWeight: '600',
-    color: studyTheme.colors.text,
+    color: dayTheme.colors.text,
     marginBottom: 12,
   },
   badgeRow: {

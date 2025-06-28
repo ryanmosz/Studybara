@@ -36,7 +36,7 @@ import {
 import { EyeIcon, EyeOffIcon } from 'lucide-react-native';
 import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
 import { LoginScreenProps } from '../../types/navigation';
-import { studyTheme, socialTheme } from '../../constants/themes';
+import { dayTheme, nightTheme } from '../../constants/themes';
 import { useAuth } from '../../hooks/useAuth';
 
 /**
@@ -228,10 +228,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
                 Studybara
               </Heading>
               <HStack space="xs" style={styles.subtitleContainer}>
-                <Text size="lg" style={[styles.subtitle, { color: studyTheme.colors.primary }]}>
+                <Text size="lg" style={[styles.subtitle, { color: dayTheme.colors.primary }]}>
                   Study hard.
                 </Text>
-                <Text size="lg" style={[styles.subtitle, { color: socialTheme.colors.primary }]}>
+                <Text size="lg" style={[styles.subtitle, { color: nightTheme.colors.primary }]}>
                   Have fun 🎉
                 </Text>
               </HStack>

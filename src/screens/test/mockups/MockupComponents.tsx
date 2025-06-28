@@ -6,9 +6,9 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable, TouchableOpacity } from 'react-native';
 import { Ionicons, MaterialIcons } from '@expo/vector-icons';
-import { studyTheme, socialTheme } from '../../../constants/themes';
+import { dayTheme, nightTheme } from '../../../constants/themes';
 
-type ThemeMode = 'study' | 'social';
+type ThemeMode = 'day' | 'night';
 
 /**
  * Swipe indicator showing adjacent screens
@@ -16,13 +16,13 @@ type ThemeMode = 'study' | 'social';
 export const SwipeIndicator = ({ 
   direction, 
   text,
-  theme = 'study' 
+  theme = 'day' 
 }: { 
   direction: 'left' | 'right';
   text: string;
   theme?: ThemeMode;
 }) => {
-  const colors = theme === 'study' ? studyTheme.colors : socialTheme.colors;
+  const colors = theme === 'day' ? dayTheme.colors : nightTheme.colors;
   
   return (
     <View style={[
@@ -64,7 +64,7 @@ export const PageDots = ({ currentIndex, total }: { currentIndex: number; total:
 export const IconButton = ({ 
   icon, 
   position,
-  theme = 'study',
+  theme = 'day',
   size = 24
 }: { 
   icon: string;
@@ -72,7 +72,7 @@ export const IconButton = ({
   theme?: ThemeMode;
   size?: number;
 }) => {
-  const colors = theme === 'study' ? studyTheme.colors : socialTheme.colors;
+  const colors = theme === 'day' ? dayTheme.colors : nightTheme.colors;
   
   return (
     <Pressable style={[
@@ -140,11 +140,11 @@ export const ModeToggle = ({
   mode,
   onToggle 
 }: {
-  mode: 'study' | 'social';
+  mode: 'day' | 'night';
   onToggle?: () => void;
 }) => {
-  const isStudy = mode === 'study';
-  const colors = isStudy ? studyTheme.colors : socialTheme.colors;
+  const isDay = mode === 'day';
+      const colors = isDay ? dayTheme.colors : nightTheme.colors;
   
   return (
     <Pressable 
@@ -154,13 +154,13 @@ export const ModeToggle = ({
       <View style={[
         styles.toggleSlider,
         { backgroundColor: colors.primary },
-        !isStudy && styles.toggleSliderRight
+        !isDay && styles.toggleSliderRight
       ]} />
-      <Text style={[styles.toggleText, styles.toggleTextLeft, isStudy && { color: colors.primary }]}>
-        STUDY
+      <Text style={[styles.toggleText, styles.toggleTextLeft, isDay && { color: colors.primary }]}>
+        DAY
       </Text>
-      <Text style={[styles.toggleText, styles.toggleTextRight, !isStudy && { color: colors.background }]}>
-        SOCIAL
+      <Text style={[styles.toggleText, styles.toggleTextRight, !isDay && { color: colors.background }]}>
+        NIGHT
       </Text>
     </Pressable>
   );
@@ -172,13 +172,13 @@ export const ModeToggle = ({
 export const SectionHeader = ({ 
   title,
   rightElement,
-  theme = 'study' 
+  theme = 'day' 
 }: {
   title: string;
   rightElement?: React.ReactNode;
   theme?: ThemeMode;
 }) => {
-  const colors = theme === 'study' ? studyTheme.colors : socialTheme.colors;
+  const colors = theme === 'day' ? dayTheme.colors : nightTheme.colors;
   
   return (
     <View style={styles.sectionHeader}>
@@ -193,12 +193,12 @@ export const SectionHeader = ({
  */
 export const PlaceholderImage = ({ 
   aspectRatio = 'square',
-  theme = 'study' 
+  theme = 'day' 
 }: {
   aspectRatio?: 'square' | 'portrait' | 'landscape';
   theme?: ThemeMode;
 }) => {
-  const colors = theme === 'study' ? studyTheme.colors : socialTheme.colors;
+  const colors = theme === 'day' ? dayTheme.colors : nightTheme.colors;
   const ratios = {
     square: 1,
     portrait: 3/4,

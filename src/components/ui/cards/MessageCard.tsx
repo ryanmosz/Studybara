@@ -19,7 +19,7 @@ const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 interface MessageCardProps {
   /** Message mode */
-  mode: 'study' | 'social';
+  mode: 'day' | 'night';
   /** Thumbnail image URL */
   thumbnailUrl?: string;
   /** Preview text */
@@ -81,7 +81,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({
   };
 
   const renderTimeInfo = () => {
-    const isExpiring = mode === 'social' && timeInfo.includes('left');
+    const isExpiring = mode === 'night' && timeInfo.includes('left');
     const color = isExpiring ? theme.colors.destructive : theme.colors.textSecondary;
 
     return (
@@ -114,7 +114,7 @@ export const MessageCard: React.FC<MessageCardProps> = ({
             style={[styles.author, { color: theme.colors.text }]}
             numberOfLines={1}
           >
-            {mode === 'study' ? `📚 ${author}` : author}
+            {mode === 'day' ? `📚 ${author}` : author}
           </Text>
           {renderTimeInfo()}
         </View>

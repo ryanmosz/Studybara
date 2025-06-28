@@ -11,10 +11,10 @@ import Slider from '@react-native-community/slider';
 import { MaterialIcons } from '@expo/vector-icons';
 import { ModeToggle } from '../../../components/camera/ModeToggle';
 import { useCamera } from '../../../hooks/useCamera';
-import { studyTheme, socialTheme } from '../../../constants/themes';
+import { dayTheme, nightTheme } from '../../../constants/themes';
 
 interface MockCameraViewProps {
-  mode: 'study' | 'social';
+  mode: 'day' | 'night';
   onModeToggle: () => void;
   onNavigateLeft: () => void;
   onNavigateRight: () => void;
@@ -28,7 +28,7 @@ export const MockCameraView = ({ mode, onModeToggle, onNavigateLeft, onNavigateR
   const [flashMode, setFlashMode] = useState<'off' | 'on' | 'auto'>('off');
   const [zoomLevel, setZoomLevel] = useState(0);
   const [cameraFacing, setCameraFacing] = useState<'back' | 'front'>('back');
-  const theme = mode === 'study' ? studyTheme : socialTheme;
+  const theme = mode === 'day' ? dayTheme : nightTheme;
   const cameraRef = useRef<ExpoCamera | null>(null);
   const { isGranted } = useCamera();
   
@@ -102,7 +102,7 @@ export const MockCameraView = ({ mode, onModeToggle, onNavigateLeft, onNavigateR
       {/* Center Message */}
       <View style={styles.centerMessage}>
         <Text style={styles.helperText}>
-          {mode === 'study' ? 'Point at your notes!' : 'Capture the moment!'}
+          {mode === 'day' ? 'Point at your notes!' : 'Capture the moment!'}
         </Text>
       </View>
       
@@ -264,7 +264,7 @@ export const MockCameraView = ({ mode, onModeToggle, onNavigateLeft, onNavigateR
             styles.captureButton, 
             { 
               backgroundColor: 'transparent',
-              borderColor: mode === 'study' ? theme.colors.accent : '#FFFC00',
+              borderColor: mode === 'day' ? theme.colors.accent : '#FFFC00',
               borderWidth: 6,
             }
           ]} 
@@ -272,7 +272,7 @@ export const MockCameraView = ({ mode, onModeToggle, onNavigateLeft, onNavigateR
         >
           <View style={[
             styles.captureButtonInner,
-            { backgroundColor: mode === 'study' ? theme.colors.accent : '#FFFC00' }
+            { backgroundColor: mode === 'day' ? theme.colors.accent : '#FFFC00' }
           ]} />
         </TouchableOpacity>
         
