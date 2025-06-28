@@ -29,12 +29,21 @@ The Studybara project has TWO levels of database access:
 - Limited to user-scoped operations
 
 ### MCP Server (Access Token)
+#### Supabase MCP
 - **CAN execute SELECT queries** via `mcp_supabase_execute_sql`
 - **CAN create and apply migrations** via `mcp_supabase_apply_migration`
 - **CAN view logs** via `mcp_supabase_get_logs`
 - **CAN check security issues** via `mcp_supabase_get_advisors`
 - **CAN manage development branches**
 - **CAN generate TypeScript types**
+
+#### RepoPrompt MCP
+- **CAN search code patterns** via `mcp_RepoPrompt_search`
+- **CAN read multiple files at once** via `mcp_RepoPrompt_read_selected_files`
+- **CAN analyze code structure** via `mcp_RepoPrompt_get_codemap`
+- **CAN navigate file tree** via `mcp_RepoPrompt_get_file_tree`
+- **CAN track token usage** via `mcp_RepoPrompt_token_stats`
+- **CAN manage file selection** for efficient batch operations
 
 ## ✅ What Agent CAN Do via MCP
 
@@ -71,6 +80,21 @@ mcp_supabase_get_logs({ service: "postgres" })
 
 // Get security recommendations
 mcp_supabase_get_advisors({ type: "security" })
+```
+
+### Codebase Operations
+```typescript
+// Search for usage patterns
+mcp_RepoPrompt_search({ pattern: "useGroups", mode: "both" })
+
+// Read multiple related files efficiently
+mcp_RepoPrompt_read_selected_files({ path_display: "relative" })
+
+// Analyze code structure
+mcp_RepoPrompt_get_codemap({ paths: ["src/hooks/useGroups.ts"] })
+
+// Navigate project structure
+mcp_RepoPrompt_get_file_tree({ mode: "folders", max_depth: 3 })
 ```
 
 ### Development Workflow
@@ -153,6 +177,54 @@ mcp_supabase_merge_branch({ branch_id: "..." })
 - **Better error detection** through logs
 - **Automated type generation**
 - **Security monitoring** built into workflow
+
+## 📊 Current Database Tables
+
+The final Studybara schema includes:
+- `profiles` - User profiles extending auth.users
+- `groups` - All interactions (both group and 1-on-1)
+- `group_members` - Membership tracking with last_read
+- `messages` - All content types (text, photo, video, document)
+- `documents` - Metadata for uploaded .txt files
+
+Remember: The agent now has powerful database capabilities through MCP. Most operations that previously required human intervention in the Supabase Dashboard can now be automated!
+
+## 🎯 Combining Both MCP Tool Sets
+
+### Optimal Workflow Pattern
+1. **Use RepoPrompt** to understand codebase structure before making changes
+2. **Use Supabase MCP** to implement database changes directly
+3. **Use RepoPrompt** to find all files that need updates after schema changes
+4. **Use parallel operations** - read multiple files while running database queries
+
+### Example Combined Workflow
+```typescript
+// 1. Find all files using a specific table
+const usage = await mcp_RepoPrompt_search({ pattern: "groups", mode: "both" })
+
+// 2. Update the database schema
+await mcp_supabase_apply_migration({
+  name: "add_groups_feature",
+  query: "ALTER TABLE groups ADD COLUMN feature_enabled BOOLEAN DEFAULT false"
+})
+
+// 3. Generate new types
+const types = await mcp_supabase_generate_typescript_types()
+
+// 4. Update all affected files efficiently
+await mcp_RepoPrompt_read_selected_files()
+```
+
+## 🚀 Key Benefits
+
+- **No manual intervention** for most database operations
+- **Instant verification** of changes
+- **Better error detection** through logs
+- **Automated type generation**
+- **Security monitoring** built into workflow
+- **Efficient codebase navigation** with RepoPrompt
+- **Parallel operations** for faster development
+- **Token-efficient code analysis** with codemaps
 
 ## 📊 Current Database Tables
 

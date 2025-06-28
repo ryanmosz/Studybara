@@ -4,201 +4,91 @@
 
 ## Current Session Status
 - **Date**: December 19, 2024
-- **Current Task**: T101.1 - Remove social/study mode logic from components
-- **Status**: Awaiting task modifications from user
+- **Last Completed**: T102 - Update Database Schema ✅
+- **Current Task**: T103 - Set Up Navigation Structure
+- **Status**: Ready to implement swipe navigation
 
-## Task Context
-- Phase 1: Foundation & UI (Days 1-3)
-- Starting with code cleanup tasks
-- User has indicated changes to T101.1 requirements
+## T102 Summary ✅ COMPLETED
+Successfully created and applied all database migrations using MCP:
+- ✅ profiles table (with email and display_name)
+- ✅ groups table (unified for both group and 1-on-1 chats)
+- ✅ group_members table (with last_read tracking)
+- ✅ documents table (file metadata)
+- ✅ messages table (all content types)
+- ✅ TypeScript types generated and updated
+- ✅ Existing test users preserved (rmm and testuser_649)
 
-## Pending Actions
-- [ ] Receive modified T101.1 requirements from user
-- [ ] Create development plan based on modifications
-- [ ] Get approval before implementation
-- [ ] Execute task with testing verification
+## T103 - Next Steps
+Implement swipe navigation structure:
+- T103.1: Install gesture handler dependencies
+- T103.2: Create SwipeNavigator component
+- T103.3: Set up 2-screen navigation flow
+- T103.4: Test swipe gestures work smoothly
 
-## Notes
-- Following UI-first approach from tasks-studybara-detailed-final-v2.md
-- Will need to verify no study/social mode references remain after cleanup
+## MCP Usage Breakthrough
+Successfully used MCP (Model Context Protocol) with TWO powerful tool sets:
 
-### Task: Updated Project Documentation for Final Design ✓
-- Updated `project-planning/project-two/user-stories-final.md` to reflect new simplified design
-- Updated `project-planning/project-two/data-model-design.md` with new database schema from T102
-- Updated `.cursor/rules/custom-rules/env-local-studybara.mdc` with current table examples
+### Supabase MCP (19 tools)
+- Apply migrations directly to Supabase without manual copy/paste
+- Query database to verify table creation
+- Generate TypeScript types automatically
+- Debug and fix migration issues in real-time
+- View logs and security advisors
 
-### Latest Updates to User Stories:
-- **Removed**: User Story #2 (Unified Group System) - This is now implicit in the design
-- **Split**: AI Study Assistant into two focused stories:
-  - **Study Guide Generation**: Creating study guides from collective group knowledge
-  - **Conversational Learning Assistant**: Natural conversation with virtual TA using group context
+### RepoPrompt MCP (15 tools)
+- Search code patterns across entire codebase
+- Get structured code analysis (codemaps)
+- Read multiple files simultaneously
+- Navigate file tree efficiently
+- Track token usage
 
-### Final User Stories (6 total):
-1. **Camera-Based Content Sharing** - Quick capture and share to groups
-2. **Document Management** - Upload and organize .txt documents
-3. **Real-Time Messaging** - Instant message updates
-4. **Study Guide Generation** - Create guides from group documents
-5. **Conversational Learning Assistant** - Natural Q&A with virtual TA
-6. **Simple User System** - Basic auth and user display
+This demonstrates the power of MCP for both database operations AND codebase management - no more manual SQL copying or inefficient file navigation! Always use these MCP tools whenever appropriate as they significantly speed up development and help maintain code quality.
 
-### Updates Made:
+## MCP Capabilities Demonstrated
+Assistant can directly:
+### Supabase Operations
+- Execute SQL queries via `mcp_supabase_execute_sql`
+- Apply database migrations via `mcp_supabase_apply_migration`
+- List tables and schemas via `mcp_supabase_list_tables`
+- Generate TypeScript types via `mcp_supabase_generate_typescript_types`
+- View logs and security advisors
+- No manual SQL copy/paste needed
 
-#### User Stories (user-stories-final.md)
-- Removed dual-mode (Study/Social) concept
-- All content is now persistent (no ephemeral messaging)
-- All interactions are groups (even 1-on-1 chats) - implicit in design
-- Split AI features into Study Guides and Conversational Assistant
-- Focused on educational collaboration
-- Documents are .txt files only for MVP
+### RepoPrompt Operations
+- Search code/files via `mcp_RepoPrompt_search`
+- Read multiple files at once via `mcp_RepoPrompt_read_selected_files`
+- Get code structure analysis via `mcp_RepoPrompt_get_codemap`
+- Navigate file tree via `mcp_RepoPrompt_get_file_tree`
+- Track token usage via `mcp_RepoPrompt_token_stats`
+- Efficient codebase exploration and understanding
 
-#### Data Model (data-model-design.md)
-- Simplified to 5 core tables: profiles, groups, group_members, messages, documents
-- Added `is_direct_message` flag to groups table for 1-on-1 chats
-- Removed all social/ephemeral messaging fields
-- Added proper RLS policies for group-scoped content
-- Included helper functions for auto-join and last_read updates
+## Migration Implementation Details
+1. **Handled Existing Data**: Preserved test users (rmm and testuser_649)
+2. **Applied Migrations via MCP**: 
+   - `drop_old_schema_and_create_new_profiles`
+   - `create_groups_table`
+   - `create_group_members_table`
+   - `create_documents_table`
+   - `create_messages_table`
+3. **Verified Success**: All 5 tables created with proper RLS policies
+4. **Updated Types**: Generated and updated database.ts with new schema
 
-#### Environment Rules (env-local-studybara.mdc)
-- Updated example queries to use new table names
-- Added current database tables section
-- Kept all MCP capabilities documentation (still accurate)
+## Database Tables Created
+- `profiles` - User profiles with email and display_name
+- `groups` - Unified groups/chats with is_direct_message flag
+- `group_members` - Membership tracking with last_read
+- `documents` - File metadata with descriptions
+- `messages` - Unified messages for all content types
 
-### Previous Planning Session Summary:
-**Architecture**: 2 screens (Camera + Group List) with swipe navigation
-**Groups**: Unified model - all interactions are groups (even 1-on-1)
-**Features**: Messages, Documents, AI Assistant per group
-**Tech**: Supabase auth + real-time + storage, React Native, OpenAI for RAG
+## Storage Buckets Still Needed
+User needs to manually create in Supabase Dashboard:
+- `media` bucket (private) - for photos/videos
+- `documents` bucket (private) - for .txt files
 
-### What We Can Reuse (Existing):
-1. **Authentication** - LoginScreen, SignupScreen, useAuth hook
-2. **Theme System** - ThemeContext, themes.ts (remove mode logic)
-3. **Camera Module** - CameraView, useCamera, preview functionality
-4. **Storage Service** - File upload logic ready
-5. **Database** - Users table, auth setup
+**📋 Detailed Instructions**: See `SUPABASE-STORAGE-SETUP.md` for step-by-step guide with screenshots and troubleshooting tips.
 
-### What to Build New:
-1. **Group Management** - Creation, joining, member management
-2. **Messaging System** - Real-time messages with timestamps
-3. **Navigation** - Swipe nav, 3-tab group layout
-4. **Documents Feature** - Upload, list, descriptions
-5. **AI Assistant** - Study guides, practice questions, RAG
-6. **UI Components** - Avatars, spinners, unread indicators
-
-### Database Tables (Final Schema):
-- `profiles` (id, email, display_name)
-- `groups` (id, name, description, is_direct_message, created_by)
-- `group_members` (id, group_id, user_id, joined_at, is_admin, last_read)
-- `messages` (id, group_id, sender_id, content_type, text_content, media_url, document_id)
-- `documents` (id, group_id, uploaded_by, filename, description, file_url)
-
-### Implementation Timeline:
-- **Week 1**: Foundation → Core Features → Content Sharing
-- **Week 2**: AI Assistant → Polish & Testing
-
-### Key Decisions Made:
-- Simple spinner overlays for loading states
-- .txt files only for documents
-- All users visible to all (MVP simplicity)
-- Manual theme toggle in camera slider
-- Group-only RAG scope for privacy
-- Real-time subscriptions for instant updates
-- No storage limits (Supabase free tier)
-
-### Ready for Next Steps:
-1. Create detailed task list based on final plan ✓ (exists in tasks-studybara-final-v2.md)
-2. Begin Phase 1 implementation (cleanup & schema)
-3. Follow UI-first approach from detailed task guide
-
-## Navigation Flow Restructuring Plan
-
-### Date: December 19, 2024
-### Task: Major App Flow Change - Camera as Main Screen
-
-## Implementation Status: COMPLETED ✓
-
-### Changes Implemented:
-
-1. **Updated MockCameraView.tsx**
-   - Changed "Exit Mockup" to "Enter Test Mode" with science icon
-   - Added "Log Out" option with logout icon
-   - Added onLogout prop to interface
-
-2. **Updated App.tsx**
-   - Created OriginalMainScreen component to preserve current main screen
-   - Modified MainTabs to show MockCameraView as default screen
-   - Added "View Original Main Screen" option to test mode
-   - Imported MockCameraView component
-   - Connected logout and test mode handlers
-
-3. **Navigation Flow**
-   - Login → Camera Screen (directly)
-   - Camera menu: Enter Test Mode → Test Mode Screen
-   - Camera menu: Log Out → Logs user out
-   - Test Mode: New option "View Original Main Screen"
-
-4. **Package Updates**
-   - Updated expo-camera from 16.1.8 → 16.1.9 (latest patch version)
-   - Updated documentation in tech-stack.md to reflect new version
-   - Updated package.json to show current version
-
-### Key Implementation Details:
-
-- **No unnecessary changes** - Camera screen remains EXACTLY as it appears in UI mockup
-- **Preserved all functionality** - Navigation arrows, mode toggle, camera controls all intact
-- **Minimal code changes** - Only modified menu options and navigation flow
-- **Test mode preserved** - All existing test functionality remains accessible
-
-### Testing Checklist:
-- [ ] Login flows directly to camera screen
-- [ ] Mode toggle changes theme colors (study/social)
-- [ ] "Enter Test Mode" navigates to test selection screen
-- [ ] "Log Out" logs user out properly
-- [ ] Test mode "View Original Main Screen" shows old main screen
-- [ ] Back navigation from test mode returns to camera
-- [ ] Camera functionality unchanged
-- [ ] All navigation paths work correctly
-
-### Git Status:
-- Created feature branch: `T100-begin-final-interface-build`
-- All changes committed to feature branch
-
-### Next Steps:
-1. Test all navigation flows on iOS simulator
-2. Verify camera permissions are handled on main screen load
-3. Check theme persistence works correctly
-4. Consider performance implications of camera as main screen
-
----
-
-## Session Summary (December 19, 2024)
-
-### Major Accomplishments:
-1. **Restructured App Navigation**
-   - Camera screen is now the primary screen after login
-   - Test mode preserved and accessible from camera menu
-   - Original main screen preserved in test mode
-
-2. **Maintained UI Consistency**
-   - No changes to camera functionality or UI
-   - Only menu text changes ("Exit Mockup" → "Enter Test Mode")
-   - Added logout option to camera menu
-
-3. **Updated Dependencies**
-   - expo-camera updated to latest patch (16.1.9)
-   - expo-linear-gradient installed (resolved warning)
-   - All documentation updated
-
-### Files Modified:
-- `App.tsx` - Main navigation restructure
-- `MockCameraView.tsx` - Menu option updates
-- `tech-stack.md` - Version updates
-- `package.json` - Dependency updates
-- `AGENT-HANDOFF.md` - Documentation
-
-### Ready for Next Phase:
-The app is now configured with camera as the main screen, aligning with the final design vision. This sets up the foundation for implementing the two-screen architecture (Camera + Group List) as outlined in the final plan.
-
-**Status**: Ready for testing and next implementation phase
+## Next Task: T103 - Set Up Navigation Structure
+Ready to implement swipe navigation between Camera and GroupList screens.
 
 ## T101: Theme System Update - COMPLETED ✅
 

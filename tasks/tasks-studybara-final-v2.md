@@ -56,13 +56,13 @@
   - [x] T101.3 Remove ModeToggle component references
   - [x] T101.4 Update theme types and interfaces
   - [x] T101.5 Test auth flow still works
-- [ ] T102 Update Database Schema
-  - [ ] T102.1 Create groups table migration
-  - [ ] T102.2 Create group_members table migration
-  - [ ] T102.3 Create unified messages table migration
-  - [ ] T102.4 Create documents table migration
-  - [ ] T102.5 Run migrations and verify schema
-  - [ ] T102.6 Update TypeScript database types
+- [x] T102 Update Database Schema
+  - [x] T102.1 Create groups table migration
+  - [x] T102.2 Create group_members table migration
+  - [x] T102.3 Create unified messages table migration
+  - [x] T102.4 Create documents table migration
+  - [x] T102.5 Run migrations and verify schema
+  - [x] T102.6 Update TypeScript database types
 - [ ] T103 Set Up Navigation Structure
   - [ ] T103.1 Install gesture handler dependencies
   - [ ] T103.2 Create SwipeNavigator component

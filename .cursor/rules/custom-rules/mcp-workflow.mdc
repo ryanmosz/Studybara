@@ -27,6 +27,14 @@ alwaysApply: false
 - Search Supabase documentation
 - Manage development branches
 
+### ✅ Agent CAN Execute (RepoPrompt via MCP)
+- Search code patterns via `mcp_RepoPrompt_search`
+- Read multiple files efficiently via `mcp_RepoPrompt_read_selected_files`
+- Analyze code structure via `mcp_RepoPrompt_get_codemap`
+- Navigate file tree via `mcp_RepoPrompt_get_file_tree`
+- Track token usage via `mcp_RepoPrompt_token_stats`
+- Manage file selections for batch operations
+
 ### ❌ Agent CANNOT Do (Supabase Limitations)
 - Cannot execute DDL directly (must use apply_migration)
 - Cannot modify RLS policies directly (must be in migrations)
@@ -148,3 +156,93 @@ We maintain two living documents of actual tool usage:
 - **tools-mcp.md** - Documents all 34 MCP tools (19 Supabase + 15 RepoPrompt)
 
 These files are updated with real examples as tools are used, providing a practical reference of verified capabilities.
+
+## ✅ Agent HAS Direct Access
+
+The agent has direct access through Model Context Protocol (MCP) with TWO powerful tool sets.
+
+### ✅ Agent CAN Execute (Supabase via MCP)
+- Execute SELECT queries via `mcp_supabase_execute_sql`
+- Create and apply migrations via `mcp_supabase_apply_migration`
+- List tables and schemas
+- Generate TypeScript types
+- View logs for debugging
+- Search Supabase documentation
+- Check security advisors
+
+### ✅ Agent CAN Execute (RepoPrompt via MCP)
+- Search code patterns via `mcp_RepoPrompt_search`
+- Read multiple files efficiently via `mcp_RepoPrompt_read_selected_files`
+- Analyze code structure via `mcp_RepoPrompt_get_codemap`
+- Navigate file tree via `mcp_RepoPrompt_get_file_tree`
+- Track token usage via `mcp_RepoPrompt_token_stats`
+- Manage file selections for batch operations
+
+### ❌ Agent CANNOT Do (Limitations)
+- Create storage buckets (Dashboard required)
+- Modify auth settings
+- Cannot access Supabase dashboard UI
+- Cannot rotate API keys
+- Cannot manage billing
+
+## 📝 Query Testing
+
+Agent can query live data:
+```typescript
+mcp_supabase_list_tables({ schemas: ["public"] })
+
+mcp_supabase_execute_sql("SELECT COUNT(*) FROM messages")
+
+mcp_supabase_execute_sql(`
+  SELECT m.*, p.display_name 
+  FROM messages m 
+  JOIN profiles p ON m.sender_id = p.id
+`)
+
+mcp_supabase_get_logs({ service: "postgres" })
+
+mcp_supabase_get_advisors({ type: "security" })
+```
+
+## 🎯 Combined MCP Workflows
+
+### Schema Change Workflow
+```typescript
+// 1. Search for current usage
+const currentUsage = await mcp_RepoPrompt_search({ 
+  pattern: "messages", 
+  mode: "both" 
+})
+
+// 2. Apply database migration
+await mcp_supabase_apply_migration({
+  name: "add_message_reactions",
+  query: "ALTER TABLE messages ADD COLUMN reactions JSONB DEFAULT '{}'"
+})
+
+// 3. Generate new types
+await mcp_supabase_generate_typescript_types()
+
+// 4. Update affected files
+await mcp_RepoPrompt_read_selected_files()
+```
+
+### Debugging Workflow
+```typescript
+// 1. Check database state
+const data = await mcp_supabase_execute_sql("SELECT * FROM problematic_table")
+
+// 2. Search for related code
+const code = await mcp_RepoPrompt_search({ 
+  pattern: "problematic_table", 
+  mode: "content" 
+})
+
+// 3. Read specific implementation files
+const files = await mcp_RepoPrompt_get_codemap({ 
+  paths: ["src/hooks/useProblematicTable.ts"] 
+})
+
+// 4. Check logs for errors
+const logs = await mcp_supabase_get_logs({ service: "postgres" })
+```

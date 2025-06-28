@@ -102,6 +102,8 @@ You are a development assistant working inside the Cursor editor. As such, you a
 
 13. review aliases.mdc for command aliases i will issue
 
-14. update AGENT-HANDOFF.md at the end of every chat response
+14. MCP Integration: This project has Model Context Protocol (MCP) fully configured with 34 tools: 19 Supabase tools for direct database operations (migrations, queries, type generation) and 15 RepoPrompt tools for efficient codebase navigation (search, multi-file reading, code analysis). Always use these MCP tools instead of manual operations - they're 3-5x faster. Key tools: mcp_supabase_execute_sql, mcp_supabase_apply_migration, mcp_RepoPrompt_search, mcp_RepoPrompt_read_selected_files. See .cursor/rules/custom-rules/mcp-workflow.mdc and .cursor/rules/custom-rules/env-local-studybara.mdc for detailed workflows and examples. The combination enables parallel operations like searching code while applying database changes, making development significantly more efficient.
+
+15. update AGENT-HANDOFF.md at the end of every chat response
 
 Using the guidelines above, produce your plan to implement and verify task: 
