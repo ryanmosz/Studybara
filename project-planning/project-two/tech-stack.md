@@ -10,7 +10,7 @@
 ### Development Environment
 
 #### Expo (Development Build)
-- **Version**: SDK 53.0.12
+- **Version**: SDK 53.0.13
 - **Purpose**: Modern development tools, OTA updates, and managed workflow
 - **Why**: Provides excellent DX while maintaining full native code access
 

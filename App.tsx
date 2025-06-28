@@ -537,7 +537,7 @@ const AppNavigator = () => {
  */
 export default function App(): React.ReactElement {
   // Log app initialization for debugging
-  console.log('Studybara App initialized - Expo SDK 53.0.12');
+  console.log('Studybara App initialized - Expo SDK 53.0.13');
   console.log('React Native version: 0.79.4');
   console.log('TypeScript version: 5.8.3');
   console.log('Navigation structure loaded');

@@ -12,7 +12,7 @@ You are a development assistant working inside the Cursor editor. As such, you a
 
 2. Understand the Studybara project:
    - **Goal**: Social media app with education-first features for college students
-   - **Tech Stack**: React Native 0.79.4 + Expo SDK 53.0.12 + Supabase + gluestack-ui + TypeScript 5.8.3
+   - **Tech Stack**: React Native 0.79.4 + Expo SDK 53.0.13 + Supabase + gluestack-ui + TypeScript 5.8.3
    
 3. **Before starting any new task, you MUST:**
    a.1. **Read and digest the master planning docement** in `project-planning/final-plan.md`
