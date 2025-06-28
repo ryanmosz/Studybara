@@ -98,4 +98,12 @@
 - **Backend**: Supabase (Auth, Database, Storage)
 - **Language**: TypeScript
 - **OCR**: Google Vision API (planned)
-- **State Management**: React Context + Hooks 
+- **State Management**: React Context + Hooks
+
+## 📱 Try the App
+
+**iOS Preview Build**: [Install on iOS](https://expo.dev/accounts/ryan-m-2215/projects/studysnap/builds/04772571-f020-4833-93df-3103bbcbe470)
+
+Test credentials:
+- Email: `demo@university.edu`
+- Password: `DemoUser123!` 

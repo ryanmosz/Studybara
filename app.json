@@ -38,7 +38,8 @@
       ],
       "runtimeVersion": {
         "policy": "appVersion"
-      }
+      },
+      "package": "com.ryanm2215.studybara"
     },
     "web": {
       "favicon": "./assets/favicon.png"
