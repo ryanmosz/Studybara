@@ -50,12 +50,12 @@
 ## Tasks
 
 ### Phase 1: Foundation & UI (Days 1-3)
-- [ ] T101 Review and Clean Existing Code
+- [x] T101 Review and Clean Existing Code
   - [x] T101.1 Remove social/study mode logic from components
   - [x] T101.2 Update ThemeContext for manual toggle only
   - [x] T101.3 Remove ModeToggle component references
   - [x] T101.4 Update theme types and interfaces
-  - [ ] T101.5 Test auth flow still works
+  - [x] T101.5 Test auth flow still works
 - [ ] T102 Update Database Schema
   - [ ] T102.1 Create groups table migration
   - [ ] T102.2 Create group_members table migration
