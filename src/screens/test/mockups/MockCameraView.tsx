@@ -19,9 +19,10 @@ interface MockCameraViewProps {
   onNavigateLeft: () => void;
   onNavigateRight: () => void;
   onExit?: () => void;
+  onLogout?: () => void;
 }
 
-export const MockCameraView = ({ mode, onModeToggle, onNavigateLeft, onNavigateRight, onExit }: MockCameraViewProps) => {
+export const MockCameraView = ({ mode, onModeToggle, onNavigateLeft, onNavigateRight, onExit, onLogout }: MockCameraViewProps) => {
   const [showControls, setShowControls] = useState(false);
   const [showCameraSubmenu, setShowCameraSubmenu] = useState(false);
   const [flashMode, setFlashMode] = useState<'off' | 'on' | 'auto'>('off');
@@ -209,16 +210,30 @@ export const MockCameraView = ({ mode, onModeToggle, onNavigateLeft, onNavigateR
               </Text>
             </TouchableOpacity>
             
-            {/* Exit button (if provided) */}
+            {/* Enter Test Mode button */}
             {onExit && (
               <TouchableOpacity style={styles.controlItem} onPress={onExit}>
                 <MaterialIcons
-                  name="exit-to-app"
+                  name="science"
                   size={24}
                   color={theme.colors.text}
                 />
                 <Text style={[styles.controlLabel, { color: theme.colors.text }]}>
-                  Exit Mockup
+                  Enter Test Mode
+                </Text>
+              </TouchableOpacity>
+            )}
+            
+            {/* Log Out button */}
+            {onLogout && (
+              <TouchableOpacity style={styles.controlItem} onPress={onLogout}>
+                <MaterialIcons
+                  name="logout"
+                  size={24}
+                  color={theme.colors.text}
+                />
+                <Text style={[styles.controlLabel, { color: theme.colors.text }]}>
+                  Log Out
                 </Text>
               </TouchableOpacity>
             )}

@@ -15,8 +15,8 @@ You are a development assistant working inside the Cursor editor. As such, you a
    - **Tech Stack**: React Native 0.79.4 + Expo SDK 53.0.12 + Supabase + gluestack-ui + TypeScript 5.8.3
    
 3. **Before starting any new task, you MUST:**
-
-   a. **Read the detailed task implementation** in `tasks/tasks-studybara-detailed-final-v2.md`
+   a.1. **Read and digest the master planning docement** in `project-planning/final-plan.md`
+   a.2. **Read the detailed task implementation** in `tasks/tasks-studybara-detailed-final-v2.md`
       - Study the specific task goals, implementation steps, and test criteria
       - Review any code examples or pseudocode provided
       - Note the estimated time and prerequisites

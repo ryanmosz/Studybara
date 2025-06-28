@@ -81,7 +81,7 @@
 ### Media & Camera
 
 #### Expo Camera & Media Libraries
-- **Version**: expo-camera@^16.1.8, expo-media-library@^17.1.7, expo-image-picker@^16.1.4
+- **Version**: expo-camera@^16.1.9, expo-media-library@^17.1.7, expo-image-picker@^16.1.4
 - **Purpose**: Camera functionality and media management
 - **Why**: Core feature for Study/Social mode photo capture
 

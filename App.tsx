@@ -25,6 +25,7 @@ import { PhotoPreview } from './src/components/camera/PhotoPreview';
 import { ModeToggle } from './src/components/camera/ModeToggle';
 import * as MediaLibrary from 'expo-media-library';
 import UIMockupScreen from './src/screens/test/UIMockupScreen';
+import { MockCameraView } from './src/screens/test/mockups/MockCameraView';
 
 // Create navigation stacks
 const RootStack = createNativeStackNavigator<RootStackParamList>();
@@ -34,11 +35,66 @@ const AuthStack = createNativeStackNavigator<AuthStackParamList>();
  * Placeholder for MainTabs
  * TODO: Implement main tab navigation
  */
+// Original main screen content (preserved for test mode)
+const OriginalMainScreen = () => {
+  const { theme, mode, toggleMode } = useTheme();
+  const { signOut, user } = useAuth();
+  
+  const handleLogout = async () => {
+    try {
+      await signOut();
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
+  };
+  
+  return (
+    <SafeAreaView style={[styles.mainContainer, { backgroundColor: theme.colors.background }]}>
+      <View style={styles.mainContent}>
+        {/* Transparent Logo */}
+        <Image 
+          source={require('./assets/studybara-transparent.png')}
+          style={styles.transparentLogo}
+          resizeMode="contain"
+        />
+        
+        <Text style={[styles.appTitle, { color: theme.colors.text }]}>
+          Studybara
+        </Text>
+        {user?.email && (
+          <Text style={[styles.userInfo, { color: theme.colors.placeholder }]}>
+            {user.email}
+          </Text>
+        )}
+        
+        {/* Mode Toggle */}
+        <ModeToggle style={{ marginTop: 20, marginBottom: 20 }} />
+        
+        {/* Main interface will be built here later */}
+        <View style={styles.mainInterfacePlaceholder}>
+          <Text style={[styles.placeholderText, { color: theme.colors.placeholder }]}>
+            Main interface coming soon...
+          </Text>
+        </View>
+      </View>
+      
+      {/* Logout button */}
+      <TouchableOpacity 
+        style={[styles.logoutButton, styles.mainLogoutButton]} 
+        onPress={handleLogout}
+      >
+        <Text style={styles.logoutButtonText}>Logout</Text>
+      </TouchableOpacity>
+    </SafeAreaView>
+  );
+};
+
 const MainTabs = () => {
   const { theme, mode, toggleMode } = useTheme();
   const { signOut, user } = useAuth();
   const [isTestMode, setIsTestMode] = React.useState(false);
   const [activeTest, setActiveTest] = React.useState<string | null>(null);
+  const [showOriginalMain, setShowOriginalMain] = React.useState(false);
   
   const handleLogout = async () => {
     try {
@@ -84,6 +140,13 @@ const MainTabs = () => {
               <Text style={styles.testButtonText}>UI Mockup Preview</Text>
             </TouchableOpacity>
             
+            <TouchableOpacity 
+              style={[styles.testButton, { backgroundColor: theme.colors.primary }]}
+              onPress={() => setActiveTest('originalMain')}
+            >
+              <Text style={styles.testButtonText}>View Original Main Screen</Text>
+            </TouchableOpacity>
+            
             {/* Add more test buttons here as features are developed */}
           </View>
         );
@@ -105,6 +168,30 @@ const MainTabs = () => {
       setActiveTest(null);
       setIsTestMode(false);
     }} />;
+  }
+  
+  if (isTestMode && activeTest === 'originalMain') {
+    // Show original main screen with back button
+    return (
+      <View style={{ flex: 1 }}>
+        <OriginalMainScreen />
+        <TouchableOpacity 
+          style={{
+            position: 'absolute',
+            top: 50,
+            left: 20,
+            padding: 10,
+            backgroundColor: 'rgba(0,0,0,0.1)',
+            borderRadius: 8,
+          }}
+          onPress={() => setActiveTest(null)}
+        >
+          <Text style={{ color: theme.colors.primary, fontSize: 16 }}>
+            ← Back to Test Mode
+          </Text>
+        </TouchableOpacity>
+      </View>
+    );
   }
 
   // Test mode interface (non-camera tests)
@@ -132,55 +219,16 @@ const MainTabs = () => {
     );
   }
 
-  // Main interface (currently minimal)
+  // Main interface - Camera screen
   return (
-    <SafeAreaView style={[styles.mainContainer, { backgroundColor: theme.colors.background }]}>
-      <View style={styles.mainContent}>
-        {/* Transparent Logo */}
-        <Image 
-          source={require('./assets/studybara-transparent.png')}
-          style={styles.transparentLogo}
-          resizeMode="contain"
-        />
-        
-        <Text style={[styles.appTitle, { color: theme.colors.text }]}>
-          Studybara
-        </Text>
-        {user?.email && (
-          <Text style={[styles.userInfo, { color: theme.colors.placeholder }]}>
-            {user.email}
-          </Text>
-        )}
-        
-        {/* Mode Toggle */}
-        <ModeToggle style={{ marginTop: 20, marginBottom: 20 }} />
-        
-        {/* Main interface will be built here later */}
-        <View style={styles.mainInterfacePlaceholder}>
-          <Text style={[styles.placeholderText, { color: theme.colors.placeholder }]}>
-            Main interface coming soon...
-          </Text>
-        </View>
-      </View>
-      
-      {/* Test Mode Toggle */}
-      <TouchableOpacity 
-        style={[styles.testModeToggle, { backgroundColor: theme.colors.secondary }]}
-        onPress={() => setIsTestMode(true)}
-      >
-        <Text style={[styles.testModeToggleText, { color: theme.colors.background }]}>
-          Enter Test Mode
-        </Text>
-      </TouchableOpacity>
-      
-      {/* Logout button */}
-      <TouchableOpacity 
-        style={[styles.logoutButton, styles.mainLogoutButton]} 
-        onPress={handleLogout}
-      >
-        <Text style={styles.logoutButtonText}>Logout</Text>
-      </TouchableOpacity>
-    </SafeAreaView>
+    <MockCameraView
+      mode={mode}
+      onModeToggle={toggleMode}
+      onNavigateLeft={() => console.log('Navigate left')}
+      onNavigateRight={() => console.log('Navigate right')}
+      onExit={() => setIsTestMode(true)}
+      onLogout={handleLogout}
+    />
   );
 };
 
