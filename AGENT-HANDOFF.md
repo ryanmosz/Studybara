@@ -162,6 +162,13 @@ assets/
 - Email: demo@university.edu
 - Password: DemoUser123!
 
+## iOS Deployment
+- **Preview Build**: https://expo.dev/accounts/ryan-m-2215/projects/studysnap/builds/04772571-f020-4833-93df-3103bbcbe470
+- **Build Date**: December 12, 2024
+- **Bundle ID**: com.ryanm2215.studybara
+- **Type**: Ad Hoc Distribution (Internal Testing)
+- **Features**: All completed features including 20 UI components
+
 ## Important Notes
 1. **Metro**: Running on port 8081
 2. **Test Mode**: Access UI mockup via Test Mode → UI Mockup Preview
