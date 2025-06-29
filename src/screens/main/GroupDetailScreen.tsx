@@ -18,6 +18,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
 import { MessageList } from '../../components/messages/MessageList';
 import { DocumentsList } from '../../components/documents/DocumentsList';
+import { AssistantTab } from '../../components/assistant/AssistantTab';
 
 const { width: screenWidth } = Dimensions.get('window');
 
@@ -51,16 +52,7 @@ export const GroupDetailScreen: React.FC<GroupDetailScreenProps> = ({
         return <DocumentsList groupId={groupId} />;
       
       case 'assistant':
-        return (
-          <View style={styles.tabContent}>
-            <Text style={[styles.placeholderText, { color: theme.colors.placeholder }]}>
-              AI Assistant will appear here
-            </Text>
-            <Text style={[styles.placeholderSubtext, { color: theme.colors.placeholder }]}>
-              Coming in T104.6
-            </Text>
-          </View>
-        );
+        return <AssistantTab groupId={groupId} />;
     }
   };
 
