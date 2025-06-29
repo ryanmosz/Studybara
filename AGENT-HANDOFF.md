@@ -578,9 +578,9 @@ Successfully implemented secure Assistant Tab with:
 ## T403 Objectives
 
 From the task list:
-- [ ] T403.1 Connect document selection checkboxes
-- [ ] T403.2 Implement guide generation logic
-- [ ] T403.3 Wire up save functionality
+- [x] T403.1 Connect document selection checkboxes ✅
+- [x] T403.2 Implement guide generation logic ✅
+- [x] T403.3 Wire up save functionality ✅
 - [ ] T403.4 Test study guide creation
 
 ## Current State
@@ -624,6 +624,41 @@ Successfully created comprehensive academic test data:
 
 To regenerate: `python3 scripts/create-mock-course-data.py`
 
+## What Was Implemented (T403.1-T403.3)
+
+### T403.1: Document Selection UI ✅
+- Long press any document to enter selection mode
+- Checkboxes appear for multi-select
+- AI-generated documents excluded from selection
+- "Select all/Deselect all" functionality
+- Floating action button appears when documents selected
+
+### T403.2: Study Guide Modal ✅
+- Beautiful slide-up modal interface
+- Shows selected documents list
+- Auto-detects subject from document names (CS 101, MATH 201, etc.)
+- Manual subject override option
+- Real-time progress updates during generation
+- Success/error feedback
+
+### T403.3: Enhanced RAG Generation ✅
+- Filters Pinecone vectors by selected document IDs
+- Generates comprehensive study guide with:
+  - Key topics outline
+  - Detailed summaries
+  - Important examples
+  - Key terms and definitions
+  - Practice questions
+- Saves as "{User}'s {Subject} Study Guide AI - {Date}.txt"
+- Shows AI badge in document list
+
+## Test Script Created
+
+`scripts/test-study-guide-generation.js` - Tests:
+1. Generate from all documents in group
+2. Generate from selected documents only
+3. Verify filtering works correctly
+
 ## Next Steps
 
-Start with T403.1 - Add document selection UI to DocumentsList component. 
+Test T403.4 - Manual testing in the app with our mock course data. 
