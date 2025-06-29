@@ -22,6 +22,9 @@ import { useMessages, MessageWithSender } from '../../hooks/useMessages';
 import { EmptyState } from '../ui/cards/EmptyState';
 import { PhotoViewerOverlay } from '../ui/media/PhotoViewerOverlay';
 import { LoadingSpinner } from '../ui/LoadingSpinner';
+import { DocumentViewer } from '../documents/DocumentViewer';
+import { getDocumentById } from '../../services/documents';
+import { Document } from '../../types/database';
 
 const { width: screenWidth } = Dimensions.get('window');
 
@@ -68,6 +71,25 @@ export const MessageList: React.FC<MessageListProps> = ({ groupId }) => {
   const { user } = useAuth();
   const { messages, loading, error, refresh } = useMessages(groupId);
   const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
+  const [selectedDocument, setSelectedDocument] = useState<Document | null>(null);
+  const [loadingDocument, setLoadingDocument] = useState(false);
+
+  // Handle document click
+  const handleDocumentClick = async (documentId: string | null) => {
+    if (!documentId || loadingDocument) return;
+    
+    setLoadingDocument(true);
+    try {
+      const document = await getDocumentById(documentId);
+      if (document) {
+        setSelectedDocument(document);
+      }
+    } catch (error) {
+      console.error('Error loading document:', error);
+    } finally {
+      setLoadingDocument(false);
+    }
+  };
 
   const renderMessage = ({ item }: { item: MessageWithSender }) => {
     const isOwnMessage = item.sender_id === user?.id;
@@ -129,8 +151,9 @@ export const MessageList: React.FC<MessageListProps> = ({ groupId }) => {
                 { backgroundColor: isOwnMessage ? theme.colors.background + '40' : theme.colors.background + '20' },
                 item.text_content?.includes('[Deleted]') && styles.deletedDocumentContainer
               ]}
-              activeOpacity={item.text_content?.includes('[Deleted]') ? 1 : 0.9}
+              activeOpacity={item.text_content?.includes('[Deleted]') ? 1 : 0.7}
               disabled={item.text_content?.includes('[Deleted]')}
+              onPress={() => !item.text_content?.includes('[Deleted]') && handleDocumentClick(item.document_id)}
             >
               <MaterialIcons 
                 name={item.text_content?.includes('[Deleted]') ? "delete" : "description"} 
@@ -148,6 +171,16 @@ export const MessageList: React.FC<MessageListProps> = ({ groupId }) => {
                 >
                   {item.text_content}
                 </Text>
+                {!item.text_content?.includes('[Deleted]') && (
+                  <Text
+                    style={[
+                      styles.tapToViewText,
+                      { color: isOwnMessage ? (mode === 'night' ? '#000000' : '#FFFFFF') + '80' : theme.colors.placeholder }
+                    ]}
+                  >
+                    Tap to view
+                  </Text>
+                )}
               </View>
             </TouchableOpacity>
           )}
@@ -220,6 +253,13 @@ export const MessageList: React.FC<MessageListProps> = ({ groupId }) => {
         visible={!!selectedPhoto}
         photoUri={selectedPhoto || ''}
         onClose={() => setSelectedPhoto(null)}
+      />
+      
+      {/* Document Viewer */}
+      <DocumentViewer
+        visible={!!selectedDocument}
+        document={selectedDocument}
+        onClose={() => setSelectedDocument(null)}
       />
     </>
   );
@@ -320,5 +360,9 @@ const styles = StyleSheet.create({
   },
   deletedDocumentText: {
     fontStyle: 'italic',
+  },
+  tapToViewText: {
+    fontSize: 12,
+    marginTop: 4,
   },
 }); 

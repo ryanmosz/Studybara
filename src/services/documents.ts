@@ -167,6 +167,31 @@ export async function getGroupDocuments(groupId: string) {
 }
 
 /**
+ * Fetch a single document by ID
+ * @param documentId - ID of the document
+ * @returns Document or null if not found
+ */
+export async function getDocumentById(documentId: string): Promise<Document | null> {
+  try {
+    const { data: document, error } = await supabase
+      .from('documents')
+      .select('*')
+      .eq('id', documentId)
+      .single();
+
+    if (error) {
+      console.error('Error fetching document:', error);
+      return null;
+    }
+
+    return document;
+  } catch (error) {
+    console.error('Error fetching document by ID:', error);
+    return null;
+  }
+}
+
+/**
  * Delete a document from storage and database
  * @param documentId - ID of the document to delete
  * @param userId - ID of the user deleting (for permission check)
