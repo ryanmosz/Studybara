@@ -48,7 +48,7 @@ export const useGroups = () => {
     setError(null);
 
     try {
-      // Get user's groups with member info and last message
+      // Get user's groups with member info
       const { data: userGroups, error: groupsError } = await supabase
         .from('groups')
         .select(`
@@ -57,16 +57,10 @@ export const useGroups = () => {
             user_id,
             last_read,
             is_admin
-          ),
-          messages(
-            created_at,
-            content_type,
-            text_content
           )
         `)
         .eq('group_members.user_id', user.id)
-        .order('updated_at', { ascending: false })
-        .order('messages.created_at', { ascending: false, foreignTable: 'messages' });
+        .order('updated_at', { ascending: false });
 
       if (groupsError) throw groupsError;
 
@@ -87,8 +81,15 @@ export const useGroups = () => {
           );
           const lastRead = userMembership?.last_read;
 
-          // Get latest message
-          const latestMessage = group.messages?.[0];
+          // Get latest message for this group
+          const { data: messages } = await supabase
+            .from('messages')
+            .select('created_at, content_type, text_content')
+            .eq('group_id', group.id)
+            .order('created_at', { ascending: false })
+            .limit(1);
+
+          const latestMessage = messages?.[0];
 
           // Check if there are unread messages
           const hasUnread = latestMessage && lastRead 
@@ -100,8 +101,7 @@ export const useGroups = () => {
             memberCount,
             hasUnread,
             lastMessage: latestMessage,
-            group_members: undefined, // Remove from final object
-            messages: undefined // Remove from final object
+            group_members: undefined // Remove from final object
           } as GroupWithMeta;
         })
       );
