@@ -96,12 +96,14 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
 
   const handleConfirm = () => {
     if (!disabled) {
+      Keyboard.dismiss(); // Dismiss keyboard immediately
       onConfirm(photoUri, caption);
     }
   };
 
   const handleRetake = () => {
     if (!disabled) {
+      Keyboard.dismiss(); // Dismiss keyboard immediately
       setCaption(''); // Clear caption on retake
       onRetake();
     }
@@ -128,13 +130,17 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
             keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
           >
-            <View style={[
-              styles.controlsOverlay, 
-              { 
-                paddingBottom: keyboardHeight > 0 ? 20 : 50,
-                marginBottom: keyboardHeight > 0 ? 10 : 0 
-              }
-            ]}>
+            <ScrollView
+              contentContainerStyle={[
+                styles.controlsOverlay, 
+                { 
+                  paddingBottom: keyboardHeight > 0 ? 20 : 50,
+                  marginBottom: keyboardHeight > 0 ? 10 : 0 
+                }
+              ]}
+              keyboardShouldPersistTaps="handled"
+              scrollEnabled={false}
+            >
               {/* Selected group indicator - moved above caption */}
               {isGroupSelected && (
                 <View style={[
@@ -203,7 +209,7 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                   </Text>
                 </TouchableOpacity>
               </View>
-            </View>
+            </ScrollView>
           </KeyboardAvoidingView>
         )}
       </Animated.View>
