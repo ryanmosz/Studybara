@@ -4,8 +4,8 @@
  */
 
 import React, { useState, useRef, useEffect } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator, Animated, Image } from 'react-native';
-import { CameraView as ExpoCamera } from 'expo-camera';
+import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator, Animated, Image, Dimensions } from 'react-native';
+import { CameraView as ExpoCamera, CameraType, FlashMode } from 'expo-camera';
 import * as ImagePicker from 'expo-image-picker';
 import * as MediaLibrary from 'expo-media-library';
 import Slider from '@react-native-community/slider';
@@ -15,6 +15,7 @@ import { PhotoPreview } from '../../components/camera/PhotoPreview';
 import { useCamera } from '../../hooks/useCamera';
 import { dayTheme, nightTheme } from '../../constants/themes';
 import { Toast } from '../../components/ui/Toast';
+import { useTheme } from '../../hooks/useTheme';
 
 interface CameraScreenProps {
   mode: 'day' | 'night';
@@ -44,6 +45,7 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
   const [showToast, setShowToast] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
   const [toastType, setToastType] = useState<'success' | 'error'>('success');
+  const [isSending, setIsSending] = useState(false);
   const theme = mode === 'day' ? dayTheme : nightTheme;
   const cameraRef = useRef<ExpoCamera | null>(null);
   const { isGranted } = useCamera();
@@ -142,55 +144,75 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
   
   // Handle confirm - saves to camera roll with loading state or sends to group
   const handleConfirm = async (photoUri: string, caption?: string, groupId?: string) => {
-    console.log('Photo confirmed:', photoUri, 'Caption:', caption, 'Group:', groupId);
-    setIsSaving(true);
+    console.log('PhotoPreview confirmed:', { photoUri, caption, groupId });
     
-    if (groupId) {
-      // Send to group (mock for now)
-      const groupName = mockGroups.find(g => g.id === groupId)?.name || preselectedGroupName || '';
-      setSendingGroupName(groupName);
-      console.log(`Sending photo to ${groupName} with caption: ${caption}`);
+    if (groupId && caption !== undefined) {
+      // Sending to a specific group with caption
+      // Try to find the group name from mock data or use preselected name
+      const mockGroups = [
+        { id: '1', name: 'CS 101 Study Group' },
+        { id: '2', name: 'John Doe' },
+        { id: '3', name: 'Math 201 Group' },
+        { id: '4', name: 'Sarah Wilson' },
+        { id: '5', name: 'Physics 301' },
+        { id: '6', name: 'Chemistry Lab Partners' },
+        { id: '7', name: 'Study Cafe Regulars' },
+      ];
+      
+      const groupName = mockGroups.find(g => g.id === groupId)?.name || 
+                       preselectedGroupName || 
+                       'Unknown Group';
+      
+      console.log(`Sending to group ${groupId} (${groupName}): "${caption}"`);
+      
+      // Immediately hide the photo preview
+      setCapturedPhoto(null);
       
       // Show sending overlay
+      setSendingGroupName(groupName);
       setShowSendingOverlay(true);
-      Animated.timing(sendingOpacity, {
-        toValue: 1,
-        duration: 150,
-        useNativeDriver: true,
-      }).start();
       
-      // Simulate sending delay
-      setTimeout(() => {
-        setCapturedPhoto(null);
-        setIsSaving(false);
+      // Animate the overlay
+      Animated.sequence([
+        Animated.timing(sendingOpacity, {
+          toValue: 1,
+          duration: 200,
+          useNativeDriver: true,
+        }),
+        Animated.delay(1500),
+        Animated.timing(sendingOpacity, {
+          toValue: 0,
+          duration: 200,
+          useNativeDriver: true,
+        }),
+      ]).start(() => {
+        setShowSendingOverlay(false);
         
-        // Clear preselected group after sending
-        onPhotoSent?.();
+        // Show success toast
+        setToastMessage(`Sent to ${groupName}!`);
+        setToastType('success');
+        setShowToast(true);
         
-        // Hide overlay after 2000ms (2 seconds)
-        setTimeout(() => {
-          Animated.timing(sendingOpacity, {
-            toValue: 0,
-            duration: 150,
-            useNativeDriver: true,
-          }).start(() => {
-            setShowSendingOverlay(false);
-            setSendingGroupName('');
-          });
-        }, 2000);
-      }, 1000);
+        // Call parent callback if provided
+        if (onPhotoSent) {
+          onPhotoSent();
+        }
+      });
     } else {
-      // Save to gallery
+      // Just saving to gallery
+      setIsSaving(true);
+      
       try {
+        // Save to device gallery
         const asset = await MediaLibrary.createAssetAsync(photoUri);
         console.log('Photo saved to gallery:', asset.uri);
         
         // Show success toast
-        setToastMessage('Photo saved to gallery!');
+        setToastMessage('Photo saved to gallery');
         setToastType('success');
         setShowToast(true);
         
-        // Smooth transition back to camera
+        // Go back to camera view after a brief delay
         setTimeout(() => {
           setCapturedPhoto(null);
           setIsSaving(false);
@@ -247,6 +269,7 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
       {capturedPhoto && (
         <View style={StyleSheet.absoluteFill}>
           <PhotoPreview
+            key={capturedPhoto}
             photoUri={capturedPhoto}
             onRetake={handleRetake}
             onConfirm={handleConfirm}

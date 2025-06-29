@@ -285,4 +285,86 @@ T103 complete. Ready to mark task as done and proceed to T104.
 - [x] Assistant tab with chat interface and study tools
 - [ ] Test on physical iPhone for performance
 
+## Current Task: Fixing Keyboard Double-Tap Issue in PhotoPreview
+
+## THE EXACT PROBLEM
+When the user types a caption and taps the send button, the keyboard dismisses but the message doesn't send on the first tap. They have to tap again after the keyboard is gone. This is a common React Native iOS issue.
+
+## WHAT THE USER WANTS
+Instagram's solution where the send button works with a single tap even when the keyboard is open. In Instagram, the input field is attached to the keyboard so there's no gap.
+
+## SOLUTIONS ATTEMPTED
+
+### 1. Initial Inline Button Solution ❌
+- Put send button inside the caption input field (right side)
+- Button was there but still required double-tap
+- Issue: Input field was floating above keyboard with a gap
+
+### 2. InputAccessoryView Implementation ❌
+- Used iOS InputAccessoryView to attach input directly to keyboard
+- Added hidden TextInput to trigger keyboard with accessory
+- "Add caption" button to show keyboard
+- Input moves with keyboard as one unit
+- **Result**: Keyboard and input move together BUT send button still doesn't work on first tap
+
+### 3. UI Reset Fix ✅
+- Fixed issue where PhotoPreview stayed visible after sending
+- Now immediately hides preview when send is triggered
+- **This part works correctly**
+
+## CURRENT STATE
+- InputAccessoryView is implemented
+- Input is attached to keyboard (no gap)
+- Send button is in the input field
+- **BUT: Still requires double-tap to send**
+
+## WHAT MIGHT BE THE ISSUE
+1. The InputAccessoryView might not be handling touches correctly
+2. There might be a focus/blur issue with the hidden input
+3. The Pressable component in InputAccessoryView might need different props
+4. Might need TouchableOpacity with specific iOS props
+5. Could be a z-index or touch event propagation issue
+
+## FILES INVOLVED
+- `src/components/camera/PhotoPreview.tsx` - Main component with the issue
+- `src/screens/main/CameraScreen.tsx` - Parent component handling send
+
+## INSTAGRAM'S APPROACH
+Based on user's screenshots:
+- Input field is literally part of the keyboard (no gap)
+- Send button is inside the input field
+- Single tap always works
+- Likely using InputAccessoryView or custom keyboard toolbar
+
+## SUGGESTIONS FOR NEXT AGENT
+1. Try TouchableOpacity instead of Pressable in InputAccessoryView
+2. Add `keyboardShouldPersistTaps="always"` to any ScrollView
+3. Check if the hidden input is stealing focus
+4. Consider using a different approach like KeyboardAccessoryView library
+5. Test with console logs to see if onPress is even firing on first tap
+6. Look into React Native Keyboard Manager for iOS
+
+Good luck! The user has been very patient but this is a frustrating issue.
+
+## FIX LOG: Keyboard Double-Tap Issue ✅ (T105)
+
+After extensive debugging, the root cause was confirmed: **iOS turns the first tap on any element that sits above the keyboard into a *blur* event for the currently-focused `TextInput`.**  That blur hides the keyboard, the UI shifts, and the actual press event never reaches the button, forcing a second tap.
+
+### Final Solution (implemented in `PhotoPreview.tsx`)
+1. **Removed the separate paper-plane `Pressable` button.**  The dedicated button was the element that lost the first tap.
+2. **Let the system keyboard's own "Send" key fire the action.**  • Set `returnKeyType="send"` so iOS renders the blue Send key.  • Hooked `onSubmitEditing={handleSend}` to dispatch the send logic.
+3. **Kept the field focused during submit.**  Added `blurOnSubmit={false}`; this stops iOS from blurring the input first, so no touch is stolen.
+4. **Immediate overlay dismissal.**  `handleSend` now flips a local `isClosing` flag before calling `onConfirm`, causing `PhotoPreview` to return `null` on the next render.  The overlay and keyboard vanish in the same frame, giving a single-tap experience.
+5. **Removed manual `Keyboard.dismiss()`.**  The overlay unmount automatically removes the `TextInput`, which dismisses the keyboard without race conditions.
+
+### Result
+• One tap on the keyboard Send key sends the photo, hides the keyboard, removes the preview, and shows the camera + "Sending to ..." toast—all in a single, fluid transition.
+
+**Important Note for Future Work**
+If a visible icon button is re-introduced, it must either:
+1. Call `onSubmitEditing` programmatically *while the input is still focused*, or
+2. Wrap the input/button in a `ScrollView` with `keyboardShouldPersistTaps="always"` to keep the first tap.
+
+Do **not** add a standalone `Pressable` above a focused `TextInput` without one of these guards, or the double-tap bug will return.
+
 ---

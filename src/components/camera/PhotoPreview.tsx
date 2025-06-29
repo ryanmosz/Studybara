@@ -16,11 +16,10 @@ import {
   Platform,
   Keyboard,
   Pressable,
-  KeyboardAvoidingView,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
@@ -65,8 +64,12 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
   const [tempSelectedGroup, setTempSelectedGroup] = useState<{ id: string; name: string } | null>(null);
   const [showGroupSelection, setShowGroupSelection] = useState(false);
   const [caption, setCaption] = useState('');
+  const [isClosing, setIsClosing] = useState(false);
+  const [keyboardVisible, setKeyboardVisible] = useState(false);
+  const [keyboardHeight, setKeyboardHeight] = useState(0);
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const captionInputRef = useRef<TextInput>(null);
+  const insets = useSafeAreaInsets();
 
   // Mock groups data for now - MUST match IDs from GroupListScreen
   const mockGroups = [
@@ -101,6 +104,30 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
     }
   }, [selectedGroup]);
 
+  // Track keyboard visibility
+  useEffect(() => {
+    const handleShow = (e: any) => {
+      setKeyboardVisible(true);
+      setKeyboardHeight(e.endCoordinates.height);
+    };
+    const handleHide = () => {
+      setKeyboardVisible(false);
+      setKeyboardHeight(0);
+    };
+
+    const showSubscription = Keyboard.addListener('keyboardWillShow', handleShow);
+    const showDidSubscription = Keyboard.addListener('keyboardDidShow', handleShow);
+    const hideSubscription = Keyboard.addListener('keyboardWillHide', handleHide);
+    const hideDidSubscription = Keyboard.addListener('keyboardDidHide', handleHide);
+
+    return () => {
+      showSubscription.remove();
+      showDidSubscription.remove();
+      hideSubscription.remove();
+      hideDidSubscription.remove();
+    };
+  }, []);
+
   const handleConfirm = () => {
     if (!disabled) {
       onConfirm(photoUri);
@@ -108,13 +135,25 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
   };
 
   const handleSend = () => {
-    if (selectedGroup) {
-      // If group already selected and caption entered, send it
-      onConfirm(photoUri, caption.trim(), selectedGroup.id);
-    } else {
-      // Show group selection
+    if (disabled) return;
+
+    if (!selectedGroup) {
+      console.log('No group selected, showing group selection modal');
       setShowGroupSelection(true);
+      return;
     }
+
+    console.log('Sending photo with caption:', caption, 'to group:', selectedGroup.id);
+
+    // Hide preview immediately
+    setIsClosing(true);
+
+    // Call parent callback first so state change isn't interrupted by keyboard hide
+    onConfirm(photoUri, caption.trim(), selectedGroup.id);
+
+    // Clear local state
+    setCaption('');
+    setSelectedGroup(null);
   };
 
   const handleGroupSelect = (group: { id: string; name: string }) => {
@@ -133,9 +172,55 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
     if (!disabled) {
       setCaption('');
       setSelectedGroup(null);
+      Keyboard.dismiss();
       onRetake();
     }
   };
+
+  // Caption bar that sits just above the keyboard (KeyboardAvoidingView handles lift)
+  const renderCaptionBar = () => {
+    if (!selectedGroup) return null;
+
+    return (
+      <View
+        style={[
+          styles.captionBarContainer,
+          {
+            backgroundColor: theme.colors.background,
+            borderTopColor: theme.colors.border,
+            bottom: keyboardHeight, // align above keyboard
+          },
+        ]}
+      >
+        <View style={styles.accessoryInputWrapper}>
+          <TextInput
+            ref={captionInputRef}
+            style={[styles.accessoryInput, { color: theme.colors.text }]}
+            placeholder="Add a caption (optional)..."
+            placeholderTextColor={theme.colors.placeholder}
+            value={caption}
+            onChangeText={(text) => {
+              console.log('caption change', text);
+              setCaption(text);
+            }}
+            maxLength={200}
+            editable={!disabled}
+            blurOnSubmit={false}
+            returnKeyType="send"
+            onSubmitEditing={() => {
+              if (!disabled) {
+                console.log('Submit editing');
+                handleSend();
+              }
+            }}
+            autoFocus
+          />
+        </View>
+      </View>
+    );
+  };
+
+  if (isClosing) return null;
 
   return (
     <View style={styles.container}>
@@ -150,14 +235,14 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
       </Animated.View>
 
       {/* Controls overlay */}
-      <KeyboardAvoidingView 
-        style={styles.controlsOverlay}
-        behavior={Platform.OS === 'ios' ? 'position' : undefined}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? 20 : 0}
-      >
+      <View style={styles.controlsOverlay}>
         {/* Controls */}
         {imageLoaded && (
-          <View style={styles.controlsContainer}>
+          <View style={[
+            styles.controlsContainer,
+            keyboardVisible && { paddingBottom: 400 },
+            selectedGroup && { paddingBottom: 450 },
+          ]}>
             {/* Show selected group if any */}
             {selectedGroup && (
               <View style={[
@@ -170,37 +255,17 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                 ]}>
                   Sending to: {selectedGroup.name}
                 </Text>
-              </View>
-            )}
-            
-            {/* Caption input - when group is selected */}
-            {selectedGroup && (
-              <View style={[
-                styles.captionContainer,
-                { 
-                  backgroundColor: theme.colors.background + 'E6',
-                  borderColor: theme.colors.accent,
-                  borderWidth: 2,
-                }
-              ]}>
-                <TextInput
-                  ref={captionInputRef}
-                  style={[styles.captionInput, { color: theme.colors.text }]}
-                  placeholder="Add a caption (optional)..."
-                  placeholderTextColor={theme.colors.placeholder}
-                  value={caption}
-                  onChangeText={setCaption}
-                  multiline
-                  maxLength={200}
-                  editable={!disabled}
-                  blurOnSubmit={true}
-                  returnKeyType="send"
-                  onSubmitEditing={() => {
-                    if (!disabled) {
-                      handleSend();
-                    }
-                  }}
-                />
+                {!keyboardVisible && (
+                  <Pressable
+                    style={[styles.addCaptionButton, { backgroundColor: theme.colors.card }]}
+                    onPress={() => captionInputRef.current?.focus()}
+                  >
+                    <MaterialIcons name="edit" size={18} color={theme.colors.text} />
+                    <Text style={[styles.addCaptionText, { color: theme.colors.text }]}>
+                      Add caption
+                    </Text>
+                  </Pressable>
+                )}
               </View>
             )}
             
@@ -221,26 +286,28 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                 <Text style={styles.buttonText}>Retake</Text>
               </Pressable>
 
-              {/* Send button */}
-              <Pressable 
-                style={({ pressed }) => [
-                  styles.actionButton, 
-                  { backgroundColor: theme.colors.accent },
-                  disabled && styles.disabledButton,
-                  pressed && { opacity: 0.7 }
-                ]}
-                onPress={handleSend}
-                disabled={disabled}
-              >
-                <MaterialIcons 
-                  name="send" 
-                  size={24} 
-                  color={mode === 'night' ? '#000000' : '#FFFFFF'} 
-                />
-                <Text style={[styles.buttonText, { color: mode === 'night' ? '#000000' : '#FFFFFF' }]}>
-                  {selectedGroup ? 'Send' : 'Send to...'}
-                </Text>
-              </Pressable>
+              {/* Send button - only show when no group is selected */}
+              {!selectedGroup && (
+                <Pressable 
+                  style={({ pressed }) => [
+                    styles.actionButton, 
+                    { backgroundColor: theme.colors.accent },
+                    disabled && styles.disabledButton,
+                    pressed && { opacity: 0.7 }
+                  ]}
+                  onPressIn={handleSend}
+                  disabled={disabled}
+                >
+                  <MaterialIcons 
+                    name="send" 
+                    size={24} 
+                    color={mode === 'night' ? '#000000' : '#FFFFFF'} 
+                  />
+                  <Text style={[styles.buttonText, { color: mode === 'night' ? '#000000' : '#FFFFFF' }]}>
+                    Send to...
+                  </Text>
+                </Pressable>
+              )}
 
               {/* Save to Gallery button - only show if no group is selected */}
               {!selectedGroup && (
@@ -265,7 +332,10 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
             </View>
           </View>
         )}
-      </KeyboardAvoidingView>
+      </View>
+
+      {/* Caption bar (no accessory view) */}
+      {renderCaptionBar()}
 
       {/* Group Selection Modal */}
       {showGroupSelection && (
@@ -378,10 +448,18 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     padding: 12,
   },
+  captionInputWrapper: {
+    flex: 1,
+    backgroundColor: 'transparent',
+  },
   captionInput: {
+    flex: 1,
     fontSize: 16,
-    minHeight: 24,
     maxHeight: 100,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 20,
+    backgroundColor: 'rgba(128, 128, 128, 0.1)',
   },
   buttonsRow: {
     flexDirection: 'row',
@@ -468,5 +546,69 @@ const styles = StyleSheet.create({
   modalCancelText: {
     fontSize: 16,
     fontWeight: '500',
+  },
+  inlineSendButton: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 2,
+  },
+  accessoryContainer: {
+    borderTopWidth: 1,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    paddingBottom: Platform.OS === 'ios' ? 8 : 0,
+  },
+  accessoryInputWrapper: {
+    flex: 1,
+    backgroundColor: 'transparent',
+  },
+  accessoryInput: {
+    flex: 1,
+    fontSize: 16,
+    maxHeight: 100,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 20,
+    backgroundColor: 'rgba(128, 128, 128, 0.1)',
+  },
+  accessorySendButton: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  hiddenInput: {
+    position: 'absolute',
+    width: 0,
+    height: 0,
+    opacity: 0,
+  },
+  addCaptionButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 16,
+    marginTop: 8,
+  },
+  addCaptionText: {
+    fontSize: 14,
+    fontWeight: '500',
+  },
+  captionBarContainer: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0, // will be overridden by keyboardHeight state
+    borderTopWidth: 1,
+    paddingHorizontal: 16,
+    paddingVertical: Platform.OS === 'ios' ? 8 : 4,
+    zIndex: 20,
+    flexDirection: 'row',
   },
 }); 
