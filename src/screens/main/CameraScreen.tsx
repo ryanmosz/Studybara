@@ -223,7 +223,7 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
     setTimeout(() => {
       Animated.timing(sendingOpacity, {
         toValue: 0,
-        duration: 150,
+        duration: 2000,
         useNativeDriver: true,
       }).start(() => {
         setShowSendingOverlay(false);
@@ -743,7 +743,7 @@ const styles = StyleSheet.create({
   },
   sendingOverlay: {
     position: 'absolute',
-    bottom: 130,
+    bottom: 125,
     left: 0,
     right: 0,
     alignItems: 'center',

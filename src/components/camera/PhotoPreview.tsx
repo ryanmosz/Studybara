@@ -192,7 +192,10 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
               {/* Selected group indicator */}
               {isGroupSelected && (
                 <View style={styles.groupIndicator}>
-                  <Text style={[styles.groupIndicatorText, { color: theme.colors.placeholder }]}>
+                  <Text style={[
+                    styles.groupIndicatorText, 
+                    { color: mode === 'day' ? theme.colors.primary : theme.colors.secondary }
+                  ]}>
                     Sending to: {selectedGroupName}
                   </Text>
                 </View>
