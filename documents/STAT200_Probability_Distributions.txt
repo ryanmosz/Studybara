@@ -1,0 +1,759 @@
+STATISTICS 200: Introduction to Statistics
+Lecture 7 - Probability Distributions
+Professor Chen
+Date: Week 6
+
+TABLE OF CONTENTS
+1. Introduction to Probability
+2. Random Variables and Distributions
+3. Discrete Probability Distributions
+4. The Binomial Distribution
+5. The Poisson Distribution
+6. Continuous Probability Distributions
+7. The Normal Distribution
+8. Applications and Problem Solving
+
+================================================================================
+1. INTRODUCTION TO PROBABILITY
+================================================================================
+
+Foundations of Uncertainty
+
+What is Probability?
+Probability is the mathematical framework for quantifying uncertainty and making predictions about random phenomena.
+
+Basic Definitions:
+
+Random Experiment:
+- Process with uncertain outcome
+- Can be repeated under same conditions
+- All possible outcomes known
+- Actual outcome unpredictable
+
+Sample Space (S):
+- Set of all possible outcomes
+- Discrete or continuous
+- Finite or infinite
+- Denoted by S or Ω
+
+Event:
+- Subset of sample space
+- Collection of outcomes
+- Simple event: Single outcome
+- Compound event: Multiple outcomes
+
+Examples:
+1. Coin flip: S = {H, T}
+2. Die roll: S = {1, 2, 3, 4, 5, 6}
+3. Height measurement: S = all positive real numbers
+4. Time until failure: S = [0, ∞)
+
+Probability Axioms (Kolmogorov):
+
+1. Non-negativity: P(A) ≥ 0 for any event A
+2. Normalization: P(S) = 1
+3. Additivity: If A and B are disjoint, P(A ∪ B) = P(A) + P(B)
+
+Probability Rules:
+
+Complement Rule:
+P(A^c) = 1 - P(A)
+
+Addition Rule:
+P(A ∪ B) = P(A) + P(B) - P(A ∩ B)
+
+Multiplication Rule:
+P(A ∩ B) = P(A) × P(B|A) = P(B) × P(A|B)
+
+Conditional Probability:
+P(A|B) = P(A ∩ B) / P(B), where P(B) > 0
+
+Independence:
+Events A and B are independent if:
+- P(A ∩ B) = P(A) × P(B)
+- P(A|B) = P(A)
+- P(B|A) = P(B)
+
+Bayes' Theorem:
+P(A|B) = [P(B|A) × P(A)] / P(B)
+
+Where: P(B) = Σ P(B|Ai) × P(Ai) for partition {Ai}
+
+Interpretations of Probability:
+
+1. Classical (Theoretical):
+   - Based on equally likely outcomes
+   - P(A) = # favorable outcomes / # total outcomes
+   - Example: P(even on die) = 3/6 = 1/2
+
+2. Frequentist (Empirical):
+   - Long-run relative frequency
+   - P(A) = lim(n→∞) [# times A occurs / n]
+   - Based on repeated experiments
+
+3. Subjective (Bayesian):
+   - Degree of belief
+   - Personal probability
+   - Updated with evidence
+
+Common Probability Distributions Overview:
+- Discrete: Binomial, Poisson, Geometric, Hypergeometric
+- Continuous: Normal, Exponential, Uniform, Gamma
+- Each suited for different types of problems
+
+================================================================================
+2. RANDOM VARIABLES AND DISTRIBUTIONS
+================================================================================
+
+From Events to Numbers
+
+Random Variable Definition:
+A random variable is a function that assigns a numerical value to each outcome in a sample space.
+
+Notation:
+- Random variables: X, Y, Z (uppercase)
+- Realized values: x, y, z (lowercase)
+- Example: X = number of heads in 3 coin flips
+
+Types of Random Variables:
+
+1. Discrete Random Variable:
+   - Countable number of values
+   - Gaps between possible values
+   - Examples: # of defects, # of customers, test scores
+
+2. Continuous Random Variable:
+   - Uncountable infinite values
+   - Any value in an interval
+   - Examples: height, weight, time, temperature
+
+Probability Distributions:
+
+For Discrete Random Variables:
+
+Probability Mass Function (PMF):
+p(x) = P(X = x)
+
+Properties:
+1. 0 ≤ p(x) ≤ 1 for all x
+2. Σ p(x) = 1 over all possible x
+
+Cumulative Distribution Function (CDF):
+F(x) = P(X ≤ x) = Σ p(t) for all t ≤ x
+
+For Continuous Random Variables:
+
+Probability Density Function (PDF):
+f(x) such that P(a ≤ X ≤ b) = ∫[a to b] f(x)dx
+
+Properties:
+1. f(x) ≥ 0 for all x
+2. ∫[-∞ to ∞] f(x)dx = 1
+3. P(X = x) = 0 for any specific x
+
+Cumulative Distribution Function (CDF):
+F(x) = P(X ≤ x) = ∫[-∞ to x] f(t)dt
+
+Expected Value (Mean):
+
+Discrete: E(X) = μ = Σ x × p(x)
+Continuous: E(X) = μ = ∫ x × f(x)dx
+
+Properties:
+1. E(a) = a (constant)
+2. E(aX + b) = aE(X) + b
+3. E(X + Y) = E(X) + E(Y)
+4. E(XY) = E(X)E(Y) if X, Y independent
+
+Variance and Standard Deviation:
+
+Variance:
+Var(X) = σ² = E[(X - μ)²] = E(X²) - [E(X)]²
+
+Standard Deviation:
+SD(X) = σ = √Var(X)
+
+Properties:
+1. Var(a) = 0
+2. Var(aX + b) = a²Var(X)
+3. Var(X + Y) = Var(X) + Var(Y) + 2Cov(X,Y)
+4. If X, Y independent: Var(X + Y) = Var(X) + Var(Y)
+
+Moments:
+
+nth moment about origin: E(X^n)
+nth central moment: E[(X - μ)^n]
+
+Important moments:
+- 1st moment: Mean (μ)
+- 2nd central moment: Variance (σ²)
+- 3rd standardized moment: Skewness
+- 4th standardized moment: Kurtosis
+
+================================================================================
+3. DISCRETE PROBABILITY DISTRIBUTIONS
+================================================================================
+
+Counting Outcomes
+
+Uniform Distribution:
+- All outcomes equally likely
+- P(X = x) = 1/n for x = 1, 2, ..., n
+- E(X) = (n + 1)/2
+- Var(X) = (n² - 1)/12
+
+Example: Fair die roll
+P(X = x) = 1/6 for x = 1, 2, 3, 4, 5, 6
+E(X) = 3.5, Var(X) = 2.92
+
+Bernoulli Distribution:
+- Single trial, two outcomes
+- Success (1) with probability p
+- Failure (0) with probability 1-p
+- P(X = 1) = p, P(X = 0) = 1-p
+- E(X) = p
+- Var(X) = p(1-p)
+
+Example: Coin flip (H=1, T=0)
+P(X = 1) = 0.5
+E(X) = 0.5, Var(X) = 0.25
+
+Geometric Distribution:
+- Number of trials until first success
+- Each trial independent with success probability p
+- P(X = x) = (1-p)^(x-1) × p for x = 1, 2, 3, ...
+- E(X) = 1/p
+- Var(X) = (1-p)/p²
+
+Example: Number of rolls until first 6
+p = 1/6
+P(X = 3) = (5/6)² × (1/6) = 25/216
+E(X) = 6 rolls
+
+Negative Binomial Distribution:
+- Number of trials until r successes
+- Generalization of geometric (r = 1)
+- P(X = x) = C(x-1, r-1) × p^r × (1-p)^(x-r)
+- E(X) = r/p
+- Var(X) = r(1-p)/p²
+
+Hypergeometric Distribution:
+- Sampling without replacement
+- Population size N, K successes, sample size n
+- P(X = x) = [C(K,x) × C(N-K,n-x)] / C(N,n)
+- E(X) = n × K/N
+- Var(X) = n × (K/N) × (1-K/N) × (N-n)/(N-1)
+
+Example: Drawing cards
+52 cards, 13 hearts, draw 5 cards
+P(X = 2 hearts) = [C(13,2) × C(39,3)] / C(52,5)
+
+Discrete Uniform Distribution:
+- Finite number of equally likely outcomes
+- P(X = x) = 1/n for x = a, a+1, ..., b
+- E(X) = (a + b)/2
+- Var(X) = [(b - a + 1)² - 1]/12
+
+================================================================================
+4. THE BINOMIAL DISTRIBUTION
+================================================================================
+
+Counting Successes
+
+Definition:
+The binomial distribution models the number of successes in n independent Bernoulli trials, each with success probability p.
+
+Notation: X ~ Binomial(n, p) or X ~ B(n, p)
+
+Probability Mass Function:
+P(X = x) = C(n,x) × p^x × (1-p)^(n-x)
+
+Where:
+- n = number of trials
+- x = number of successes (0, 1, 2, ..., n)
+- p = probability of success on each trial
+- C(n,x) = n!/(x!(n-x)!) = binomial coefficient
+
+Parameters:
+- Mean: μ = np
+- Variance: σ² = np(1-p)
+- Standard deviation: σ = √[np(1-p)]
+- Mode: floor[(n+1)p] (may have two modes)
+
+Shape Properties:
+- Symmetric when p = 0.5
+- Skewed right when p < 0.5
+- Skewed left when p > 0.5
+- Becomes more symmetric as n increases
+
+Examples:
+
+Example 1: Quality Control
+A factory produces items with 5% defect rate. In a sample of 20:
+X ~ B(20, 0.05)
+P(X = 0) = C(20,0) × 0.05⁰ × 0.95²⁰ = 0.358
+P(X ≤ 2) = P(X=0) + P(X=1) + P(X=2) = 0.925
+E(X) = 20 × 0.05 = 1 defect
+SD(X) = √(20 × 0.05 × 0.95) = 0.975
+
+Example 2: Multiple Choice Test
+25 questions, 4 choices each, guessing randomly:
+X ~ B(25, 0.25)
+P(pass with X ≥ 15) = Σ[x=15 to 25] C(25,x) × 0.25^x × 0.75^(25-x)
+E(X) = 6.25 correct
+SD(X) = 2.165
+
+Binomial Approximations:
+
+1. Normal Approximation (when np ≥ 10 and n(1-p) ≥ 10):
+   X ~ approximately N(np, np(1-p))
+   Use continuity correction
+
+2. Poisson Approximation (when n large, p small, np moderate):
+   X ~ approximately Poisson(λ = np)
+
+Binomial Theorem Connection:
+(p + q)^n = Σ[x=0 to n] C(n,x) × p^x × q^(n-x) = 1
+
+Applications:
+- Quality control sampling
+- Medical testing (disease prevalence)
+- Polling and surveys
+- Genetics (inheritance patterns)
+- Sports (free throw shooting)
+- Network reliability
+
+Computing Binomial Probabilities:
+1. Formula (small n)
+2. Tables (pre-computed)
+3. Software (R, Python, Excel)
+4. Normal approximation (large n)
+
+R Code Example:
+```R
+# P(X = 5) when n=10, p=0.3
+dbinom(5, 10, 0.3)
+
+# P(X ≤ 5) when n=10, p=0.3
+pbinom(5, 10, 0.3)
+```
+
+================================================================================
+5. THE POISSON DISTRIBUTION
+================================================================================
+
+Modeling Rare Events
+
+Definition:
+The Poisson distribution models the number of events occurring in a fixed interval of time or space when events occur independently at a constant average rate.
+
+Notation: X ~ Poisson(λ)
+
+Probability Mass Function:
+P(X = x) = (e^(-λ) × λ^x) / x! for x = 0, 1, 2, ...
+
+Where:
+- λ = average rate (events per interval)
+- e = 2.71828...
+- x = number of events
+
+Parameters:
+- Mean: μ = λ
+- Variance: σ² = λ
+- Standard deviation: σ = √λ
+- Mode: floor(λ) (or two modes if λ is integer)
+
+Key Property:
+Mean = Variance = λ
+
+Poisson Process Assumptions:
+1. Independence: Events occur independently
+2. Constant rate: Average rate λ is constant
+3. No simultaneous events: P(2+ events in tiny interval) ≈ 0
+4. Proportionality: P(1 event in tiny interval) ∝ interval length
+
+Examples:
+
+Example 1: Call Center
+Calls arrive at average rate 3 per minute
+X = calls in next minute ~ Poisson(3)
+P(X = 0) = e^(-3) × 3⁰ / 0! = 0.0498
+P(X = 5) = e^(-3) × 3⁵ / 5! = 0.1008
+P(X ≤ 2) = P(X=0) + P(X=1) + P(X=2) = 0.4232
+
+Example 2: Typos in a Book
+Average 0.5 typos per page
+X = typos on a page ~ Poisson(0.5)
+P(no typos) = e^(-0.5) = 0.6065
+P(at least 2) = 1 - P(X≤1) = 0.0902
+
+Relationship to Other Distributions:
+
+1. Binomial Approximation:
+   If X ~ B(n,p) with n large, p small, np = λ moderate
+   Then X ~ approximately Poisson(λ)
+
+2. Exponential Connection:
+   If events follow Poisson(λ), time between events ~ Exponential(λ)
+
+3. Sum of Poisson:
+   If X ~ Poisson(λ₁) and Y ~ Poisson(λ₂) independent
+   Then X + Y ~ Poisson(λ₁ + λ₂)
+
+Applications:
+- Arrival processes (customers, calls, emails)
+- Defects in manufacturing
+- Accidents and rare events
+- Radioactive decay
+- Network traffic
+- Natural disasters
+
+Poisson Approximation to Binomial:
+
+Rule of thumb: Use when n ≥ 20 and p ≤ 0.05
+
+Example: Defective items
+n = 1000 items, p = 0.002 defect rate
+Binomial: X ~ B(1000, 0.002)
+Approximation: X ~ Poisson(2)
+
+Exact: P(X = 3) = C(1000,3) × 0.002³ × 0.998⁹⁹⁷ = 0.1805
+Approx: P(X = 3) = e^(-2) × 2³ / 3! = 0.1804
+
+Time and Space Scaling:
+If λ is rate per unit, then:
+- Events in t units ~ Poisson(λt)
+- Events in area A ~ Poisson(λA)
+
+Example: 5 accidents per year on average
+Events in 3 months = Events in 0.25 years ~ Poisson(1.25)
+
+================================================================================
+6. CONTINUOUS PROBABILITY DISTRIBUTIONS
+================================================================================
+
+From Discrete to Continuous
+
+Key Differences from Discrete:
+- Probability at a point is 0: P(X = x) = 0
+- Probability over intervals: P(a < X < b)
+- PDF can exceed 1 (it's a density, not probability)
+- Integration replaces summation
+
+Uniform Distribution:
+X ~ Uniform(a, b) or X ~ U(a, b)
+
+PDF: f(x) = 1/(b-a) for a ≤ x ≤ b, 0 elsewhere
+
+CDF: F(x) = {
+  0           if x < a
+  (x-a)/(b-a) if a ≤ x ≤ b
+  1           if x > b
+}
+
+Parameters:
+- Mean: μ = (a + b)/2
+- Variance: σ² = (b - a)²/12
+- All values equally likely in [a, b]
+
+Example: Random number generator
+X ~ U(0, 1)
+P(0.2 < X < 0.7) = 0.5
+E(X) = 0.5, Var(X) = 1/12
+
+Exponential Distribution:
+X ~ Exponential(λ) or X ~ Exp(λ)
+
+PDF: f(x) = λe^(-λx) for x ≥ 0
+
+CDF: F(x) = 1 - e^(-λx) for x ≥ 0
+
+Parameters:
+- Mean: μ = 1/λ
+- Variance: σ² = 1/λ²
+- Memoryless property: P(X > s+t | X > s) = P(X > t)
+
+Example: Time between arrivals
+Average 10 minutes between customers → λ = 0.1 per minute
+X ~ Exp(0.1)
+P(X > 15) = e^(-0.1×15) = 0.223
+P(5 < X < 15) = e^(-0.5) - e^(-1.5) = 0.383
+
+Gamma Distribution:
+X ~ Gamma(α, β)
+
+PDF: f(x) = [β^α / Γ(α)] × x^(α-1) × e^(-βx) for x > 0
+
+Where Γ(α) = gamma function
+
+Parameters:
+- Shape: α > 0
+- Rate: β > 0 (or scale θ = 1/β)
+- Mean: μ = α/β
+- Variance: σ² = α/β²
+
+Special Cases:
+- α = 1: Exponential(β)
+- α = n/2, β = 1/2: Chi-square(n)
+
+Beta Distribution:
+X ~ Beta(α, β)
+
+PDF: f(x) = [Γ(α+β)/(Γ(α)Γ(β))] × x^(α-1) × (1-x)^(β-1) for 0 < x < 1
+
+Parameters:
+- Mean: μ = α/(α + β)
+- Variance: σ² = αβ/[(α+β)²(α+β+1)]
+- Models proportions and probabilities
+
+Chi-Square Distribution:
+X ~ χ²(ν)
+
+- Sum of ν squared standard normal variables
+- PDF involves gamma function
+- Mean: μ = ν
+- Variance: σ² = 2ν
+- Used in hypothesis testing
+
+t-Distribution:
+X ~ t(ν)
+
+- Symmetric, bell-shaped, heavier tails than normal
+- Approaches normal as ν → ∞
+- Mean: μ = 0 (if ν > 1)
+- Variance: σ² = ν/(ν-2) (if ν > 2)
+- Used for small sample inference
+
+F-Distribution:
+X ~ F(ν₁, ν₂)
+
+- Ratio of two chi-square variables
+- Skewed right
+- Used in ANOVA and regression
+
+================================================================================
+7. THE NORMAL DISTRIBUTION
+================================================================================
+
+The Bell Curve
+
+Definition:
+The normal distribution is a continuous probability distribution characterized by its bell-shaped curve, completely determined by its mean μ and standard deviation σ.
+
+Notation: X ~ N(μ, σ²) or X ~ Normal(μ, σ²)
+
+Probability Density Function:
+f(x) = (1/(σ√(2π))) × exp[-(x-μ)²/(2σ²)]
+
+Standard Normal Distribution:
+Z ~ N(0, 1)
+- Mean: μ = 0
+- Standard deviation: σ = 1
+- Denoted by Z
+
+Standardization:
+If X ~ N(μ, σ²), then Z = (X - μ)/σ ~ N(0, 1)
+
+Properties:
+1. Symmetric about mean μ
+2. Mean = Median = Mode = μ
+3. Total area under curve = 1
+4. Inflection points at μ ± σ
+5. Range: (-∞, +∞)
+
+Empirical Rule (68-95-99.7):
+- P(μ - σ < X < μ + σ) ≈ 0.68
+- P(μ - 2σ < X < μ + 2σ) ≈ 0.95
+- P(μ - 3σ < X < μ + 3σ) ≈ 0.997
+
+Example Calculations:
+
+Example 1: Test Scores
+X = test scores ~ N(75, 10²)
+Find P(X > 85):
+Z = (85 - 75)/10 = 1
+P(X > 85) = P(Z > 1) = 1 - Φ(1) = 1 - 0.8413 = 0.1587
+
+Example 2: Heights
+Male heights ~ N(69", 3²)
+Find height such that 90% are shorter:
+P(X < h) = 0.90
+Z₀.₉₀ = 1.28
+h = μ + σZ = 69 + 3(1.28) = 72.84 inches
+
+Linear Combinations:
+If X ~ N(μₓ, σₓ²) and Y ~ N(μᵧ, σᵧ²) independent:
+- aX + b ~ N(aμₓ + b, a²σₓ²)
+- X + Y ~ N(μₓ + μᵧ, σₓ² + σᵧ²)
+- X - Y ~ N(μₓ - μᵧ, σₓ² + σᵧ²)
+
+Central Limit Theorem:
+If X₁, X₂, ..., Xₙ are independent with mean μ and variance σ²:
+X̄ = (X₁ + X₂ + ... + Xₙ)/n
+
+Then as n → ∞:
+X̄ ~ approximately N(μ, σ²/n)
+
+Or equivalently:
+(X̄ - μ)/(σ/√n) ~ approximately N(0, 1)
+
+Applications of CLT:
+- Sample means approximately normal
+- Sum of many independent variables
+- Binomial approximation
+- Quality control
+- Polling and surveys
+
+Normal Approximation to Binomial:
+If X ~ B(n, p) and np ≥ 10, n(1-p) ≥ 10:
+X ~ approximately N(np, np(1-p))
+
+Use continuity correction:
+P(X = k) ≈ P(k - 0.5 < Y < k + 0.5)
+P(X ≤ k) ≈ P(Y < k + 0.5)
+
+Example: Coin Flips
+X = heads in 100 flips ~ B(100, 0.5)
+Exact calculation tedious
+Approximation: X ~ N(50, 25)
+P(45 ≤ X ≤ 55) ≈ P(44.5 < Y < 55.5)
+= P(-1.1 < Z < 1.1) = 0.7287
+
+Importance of Normal Distribution:
+1. CLT: Many phenomena approximately normal
+2. Mathematical tractability
+3. Maximum entropy distribution
+4. Basis for statistical inference
+5. Natural occurrence in many fields
+
+================================================================================
+8. APPLICATIONS AND PROBLEM SOLVING
+================================================================================
+
+Putting It All Together
+
+Problem-Solving Strategy:
+1. Identify the random variable
+2. Determine the appropriate distribution
+3. Find or calculate parameters
+4. Apply the distribution to answer questions
+5. Interpret results in context
+
+Example Problems:
+
+Problem 1: Manufacturing Quality
+A machine produces bolts with diameter X ~ N(10mm, 0.1²mm²)
+Specifications: 9.8mm to 10.2mm
+
+a) What proportion meets specifications?
+P(9.8 < X < 10.2) = P(-2 < Z < 2) = 0.9545
+
+b) If we sample 5 bolts, what's the probability all meet spec?
+Y = number meeting spec ~ B(5, 0.9545)
+P(Y = 5) = 0.9545⁵ = 0.7925
+
+Problem 2: Customer Service
+Calls arrive at Poisson rate λ = 20 per hour
+Service time ~ Exponential with mean 2.5 minutes
+
+a) Probability of exactly 5 calls in 15 minutes?
+15 min = 0.25 hour, so X ~ Poisson(5)
+P(X = 5) = e^(-5) × 5⁵/5! = 0.1755
+
+b) Probability service takes more than 5 minutes?
+μ = 2.5 min → λ = 0.4 per min
+P(T > 5) = e^(-0.4×5) = e^(-2) = 0.1353
+
+Problem 3: Sampling Distribution
+Population: Customer satisfaction scores ~ N(7.5, 2²)
+Sample n = 36 customers
+
+a) Distribution of sample mean?
+X̄ ~ N(7.5, 2²/36) = N(7.5, 0.111²)
+
+b) Probability sample mean exceeds 8?
+Z = (8 - 7.5)/(2/6) = 1.5
+P(X̄ > 8) = P(Z > 1.5) = 0.0668
+
+Problem 4: Medical Testing
+Disease prevalence: 1%
+Test sensitivity: 95% (detects disease when present)
+Test specificity: 98% (negative when no disease)
+
+Person tests positive. What's probability they have disease?
+
+Using Bayes' Theorem:
+P(Disease|+) = P(+|Disease)P(Disease) / P(+)
+
+P(+) = P(+|Disease)P(Disease) + P(+|No Disease)P(No Disease)
+     = 0.95(0.01) + 0.02(0.99) = 0.0293
+
+P(Disease|+) = 0.95(0.01)/0.0293 = 0.324
+
+Only 32.4% chance despite positive test!
+
+Real-World Applications:
+
+Finance:
+- Stock returns often assumed normal
+- Option pricing uses lognormal
+- Default rates follow binomial/Poisson
+- VaR calculations
+
+Quality Control:
+- Control charts use normal distribution
+- Defect rates follow binomial/Poisson
+- Process capability indices
+- Six Sigma methodology
+
+Insurance:
+- Claim frequency: Poisson
+- Claim severity: Gamma, lognormal
+- Total claims: Compound distributions
+- Premium calculation
+
+Medicine:
+- Drug efficacy: Binomial outcomes
+- Survival times: Exponential, Weibull
+- Diagnostic tests: Sensitivity/specificity
+- Clinical trials: Normal approximations
+
+Technology:
+- System reliability: Exponential
+- Network traffic: Poisson arrivals
+- Load balancing: Queueing theory
+- A/B testing: Binomial, normal
+
+Choosing the Right Distribution:
+
+Ask yourself:
+1. Discrete or continuous?
+2. What's being counted/measured?
+3. Are trials independent?
+4. Is rate constant?
+5. Is there a natural limit?
+6. What's the shape of the data?
+
+Decision Tree:
+- Counting successes in n trials → Binomial
+- Counting events in interval → Poisson
+- Time until event → Exponential
+- Continuous, symmetric, bell-shaped → Normal
+- Proportion or probability → Beta
+- All values equally likely → Uniform
+
+Remember:
+- Real data rarely follows distributions perfectly
+- Distributions are models, not reality
+- Check assumptions before applying
+- Use diagnostic plots
+- Consider robustness of conclusions
+
+Key Takeaways:
+1. Probability distributions model random phenomena
+2. Choose distribution based on problem structure
+3. Parameters completely determine distribution
+4. Normal distribution central due to CLT
+5. Many distributions related/connected
+6. Applications span all fields
+7. Understanding distributions essential for statistics 

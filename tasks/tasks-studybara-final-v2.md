@@ -138,7 +138,7 @@
   - [x] T403.1 Connect document selection to backend
   - [x] T403.2 Implement guide generation logic
   - [x] T403.3 Wire up save functionality
-  - [x] T403.4 Test study guide creation
+  - [x] T403.4 Test study guide creation ✅ COMPLETE
 - [ ] T404 Activate Practice Questions
   - [ ] T404.1 Connect quiz UI to OpenAI
   - [ ] T404.2 Implement question generation

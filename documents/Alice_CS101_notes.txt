@@ -1,0 +1,120 @@
+CS101 - INTRO TO COMPUTER SCIENCE
+Student: Alice
+Weeks 1-2 Notes
+
+PROGRAMMING PARADIGMS:
+1. Imperative Programming:
+   - Sequence of commands
+   - State changes
+   - C/Pascal heritage
+
+2. Object-Oriented Preview:
+   - Classes as blueprints
+   - Encapsulation principle
+   - Inheritance hierarchy
+
+3. Functional Concepts:
+   - Pure functions
+   - Recursion emphasis
+   - Higher-order functions
+
+PYTHON LANGUAGE DESIGN:
+1. Zen of Python (PEP 20):
+   - "Explicit is better than implicit"
+   - "Readability counts"
+   - Namespace implementation
+
+2. Memory Management:
+   - Reference counting
+   - Garbage collection
+   - Mutable vs immutable objects
+
+3. Python Execution Model:
+   - Bytecode inspection example:
+        import dis
+        dis.dis(lambda x: x**2 + 1)
+        # Output shows LOAD_FAST, LOAD_CONST, BINARY_POWER, etc.
+   - PVM (Python Virtual Machine) operation:
+        * Stack-based execution:
+             def add(a,b): return a+b
+             Bytecode: LOAD_FAST a, LOAD_FAST b, BINARY_ADD, RETURN_VALUE
+        * Frame objects contain code, locals, stack
+   - .pyc files in __pycache__:
+        * Verify with: python -m compileall .
+        * Cross-version compatibility issues
+        * Decompilation risks (uncompyle6 tool)
+
+ADVANCED DATA STRUCTURES:
+1. Tuples vs Lists:
+   - Immutability advantages
+   - Sequence unpacking
+   - Named tuples
+
+2. Dictionary Internals:
+   - Hash table implementation
+   - Collision resolution
+   - Time complexity analysis
+
+3. Set Operations:
+   - Union, intersection, difference
+   - Subset/superset checks
+   - Frozen sets
+
+FUNCTION TECHNIQUES:
+1. Recursion Patterns:
+   - Base case identification
+   - Recursive case reduction
+   - Tail recursion optimization
+
+2. Decorators:
+   - @ syntax
+   - Higher-order functions
+   - Use cases:
+     * Timing functions
+     * Memoization
+     * Access control
+
+3. Lambda Functions:
+   - Anonymous functions
+   - Functional programming use
+   - Limitations
+
+SOFTWARE ENGINEERING:
+1. Debugging Methodology:
+   - Scientific method approach
+   - Binary search debugging
+   - Rubber duck technique
+
+2. Testing Fundamentals:
+   - Unit tests (unittest module)
+   - Test-driven development
+   - Edge case identification
+
+3. Version Control Preview:
+   - Git concepts
+   - Commit history
+   - Branching strategies
+
+ALGORITHM ANALYSIS:
+1. Complexity Classes:
+   - P vs NP introduction
+   - NP-complete examples
+   - Big Ω and Big Θ notation
+
+2. Space Complexity:
+   - Auxiliary space
+   - In-place algorithms
+   - Space-time tradeoffs
+
+3. Empirical Analysis:
+   - timeit module
+   - Profiling tools
+   - Asymptotic validation
+
+STUDY STRATEGY:
+- Python standard library exploration
+- Recursion tree diagrams
+- Big O cheat sheet development
+- Code review practice
+- Programming competition problems
+- Error pattern journal

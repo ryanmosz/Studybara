@@ -1,0 +1,93 @@
+BIO150 - INTRODUCTORY BIOLOGY
+Student: Alice
+Weeks 1-2 Notes
+
+CORE CONCEPTS:
+1. Cell Theory Fundamentals:
+   - All living organisms composed of cells (Hooke, 1665)
+   - Cells = basic functional units (Schleiden & Schwann, 1839)
+   - Cells arise from pre-existing cells (Virchow, 1855)
+
+2. Biomolecules (4 Classes):
+   a) CARBOHYDRATES:
+      - Monomers: Monosaccharides (glucose, fructose)
+      - Polymers: Disaccharides (sucrose), Polysaccharides (starch, cellulose)
+      - Energy storage: 4 kcal/g
+      
+   b) LIPIDS:
+      - Nonpolar molecules (hydrophobic)
+      - Triglycerides: Energy storage (9 kcal/g)
+      - Phospholipids: Bilayer formation (amphipathic)
+      - Steroids: Cholesterol (membrane fluidity)
+      
+   c) PROTEINS:
+      - Monomers: Amino acids (20 types)
+      - 4 Structure Levels:
+        1°: Amino acid sequence
+        2°: α-helices/β-sheets (H-bonding)
+        3°: 3D folding (hydrophobic core)
+        4°: Multiple subunits
+      - Enzymes: Biological catalysts (lock-key model)
+      
+   d) NUCLEIC ACIDS:
+      - DNA: Double helix (Watson-Crick), deoxyribose
+      - RNA: Single strand, ribose
+      - Nucleotides: Phosphate-sugar-base
+
+3. Cellular Structures:
+   - PROKARYOTES (Bacteria/Archaea):
+     * No nucleus
+     * Circular DNA
+     * Peptidoglycan cell walls
+     * 70S ribosomes
+   
+   - EUKARYOTES (Plants/Animals/Fungi/Protists):
+     * Membrane-bound organelles
+     * Linear chromosomes
+     * 80S ribosomes
+     * Endomembrane system
+
+ORGANELLE FUNCTIONS:
+- Nucleus: DNA storage/protection
+- Mitochondria: ATP production (Krebs cycle, ETC)
+- Chloroplasts: Photosynthesis (thylakoids)
+- Endoplasmic Reticulum:
+   Rough: Protein synthesis
+   Smooth: Lipid synthesis
+- Golgi Apparatus: Protein modification/sorting
+- Lysosomes: Macromolecule degradation
+
+MEMBRANE TRANSPORT:
+- Passive:
+   * Diffusion [High→Low]
+   * Osmosis [H₂O movement]
+   * Facilitated diffusion [carrier proteins]
+- Active:
+   * Primary: ATP direct (Na⁺/K⁺ pump)
+   * Secondary: Electrochemical gradient
+   * Endocytosis/Exocytosis
+
+METABOLIC PATHWAYS:
+- Photosynthesis:
+   6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂
+   - Light reactions: PSII → ETC → PSI → ATP/NADPH
+   - Calvin cycle: Carbon fixation (RuBisCO)
+- Cellular Respiration:
+   C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 36 ATP
+   - Glycolysis: Glucose → Pyruvate (2 ATP)
+   - Krebs Cycle: Acetyl CoA → CO₂ (2 ATP)
+   - ETC: Proton gradient → ATP synthase
+
+LAB TECHNIQUES:
+- Microscopy:
+   Brightfield vs Phase-contrast vs Fluorescence
+- Centrifugation: Organelle separation
+- SDS-PAGE: Protein size separation
+- PCR: DNA amplification
+
+STUDY STRATEGY:
+- Flashcards for biomolecule structures
+- Color-coded diagrams for organelles
+- Compare/contrast tables for transport mechanisms
+- Mnemonic for Krebs cycle intermediates:
+  "Can I Keep Selling Sex For Money?" (Citrate→Oxaloacetate)

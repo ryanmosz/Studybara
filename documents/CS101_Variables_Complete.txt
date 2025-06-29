@@ -1,0 +1,528 @@
+CS 101: Introduction to Computer Science
+Lecture 1 - Variables and Data Types
+Professor Smith
+Date: Week 1
+
+TABLE OF CONTENTS
+1. Introduction to Variables
+2. Data Types in Python
+3. Type Conversion
+4. Variable Naming Conventions
+5. Common Pitfalls and Solutions
+6. Practice Problems
+7. Summary and Key Takeaways
+
+================================================================================
+1. INTRODUCTION TO VARIABLES
+================================================================================
+
+What is a Variable?
+A variable is a named storage location in computer memory that holds a value. Think of it as a labeled container or box where you can store information that your program can use and modify throughout its execution.
+
+Key Characteristics:
+- Variables have names (identifiers)
+- Variables store values
+- Variables can change their values during program execution
+- Variables have types (in Python, determined dynamically)
+
+Creating Variables in Python:
+In Python, creating a variable is simple - you just assign a value to a name:
+
+# Basic variable assignments
+name = "Alice"              # String variable
+age = 21                   # Integer variable
+gpa = 3.85                 # Float variable
+is_student = True          # Boolean variable
+courses = ["CS101", "MATH220"]  # List variable
+
+Key Concepts:
+1. Assignment Operator (=): The equals sign assigns the value on the right to the variable on the left
+2. Dynamic Typing: Python automatically determines the type based on the value
+3. Case Sensitivity: 'Age' and 'age' are different variables
+4. No Declaration Needed: Unlike C++ or Java, you don't need to declare the type
+
+Memory and Variables:
+When you create a variable, Python:
+1. Allocates memory for the value
+2. Stores the value in that memory location
+3. Creates a reference from the variable name to that memory location
+4. Allows you to access the value using the variable name
+
+Example with Memory Visualization:
+x = 42
+# Memory: [Location 0x1234] stores value 42
+# Variable 'x' points to location 0x1234
+
+y = x
+# Variable 'y' also points to location 0x1234
+# Both x and y reference the same value
+
+================================================================================
+2. DATA TYPES IN PYTHON
+================================================================================
+
+Python has several built-in data types. Understanding these is crucial for effective programming.
+
+2.1 NUMERIC TYPES
+-----------------
+
+Integer (int):
+- Whole numbers, positive or negative, without decimals
+- Unlimited precision in Python 3
+- Examples:
+  count = 10
+  temperature = -5
+  population = 7800000000
+  
+Operations with integers:
+  a = 15
+  b = 4
+  print(a + b)   # Addition: 19
+  print(a - b)   # Subtraction: 11
+  print(a * b)   # Multiplication: 60
+  print(a // b)  # Integer division: 3
+  print(a % b)   # Modulo (remainder): 3
+  print(a ** b)  # Exponentiation: 50625
+
+Float (float):
+- Decimal numbers
+- Limited precision (approximately 15-17 decimal digits)
+- Examples:
+  pi = 3.14159
+  temperature = 98.6
+  scientific = 6.022e23  # Scientific notation
+  
+Float precision issues:
+  print(0.1 + 0.2)  # Result: 0.30000000000000004 (not exactly 0.3)
+  # This is due to binary representation of decimals
+
+Complex (complex):
+- Numbers with real and imaginary parts
+- Rarely used in introductory programming
+- Example:
+  z = 3 + 4j
+  print(z.real)      # 3.0
+  print(z.imag)      # 4.0
+  print(abs(z))      # 5.0 (magnitude)
+
+2.2 STRING TYPE (str)
+--------------------
+
+Strings are sequences of characters enclosed in quotes.
+
+Creating strings:
+  single = 'Hello'
+  double = "World"
+  triple = '''This is a
+  multi-line string'''
+  
+String operations:
+  # Concatenation
+  greeting = "Hello" + " " + "World"  # "Hello World"
+  
+  # Repetition
+  laugh = "Ha" * 3  # "HaHaHa"
+  
+  # Length
+  message = "Python Programming"
+  print(len(message))  # 18
+  
+  # Indexing (0-based)
+  word = "Python"
+  print(word[0])   # 'P'
+  print(word[-1])  # 'n' (negative indexing from end)
+  
+  # Slicing
+  print(word[0:3])   # 'Pyt'
+  print(word[2:])    # 'thon'
+  print(word[:4])    # 'Pyth'
+  
+String methods:
+  text = "  Python Programming  "
+  print(text.strip())      # Remove whitespace: "Python Programming"
+  print(text.upper())      # "  PYTHON PROGRAMMING  "
+  print(text.lower())      # "  python programming  "
+  print(text.replace("Python", "Java"))  # "  Java Programming  "
+  
+  # Checking content
+  filename = "document.txt"
+  print(filename.endswith(".txt"))   # True
+  print(filename.startswith("doc"))  # True
+  
+  # Splitting and joining
+  sentence = "Python is awesome"
+  words = sentence.split()  # ['Python', 'is', 'awesome']
+  rejoined = "-".join(words)  # "Python-is-awesome"
+
+2.3 BOOLEAN TYPE (bool)
+-----------------------
+
+Represents True or False values.
+
+Creating booleans:
+  is_valid = True
+  has_error = False
+  
+Boolean from comparisons:
+  age = 18
+  is_adult = age >= 18  # True
+  
+  score = 85
+  passed = score > 60   # True
+  perfect = score == 100  # False
+  
+Logical operators:
+  a = True
+  b = False
+  
+  print(a and b)  # False (both must be True)
+  print(a or b)   # True (at least one must be True)
+  print(not a)    # False (negation)
+  
+  # Complex conditions
+  age = 25
+  has_license = True
+  can_rent_car = (age >= 21) and has_license  # True
+
+2.4 NONE TYPE
+-------------
+
+Represents the absence of a value or a null value.
+
+Usage:
+  result = None  # Variable exists but has no value yet
+  
+  def search(items, target):
+      for item in items:
+          if item == target:
+              return item
+      return None  # Explicitly return None if not found
+  
+  # Checking for None
+  if result is None:
+      print("No result found")
+
+2.5 COLLECTION TYPES (Brief Introduction)
+-----------------------------------------
+
+List:
+  grades = [85, 92, 78, 95]
+  mixed = [1, "hello", 3.14, True]
+  
+Tuple (immutable list):
+  coordinates = (10, 20)
+  
+Dictionary:
+  student = {"name": "Alice", "age": 21, "gpa": 3.85}
+  
+Set:
+  unique_numbers = {1, 2, 3, 3, 3}  # {1, 2, 3}
+
+================================================================================
+3. TYPE CONVERSION (TYPE CASTING)
+================================================================================
+
+Converting between different data types is a common operation in programming.
+
+3.1 IMPLICIT CONVERSION (Automatic)
+-----------------------------------
+
+Python automatically converts types in certain operations:
+
+  x = 5      # int
+  y = 2.5    # float
+  z = x + y  # Result is 7.5 (float) - int converted to float
+  
+  # In boolean context
+  if "hello":  # Non-empty string is True
+      print("This will print")
+  
+  if 0:  # 0 is False
+      print("This won't print")
+
+3.2 EXPLICIT CONVERSION (Manual)
+--------------------------------
+
+You specify the conversion using type functions:
+
+String to Number:
+  # String to int
+  age_str = "21"
+  age_int = int(age_str)  # 21
+  
+  # String to float
+  price_str = "19.99"
+  price_float = float(price_str)  # 19.99
+  
+  # Handling errors
+  try:
+      value = int("abc")  # This will fail
+  except ValueError:
+      print("Cannot convert 'abc' to integer")
+
+Number to String:
+  age = 21
+  message = "I am " + str(age) + " years old"
+  # Or using f-strings (Python 3.6+)
+  message = f"I am {age} years old"
+  
+  # Formatting numbers
+  pi = 3.14159
+  formatted = f"Pi is approximately {pi:.2f}"  # "Pi is approximately 3.14"
+
+Other Conversions:
+  # To boolean
+  print(bool(0))      # False
+  print(bool(42))     # True
+  print(bool(""))     # False (empty string)
+  print(bool("hi"))   # True
+  
+  # List/String conversions
+  chars = list("hello")  # ['h', 'e', 'l', 'l', 'o']
+  word = "".join(chars)  # "hello"
+  
+  # Number base conversions
+  binary = bin(10)   # '0b1010'
+  octal = oct(10)    # '0o12'
+  hexadecimal = hex(10)  # '0xa'
+
+================================================================================
+4. VARIABLE NAMING CONVENTIONS
+================================================================================
+
+Good variable names make code readable and maintainable.
+
+4.1 RULES (Must Follow)
+-----------------------
+1. Must start with letter (a-z, A-Z) or underscore (_)
+2. Can contain letters, numbers, underscores
+3. Case sensitive (age and Age are different)
+4. Cannot use Python keywords
+
+Python Keywords (Cannot use as variable names):
+and, as, assert, break, class, continue, def, del, elif, else, except,
+False, finally, for, from, global, if, import, in, is, lambda, None,
+nonlocal, not, or, pass, raise, return, True, try, while, with, yield
+
+4.2 CONVENTIONS (Should Follow)
+-------------------------------
+
+Snake Case for Variables:
+  student_name = "Alice"
+  total_score = 95
+  is_valid_input = True
+  
+UPPER_CASE for Constants:
+  MAX_STUDENTS = 30
+  PI = 3.14159
+  DEFAULT_TIMEOUT = 60
+  
+Descriptive Names:
+  # Bad
+  n = "Alice"
+  s = 95
+  
+  # Good
+  student_name = "Alice"
+  exam_score = 95
+  
+Avoid Single Letters (except for counters):
+  # Acceptable for loops
+  for i in range(10):
+      print(i)
+  
+  # Bad for other uses
+  a = 3.14  # What is 'a'?
+  
+  # Good
+  circle_area = 3.14
+
+Use Meaningful Prefixes:
+  is_valid = True      # Boolean indicator
+  has_permission = False
+  can_edit = True
+  
+  num_students = 25    # Numeric counter
+  total_points = 100
+  
+Private Variables (convention):
+  _internal_value = 42  # Single underscore suggests internal use
+  __private = "secret"  # Double underscore for name mangling
+
+================================================================================
+5. COMMON PITFALLS AND SOLUTIONS
+================================================================================
+
+5.1 TYPE MISMATCH ERRORS
+------------------------
+
+Problem:
+  age = "21"
+  next_year = age + 1  # TypeError: can only concatenate str
+
+Solution:
+  age = "21"
+  next_year = int(age) + 1  # 22
+
+5.2 USING RESERVED KEYWORDS
+---------------------------
+
+Problem:
+  class = "CS101"  # SyntaxError: invalid syntax
+
+Solution:
+  class_name = "CS101"
+  course_class = "CS101"
+
+5.3 VARIABLE SCOPE ISSUES
+-------------------------
+
+Problem:
+  def calculate():
+      total = 100
+  
+  print(total)  # NameError: name 'total' is not defined
+
+Solution:
+  def calculate():
+      total = 100
+      return total
+  
+  result = calculate()
+  print(result)  # 100
+
+5.4 MUTABLE DEFAULT ARGUMENTS
+-----------------------------
+
+Problem:
+  def add_item(item, list=[]):  # Dangerous!
+      list.append(item)
+      return list
+  
+  print(add_item(1))  # [1]
+  print(add_item(2))  # [1, 2] - Unexpected!
+
+Solution:
+  def add_item(item, list=None):
+      if list is None:
+          list = []
+      list.append(item)
+      return list
+
+5.5 INTEGER DIVISION IN PYTHON 2 vs 3
+-------------------------------------
+
+Python 2:
+  print(5 / 2)  # 2 (integer division)
+
+Python 3:
+  print(5 / 2)   # 2.5 (float division)
+  print(5 // 2)  # 2 (integer division)
+
+================================================================================
+6. PRACTICE PROBLEMS
+================================================================================
+
+Problem 1: Variable Creation
+Create variables for:
+- Your name (string)
+- Your age (integer)
+- Your GPA (float)
+- Whether you're enrolled (boolean)
+
+Solution:
+  name = "John Doe"
+  age = 20
+  gpa = 3.75
+  is_enrolled = True
+
+Problem 2: Type Conversion
+Given: price = "29.99", quantity = "3"
+Calculate the total cost
+
+Solution:
+  price = "29.99"
+  quantity = "3"
+  total = float(price) * int(quantity)
+  print(f"Total cost: ${total:.2f}")  # Total cost: $89.97
+
+Problem 3: String Manipulation
+Given: email = "  STUDENT@UNIVERSITY.EDU  "
+Clean and standardize the email
+
+Solution:
+  email = "  STUDENT@UNIVERSITY.EDU  "
+  clean_email = email.strip().lower()
+  print(clean_email)  # "student@university.edu"
+
+Problem 4: Temperature Converter
+Convert Celsius to Fahrenheit: F = (C × 9/5) + 32
+
+Solution:
+  def celsius_to_fahrenheit(celsius):
+      fahrenheit = (celsius * 9/5) + 32
+      return fahrenheit
+  
+  temp_c = 25
+  temp_f = celsius_to_fahrenheit(temp_c)
+  print(f"{temp_c}°C = {temp_f}°F")  # 25°C = 77.0°F
+
+Problem 5: Input Validation
+Get user's age and validate it's a positive integer
+
+Solution:
+  while True:
+      try:
+          age = int(input("Enter your age: "))
+          if age > 0:
+              break
+          else:
+              print("Age must be positive")
+      except ValueError:
+          print("Please enter a valid number")
+
+================================================================================
+7. SUMMARY AND KEY TAKEAWAYS
+================================================================================
+
+Essential Points to Remember:
+
+1. Variables are named storage locations for data
+2. Python has dynamic typing - type is determined by the value
+3. Main data types: int, float, str, bool, None
+4. Type conversion can be implicit or explicit
+5. Follow naming conventions for readable code
+6. Common operations:
+   - Arithmetic: +, -, *, /, //, %, **
+   - String: +, *, len(), indexing, slicing
+   - Boolean: and, or, not
+7. Always validate user input before type conversion
+8. Use descriptive variable names
+9. Be aware of type-related pitfalls
+10. Practice makes perfect!
+
+Quick Reference:
+  # Creating variables
+  name = "Alice"          # str
+  age = 21               # int
+  gpa = 3.85             # float
+  enrolled = True        # bool
+  advisor = None         # NoneType
+  
+  # Type checking
+  print(type(name))      # <class 'str'>
+  print(isinstance(age, int))  # True
+  
+  # Type conversion
+  str(21)               # "21"
+  int("42")             # 42
+  float("3.14")         # 3.14
+  bool(1)               # True
+
+Next Steps:
+- Practice creating and manipulating variables
+- Experiment with different data types
+- Try the practice problems
+- Move on to control structures (if/else, loops)
+
+Remember: Programming is learned by doing. Write code, make mistakes, and learn from them! 

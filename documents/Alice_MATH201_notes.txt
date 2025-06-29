@@ -1,0 +1,88 @@
+MATH201 - CALCULUS I
+Student: Alice
+Weeks 1-2 Notes
+
+FOUNDATIONS OF CALCULUS:
+1. Historical Development:
+   - Newton vs Leibniz controversy
+   - Zeno's paradoxes resolved
+   - Fundamental Theorem development
+
+2. Limit Concepts:
+   - Epsilon-delta formalization
+   - One-sided limits
+   - Limits at infinity
+   - Indeterminate forms (0/0, ∞/∞):
+     * L'Hôpital's Rule introduction
+     * Special trig limits: limₓ→₀ sinx/x = 1
+
+3. Continuity Deep Dive:
+   - Types of discontinuities:
+     * Removable
+     * Jump
+     * Infinite
+   - Intermediate Value Theorem applications
+   - Uniform continuity
+
+DERIVATIVE THEORY:
+1. Alternative Definitions:
+   - f'(a) = lim_{x→a} [f(x)-f(a)]/(x-a)
+   - Symmetric difference quotient
+
+2. Differentiability Criteria:
+   - Relationship to continuity
+   - Sharp turns/cusps
+   - Vertical tangents
+
+3. Advanced Differentiation:
+   - Leibniz notation advantages
+   - Derivatives of inverse functions:
+     (f⁻¹)'(x) = 1/f'(f⁻¹(x))
+   - Logarithmic differentiation
+
+CALCULUS APPLICATIONS:
+1. Optimization Framework:
+   a) Identify objective function
+   b) Develop constraint equation
+   c) Substitute to single variable
+   d) Find critical points (f'(x)=0
+   e) First derivative test
+   f) Verify absolute max/min
+
+2. Related Rates Methodology:
+   - Implicit differentiation with respect to time
+   - Geometric relationships:
+     * Pythagorean theorem
+     * Similar triangles
+     * Trigonometric functions
+   - Rate accumulation problems
+
+3. Physics Connections:
+   - Position → Velocity → Acceleration
+   - Jerk (3rd derivative)
+   - Projectile motion equations
+   - Harmonic motion derivatives
+
+SPECIAL FUNCTIONS:
+1. Exponential Derivatives:
+   - d/dx[eᵏˣ] = keᵏˣ
+   - Proof using limit definition
+   - General aˣ = eˣˡⁿᵃ
+
+2. Logarithmic Derivatives:
+   - d/dx[ln|x|] = 1/x
+   - d/dx[logₐx] = 1/(x ln a)
+   - Logarithmic properties review
+
+3. Inverse Trig Derivatives:
+   - d/dx[arcsin x] = 1/√(1-x²)
+   - d/dx[arctan x] = 1/(1+x²)
+   - Hyperbolic functions preview
+
+STUDY STRATEGY:
+- Create derivative rule concept map
+- Practice epsilon-delta proofs
+- Optimization problem categorization
+- Related rates template development
+- Historical context timeline
+- Common error log: Algebraic vs calculus mistakes

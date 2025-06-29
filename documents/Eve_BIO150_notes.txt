@@ -1,0 +1,90 @@
+BIO150 - INTRODUCTORY BIOLOGY
+Student: Eve
+Weeks 1-2 Notes
+
+METABOLIC PROCESSES (DETAILED):
+1. Enzyme Kinetics:
+   - Michaelis-Menten Equation:
+        v = (Vₘₐₓ [S])/(Kₘ + [S])
+   - Key parameters:
+        Vₘₐₓ: Maximum velocity
+        Kₘ: Substrate affinity
+   - Lineweaver-Burk Plot: 1/v vs 1/[S]
+        Slope = Kₘ/Vₘₐₓ
+        Y-intercept = 1/Vₘₐₓ
+
+2. Photosynthesis Deep Dive:
+   - Light Reactions:
+     * Photosystem II: P680 → Electron transport → Proton gradient
+     * Photosystem I: P700 → NADPH production
+     * Chemiosmosis: ATP synthase
+   - Calvin Cycle:
+     * Phase 1: Carbon fixation (RuBisCO)
+     * Phase 2: Reduction (NADPH/ATP → G3P)
+     * Phase 3: Regeneration (RuBP)
+
+3. Cellular Respiration:
+   - Glycolysis:
+     * Investment: 2 ATP → Glucose → Fructose-1,6-bisP
+     * Payoff: 4 ATP + 2 NADH + 2 Pyruvate
+   - Pyruvate Oxidation:
+     Pyruvate → Acetyl CoA + CO₂ + NADH
+   - Krebs Cycle:
+     * Per acetyl CoA: 3 NADH, 1 FADH₂, 1 ATP, 2 CO₂
+   - Oxidative Phosphorylation:
+     * ETC: NADH/FADH₂ → Proton gradient
+     * Chemiosmosis: 2.5 ATP/NADH, 1.5 ATP/FADH₂
+
+CELLULAR TRANSPORT MECHANISMS:
+[Diagram: Cell membrane with transport proteins]
+- Passive Transport:
+   * Osmosis clinical case: IV solutions
+     - Isotonic (0.9% saline): No net water movement
+     - Hypotonic (0.45% saline): Water enters cells → risk of lysis
+     - Hypertonic (3% saline): Water exits cells → dehydration
+   * Facilitated diffusion example: GLUT4 transporters in muscle cells (insulin-regulated)
+
+- Active Transport:
+   * Na⁺/K⁺ pump stoichiometry: 3Na⁺ out, 2K⁺ in per ATP → electrochemical gradient
+   * Secondary active transport:
+        - Symport: Na⁺/glucose cotransporter (SGLT) in intestines
+        - Antiport: Na⁺/Ca²⁺ exchanger in cardiac cells
+   * Pathology: Cystic fibrosis from defective CFTR chloride channel
+
+CELL DIVISION:
+1. Mitosis:
+   - Prophase: Chromatin condensation, spindle formation
+   - Metaphase: Chromosome alignment
+   - Anaphase: Sister chromatid separation
+   - Telophase: Nuclear envelope reformation
+   - Cytokinesis: Cleavage furrow (animals), cell plate (plants)
+
+2. Cell Cycle Regulation:
+   - Checkpoints:
+        G₁/S: Growth factors/DNA damage
+        G₂/M: DNA replication complete
+        M: Spindle attachment
+   - Cyclin-CDK complexes
+   - p53 tumor suppressor
+
+MEMBRANE STRUCTURE:
+- Fluid Mosaic Model evidence:
+   * FRAP (Fluorescence Recovery After Photobleaching) experiments
+   * Temperature dependence: Unsaturated fats maintain fluidity in cold
+- Lipid raft microdomains: Cholesterol-rich areas for signaling
+
+LAB TECHNIQUES:
+- Spectrophotometry: Enzyme kinetics
+- Dialysis: Separation by molecular size
+- Chromatography:
+   * Size exclusion
+   * Ion exchange
+- Electrophoresis: Protein/DNA separation
+
+STUDY STRATEGY:
+- Metabolic pathway flowcharts
+- Enzyme kinetics practice problems
+- Create 3D organelle models (mental/physical)
+- Comparative tables: Prokaryotes vs Eukaryotes
+- Flashcards for cell cycle phases
+- Case studies: Cystic fibrosis (membrane transport defect)

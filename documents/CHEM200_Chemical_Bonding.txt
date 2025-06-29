@@ -1,0 +1,536 @@
+CHEMISTRY 200: General Chemistry II
+Lecture 5 - Chemical Bonding and Molecular Structure
+Professor Chen
+Date: Week 3
+
+TABLE OF CONTENTS
+1. Introduction to Chemical Bonding
+2. Ionic Bonding
+3. Covalent Bonding
+4. Metallic Bonding
+5. Lewis Structures and VSEPR Theory
+6. Molecular Orbital Theory
+7. Intermolecular Forces
+8. Applications and Practice Problems
+
+================================================================================
+1. INTRODUCTION TO CHEMICAL BONDING
+================================================================================
+
+What is Chemical Bonding?
+
+Chemical bonding is the force that holds atoms together in compounds. Understanding bonding helps predict:
+- Molecular structure and shape
+- Physical and chemical properties
+- Reactivity and behavior
+- Stability of compounds
+
+Fundamental Concepts:
+- Atoms bond to achieve stability (lower energy state)
+- Noble gas configuration is most stable (octet rule)
+- Electrons are redistributed during bonding
+- Bond formation releases energy (exothermic)
+- Bond breaking requires energy (endothermic)
+
+Types of Chemical Bonds:
+1. Ionic - Complete electron transfer
+2. Covalent - Electron sharing
+3. Metallic - Delocalized electrons
+4. Coordinate covalent - Both electrons from one atom
+
+Electronegativity: The Key to Bond Type
+- Ability of atom to attract electrons in a bond
+- Pauling scale: F = 4.0 (highest) to Cs = 0.7 (lowest)
+- Electronegativity difference determines bond type:
+  * ΔEN > 1.7: Ionic
+  * ΔEN 0.5-1.7: Polar covalent
+  * ΔEN < 0.5: Nonpolar covalent
+
+Bond Energy and Length:
+- Bond energy: Energy required to break bond
+- Bond length: Distance between nuclei
+- Trends:
+  * Single < Double < Triple (strength)
+  * Single > Double > Triple (length)
+
+Why Do Atoms Bond?
+- Achieve electron configuration of nearest noble gas
+- Minimize potential energy
+- Maximize stability
+- Fill or empty valence orbitals
+
+================================================================================
+2. IONIC BONDING
+================================================================================
+
+Formation of Ionic Bonds
+
+Ionic bonds form through complete electron transfer from metal to nonmetal.
+
+Key Characteristics:
+- Large electronegativity difference (>1.7)
+- Metal loses electrons → cation (+)
+- Nonmetal gains electrons → anion (-)
+- Electrostatic attraction between ions
+- Forms ionic compounds (salts)
+
+Example: NaCl Formation
+Na: [Ne]3s¹ → Na⁺: [Ne] + e⁻
+Cl: [Ne]3s²3p⁵ + e⁻ → Cl⁻: [Ne]3s²3p⁶ (or [Ar])
+
+Energy Considerations:
+1. Ionization energy (IE) - Energy to remove electron
+   Na → Na⁺ + e⁻    ΔH = +496 kJ/mol
+
+2. Electron affinity (EA) - Energy released when gaining electron
+   Cl + e⁻ → Cl⁻    ΔH = -349 kJ/mol
+
+3. Net energy = +147 kJ/mol (unfavorable!)
+
+So why does NaCl form? Lattice Energy!
+
+Lattice Energy:
+- Energy released when gaseous ions form solid crystal
+- Na⁺(g) + Cl⁻(g) → NaCl(s)    ΔH = -787 kJ/mol
+- Overall process is exothermic
+
+Born-Haber Cycle:
+Complete energy analysis of ionic compound formation
+1. Sublimation of metal
+2. Dissociation of nonmetal
+3. Ionization of metal
+4. Electron affinity of nonmetal
+5. Lattice formation
+
+Properties of Ionic Compounds:
+1. High melting/boiling points
+2. Conduct electricity when molten/dissolved
+3. Hard but brittle
+4. Soluble in polar solvents
+5. Form crystalline structures
+
+Crystal Structures:
+- Rock salt (NaCl) - 6:6 coordination
+- Cesium chloride (CsCl) - 8:8 coordination
+- Fluorite (CaF₂) - 8:4 coordination
+- Rutile (TiO₂) - 6:3 coordination
+
+Factors Affecting Lattice Energy:
+1. Charge on ions (q₁ × q₂)
+2. Size of ions (1/r)
+3. Crystal structure
+4. Born-Landé equation: U = -NAMz⁺z⁻e²/4πε₀r₀(1-1/n)
+
+================================================================================
+3. COVALENT BONDING
+================================================================================
+
+Sharing of Electrons
+
+Covalent bonds form when atoms share electrons to achieve stable configuration.
+
+Types of Covalent Bonds:
+
+1. Single Bond (σ)
+   - One pair of shared electrons
+   - Head-on orbital overlap
+   - Free rotation around bond
+   - Example: H-H, C-C
+
+2. Double Bond (σ + π)
+   - Two pairs of shared electrons
+   - One sigma, one pi bond
+   - Restricted rotation
+   - Example: C=C, O=O
+
+3. Triple Bond (σ + 2π)
+   - Three pairs of shared electrons
+   - One sigma, two pi bonds
+   - No rotation
+   - Example: C≡C, N≡N
+
+Orbital Overlap:
+- Sigma (σ) bonds: Direct overlap (s-s, s-p, p-p head-on)
+- Pi (π) bonds: Sideways overlap of p orbitals
+
+Bond Properties:
+Bond    | C-C    | C=C    | C≡C
+--------|--------|--------|--------
+Length  | 154 pm | 134 pm | 120 pm
+Energy  | 348 kJ | 614 kJ | 839 kJ
+Order   | 1      | 2      | 3
+
+Polar Covalent Bonds:
+- Unequal sharing due to electronegativity difference
+- Creates partial charges (δ+ and δ-)
+- Dipole moment: μ = q × d
+- Examples: H-Cl, C-O, N-H
+
+Coordinate Covalent Bonds:
+- Both electrons from one atom
+- Also called dative bonds
+- Examples: NH₃ + H⁺ → NH₄⁺
+- Common in complex ions
+
+Bond Polarity and Dipole Moments:
+- Vector quantity (magnitude and direction)
+- Measured in Debye units (D)
+- Molecular polarity depends on:
+  * Individual bond polarities
+  * Molecular geometry
+  * Vector sum of dipoles
+
+Examples:
+- CO₂: Linear, dipoles cancel, μ = 0
+- H₂O: Bent, dipoles add, μ = 1.85 D
+- NH₃: Pyramidal, μ = 1.47 D
+
+================================================================================
+4. METALLIC BONDING
+================================================================================
+
+Sea of Electrons Model
+
+Metallic bonding involves delocalized valence electrons moving freely through metal lattice.
+
+Key Features:
+- Valence electrons form "electron sea"
+- Metal cations in fixed positions
+- Electrons mobile throughout structure
+- Non-directional bonding
+
+Band Theory:
+- Atomic orbitals combine to form bands
+- Valence band: Filled with electrons
+- Conduction band: Empty or partially filled
+- Band gap determines conductivity
+
+Types of Materials:
+1. Conductors (Metals)
+   - Overlapping valence/conduction bands
+   - No band gap
+   - Easy electron flow
+
+2. Semiconductors
+   - Small band gap (< 3 eV)
+   - Conductivity increases with temperature
+   - Si, Ge, GaAs
+
+3. Insulators
+   - Large band gap (> 3 eV)
+   - No conductivity at room temperature
+   - Diamond, ceramics
+
+Metallic Properties Explained:
+1. Electrical conductivity - Mobile electrons
+2. Thermal conductivity - Electron energy transfer
+3. Malleability - Non-directional bonding
+4. Ductility - Layers can slide
+5. Metallic luster - Electron excitation/relaxation
+
+Factors Affecting Metallic Bond Strength:
+- Number of valence electrons
+- Size of metal atoms
+- Packing efficiency
+- Crystal structure (FCC, BCC, HCP)
+
+Alloys:
+- Substitutional: Similar sized atoms (brass)
+- Interstitial: Small atoms in holes (steel)
+- Properties different from pure metals
+
+================================================================================
+5. LEWIS STRUCTURES AND VSEPR THEORY
+================================================================================
+
+Lewis Structures: Electron Dot Diagrams
+
+Rules for Drawing Lewis Structures:
+1. Count total valence electrons
+2. Connect atoms with single bonds
+3. Complete octets of outer atoms
+4. Place remaining electrons on central atom
+5. Form multiple bonds if necessary
+
+Example: CO₂
+1. Valence electrons: C(4) + 2×O(6) = 16
+2. Initial: O-C-O
+3. Complete octets: O=C=O
+4. Check: All atoms have octets
+
+Formal Charge:
+FC = V - (L + B/2)
+Where: V = valence electrons
+       L = lone pair electrons
+       B = bonding electrons
+
+Best structure has:
+- Formal charges closest to zero
+- Negative charge on most electronegative atom
+
+Resonance Structures:
+- Multiple valid Lewis structures
+- Actual structure is hybrid
+- Delocalized electrons
+- Examples: O₃, NO₃⁻, benzene
+
+VSEPR Theory: Valence Shell Electron Pair Repulsion
+
+Basic Principle: Electron pairs repel and arrange to minimize repulsion
+
+Electron Pair Geometries:
+2 pairs: Linear (180°)
+3 pairs: Trigonal planar (120°)
+4 pairs: Tetrahedral (109.5°)
+5 pairs: Trigonal bipyramidal (90°, 120°)
+6 pairs: Octahedral (90°)
+
+Molecular Geometries:
+AX₂: Linear (BeCl₂, CO₂)
+AX₃: Trigonal planar (BF₃)
+AX₂E: Bent (SO₂)
+AX₄: Tetrahedral (CH₄)
+AX₃E: Trigonal pyramidal (NH₃)
+AX₂E₂: Bent (H₂O)
+AX₅: Trigonal bipyramidal (PCl₅)
+AX₄E: Seesaw (SF₄)
+AX₃E₂: T-shaped (ClF₃)
+AX₂E₃: Linear (XeF₂)
+AX₆: Octahedral (SF₆)
+AX₅E: Square pyramidal (BrF₅)
+AX₄E₂: Square planar (XeF₄)
+
+Factors Affecting Bond Angles:
+1. Lone pairs require more space
+2. Multiple bonds require more space
+3. Electronegativity of surrounding atoms
+4. Repulsion order: LP-LP > LP-BP > BP-BP
+
+================================================================================
+6. MOLECULAR ORBITAL THEORY
+================================================================================
+
+Advanced Bonding Theory
+
+Molecular Orbital (MO) Theory describes bonding through combination of atomic orbitals.
+
+Key Principles:
+1. Atomic orbitals combine to form molecular orbitals
+2. Number of MOs = Number of AOs combined
+3. Electrons fill MOs following Aufbau principle
+4. MOs can be bonding, antibonding, or nonbonding
+
+Formation of MOs:
+- Constructive interference → Bonding MO (lower energy)
+- Destructive interference → Antibonding MO* (higher energy)
+
+Simple Diatomic Molecules:
+
+H₂ molecule:
+1s + 1s → σ1s (bonding) and σ*1s (antibonding)
+Configuration: (σ1s)²
+Bond order = (2-0)/2 = 1
+
+He₂ molecule:
+Configuration: (σ1s)²(σ*1s)²
+Bond order = (2-2)/2 = 0 (doesn't exist)
+
+Second Period Diatomics:
+σ2s < σ*2s < σ2pz < π2px = π2py < π*2px = π*2py < σ*2pz
+
+Special case (B₂, C₂, N₂): π2p < σ2pz due to s-p mixing
+
+Bond Order = (Bonding e⁻ - Antibonding e⁻)/2
+
+Examples:
+O₂: (σ2s)²(σ*2s)²(σ2pz)²(π2px)²(π2py)²(π*2px)¹(π*2py)¹
+Bond order = (10-6)/2 = 2
+Paramagnetic (unpaired electrons)
+
+N₂: (σ2s)²(σ*2s)²(π2px)²(π2py)²(σ2pz)²
+Bond order = (10-4)/2 = 3
+Diamagnetic (all paired)
+
+MO Theory Advantages:
+- Explains paramagnetism of O₂
+- Predicts bond orders accurately
+- Describes delocalized electrons
+- Explains colors of compounds
+
+Heteronuclear Diatomics:
+- Different orbital energies
+- Unequal contribution to MOs
+- Polar bonds explained
+- Example: CO, NO, HF
+
+Polyatomic Molecules:
+- Hybridization concept
+- Delocalized π systems
+- Conjugation effects
+- Aromatic compounds
+
+================================================================================
+7. INTERMOLECULAR FORCES
+================================================================================
+
+Forces Between Molecules
+
+Intermolecular forces are weaker than chemical bonds but crucial for physical properties.
+
+Types of Intermolecular Forces:
+
+1. Ion-Dipole Forces
+   - Between ion and polar molecule
+   - Important in solutions
+   - Strength: 40-600 kJ/mol
+   - Example: Na⁺ with H₂O
+
+2. Hydrogen Bonding
+   - Special dipole-dipole interaction
+   - H bonded to N, O, or F
+   - Strength: 10-40 kJ/mol
+   - Examples: H₂O, NH₃, HF, DNA
+
+Effects of H-bonding:
+- High boiling points
+- High heat capacity
+- Surface tension
+- Viscosity
+- Ice less dense than water
+
+3. Dipole-Dipole Forces
+   - Between polar molecules
+   - Align to maximize attraction
+   - Strength: 5-25 kJ/mol
+   - Examples: HCl, SO₂
+
+4. London Dispersion Forces
+   - Present in all molecules
+   - Temporary dipoles
+   - Strength: 0.05-40 kJ/mol
+   - Increase with:
+     * Molecular size
+     * Polarizability
+     * Surface area
+
+5. Ion-Induced Dipole
+   - Ion polarizes nonpolar molecule
+   - Weaker than ion-dipole
+   - Example: Fe²⁺ with O₂ in hemoglobin
+
+6. Dipole-Induced Dipole
+   - Polar molecule induces dipole
+   - Very weak
+   - Example: HCl with Ar
+
+Relative Strengths:
+Ion-dipole > H-bonding > Dipole-dipole > London forces
+
+Effects on Properties:
+
+Boiling Points:
+- Stronger forces = higher BP
+- H₂O (100°C) vs H₂S (-60°C)
+- HF (20°C) vs HCl (-85°C)
+
+Solubility:
+- "Like dissolves like"
+- Polar in polar (salt in water)
+- Nonpolar in nonpolar (oil in hexane)
+
+Viscosity:
+- Stronger forces = higher viscosity
+- Glycerol > water > ethanol
+
+Surface Tension:
+- Cohesive forces at surface
+- Water: 73 mN/m (high due to H-bonding)
+
+================================================================================
+8. APPLICATIONS AND PRACTICE PROBLEMS
+================================================================================
+
+Real-World Applications:
+
+1. Drug Design
+   - H-bonding in drug-receptor interactions
+   - Polarity affects absorption
+   - Molecular shape determines activity
+
+2. Materials Science
+   - Polymer properties from intermolecular forces
+   - Semiconductor doping
+   - Superconductors
+
+3. Biochemistry
+   - Protein folding (H-bonds, disulfide bonds)
+   - DNA structure (base pairing)
+   - Enzyme-substrate binding
+
+4. Environmental Chemistry
+   - Ozone depletion (radical reactions)
+   - Greenhouse gases (IR absorption)
+   - Water treatment (ion exchange)
+
+Practice Problems:
+
+Problem 1: Predict the molecular geometry and polarity of:
+a) NH₃
+b) BF₃
+c) SF₄
+
+Solutions:
+a) NH₃: 4 electron pairs (3 bonding, 1 lone)
+   Geometry: Trigonal pyramidal
+   Polar (net dipole points up)
+
+b) BF₃: 3 electron pairs (all bonding)
+   Geometry: Trigonal planar
+   Nonpolar (dipoles cancel)
+
+c) SF₄: 5 electron pairs (4 bonding, 1 lone)
+   Geometry: Seesaw
+   Polar (asymmetric)
+
+Problem 2: Arrange in order of increasing boiling point:
+CH₄, NH₃, H₂O, Ne
+
+Solution:
+Consider intermolecular forces:
+Ne (London only) < CH₄ (London) < NH₃ (H-bonding) < H₂O (extensive H-bonding)
+BP: Ne (-246°C) < CH₄ (-162°C) < NH₃ (-33°C) < H₂O (100°C)
+
+Problem 3: Calculate the bond order of O₂²⁻
+
+Solution:
+O₂²⁻ has 18 electrons
+Configuration: (σ2s)²(σ*2s)²(σ2pz)²(π2px)²(π2py)²(π*2px)²(π*2py)²
+Bond order = (10-8)/2 = 1
+
+Problem 4: Draw all resonance structures for NO₃⁻
+
+Solution:
+Total electrons: 5 + 3(6) + 1 = 24
+Three equivalent structures with one N=O double bond rotating
+
+Problem 5: Explain why CO₂ is nonpolar but SO₂ is polar
+
+Solution:
+CO₂: Linear geometry, O=C=O, dipoles cancel
+SO₂: Bent geometry (lone pair on S), dipoles don't cancel
+
+Summary Concepts:
+1. Bond type depends on electronegativity difference
+2. Molecular geometry determines properties
+3. Multiple theories explain bonding
+4. Intermolecular forces affect physical properties
+5. Structure determines function
+
+Key Skills:
+- Drawing Lewis structures
+- Predicting molecular geometry
+- Determining polarity
+- Identifying intermolecular forces
+- Relating structure to properties
+
+Remember: Chemical bonding is fundamental to understanding all of chemistry! 

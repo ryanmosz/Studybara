@@ -222,7 +222,20 @@ export async function generateStudyGuide(
     const context = documents.join('\n\n---\n\n');
     
     if (documents.length === 0) {
-      throw new Error('No documents found to generate study guide');
+      console.log('[RAG] No documents found with embeddings for study guide generation');
+      return `# Study Guide Not Available
+
+No documents were found to generate a study guide. This could be because:
+
+1. **No documents have been uploaded** to this group yet
+2. **Documents need processing** - recently uploaded documents may still be generating embeddings
+3. **Technical issue** - there may be a temporary problem with the document search
+
+## What to do:
+- Upload course materials (lecture notes, assignments, etc.) to this group
+- Wait a few moments for processing if you just uploaded documents
+- Try again in a minute if documents were recently uploaded
+- Contact support if the issue persists`;
     }
     
     // Create study guide prompt
@@ -303,7 +316,15 @@ export async function generateQuizQuestions(
     const context = documents.join('\n\n');
     
     if (documents.length === 0) {
-      return [];
+      console.log('[RAG] No documents found with embeddings for quiz generation');
+      // Return a single informational question
+      return [{
+        type: 'open-ended' as const,
+        question: 'No documents are available for quiz generation. Upload course materials to get started with practice questions.',
+        options: [],
+        correctAnswer: 'Upload documents to this group first',
+        explanation: 'Quiz questions are generated from your course materials. Upload lecture notes, assignments, or other study materials to enable the quiz feature.'
+      }];
     }
     
     // Create quiz generation prompt with Socratic method focus

@@ -1,0 +1,832 @@
+PSYCHOLOGY 100: Introduction to Psychology
+Lecture 8 - Memory and Learning
+Professor Martinez
+Date: Week 5
+
+TABLE OF CONTENTS
+1. Introduction to Memory and Learning
+2. Classical Conditioning
+3. Operant Conditioning
+4. Observational Learning
+5. Memory Systems and Processes
+6. Encoding, Storage, and Retrieval
+7. Forgetting and Memory Failures
+8. Improving Memory and Study Strategies
+
+================================================================================
+1. INTRODUCTION TO MEMORY AND LEARNING
+================================================================================
+
+What is Learning?
+Learning is a relatively permanent change in behavior or knowledge that results from experience. It allows organisms to adapt to their environment and is essential for survival.
+
+What is Memory?
+Memory is the ability to store and retrieve information over time. It's the mechanism that allows learning to persist.
+
+The Relationship Between Learning and Memory:
+- Learning is the acquisition process
+- Memory is the retention and retrieval process
+- Without memory, learning cannot persist
+- Without learning, there's nothing to remember
+
+Why Study Learning and Memory?
+1. Fundamental to human experience
+2. Essential for education
+3. Understanding disorders (amnesia, dementia)
+4. Improving performance
+5. Basis of identity and consciousness
+
+Historical Perspectives:
+
+Philosophical Roots:
+- Aristotle: Associations between ideas
+- British Empiricists: Tabula rasa (blank slate)
+- Descartes: Mind-body dualism
+
+Early Scientific Approaches:
+- Hermann Ebbinghaus (1885): First scientific study of memory
+- Ivan Pavlov: Classical conditioning
+- Edward Thorndike: Law of Effect
+- B.F. Skinner: Operant conditioning
+- Albert Bandura: Social learning theory
+
+Modern Neuroscience:
+- Brain imaging techniques
+- Molecular mechanisms
+- Neural networks
+- Plasticity and neurogenesis
+
+Key Principles:
+1. Use it or lose it
+2. Practice makes permanent
+3. Context matters
+4. Emotion enhances memory
+5. Sleep consolidates learning
+
+================================================================================
+2. CLASSICAL CONDITIONING
+================================================================================
+
+Definition:
+A type of learning in which a neutral stimulus becomes associated with a meaningful stimulus and acquires the capacity to elicit a similar response.
+
+Key Figures:
+- Ivan Pavlov (1849-1936)
+- John B. Watson
+- Rosalie Rayner (Little Albert experiment)
+
+Pavlov's Dogs Experiment:
+
+Components:
+1. Unconditioned Stimulus (US): Food
+   - Naturally triggers response
+   - No learning required
+
+2. Unconditioned Response (UR): Salivation to food
+   - Natural, unlearned response
+   - Automatic/reflexive
+
+3. Neutral Stimulus (NS): Bell
+   - Initially produces no relevant response
+   - Becomes Conditioned Stimulus
+
+4. Conditioned Stimulus (CS): Bell (after pairing)
+   - Previously neutral
+   - Now triggers response
+
+5. Conditioned Response (CR): Salivation to bell
+   - Learned response
+   - Similar to UR but usually weaker
+
+The Process:
+Before Conditioning: Food (US) → Salivation (UR)
+                    Bell (NS) → No salivation
+
+During Conditioning: Bell (NS) + Food (US) → Salivation (UR)
+
+After Conditioning: Bell (CS) → Salivation (CR)
+
+Key Phenomena:
+
+1. Acquisition:
+   - Initial learning phase
+   - CS and US paired repeatedly
+   - CR gradually strengthens
+   - Timing matters (optimal: 0.5 seconds)
+
+2. Extinction:
+   - CS presented without US
+   - CR gradually weakens
+   - Not forgetting - new learning
+
+3. Spontaneous Recovery:
+   - Return of CR after rest period
+   - Following extinction
+   - Usually weaker than original
+
+4. Generalization:
+   - Similar stimuli elicit CR
+   - Example: Fear of all dogs after bite
+   - Adaptive but can be problematic
+
+5. Discrimination:
+   - Learning to distinguish stimuli
+   - Respond to CS but not similar stimuli
+   - Requires differential training
+
+Higher-Order Conditioning:
+- CS becomes US for new learning
+- Chain of associations
+- Example: Bell → Light → Salivation
+
+Applications:
+
+1. Phobias and Fears:
+   - Little Albert experiment
+   - Snake → Fear response
+   - Treatment: Systematic desensitization
+
+2. Taste Aversions:
+   - One-trial learning
+   - Biological preparedness
+   - Chemotherapy and food aversions
+
+3. Drug Tolerance:
+   - Environmental cues as CS
+   - Compensatory responses
+   - Overdose risk in new environments
+
+4. Advertising:
+   - Product (NS) + Attractive person (US)
+   - Product becomes CS
+   - Elicits positive feelings (CR)
+
+5. Immune System:
+   - Conditioned immunosuppression
+   - Placebo effects
+   - Psychoneuroimmunology
+
+================================================================================
+3. OPERANT CONDITIONING
+================================================================================
+
+Definition:
+Learning in which behavior is strengthened if followed by reinforcement or diminished if followed by punishment.
+
+Key Figures:
+- Edward Thorndike: Law of Effect
+- B.F. Skinner: Skinner Box
+- Applied behavior analysis
+
+Law of Effect (Thorndike):
+Behaviors followed by satisfying consequences become more likely; behaviors followed by unsatisfying consequences become less likely.
+
+Skinner's Contributions:
+
+The Skinner Box:
+- Controlled environment
+- Lever/key for responses
+- Food dispenser
+- Recording equipment
+
+Types of Consequences:
+
+1. Positive Reinforcement:
+   - Add pleasant stimulus
+   - Increases behavior
+   - Examples: Praise, money, food
+
+2. Negative Reinforcement:
+   - Remove unpleasant stimulus
+   - Increases behavior
+   - Examples: Taking aspirin, fastening seatbelt
+   - NOT punishment!
+
+3. Positive Punishment:
+   - Add unpleasant stimulus
+   - Decreases behavior
+   - Examples: Spanking, traffic ticket
+
+4. Negative Punishment:
+   - Remove pleasant stimulus
+   - Decreases behavior
+   - Examples: Time-out, losing privileges
+
+Schedules of Reinforcement:
+
+1. Continuous Reinforcement:
+   - Every response reinforced
+   - Fast acquisition
+   - Fast extinction
+
+2. Partial (Intermittent) Reinforcement:
+   - Some responses reinforced
+   - Slower acquisition
+   - Resistant to extinction
+
+Types of Partial Schedules:
+
+a) Fixed Ratio (FR):
+   - Reinforcement after set number of responses
+   - Example: FR-5 = every 5th response
+   - High response rate
+   - Post-reinforcement pause
+
+b) Variable Ratio (VR):
+   - Reinforcement after variable number
+   - Example: VR-5 = average of 5
+   - Highest response rate
+   - Most resistant to extinction
+   - Gambling, slot machines
+
+c) Fixed Interval (FI):
+   - First response after set time
+   - Example: FI-1 min
+   - Scalloped response pattern
+   - Checking mail
+
+d) Variable Interval (VI):
+   - First response after variable time
+   - Example: VI-1 min
+   - Steady, moderate rate
+   - Pop quizzes
+
+Shaping:
+- Reinforcing successive approximations
+- Building complex behaviors
+- Example: Teaching tricks to animals
+
+Behavior Modification:
+
+1. Token Economies:
+   - Secondary reinforcers
+   - Points/tokens exchanged
+   - Schools, hospitals, prisons
+
+2. Applied Behavior Analysis:
+   - Autism treatment
+   - Breaking down complex behaviors
+   - Systematic reinforcement
+
+Comparing Classical and Operant:
+
+Classical:
+- Automatic responses
+- Stimulus → Response
+- Passive process
+- Reflexive behaviors
+
+Operant:
+- Voluntary behaviors
+- Response → Consequence
+- Active process
+- Goal-directed actions
+
+Biological Constraints:
+- Instinctive drift
+- Species-specific behaviors
+- Preparedness
+- Not blank slate
+
+================================================================================
+4. OBSERVATIONAL LEARNING
+================================================================================
+
+Definition:
+Learning by observing others, also called social learning or modeling.
+
+Albert Bandura's Social Learning Theory:
+- Bridge between behaviorism and cognitivism
+- Humans learn without direct experience
+- Cognitive processes involved
+
+The Bobo Doll Experiment (1961):
+
+Design:
+1. Children watched adult model
+2. Adult either:
+   - Aggressive toward Bobo doll
+   - Non-aggressive play
+   - No model (control)
+3. Children's behavior observed
+
+Results:
+- Children imitated aggressive behaviors
+- Specific actions copied
+- More imitation of same-sex models
+- Learning occurred without reinforcement
+
+Four Processes of Observational Learning:
+
+1. Attention:
+   - Must notice the model
+   - Influenced by:
+     * Model characteristics
+     * Observer characteristics
+     * Salience of behavior
+
+2. Retention:
+   - Remember observed behavior
+   - Mental representations
+   - Verbal descriptions
+   - Visual imagery
+
+3. Reproduction:
+   - Physical ability to perform
+   - Practice improves performance
+   - Feedback important
+
+4. Motivation:
+   - Reason to perform behavior
+   - Vicarious reinforcement
+   - Direct reinforcement
+   - Self-reinforcement
+
+Types of Models:
+
+1. Live Models:
+   - Direct observation
+   - Parents, teachers, peers
+
+2. Symbolic Models:
+   - Media representations
+   - Books, movies, games
+
+3. Verbal Instructions:
+   - Descriptions of behavior
+   - Recipes, directions
+
+Mirror Neurons:
+- Fire when performing OR observing action
+- Found in monkeys and humans
+- Basis for empathy?
+- Role in autism?
+
+Applications:
+
+1. Education:
+   - Peer tutoring
+   - Demonstration
+   - Modeling problem-solving
+
+2. Therapy:
+   - Modeling appropriate behaviors
+   - Social skills training
+   - Phobia treatment
+
+3. Media Effects:
+   - Violence in media
+   - Prosocial behavior
+   - Advertising influence
+
+4. Parenting:
+   - Children as keen observers
+   - "Do as I say, not as I do" ineffective
+   - Modeling emotional regulation
+
+Cultural Transmission:
+- Language acquisition
+- Cultural norms
+- Skills and traditions
+- Social roles
+
+================================================================================
+5. MEMORY SYSTEMS AND PROCESSES
+================================================================================
+
+The Three-Stage Model (Atkinson-Shiffrin):
+
+1. Sensory Memory:
+   - Brief storage of sensory information
+   - Capacity: Large
+   - Duration: Very brief
+   
+   Types:
+   - Iconic (visual): ~0.5 seconds
+   - Echoic (auditory): ~3-4 seconds
+   - Haptic (touch)
+   
+   Function:
+   - Allows perception of continuous world
+   - Selection for further processing
+
+2. Short-Term Memory (STM):
+   - Active processing
+   - Capacity: 7 ± 2 items (Miller's Magic Number)
+   - Duration: 15-30 seconds without rehearsal
+   
+   Maintenance Rehearsal:
+   - Repetition to maintain in STM
+   - Doesn't ensure long-term storage
+
+3. Long-Term Memory (LTM):
+   - Relatively permanent storage
+   - Capacity: Essentially unlimited
+   - Duration: Potentially lifetime
+   
+   Types:
+   - Explicit (Declarative)
+   - Implicit (Nondeclarative)
+
+Working Memory Model (Baddeley):
+
+Components:
+1. Central Executive:
+   - Attention controller
+   - Coordinates subsystems
+   - Planning and decision-making
+
+2. Phonological Loop:
+   - Verbal/acoustic information
+   - Phonological store + articulatory rehearsal
+   - Inner voice
+
+3. Visuospatial Sketchpad:
+   - Visual and spatial information
+   - Mental imagery
+   - Inner eye
+
+4. Episodic Buffer:
+   - Integrates information
+   - Links to LTM
+   - Temporary storage
+
+Long-Term Memory Systems:
+
+1. Explicit (Declarative) Memory:
+   Conscious recollection
+   
+   a) Episodic Memory:
+      - Personal experiences
+      - Time and place specific
+      - "Mental time travel"
+      - Example: Your last birthday
+   
+   b) Semantic Memory:
+      - General knowledge
+      - Facts and concepts
+      - Not tied to personal experience
+      - Example: Capital of France
+
+2. Implicit (Nondeclarative) Memory:
+   Without conscious recollection
+   
+   a) Procedural Memory:
+      - Skills and habits
+      - "How to" knowledge
+      - Example: Riding a bike
+   
+   b) Priming:
+      - Enhanced processing
+      - Previous exposure
+      - Example: Word completion
+   
+   c) Classical Conditioning:
+      - Learned associations
+      - Emotional responses
+   
+   d) Habituation:
+      - Decreased response
+      - Repeated stimulation
+
+Brain Structures:
+
+Hippocampus:
+- Essential for new explicit memories
+- Spatial memory
+- Memory consolidation
+- Damage: Anterograde amnesia
+
+Amygdala:
+- Emotional memories
+- Fear conditioning
+- Enhances memory for emotional events
+
+Cerebellum:
+- Motor learning
+- Classical conditioning (eye blink)
+- Procedural memory
+
+Cortex:
+- Storage of long-term memories
+- Distributed networks
+- Specialized regions
+
+================================================================================
+6. ENCODING, STORAGE, AND RETRIEVAL
+================================================================================
+
+Encoding: Getting Information In
+
+Levels of Processing (Craik & Lockhart):
+1. Shallow Processing:
+   - Structural features
+   - Physical characteristics
+   - Example: Font type
+
+2. Intermediate Processing:
+   - Phonemic (sound)
+   - Rhyming
+   - Example: Does it rhyme with...?
+
+3. Deep Processing:
+   - Semantic (meaning)
+   - Elaboration
+   - Example: How does it relate to...?
+
+Encoding Strategies:
+
+1. Elaborative Rehearsal:
+   - Meaningful connections
+   - Relate to existing knowledge
+   - More effective than maintenance
+
+2. Visual Imagery:
+   - Dual coding theory
+   - Concrete > abstract
+   - Method of loci
+
+3. Organization:
+   - Hierarchies
+   - Chunking
+   - Categories
+
+4. Mnemonics:
+   - Acronyms (ROY G. BIV)
+   - Acrostics (Every Good Boy Does Fine)
+   - Peg word system
+   - Keyword method
+
+Storage: Maintaining Information
+
+Consolidation:
+- Process of stabilizing memories
+- Synaptic consolidation (hours)
+- Systems consolidation (years)
+- Sleep importance
+
+Schemas:
+- Organized knowledge structures
+- Guide encoding and retrieval
+- Can distort memories
+- Cultural influences
+
+Retrieval: Getting Information Out
+
+Types of Retrieval:
+1. Recall:
+   - Generate from memory
+   - Free recall
+   - Cued recall
+   - Most difficult
+
+2. Recognition:
+   - Identify previously learned
+   - Multiple choice
+   - Easier than recall
+
+3. Relearning:
+   - Learn again faster
+   - Savings method
+   - Implicit memory measure
+
+Retrieval Cues:
+- Environmental context
+- Mood congruence
+- State-dependent learning
+- Encoding specificity principle
+
+Testing Effect:
+- Retrieval practice enhances memory
+- Better than restudying
+- Spacing effect
+- Desirable difficulties
+
+Serial Position Effect:
+- Primacy: Remember first items
+- Recency: Remember last items
+- Middle items forgotten
+
+================================================================================
+7. FORGETTING AND MEMORY FAILURES
+================================================================================
+
+Why Do We Forget?
+
+1. Encoding Failure:
+   - Information never entered LTM
+   - Lack of attention
+   - Shallow processing
+
+2. Storage Decay:
+   - Memories fade over time
+   - Use it or lose it
+   - Controversial theory
+
+3. Retrieval Failure:
+   - Information available but not accessible
+   - Tip-of-the-tongue phenomenon
+   - Cue-dependent forgetting
+
+4. Interference:
+   a) Proactive Interference:
+      - Old learning interferes with new
+      - Previous phone number
+   
+   b) Retroactive Interference:
+      - New learning interferes with old
+      - New password replaces old
+
+5. Motivated Forgetting:
+   - Repression (controversial)
+   - Suppression
+   - Directed forgetting
+
+Ebbinghaus Forgetting Curve:
+- Rapid initial forgetting
+- Levels off over time
+- Relearning faster
+- Overlearning helps
+
+Memory Distortions:
+
+1. Source Amnesia:
+   - Remember information
+   - Forget source
+   - Basis for plagiarism
+
+2. Misinformation Effect:
+   - Post-event information
+   - Alters memories
+   - Eyewitness testimony issues
+
+3. False Memories:
+   - Remember events that didn't occur
+   - Imagination inflation
+   - Recovered memory controversy
+
+4. Schemas and Reconstruction:
+   - Fill in gaps
+   - Cultural expectations
+   - Stereotypes influence
+
+The Seven Sins of Memory (Schacter):
+
+Sins of Omission:
+1. Transience - Forgetting over time
+2. Absent-mindedness - Lapses of attention
+3. Blocking - Temporary inaccessibility
+
+Sins of Commission:
+4. Misattribution - Wrong source
+5. Suggestibility - External influences
+6. Bias - Current knowledge colors past
+7. Persistence - Unwanted memories
+
+Amnesia:
+
+1. Retrograde Amnesia:
+   - Can't recall past
+   - Temporal gradient
+   - Usually recovers
+
+2. Anterograde Amnesia:
+   - Can't form new memories
+   - H.M. case study
+   - Hippocampal damage
+
+3. Infantile Amnesia:
+   - No memories before age 3-4
+   - Brain development
+   - Language development
+
+Alzheimer's Disease:
+- Progressive memory loss
+- Plaques and tangles
+- Affects multiple memory systems
+- Risk factors and prevention
+
+================================================================================
+8. IMPROVING MEMORY AND STUDY STRATEGIES
+================================================================================
+
+Evidence-Based Study Techniques:
+
+1. Spaced Practice (Distributed Practice):
+   - Spread study over time
+   - Multiple shorter sessions
+   - Better than massed practice
+   - Optimal intervals increase
+
+2. Retrieval Practice:
+   - Test yourself frequently
+   - Flashcards
+   - Practice tests
+   - Explain to others
+
+3. Elaboration:
+   - Explain why and how
+   - Connect to prior knowledge
+   - Generate examples
+   - Ask questions
+
+4. Interleaving:
+   - Mix different topics
+   - Avoid blocked practice
+   - Harder but more effective
+   - Improves discrimination
+
+5. Dual Coding:
+   - Combine words and visuals
+   - Draw diagrams
+   - Create concept maps
+   - Mental imagery
+
+6. Concrete Examples:
+   - Abstract → Concrete
+   - Multiple examples
+   - Personal relevance
+
+Ineffective Techniques:
+
+1. Highlighting/Underlining:
+   - Passive activity
+   - False sense of learning
+   - Better: Summarize in own words
+
+2. Rereading:
+   - Fluency ≠ Learning
+   - Diminishing returns
+   - Better: Self-testing
+
+3. Cramming:
+   - Short-term retention only
+   - Increases stress
+   - Sleep deprivation
+
+Memory Improvement Strategies:
+
+1. Pay Attention:
+   - Minimize distractions
+   - Single-tasking
+   - Mindfulness
+
+2. Organize Information:
+   - Outlines
+   - Categories
+   - Hierarchies
+   - Mind maps
+
+3. Use Mnemonic Devices:
+   - Memory palace
+   - Story method
+   - Number-shape system
+
+4. Get Adequate Sleep:
+   - Consolidation occurs during sleep
+   - REM and slow-wave sleep
+   - Naps can help
+
+5. Exercise:
+   - Increases BDNF
+   - Improves blood flow
+   - Reduces stress
+   - Neurogenesis
+
+6. Healthy Diet:
+   - Omega-3 fatty acids
+   - Antioxidants
+   - Mediterranean diet
+   - Hydration
+
+7. Manage Stress:
+   - Chronic stress impairs memory
+   - Cortisol effects
+   - Relaxation techniques
+
+8. Social Connections:
+   - Discussion enhances memory
+   - Teaching others
+   - Study groups (when used effectively)
+
+Metacognition:
+- Thinking about thinking
+- Monitor your learning
+- Adjust strategies
+- Avoid illusions of knowing
+
+Technology and Memory:
+- Digital amnesia
+- GPS and spatial memory
+- Smartphone effects
+- Balance technology use
+
+Summary and Applications:
+1. Memory is reconstructive, not reproductive
+2. Multiple memory systems serve different functions
+3. Effective learning requires active processing
+4. Forgetting is normal and sometimes adaptive
+5. Memory can be improved with proper strategies
+6. Understanding memory helps in education, therapy, and daily life
+
+Remember: The goal is not just to memorize but to understand and apply knowledge! 

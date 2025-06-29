@@ -1,0 +1,91 @@
+BIO150 - INTRODUCTORY BIOLOGY
+Student: Diana
+Weeks 1-2 Notes
+
+ECOSYSTEM ECOLOGY:
+1. Energy Flow:
+   - Trophic efficiency
+   - Ecological pyramids
+   - Bioaccumulation
+
+2. Nutrient Cycling:
+   - Carbon cycle
+   - Nitrogen fixation
+   - Phosphorus cycle
+
+3. Community Interactions:
+   - Symbiosis types
+   - Keystone species
+   - Succession models
+
+HUMAN IMPACT:
+1. Biodiversity Crisis:
+   - Habitat fragmentation
+   - Invasive species
+   - Overexploitation
+
+2. Climate Change:
+   - Greenhouse effect
+   - Ocean acidification
+   - Phenological shifts
+
+3. Conservation Strategies:
+   - Protected areas
+   - Captive breeding
+   - Restoration ecology
+
+MICROBIOLOGY:
+1. Microbial Diversity:
+   - Archaea vs bacteria
+   - Extremophiles
+   - Viral structures
+
+2. Microbial Ecology:
+   - Biogeochemical roles
+   - Symbiotic relationships
+   - Pathogen dynamics
+
+3. Antibiotic Resistance:
+   - Mechanisms
+   - Horizontal gene transfer
+   - Stewardship approaches
+
+NEUROBIOLOGY:
+1. Neural Signaling:
+   - Resting potential
+   - Action potential
+   - Synaptic transmission
+
+2. Sensory Systems:
+   - Phototransduction
+   - Mechanoreception
+   - Chemoreception
+
+3. Brain Organization:
+   - Major regions
+   - Plasticity
+   - Neurodegeneration
+
+EVOLUTIONARY MEDICINE:
+1. Pathogen Evolution:
+   - Virulence trade-offs
+   - Drug resistance
+   - Emerging diseases
+
+2. Mismatch Diseases:
+   - Lifestyle transitions
+   - Evolutionary trade-offs
+   - Paleopathology
+
+3. Cancer Dynamics:
+   - Somatic evolution
+   - Tumor microenvironment
+   - Therapeutic implications
+
+STUDY STRATEGY:
+- Ecosystem modeling
+- Case study analysis
+- Microbial classification
+- Neural pathway diagrams
+- Evolutionary medicine applications
+- Data interpretation practice

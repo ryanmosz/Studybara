@@ -1,0 +1,75 @@
+MATH201 - CALCULUS I
+Student: Diana
+Weeks 1-2 Notes
+
+DERIVATIVE APPLICATIONS:
+1. Physics Connections:
+   - Rectilinear motion
+   - Related rates
+   - Optimization
+
+2. Economics Models:
+   - Marginal cost/revenue
+   - Profit maximization
+   - Elasticity of demand
+
+3. Biological Models:
+   - Population growth
+   - Enzyme kinetics
+   - Neuronal firing
+
+INTEGRATION PREVIEW:
+1. Area Approximation:
+   - Riemann sums
+   - Trapezoidal rule
+   - Simpson's rule
+
+2. Antiderivative Techniques:
+   - Power rule
+   - Trigonometric integrals
+   - Exponential integrals
+
+3. Fundamental Theorem:
+   - Part 1 proof
+   - Part 2 applications
+   - Net change theorem
+
+CALCULUS HISTORY:
+1. Ancient Foundations:
+   - Archimedes' method
+   - Kerala school
+   - Cartesian geometry
+
+2. Newton-Leibniz:
+   - Priority dispute
+   - Notation systems
+   - Conceptual differences
+
+3. Modern Developments:
+   - Non-standard analysis
+   - Complex variables
+   - Fractional calculus
+
+PROBLEM SOLVING:
+1. Strategy Development:
+   - Pattern recognition
+   - Dimensional analysis
+   - Special cases
+
+2. Common Errors:
+   - Chain rule omissions
+   - Algebraic manipulation
+   - Domain restrictions
+
+3. Visualization Techniques:
+   - Graphical interpretation
+   - Motion diagrams
+   - Rate of change sketches
+
+STUDY STRATEGY:
+- Application problem sets
+- Derivative rule flashcards
+- Integration preview exercises
+- Historical context notes
+- Error analysis journal
+- Visualization practice

@@ -1,0 +1,144 @@
+CS101 - INTRO TO COMPUTER SCIENCE
+Student: Charlie
+Weeks 1-2 Notes
+
+CORE PROGRAMMING CONCEPTS:
+1. Decomposition example:
+   # Weather app components:
+   - Data acquisition (API calls)
+   - Processing (convert Kelvin to Celsius)
+   - Presentation (GUI display)
+
+2. Pattern Recognition:
+   # Identify common structures:
+   for item in collection:
+        if condition(item):
+            process(item)
+
+3. Abstraction:
+   # Using functions without knowing implementation:
+   sorted_data = sorted(raw_data, key=itemgetter('date'))
+
+4. Algorithm Design:
+   # Binary search implementation:
+   def binary_search(arr, target):
+        low, high = 0, len(arr)-1
+        while low <= high:
+            mid = (low + high) // 2
+            if arr[mid] == target: return mid
+            elif arr[mid] < target: low = mid + 1
+            else: high = mid - 1
+        return -1
+
+2. Python Fundamentals:
+   - Dynamic typing
+   - Interpreted language
+   - Whitespace significance
+
+VARIABLES & DATA TYPES:
+1. Primitive Types:
+   - int: Integer values (42)
+   - float: Floating-point (3.14)
+   - bool: True/False
+   - str: "Hello World"
+
+2. Collections:
+   - list: Mutable sequence [1,2,3]
+   - tuple: Immutable (1,2,3)
+   - dict: Key-value pairs {"key": "value"}
+   - set: Unique unordered {1,2,3}
+
+- Mutable vs Immutable deep dive:
+   * Lists (mutable):
+        a = [1,2]; b = a; b.append(3) → a becomes [1,2,3]
+   * Tuples (immutable):
+        c = (1,2); d = c; d += (3,) → new object created
+
+OPERATORS:
+- Arithmetic: + - * / // % **
+- Comparison: == != > < >= <=
+- Logical: and or not
+- Assignment: = += -= *= /=
+- Membership: in, not in
+
+CONTROL STRUCTURES:
+1. Conditional Statements:
+   if condition:
+      statement
+   elif condition:
+      statement
+   else:
+      statement
+
+2. Looping:
+   - while loop:
+        while condition:
+            statement
+   - for loop:
+        for item in iterable:
+            statement
+   - Loop control:
+        break: Exit loop
+        continue: Skip iteration
+
+FUNCTIONS:
+- Definition:
+      def function_name(parameters):
+          '''docstring'''
+          statements
+          return [expression]
+- Scope:
+   - Local vs Global variables
+   - global keyword
+- Arguments:
+   - Positional vs Keyword
+   - Default values
+   - *args (variable positional)
+   - **kwargs (variable keyword)
+
+DATA STRUCTURES:
+1. Lists:
+   - Indexing: lst[0] (first), lst[-1] (last)
+   - Slicing: lst[start:stop:step]
+   - Methods: append(), insert(), remove(), pop(), sort()
+
+2. Dictionaries:
+   - Keys must be hashable
+   - Methods: keys(), values(), items(), get()
+   - Dictionary comprehension:
+        {key: value for item in iterable}
+
+FILE I/O:
+- Opening modes: 'r' (read), 'w' (write), 'a' (append)
+- Context manager:
+      with open('file.txt', 'r') as f:
+          data = f.read()
+- Reading methods:
+      read(): Entire file
+      readline(): Single line
+      readlines(): List of lines
+
+DEBUGGING TECHNIQUES:
+1. Print debugging
+2. Using breakpoints
+3. Exception handling:
+      try:
+          risky_code()
+      except ErrorType:
+          handler
+      finally:
+          cleanup
+
+ALGORITHM ANALYSIS:
+- Time complexity: O(n) notation
+- Constant time: O(1)
+- Linear time: O(n)
+- Quadratic time: O(n²)
+- Logarithmic time: O(log n)
+
+STUDY STRATEGY:
+- Code katas (small daily exercises)
+- Anki cards for syntax rules
+- Visualize recursion with tree diagrams
+- Practice Big O analysis on sample code
+- Build cheat sheet for list/dict methods

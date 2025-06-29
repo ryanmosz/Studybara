@@ -1,0 +1,91 @@
+CS101 - INTRO TO COMPUTER SCIENCE
+Student: Bob
+Weeks 1-2 Notes
+
+COMPUTER ARCHITECTURE:
+1. Von Neumann Model:
+   - CPU components
+   - Memory hierarchy
+   - Bus system
+
+2. Data Representation:
+   - Binary/hex conversion
+   - Two's complement
+   - IEEE 754 standard
+
+3. Performance Metrics:
+   - Clock speed
+   - IPC calculations
+   - Amdahl's Law
+
+ALGORITHM DESIGN:
+1. Searching Algorithms:
+   - Linear vs binary
+   - Hash tables
+   - Bloom filters
+
+2. Sorting Techniques:
+   - Bubble sort
+   - Merge sort
+   - Quick sort pivot strategies
+
+3. Graph Algorithms:
+   - BFS/DFS
+   - Shortest path
+   - Minimum spanning trees
+
+OBJECT-ORIENTED PRINCIPLES:
+1. Class Design:
+   - Constructor methods
+   - Instance variables
+   - Class variables
+
+2. Inheritance Patterns:
+   - Method overriding
+   - Multiple inheritance
+   - Abstract classes
+
+3. Polymorphism:
+   - Duck typing
+   - Operator overloading
+   - Interface implementation
+
+SOFTWARE DEVELOPMENT:
+1. Development Lifecycle:
+   - Waterfall model
+   - Agile methodology
+   - Continuous integration
+
+2. Documentation:
+   - Docstring standards
+   - UML diagrams
+   - API documentation
+
+3. Security Fundamentals:
+   - Input validation
+   - SQL injection
+   - Buffer overflows
+
+DATABASE CONCEPTS:
+1. Relational Model:
+   - Tables/relations
+   - Primary/foreign keys
+   - Normal forms
+
+2. SQL Basics:
+   - SELECT statements
+   - JOIN operations
+   - Subqueries
+
+3. NoSQL Introduction:
+   - Document stores
+   - Key-value systems
+   - Graph databases
+
+STUDY STRATEGY:
+- Pseudocode practice
+- Algorithm visualization
+- Code commenting exercises
+- UML diagram creation
+- Vulnerability analysis
+- Technical interview prep

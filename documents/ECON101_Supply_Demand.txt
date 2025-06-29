@@ -1,0 +1,686 @@
+ECONOMICS 101: Principles of Microeconomics
+Lecture 4 - Supply and Demand Analysis
+Professor Williams
+Date: Week 3
+
+TABLE OF CONTENTS
+1. Introduction to Markets
+2. The Law of Demand
+3. The Law of Supply
+4. Market Equilibrium
+5. Elasticity
+6. Government Intervention
+7. Market Failures and Externalities
+8. Real-World Applications and Case Studies
+
+================================================================================
+1. INTRODUCTION TO MARKETS
+================================================================================
+
+What is a Market?
+
+A market is any arrangement that enables buyers and sellers to exchange goods, services, or resources. Markets can be:
+- Physical (farmers market, shopping mall)
+- Virtual (eBay, Amazon, stock exchanges)
+- Local, national, or global
+- Formal or informal
+
+Key Market Participants:
+1. Buyers (Demanders/Consumers)
+   - Individuals or firms purchasing goods/services
+   - Seek to maximize utility/satisfaction
+   - Face budget constraints
+
+2. Sellers (Suppliers/Producers)
+   - Individuals or firms selling goods/services
+   - Seek to maximize profit
+   - Face production constraints
+
+Market Structures:
+1. Perfect Competition - Many buyers/sellers, identical products
+2. Monopolistic Competition - Many sellers, differentiated products
+3. Oligopoly - Few sellers, interdependent decisions
+4. Monopoly - Single seller, no close substitutes
+
+The Price System:
+- Prices coordinate economic activity
+- Signal scarcity and value
+- Provide incentives for production/consumption
+- Allocate resources efficiently (under certain conditions)
+
+Assumptions of Basic Model:
+1. Rational behavior
+2. Perfect information
+3. No transaction costs
+4. Property rights well-defined
+5. Many buyers and sellers
+6. Homogeneous products
+
+The Invisible Hand (Adam Smith):
+Self-interested behavior leads to socially beneficial outcomes through market mechanism.
+
+================================================================================
+2. THE LAW OF DEMAND
+================================================================================
+
+Definition:
+The law of demand states that, ceteris paribus (all else equal), as the price of a good increases, the quantity demanded decreases, and vice versa.
+
+The Demand Curve:
+- Graphical representation of demand relationship
+- Price on vertical axis, Quantity on horizontal axis
+- Downward sloping (negative relationship)
+- Shows maximum willingness to pay
+
+Mathematical Representation:
+Qd = f(P)
+Linear form: Qd = a - bP
+Where: a = intercept, b = slope coefficient
+
+Example:
+Qd = 100 - 2P
+If P = $10, then Qd = 100 - 2(10) = 80 units
+
+Why Demand Curves Slope Downward:
+
+1. Substitution Effect
+   - As price rises, good becomes relatively expensive
+   - Consumers substitute toward cheaper alternatives
+   - Example: Beef prices rise → buy more chicken
+
+2. Income Effect
+   - As price rises, real purchasing power falls
+   - Can afford less of all goods
+   - Stronger for goods that take large budget share
+
+3. Law of Diminishing Marginal Utility
+   - Additional units provide less satisfaction
+   - Consumers only buy more at lower prices
+   - First pizza slice worth more than tenth
+
+Individual vs Market Demand:
+- Individual demand: One consumer's demand
+- Market demand: Horizontal summation of individual demands
+- Market demand more elastic than individual
+
+Determinants of Demand (Demand Shifters):
+
+1. Income
+   - Normal goods: Demand increases with income
+   - Inferior goods: Demand decreases with income
+   - Examples: Normal (restaurant meals), Inferior (ramen noodles)
+
+2. Prices of Related Goods
+   - Substitutes: Price↑ of A → Demand↑ for B
+   - Complements: Price↑ of A → Demand↓ for B
+   - Examples: Substitutes (Coke/Pepsi), Complements (chips/salsa)
+
+3. Tastes and Preferences
+   - Advertising effects
+   - Fashion trends
+   - Health information
+
+4. Expectations
+   - Future price expectations
+   - Future income expectations
+   - Example: Expected gas shortage → current demand increases
+
+5. Number of Buyers
+   - Population growth
+   - Market expansion
+   - Demographics
+
+Movement Along vs Shift of Demand:
+- Movement along: Change in price (change in quantity demanded)
+- Shift: Change in non-price factor (change in demand)
+
+Consumer Surplus:
+- Difference between willingness to pay and actual price
+- Area under demand curve, above price
+- Measures consumer welfare gains from trade
+
+================================================================================
+3. THE LAW OF SUPPLY
+================================================================================
+
+Definition:
+The law of supply states that, ceteris paribus, as the price of a good increases, the quantity supplied increases, and vice versa.
+
+The Supply Curve:
+- Graphical representation of supply relationship
+- Price on vertical axis, Quantity on horizontal axis
+- Upward sloping (positive relationship)
+- Shows minimum willingness to accept
+
+Mathematical Representation:
+Qs = f(P)
+Linear form: Qs = c + dP
+Where: c = intercept, d = slope coefficient
+
+Example:
+Qs = -20 + 3P
+If P = $10, then Qs = -20 + 3(10) = 10 units
+
+Why Supply Curves Slope Upward:
+
+1. Law of Increasing Opportunity Cost
+   - Resources not equally productive
+   - Must use less suitable resources as output increases
+   - Higher cost → need higher price
+
+2. Diminishing Returns
+   - Adding variable inputs to fixed inputs
+   - Marginal product eventually declines
+   - Higher marginal cost → need higher price
+
+3. Profit Motive
+   - Higher prices increase profit margins
+   - Incentive to produce more
+   - Attract new firms to market
+
+Individual vs Market Supply:
+- Individual supply: One firm's supply
+- Market supply: Horizontal summation of individual supplies
+- Short run vs long run considerations
+
+Determinants of Supply (Supply Shifters):
+
+1. Input Prices
+   - Higher input costs → decreased supply
+   - Examples: wages, raw materials, energy costs
+   - Technology can offset input price increases
+
+2. Technology
+   - Improvements → increased supply
+   - Lower production costs
+   - Example: Assembly line, computerization
+
+3. Prices of Related Goods in Production
+   - Substitutes in production: Compete for resources
+   - Complements in production: Joint products
+   - Example: Corn for food vs ethanol
+
+4. Expectations
+   - Future price expectations
+   - Inventory decisions
+   - Example: Expected price increase → withhold current supply
+
+5. Number of Sellers
+   - Entry and exit of firms
+   - Industry growth/decline
+   - Barriers to entry
+
+6. Government Policies
+   - Taxes → decreased supply
+   - Subsidies → increased supply
+   - Regulations → usually decreased supply
+
+Producer Surplus:
+- Difference between price received and minimum acceptable
+- Area above supply curve, below price
+- Measures producer welfare gains from trade
+
+Short Run vs Long Run Supply:
+- Short run: At least one input fixed
+- Long run: All inputs variable
+- Long run supply more elastic
+
+================================================================================
+4. MARKET EQUILIBRIUM
+================================================================================
+
+Definition:
+Market equilibrium occurs where quantity demanded equals quantity supplied at the prevailing market price.
+
+Finding Equilibrium:
+Qd = Qs
+Set demand equal to supply and solve for P*
+
+Example:
+Demand: Qd = 100 - 2P
+Supply: Qs = -20 + 3P
+Equilibrium: 100 - 2P = -20 + 3P
+120 = 5P
+P* = $24
+Q* = 100 - 2(24) = 52 units
+
+Properties of Equilibrium:
+1. Market clearing - No shortage or surplus
+2. No pressure for price change
+3. Buyers can buy all they want at P*
+4. Sellers can sell all they want at P*
+5. Mutually beneficial trades exhausted
+
+Adjustment to Equilibrium:
+
+When P > P* (Surplus):
+- Quantity supplied > Quantity demanded
+- Excess supply = Qs - Qd
+- Downward pressure on price
+- Sellers compete, lower prices
+
+When P < P* (Shortage):
+- Quantity demanded > Quantity supplied
+- Excess demand = Qd - Qs
+- Upward pressure on price
+- Buyers compete, bid up prices
+
+Speed of Adjustment:
+- Depends on market characteristics
+- Information flow
+- Transaction costs
+- Price flexibility
+
+Changes in Equilibrium:
+
+Demand Increases:
+- Demand curve shifts right
+- P* increases, Q* increases
+- Movement along supply curve
+
+Supply Increases:
+- Supply curve shifts right
+- P* decreases, Q* increases
+- Movement along demand curve
+
+Simultaneous Shifts:
+- Both curves shift
+- Price change ambiguous or reinforcing
+- Quantity change ambiguous or reinforcing
+
+Comparative Statics:
+- Compare equilibria before/after change
+- Identify which curve(s) shift
+- Determine direction of shift
+- Find new equilibrium
+
+Total Surplus:
+- Consumer Surplus + Producer Surplus
+- Maximized at equilibrium (under perfect competition)
+- Measure of total welfare gains from trade
+- Basis for efficiency analysis
+
+================================================================================
+5. ELASTICITY
+================================================================================
+
+Price Elasticity of Demand:
+
+Definition:
+Measures responsiveness of quantity demanded to price changes
+Ed = % Change in Qd / % Change in P
+
+Calculation Methods:
+
+1. Point Elasticity:
+   Ed = (dQ/dP) × (P/Q)
+
+2. Arc Elasticity (Midpoint Method):
+   Ed = [(Q2-Q1)/((Q2+Q1)/2)] / [(P2-P1)/((P2+P1)/2)]
+
+Interpretation:
+- |Ed| > 1: Elastic (responsive)
+- |Ed| < 1: Inelastic (unresponsive)
+- |Ed| = 1: Unit elastic
+- |Ed| = 0: Perfectly inelastic
+- |Ed| = ∞: Perfectly elastic
+
+Determinants of Demand Elasticity:
+
+1. Availability of Substitutes
+   - More substitutes → more elastic
+   - Example: Specific brand vs category
+
+2. Necessity vs Luxury
+   - Necessities → inelastic
+   - Luxuries → elastic
+
+3. Time Period
+   - Longer time → more elastic
+   - Time to adjust behavior
+
+4. Budget Share
+   - Larger share → more elastic
+   - Small purchases often inelastic
+
+5. Definition of Market
+   - Narrower definition → more elastic
+   - Food (inelastic) vs ice cream (elastic)
+
+Elasticity and Total Revenue:
+TR = P × Q
+
+If demand is:
+- Elastic: P↑ → TR↓ (quantity effect dominates)
+- Inelastic: P↑ → TR↑ (price effect dominates)
+- Unit elastic: P↑ → TR unchanged
+
+Price Elasticity of Supply:
+
+Definition:
+Es = % Change in Qs / % Change in P
+
+Determinants:
+1. Time period (most important)
+   - Immediate: Perfectly inelastic
+   - Short run: Less elastic
+   - Long run: More elastic
+
+2. Resource availability
+3. Production capacity
+4. Storage capabilities
+5. Nature of production process
+
+Other Elasticities:
+
+Income Elasticity:
+EI = % Change in Qd / % Change in Income
+- Normal goods: EI > 0
+- Inferior goods: EI < 0
+- Luxuries: EI > 1
+- Necessities: 0 < EI < 1
+
+Cross-Price Elasticity:
+EXY = % Change in Qd of X / % Change in P of Y
+- Substitutes: EXY > 0
+- Complements: EXY < 0
+- Independent: EXY = 0
+
+================================================================================
+6. GOVERNMENT INTERVENTION
+================================================================================
+
+Price Controls:
+
+Price Ceiling (Maximum Price):
+- Set below equilibrium
+- Creates shortage (Qd > Qs)
+- Examples: Rent control, gas price limits
+
+Effects:
+1. Shortages develop
+2. Non-price rationing (queues, favoritism)
+3. Black markets
+4. Quality deterioration
+5. Reduced supply long-term
+
+Price Floor (Minimum Price):
+- Set above equilibrium
+- Creates surplus (Qs > Qd)
+- Examples: Minimum wage, agricultural supports
+
+Effects:
+1. Surpluses develop
+2. Unemployment (labor market)
+3. Government purchases required
+4. Inefficient production
+5. Attempted circumvention
+
+Taxes:
+
+Per-Unit Tax:
+- Fixed amount per unit
+- Creates wedge between buyer/seller prices
+- Pd = Ps + tax
+
+Tax Incidence:
+- Economic incidence ≠ Legal incidence
+- Depends on elasticities
+- More inelastic side bears more burden
+
+Deadweight Loss:
+- Lost surplus from reduced quantity
+- Triangle between supply and demand
+- Efficiency cost of taxation
+
+Tax Revenue:
+- Rectangle: Tax × Quantity
+- Laffer Curve considerations
+- Optimal taxation theory
+
+Subsidies:
+
+Per-Unit Subsidy:
+- Payment to producers/consumers
+- Shifts supply right (producer subsidy)
+- Shifts demand right (consumer subsidy)
+
+Effects:
+1. Increased quantity
+2. Lower consumer price
+3. Higher producer price
+4. Government expenditure
+5. Potential overproduction
+
+Quotas and Tariffs:
+
+Import Quota:
+- Quantity restriction on imports
+- Creates artificial scarcity
+- Raises domestic price
+
+Tariff:
+- Tax on imports
+- Raises import price
+- Revenue for government
+
+Effects:
+1. Protects domestic producers
+2. Harms domestic consumers
+3. Deadweight loss
+4. Potential retaliation
+5. Reduced specialization gains
+
+================================================================================
+7. MARKET FAILURES AND EXTERNALITIES
+================================================================================
+
+Market Failure:
+When free markets fail to allocate resources efficiently.
+
+Types of Market Failures:
+
+1. Externalities
+2. Public goods
+3. Market power
+4. Information asymmetries
+
+Externalities:
+
+Definition:
+Costs or benefits that affect third parties not involved in transaction.
+
+Negative Externalities:
+- Social cost > Private cost
+- Examples: Pollution, noise, congestion
+- Market overproduces
+
+Positive Externalities:
+- Social benefit > Private benefit
+- Examples: Education, vaccines, research
+- Market underproduces
+
+Solutions to Externalities:
+
+1. Pigouvian Taxes/Subsidies
+   - Tax negative externalities
+   - Subsidize positive externalities
+   - Set equal to external cost/benefit
+
+2. Cap and Trade
+   - Set quantity limit
+   - Trade permits
+   - Market determines price
+
+3. Direct Regulation
+   - Command and control
+   - Technology standards
+   - Outright bans
+
+4. Property Rights (Coase Theorem)
+   - Assign property rights
+   - Allow negotiation
+   - Works with low transaction costs
+
+Public Goods:
+
+Characteristics:
+1. Non-rivalrous - One's use doesn't diminish others'
+2. Non-excludable - Can't prevent consumption
+
+Examples:
+- National defense
+- Basic research
+- Lighthouses
+- Clean air
+
+Free Rider Problem:
+- Rational to not pay
+- Private markets underprovide
+- Government provision justified
+
+Market Power:
+
+Monopoly:
+- Single seller
+- Price > Marginal cost
+- Deadweight loss
+- Reduced quantity
+
+Solutions:
+1. Antitrust enforcement
+2. Regulation
+3. Public ownership
+4. Contestable markets
+
+Information Asymmetries:
+
+Adverse Selection:
+- Hidden information before transaction
+- Example: Used car market (lemons)
+- Market may unravel
+
+Moral Hazard:
+- Hidden action after transaction
+- Example: Insurance markets
+- Excessive risk-taking
+
+Solutions:
+1. Signaling
+2. Screening
+3. Reputation
+4. Regulation
+5. Information disclosure
+
+================================================================================
+8. REAL-WORLD APPLICATIONS AND CASE STUDIES
+================================================================================
+
+Case Study 1: Oil Markets
+
+Supply Factors:
+- OPEC coordination
+- Shale oil technology
+- Geopolitical events
+- Storage capacity
+
+Demand Factors:
+- Economic growth
+- Fuel efficiency
+- Alternative energy
+- Seasonal variation
+
+Price Volatility:
+- Inelastic short-run supply/demand
+- Speculation effects
+- Strategic reserves
+
+Case Study 2: Housing Markets
+
+Unique Characteristics:
+- Heterogeneous product
+- High transaction costs
+- Location specific
+- Credit market linkages
+
+Bubbles and Crashes:
+- Expectation-driven demand
+- Speculation
+- Credit availability
+- Behavioral factors
+
+Policy Interventions:
+- Zoning laws
+- Rent control
+- Mortgage subsidies
+- Property taxes
+
+Case Study 3: Labor Markets
+
+Special Features:
+- Bilateral negotiation
+- Long-term relationships
+- Human capital
+- Discrimination issues
+
+Minimum Wage Debate:
+- Traditional model: Unemployment
+- Monopsony model: Possible increase
+- Empirical evidence mixed
+- Distributional concerns
+
+Case Study 4: Agricultural Markets
+
+Characteristics:
+- Weather dependence
+- Inelastic demand
+- Price volatility
+- Storage important
+
+Government Intervention:
+- Price supports
+- Crop insurance
+- Supply management
+- Export subsidies
+
+Case Study 5: Technology Markets
+
+Network Effects:
+- Value increases with users
+- Winner-take-all tendencies
+- Switching costs
+- Standard battles
+
+Platform Economics:
+- Two-sided markets
+- Cross-subsidization
+- Data as asset
+- Regulatory challenges
+
+Behavioral Economics Insights:
+
+1. Reference point effects
+2. Loss aversion
+3. Framing effects
+4. Bounded rationality
+5. Social preferences
+
+Policy Applications:
+
+1. Carbon pricing
+2. Congestion charging
+3. Spectrum auctions
+4. School choice
+5. Healthcare markets
+
+Key Takeaways:
+
+1. Supply and demand fundamental to understanding markets
+2. Equilibrium powerful organizing concept
+3. Elasticity crucial for predictions
+4. Government intervention has tradeoffs
+5. Market failures justify some interventions
+6. Real markets complex but theory provides insights
+7. Empirical analysis complements theory
+
+Remember: Economic models simplify to provide insights. The art is knowing which simplifications are appropriate for the question at hand! 

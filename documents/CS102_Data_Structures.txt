@@ -1,0 +1,1392 @@
+COMPUTER SCIENCE 102: Data Structures and Algorithms
+Lecture 5 - Fundamental Data Structures
+Professor Johnson
+Date: Week 4
+
+TABLE OF CONTENTS
+1. Introduction to Data Structures
+2. Arrays and Dynamic Arrays
+3. Linked Lists
+4. Stacks and Queues
+5. Trees and Binary Search Trees
+6. Hash Tables
+7. Heaps and Priority Queues
+8. Graphs and Applications
+
+================================================================================
+1. INTRODUCTION TO DATA STRUCTURES
+================================================================================
+
+What are Data Structures?
+
+A data structure is a specialized format for organizing, processing, retrieving, and storing data. It defines:
+- How data is arranged in memory
+- Relationships between data elements
+- Operations that can be performed
+- Time and space complexity of operations
+
+Why Study Data Structures?
+1. Efficiency - Choose the right tool for the job
+2. Problem-solving - Many algorithms require specific structures
+3. System design - Foundation of software architecture
+4. Interview preparation - Common technical interview topic
+5. Real-world applications - Databases, operating systems, networks
+
+Abstract Data Types (ADT) vs Data Structures:
+- ADT: What operations are supported (interface)
+- Data Structure: How it's implemented (concrete)
+- Example: Stack (ADT) can be implemented with array or linked list
+
+Key Concepts:
+
+Time Complexity (Big-O Notation):
+- O(1) - Constant time
+- O(log n) - Logarithmic time
+- O(n) - Linear time
+- O(n log n) - Linearithmic time
+- O(n²) - Quadratic time
+- O(2ⁿ) - Exponential time
+
+Space Complexity:
+- Memory usage as function of input size
+- Auxiliary space (extra space needed)
+- In-place algorithms (O(1) extra space)
+
+Trade-offs:
+- Time vs Space
+- Simplicity vs Efficiency
+- Static vs Dynamic
+- Cache-friendly vs Flexible
+
+Linear vs Non-linear:
+Linear Structures:
+- Elements in sequence
+- One successor/predecessor
+- Arrays, linked lists, stacks, queues
+
+Non-linear Structures:
+- Hierarchical or network relationships
+- Multiple paths possible
+- Trees, graphs, heaps
+
+Choosing Data Structures:
+
+Consider:
+1. Access pattern (random vs sequential)
+2. Update frequency (insert/delete operations)
+3. Search requirements
+4. Memory constraints
+5. Data relationships
+6. Implementation complexity
+
+Common Operations:
+- Access/Search: Find element
+- Insert: Add new element
+- Delete: Remove element
+- Update: Modify element
+- Traverse: Visit all elements
+- Sort: Order elements
+
+================================================================================
+2. ARRAYS AND DYNAMIC ARRAYS
+================================================================================
+
+The Foundation of Data Structures
+
+Arrays:
+A contiguous block of memory storing elements of the same type.
+
+Properties:
+- Fixed size (static)
+- Random access by index
+- Cache-friendly (spatial locality)
+- Memory-efficient (no pointers)
+
+Declaration:
+```python
+# Python
+arr = [1, 2, 3, 4, 5]
+
+// C++
+int arr[5] = {1, 2, 3, 4, 5};
+
+// Java
+int[] arr = {1, 2, 3, 4, 5};
+```
+
+Time Complexity:
+- Access by index: O(1)
+- Search (unsorted): O(n)
+- Search (sorted): O(log n) with binary search
+- Insert at end: O(1) if space available
+- Insert at position: O(n) - shift elements
+- Delete at position: O(n) - shift elements
+
+Space Complexity: O(n)
+
+Advantages:
+- Simple to implement
+- Efficient random access
+- Good cache performance
+- Memory efficient
+
+Disadvantages:
+- Fixed size
+- Insertion/deletion expensive
+- Wasted space if not full
+- Cannot grow beyond initial size
+
+Multi-dimensional Arrays:
+
+2D Array (Matrix):
+```python
+matrix = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+]
+
+# Access element at row i, column j
+element = matrix[i][j]
+```
+
+Row-major vs Column-major:
+- Row-major: Elements of row stored contiguously
+- Column-major: Elements of column stored contiguously
+- Affects cache performance
+
+Dynamic Arrays (Vector, ArrayList):
+
+Resizable arrays that grow as needed.
+
+Implementation Strategy:
+1. Start with initial capacity
+2. When full, allocate new array (typically 2x size)
+3. Copy elements to new array
+4. Delete old array
+
+```python
+class DynamicArray:
+    def __init__(self):
+        self.capacity = 1
+        self.size = 0
+        self.data = [None] * self.capacity
+    
+    def append(self, value):
+        if self.size == self.capacity:
+            self._resize()
+        self.data[self.size] = value
+        self.size += 1
+    
+    def _resize(self):
+        self.capacity *= 2
+        new_data = [None] * self.capacity
+        for i in range(self.size):
+            new_data[i] = self.data[i]
+        self.data = new_data
+```
+
+Amortized Analysis:
+- Single append can be O(n) due to resize
+- Amortized cost is O(1)
+- Each element copied at most log n times
+
+Common Array Algorithms:
+
+1. Two Pointers:
+```python
+def two_sum(arr, target):
+    left, right = 0, len(arr) - 1
+    while left < right:
+        current_sum = arr[left] + arr[right]
+        if current_sum == target:
+            return [left, right]
+        elif current_sum < target:
+            left += 1
+        else:
+            right -= 1
+    return []
+```
+
+2. Sliding Window:
+```python
+def max_sum_subarray(arr, k):
+    window_sum = sum(arr[:k])
+    max_sum = window_sum
+    
+    for i in range(k, len(arr)):
+        window_sum = window_sum - arr[i-k] + arr[i]
+        max_sum = max(max_sum, window_sum)
+    
+    return max_sum
+```
+
+3. Kadane's Algorithm (Maximum Subarray):
+```python
+def max_subarray(arr):
+    max_current = max_global = arr[0]
+    
+    for i in range(1, len(arr)):
+        max_current = max(arr[i], max_current + arr[i])
+        max_global = max(max_global, max_current)
+    
+    return max_global
+```
+
+================================================================================
+3. LINKED LISTS
+================================================================================
+
+Dynamic Linear Structure
+
+Definition:
+A linked list is a linear collection of nodes where each node contains data and a reference (pointer) to the next node.
+
+Node Structure:
+```python
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+```
+
+Types of Linked Lists:
+
+1. Singly Linked List:
+   - Each node points to next
+   - Last node points to null
+   - One-way traversal
+
+2. Doubly Linked List:
+   - Each node has next and prev pointers
+   - Bidirectional traversal
+   - More memory per node
+
+3. Circular Linked List:
+   - Last node points to first
+   - No null references
+   - Useful for round-robin
+
+Singly Linked List Implementation:
+```python
+class LinkedList:
+    def __init__(self):
+        self.head = None
+        self.size = 0
+    
+    def prepend(self, data):
+        new_node = Node(data)
+        new_node.next = self.head
+        self.head = new_node
+        self.size += 1
+    
+    def append(self, data):
+        new_node = Node(data)
+        if not self.head:
+            self.head = new_node
+        else:
+            current = self.head
+            while current.next:
+                current = current.next
+            current.next = new_node
+        self.size += 1
+    
+    def delete(self, data):
+        if not self.head:
+            return
+        
+        if self.head.data == data:
+            self.head = self.head.next
+            self.size -= 1
+            return
+        
+        current = self.head
+        while current.next:
+            if current.next.data == data:
+                current.next = current.next.next
+                self.size -= 1
+                return
+            current = current.next
+    
+    def search(self, data):
+        current = self.head
+        while current:
+            if current.data == data:
+                return True
+            current = current.next
+        return False
+```
+
+Time Complexity:
+- Access by index: O(n)
+- Search: O(n)
+- Insert at head: O(1)
+- Insert at tail: O(n) without tail pointer
+- Insert at position: O(n)
+- Delete at head: O(1)
+- Delete at position: O(n)
+
+Space Complexity: O(n)
+
+Advantages:
+- Dynamic size
+- Efficient insertion/deletion at head
+- Memory efficient for sparse data
+- No memory waste
+
+Disadvantages:
+- No random access
+- Extra memory for pointers
+- Poor cache locality
+- Not suitable for binary search
+
+Common Linked List Problems:
+
+1. Reverse a Linked List:
+```python
+def reverse_list(head):
+    prev = None
+    current = head
+    
+    while current:
+        next_temp = current.next
+        current.next = prev
+        prev = current
+        current = next_temp
+    
+    return prev
+```
+
+2. Detect Cycle (Floyd's Algorithm):
+```python
+def has_cycle(head):
+    if not head:
+        return False
+    
+    slow = fast = head
+    
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+        if slow == fast:
+            return True
+    
+    return False
+```
+
+3. Find Middle:
+```python
+def find_middle(head):
+    if not head:
+        return None
+    
+    slow = fast = head
+    
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+    
+    return slow
+```
+
+4. Merge Two Sorted Lists:
+```python
+def merge_sorted(l1, l2):
+    dummy = Node(0)
+    current = dummy
+    
+    while l1 and l2:
+        if l1.data <= l2.data:
+            current.next = l1
+            l1 = l1.next
+        else:
+            current.next = l2
+            l2 = l2.next
+        current = current.next
+    
+    current.next = l1 or l2
+    return dummy.next
+```
+
+Arrays vs Linked Lists:
+
+Choose Arrays when:
+- Need random access
+- Know size in advance
+- Cache performance matters
+- Doing lots of searching
+
+Choose Linked Lists when:
+- Frequent insertion/deletion at head
+- Size varies significantly
+- Don't need random access
+- Implementing stacks/queues
+
+================================================================================
+4. STACKS AND QUEUES
+================================================================================
+
+Linear ADTs with Restricted Access
+
+Stack (LIFO - Last In First Out):
+
+Operations:
+- push(item): Add to top
+- pop(): Remove from top
+- peek()/top(): View top without removing
+- isEmpty(): Check if empty
+- size(): Number of elements
+
+Array Implementation:
+```python
+class Stack:
+    def __init__(self):
+        self.items = []
+    
+    def push(self, item):
+        self.items.append(item)
+    
+    def pop(self):
+        if not self.is_empty():
+            return self.items.pop()
+        raise IndexError("Stack is empty")
+    
+    def peek(self):
+        if not self.is_empty():
+            return self.items[-1]
+        raise IndexError("Stack is empty")
+    
+    def is_empty(self):
+        return len(self.items) == 0
+    
+    def size(self):
+        return len(self.items)
+```
+
+Linked List Implementation:
+```python
+class Stack:
+    def __init__(self):
+        self.top = None
+        self._size = 0
+    
+    def push(self, item):
+        new_node = Node(item)
+        new_node.next = self.top
+        self.top = new_node
+        self._size += 1
+    
+    def pop(self):
+        if self.is_empty():
+            raise IndexError("Stack is empty")
+        item = self.top.data
+        self.top = self.top.next
+        self._size -= 1
+        return item
+```
+
+Time Complexity (both implementations):
+- Push: O(1)
+- Pop: O(1)
+- Peek: O(1)
+- isEmpty: O(1)
+
+Applications:
+1. Function call stack
+2. Expression evaluation
+3. Bracket matching
+4. Undo operations
+5. Backtracking algorithms
+6. Browser history
+
+Example - Balanced Parentheses:
+```python
+def is_balanced(expression):
+    stack = Stack()
+    pairs = {'(': ')', '[': ']', '{': '}'}
+    
+    for char in expression:
+        if char in pairs:
+            stack.push(char)
+        elif char in pairs.values():
+            if stack.is_empty():
+                return False
+            if pairs[stack.pop()] != char:
+                return False
+    
+    return stack.is_empty()
+```
+
+Queue (FIFO - First In First Out):
+
+Operations:
+- enqueue(item): Add to rear
+- dequeue(): Remove from front
+- front(): View front without removing
+- isEmpty(): Check if empty
+- size(): Number of elements
+
+Array Implementation (Circular Queue):
+```python
+class Queue:
+    def __init__(self, capacity):
+        self.items = [None] * capacity
+        self.capacity = capacity
+        self.front = 0
+        self.rear = -1
+        self.size = 0
+    
+    def enqueue(self, item):
+        if self.size == self.capacity:
+            raise OverflowError("Queue is full")
+        self.rear = (self.rear + 1) % self.capacity
+        self.items[self.rear] = item
+        self.size += 1
+    
+    def dequeue(self):
+        if self.is_empty():
+            raise IndexError("Queue is empty")
+        item = self.items[self.front]
+        self.front = (self.front + 1) % self.capacity
+        self.size -= 1
+        return item
+```
+
+Linked List Implementation:
+```python
+class Queue:
+    def __init__(self):
+        self.front = None
+        self.rear = None
+        self.size = 0
+    
+    def enqueue(self, item):
+        new_node = Node(item)
+        if self.rear:
+            self.rear.next = new_node
+        else:
+            self.front = new_node
+        self.rear = new_node
+        self.size += 1
+    
+    def dequeue(self):
+        if self.is_empty():
+            raise IndexError("Queue is empty")
+        item = self.front.data
+        self.front = self.front.next
+        if not self.front:
+            self.rear = None
+        self.size -= 1
+        return item
+```
+
+Time Complexity:
+- Enqueue: O(1)
+- Dequeue: O(1)
+- Front: O(1)
+- isEmpty: O(1)
+
+Applications:
+1. Process scheduling
+2. Breadth-first search
+3. Print spooling
+4. Message queues
+5. Request handling
+
+Deque (Double-ended Queue):
+- Insert/delete at both ends
+- Combines stack and queue
+- Used in sliding window problems
+
+```python
+from collections import deque
+
+dq = deque()
+dq.append(1)      # Add to right
+dq.appendleft(2)  # Add to left
+dq.pop()          # Remove from right
+dq.popleft()      # Remove from left
+```
+
+Priority Queue:
+- Elements have priorities
+- Higher priority served first
+- Implemented using heaps (covered later)
+
+================================================================================
+5. TREES AND BINARY SEARCH TREES
+================================================================================
+
+Hierarchical Data Structures
+
+Tree Terminology:
+- Root: Top node (no parent)
+- Parent: Node with children
+- Child: Node with parent
+- Leaf: Node with no children
+- Sibling: Nodes with same parent
+- Depth: Distance from root
+- Height: Longest path to leaf
+- Subtree: Tree rooted at any node
+
+Binary Tree:
+Each node has at most two children (left and right).
+
+```python
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+```
+
+Types of Binary Trees:
+
+1. Full Binary Tree:
+   - Every node has 0 or 2 children
+
+2. Complete Binary Tree:
+   - All levels filled except possibly last
+   - Last level filled from left to right
+
+3. Perfect Binary Tree:
+   - All internal nodes have 2 children
+   - All leaves at same level
+
+4. Balanced Binary Tree:
+   - Height of left and right subtrees differ by at most 1
+
+Tree Traversals:
+
+1. Inorder (Left-Root-Right):
+```python
+def inorder(root):
+    if root:
+        inorder(root.left)
+        print(root.val)
+        inorder(root.right)
+```
+
+2. Preorder (Root-Left-Right):
+```python
+def preorder(root):
+    if root:
+        print(root.val)
+        preorder(root.left)
+        preorder(root.right)
+```
+
+3. Postorder (Left-Right-Root):
+```python
+def postorder(root):
+    if root:
+        postorder(root.left)
+        postorder(root.right)
+        print(root.val)
+```
+
+4. Level Order (BFS):
+```python
+def level_order(root):
+    if not root:
+        return []
+    
+    result = []
+    queue = [root]
+    
+    while queue:
+        level_size = len(queue)
+        current_level = []
+        
+        for _ in range(level_size):
+            node = queue.pop(0)
+            current_level.append(node.val)
+            
+            if node.left:
+                queue.append(node.left)
+            if node.right:
+                queue.append(node.right)
+        
+        result.append(current_level)
+    
+    return result
+```
+
+Binary Search Tree (BST):
+
+Properties:
+- Left subtree contains values < node
+- Right subtree contains values > node
+- No duplicates (typically)
+- Inorder traversal gives sorted sequence
+
+BST Implementation:
+```python
+class BST:
+    def __init__(self):
+        self.root = None
+    
+    def insert(self, val):
+        self.root = self._insert_helper(self.root, val)
+    
+    def _insert_helper(self, node, val):
+        if not node:
+            return TreeNode(val)
+        
+        if val < node.val:
+            node.left = self._insert_helper(node.left, val)
+        else:
+            node.right = self._insert_helper(node.right, val)
+        
+        return node
+    
+    def search(self, val):
+        return self._search_helper(self.root, val)
+    
+    def _search_helper(self, node, val):
+        if not node:
+            return False
+        
+        if val == node.val:
+            return True
+        elif val < node.val:
+            return self._search_helper(node.left, val)
+        else:
+            return self._search_helper(node.right, val)
+    
+    def delete(self, val):
+        self.root = self._delete_helper(self.root, val)
+    
+    def _delete_helper(self, node, val):
+        if not node:
+            return None
+        
+        if val < node.val:
+            node.left = self._delete_helper(node.left, val)
+        elif val > node.val:
+            node.right = self._delete_helper(node.right, val)
+        else:
+            # Node to delete found
+            if not node.left:
+                return node.right
+            elif not node.right:
+                return node.left
+            
+            # Node has two children
+            min_node = self._find_min(node.right)
+            node.val = min_node.val
+            node.right = self._delete_helper(node.right, min_node.val)
+        
+        return node
+    
+    def _find_min(self, node):
+        while node.left:
+            node = node.left
+        return node
+```
+
+Time Complexity:
+- Search: O(h) where h is height
+- Insert: O(h)
+- Delete: O(h)
+- Best case (balanced): O(log n)
+- Worst case (skewed): O(n)
+
+Self-Balancing Trees:
+
+1. AVL Tree:
+   - Height difference ≤ 1
+   - Rotations to maintain balance
+   - Strictly balanced
+
+2. Red-Black Tree:
+   - Nodes colored red or black
+   - Looser balance than AVL
+   - Fewer rotations
+
+Applications:
+- Database indexing
+- File systems
+- Expression parsing
+- Decision trees
+- Game trees (minimax)
+
+================================================================================
+6. HASH TABLES
+================================================================================
+
+Fast Key-Value Storage
+
+Concept:
+Hash tables use a hash function to map keys to array indices, providing average O(1) access time.
+
+Components:
+1. Array (bucket array)
+2. Hash function
+3. Collision resolution strategy
+
+Hash Function Properties:
+- Deterministic (same input → same output)
+- Uniform distribution
+- Fast to compute
+- Minimize collisions
+
+Simple Hash Functions:
+
+1. Division Method:
+```python
+def hash_division(key, table_size):
+    return key % table_size
+```
+
+2. Multiplication Method:
+```python
+def hash_multiplication(key, table_size):
+    A = 0.6180339887  # (√5 - 1) / 2
+    return int(table_size * ((key * A) % 1))
+```
+
+3. String Hashing:
+```python
+def hash_string(s, table_size):
+    hash_value = 0
+    for char in s:
+        hash_value = (hash_value * 31 + ord(char)) % table_size
+    return hash_value
+```
+
+Collision Resolution:
+
+1. Chaining (Separate Chaining):
+```python
+class HashTableChaining:
+    def __init__(self, size):
+        self.size = size
+        self.table = [[] for _ in range(size)]
+    
+    def _hash(self, key):
+        return hash(key) % self.size
+    
+    def insert(self, key, value):
+        index = self._hash(key)
+        
+        for i, (k, v) in enumerate(self.table[index]):
+            if k == key:
+                self.table[index][i] = (key, value)
+                return
+        
+        self.table[index].append((key, value))
+    
+    def get(self, key):
+        index = self._hash(key)
+        
+        for k, v in self.table[index]:
+            if k == key:
+                return v
+        
+        raise KeyError(key)
+    
+    def delete(self, key):
+        index = self._hash(key)
+        
+        for i, (k, v) in enumerate(self.table[index]):
+            if k == key:
+                del self.table[index][i]
+                return
+        
+        raise KeyError(key)
+```
+
+2. Open Addressing:
+
+Linear Probing:
+```python
+class HashTableLinearProbing:
+    def __init__(self, size):
+        self.size = size
+        self.keys = [None] * size
+        self.values = [None] * size
+        self.deleted = [False] * size
+    
+    def _hash(self, key):
+        return hash(key) % self.size
+    
+    def _probe(self, key):
+        index = self._hash(key)
+        
+        while self.keys[index] is not None:
+            if self.keys[index] == key and not self.deleted[index]:
+                return index
+            index = (index + 1) % self.size
+        
+        return index
+    
+    def insert(self, key, value):
+        index = self._probe(key)
+        self.keys[index] = key
+        self.values[index] = value
+        self.deleted[index] = False
+    
+    def get(self, key):
+        index = self._probe(key)
+        
+        if self.keys[index] == key and not self.deleted[index]:
+            return self.values[index]
+        
+        raise KeyError(key)
+```
+
+Quadratic Probing:
+- Probe sequence: h(k), h(k)+1², h(k)+2², ...
+- Reduces clustering
+
+Double Hashing:
+- Use second hash function
+- Probe sequence: h₁(k), h₁(k)+h₂(k), h₁(k)+2h₂(k), ...
+
+Load Factor:
+α = n/m (elements/table size)
+- Keep α < 0.75 for good performance
+- Resize when threshold exceeded
+
+Dynamic Resizing:
+```python
+def _resize(self):
+    old_keys = self.keys
+    old_values = self.values
+    
+    self.size *= 2
+    self.keys = [None] * self.size
+    self.values = [None] * self.size
+    
+    for i in range(len(old_keys)):
+        if old_keys[i] is not None:
+            self.insert(old_keys[i], old_values[i])
+```
+
+Time Complexity:
+- Average case: O(1) for all operations
+- Worst case: O(n) (all keys hash to same index)
+
+Applications:
+1. Symbol tables in compilers
+2. Database indexing
+3. Caches
+4. Sets and maps
+5. Deduplication
+
+Python's dict:
+- Uses open addressing
+- Sophisticated hash function
+- Dynamic resizing
+- Preserves insertion order (3.7+)
+
+================================================================================
+7. HEAPS AND PRIORITY QUEUES
+================================================================================
+
+Efficient Priority Management
+
+Heap Definition:
+A heap is a complete binary tree satisfying the heap property.
+
+Types:
+1. Max Heap: Parent ≥ children
+2. Min Heap: Parent ≤ children
+
+Array Representation:
+For node at index i:
+- Parent: (i-1)//2
+- Left child: 2i + 1
+- Right child: 2i + 2
+
+Min Heap Implementation:
+```python
+class MinHeap:
+    def __init__(self):
+        self.heap = []
+    
+    def parent(self, i):
+        return (i - 1) // 2
+    
+    def left_child(self, i):
+        return 2 * i + 1
+    
+    def right_child(self, i):
+        return 2 * i + 2
+    
+    def swap(self, i, j):
+        self.heap[i], self.heap[j] = self.heap[j], self.heap[i]
+    
+    def insert(self, val):
+        self.heap.append(val)
+        self._heapify_up(len(self.heap) - 1)
+    
+    def _heapify_up(self, i):
+        parent = self.parent(i)
+        if i > 0 and self.heap[i] < self.heap[parent]:
+            self.swap(i, parent)
+            self._heapify_up(parent)
+    
+    def extract_min(self):
+        if not self.heap:
+            return None
+        
+        if len(self.heap) == 1:
+            return self.heap.pop()
+        
+        min_val = self.heap[0]
+        self.heap[0] = self.heap.pop()
+        self._heapify_down(0)
+        
+        return min_val
+    
+    def _heapify_down(self, i):
+        smallest = i
+        left = self.left_child(i)
+        right = self.right_child(i)
+        
+        if left < len(self.heap) and self.heap[left] < self.heap[smallest]:
+            smallest = left
+        
+        if right < len(self.heap) and self.heap[right] < self.heap[smallest]:
+            smallest = right
+        
+        if smallest != i:
+            self.swap(i, smallest)
+            self._heapify_down(smallest)
+    
+    def peek(self):
+        return self.heap[0] if self.heap else None
+```
+
+Heap Operations:
+- Insert: O(log n)
+- Extract min/max: O(log n)
+- Peek: O(1)
+- Build heap: O(n)
+
+Building a Heap:
+```python
+def build_heap(arr):
+    heap = MinHeap()
+    heap.heap = arr[:]
+    
+    # Start from last non-leaf node
+    for i in range(len(arr) // 2 - 1, -1, -1):
+        heap._heapify_down(i)
+    
+    return heap
+```
+
+Heap Sort:
+```python
+def heap_sort(arr):
+    # Build max heap
+    n = len(arr)
+    
+    # Build heap
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+    
+    # Extract elements
+    for i in range(n - 1, 0, -1):
+        arr[0], arr[i] = arr[i], arr[0]
+        heapify(arr, i, 0)
+    
+    return arr
+
+def heapify(arr, n, i):
+    largest = i
+    left = 2 * i + 1
+    right = 2 * i + 2
+    
+    if left < n and arr[left] > arr[largest]:
+        largest = left
+    
+    if right < n and arr[right] > arr[largest]:
+        largest = right
+    
+    if largest != i:
+        arr[i], arr[largest] = arr[largest], arr[i]
+        heapify(arr, n, largest)
+```
+
+Priority Queue Implementation:
+```python
+class PriorityQueue:
+    def __init__(self):
+        self.heap = []
+    
+    def push(self, priority, item):
+        # Min heap based on priority
+        heapq.heappush(self.heap, (priority, item))
+    
+    def pop(self):
+        if self.heap:
+            return heapq.heappop(self.heap)[1]
+        raise IndexError("Priority queue is empty")
+    
+    def peek(self):
+        if self.heap:
+            return self.heap[0][1]
+        raise IndexError("Priority queue is empty")
+```
+
+Applications:
+1. Dijkstra's shortest path
+2. Prim's MST algorithm
+3. Task scheduling
+4. Event simulation
+5. Huffman coding
+6. K-way merge
+
+Python's heapq module:
+```python
+import heapq
+
+# Create heap
+heap = []
+
+# Insert
+heapq.heappush(heap, 5)
+
+# Extract min
+min_val = heapq.heappop(heap)
+
+# Convert list to heap
+heapq.heapify(arr)
+
+# Get n smallest/largest
+smallest = heapq.nsmallest(3, arr)
+largest = heapq.nlargest(3, arr)
+```
+
+================================================================================
+8. GRAPHS AND APPLICATIONS
+================================================================================
+
+Modeling Relationships
+
+Graph Terminology:
+- Vertex (Node): Entity
+- Edge: Connection between vertices
+- Directed: Edges have direction
+- Undirected: Edges bidirectional
+- Weighted: Edges have values
+- Path: Sequence of vertices
+- Cycle: Path that starts and ends at same vertex
+- Connected: Path exists between all vertices
+
+Graph Representations:
+
+1. Adjacency Matrix:
+```python
+class GraphMatrix:
+    def __init__(self, num_vertices):
+        self.num_vertices = num_vertices
+        self.matrix = [[0] * num_vertices for _ in range(num_vertices)]
+    
+    def add_edge(self, u, v, weight=1):
+        self.matrix[u][v] = weight
+        self.matrix[v][u] = weight  # For undirected
+```
+
+Pros: O(1) edge lookup, simple
+Cons: O(V²) space, inefficient for sparse graphs
+
+2. Adjacency List:
+```python
+class GraphList:
+    def __init__(self):
+        self.graph = {}
+    
+    def add_vertex(self, v):
+        if v not in self.graph:
+            self.graph[v] = []
+    
+    def add_edge(self, u, v, weight=1):
+        if u not in self.graph:
+            self.add_vertex(u)
+        if v not in self.graph:
+            self.add_vertex(v)
+        
+        self.graph[u].append((v, weight))
+        self.graph[v].append((u, weight))  # For undirected
+```
+
+Pros: O(V+E) space, efficient for sparse graphs
+Cons: O(V) edge lookup
+
+Graph Traversals:
+
+1. Depth-First Search (DFS):
+```python
+def dfs(graph, start, visited=None):
+    if visited is None:
+        visited = set()
+    
+    visited.add(start)
+    print(start)
+    
+    for neighbor, _ in graph[start]:
+        if neighbor not in visited:
+            dfs(graph, neighbor, visited)
+    
+    return visited
+
+# Iterative version
+def dfs_iterative(graph, start):
+    visited = set()
+    stack = [start]
+    
+    while stack:
+        vertex = stack.pop()
+        if vertex not in visited:
+            visited.add(vertex)
+            print(vertex)
+            
+            for neighbor, _ in graph[vertex]:
+                if neighbor not in visited:
+                    stack.append(neighbor)
+    
+    return visited
+```
+
+2. Breadth-First Search (BFS):
+```python
+from collections import deque
+
+def bfs(graph, start):
+    visited = set([start])
+    queue = deque([start])
+    
+    while queue:
+        vertex = queue.popleft()
+        print(vertex)
+        
+        for neighbor, _ in graph[vertex]:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
+    
+    return visited
+```
+
+Shortest Path Algorithms:
+
+1. Dijkstra's Algorithm (non-negative weights):
+```python
+import heapq
+
+def dijkstra(graph, start):
+    distances = {v: float('inf') for v in graph}
+    distances[start] = 0
+    pq = [(0, start)]
+    
+    while pq:
+        current_dist, current = heapq.heappop(pq)
+        
+        if current_dist > distances[current]:
+            continue
+        
+        for neighbor, weight in graph[current]:
+            distance = current_dist + weight
+            
+            if distance < distances[neighbor]:
+                distances[neighbor] = distance
+                heapq.heappush(pq, (distance, neighbor))
+    
+    return distances
+```
+
+2. Bellman-Ford (handles negative weights):
+```python
+def bellman_ford(graph, start):
+    distances = {v: float('inf') for v in graph}
+    distances[start] = 0
+    
+    # Relax edges V-1 times
+    for _ in range(len(graph) - 1):
+        for u in graph:
+            for v, weight in graph[u]:
+                if distances[u] + weight < distances[v]:
+                    distances[v] = distances[u] + weight
+    
+    # Check for negative cycles
+    for u in graph:
+        for v, weight in graph[u]:
+            if distances[u] + weight < distances[v]:
+                return None  # Negative cycle exists
+    
+    return distances
+```
+
+Minimum Spanning Tree:
+
+1. Kruskal's Algorithm:
+```python
+class UnionFind:
+    def __init__(self, n):
+        self.parent = list(range(n))
+        self.rank = [0] * n
+    
+    def find(self, x):
+        if self.parent[x] != x:
+            self.parent[x] = self.find(self.parent[x])
+        return self.parent[x]
+    
+    def union(self, x, y):
+        px, py = self.find(x), self.find(y)
+        if px == py:
+            return False
+        
+        if self.rank[px] < self.rank[py]:
+            px, py = py, px
+        
+        self.parent[py] = px
+        if self.rank[px] == self.rank[py]:
+            self.rank[px] += 1
+        
+        return True
+
+def kruskal(num_vertices, edges):
+    # edges = [(weight, u, v), ...]
+    edges.sort()
+    uf = UnionFind(num_vertices)
+    mst = []
+    total_weight = 0
+    
+    for weight, u, v in edges:
+        if uf.union(u, v):
+            mst.append((u, v, weight))
+            total_weight += weight
+    
+    return mst, total_weight
+```
+
+Applications:
+1. Social networks
+2. Maps and navigation
+3. Computer networks
+4. Dependency resolution
+5. Circuit design
+6. Game AI
+7. Web crawling
+
+Time Complexities:
+- DFS/BFS: O(V + E)
+- Dijkstra: O((V + E) log V) with heap
+- Bellman-Ford: O(VE)
+- Kruskal: O(E log E)
+- Prim: O((V + E) log V) with heap
+
+Summary:
+Data structures are fundamental tools for organizing and manipulating data efficiently. Choose the right structure based on:
+- Access patterns
+- Update frequency
+- Memory constraints
+- Required operations
+- Performance requirements
+
+Master these structures to become a better programmer! 

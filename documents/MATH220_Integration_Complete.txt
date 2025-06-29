@@ -1,0 +1,363 @@
+MATH 220: Calculus II
+Lecture 8 - Integration Techniques
+Professor Johnson
+Date: Week 8
+
+TABLE OF CONTENTS
+1. Review of Basic Integration
+2. Integration by Substitution (u-substitution)
+3. Integration by Parts
+4. Trigonometric Integrals
+5. Trigonometric Substitution
+6. Partial Fraction Decomposition
+7. Improper Integrals
+8. Practice Problems with Solutions
+
+================================================================================
+1. REVIEW OF BASIC INTEGRATION
+================================================================================
+
+Integration is the reverse process of differentiation. If F'(x) = f(x), then:
+∫ f(x) dx = F(x) + C
+
+Basic Integration Rules:
+
+Power Rule:
+∫ x^n dx = (x^(n+1))/(n+1) + C, where n ≠ -1
+∫ x^(-1) dx = ln|x| + C
+
+Examples:
+∫ x^3 dx = x^4/4 + C
+∫ x^(1/2) dx = (2/3)x^(3/2) + C
+∫ 1/x^2 dx = ∫ x^(-2) dx = -x^(-1) + C = -1/x + C
+
+Exponential Functions:
+∫ e^x dx = e^x + C
+∫ a^x dx = a^x/ln(a) + C, where a > 0, a ≠ 1
+
+Trigonometric Functions:
+∫ sin(x) dx = -cos(x) + C
+∫ cos(x) dx = sin(x) + C
+∫ sec^2(x) dx = tan(x) + C
+∫ csc^2(x) dx = -cot(x) + C
+∫ sec(x)tan(x) dx = sec(x) + C
+∫ csc(x)cot(x) dx = -csc(x) + C
+
+Sum/Difference Rule:
+∫ [f(x) ± g(x)] dx = ∫ f(x) dx ± ∫ g(x) dx
+
+Constant Multiple Rule:
+∫ k·f(x) dx = k·∫ f(x) dx, where k is a constant
+
+================================================================================
+2. INTEGRATION BY SUBSTITUTION (u-substitution)
+================================================================================
+
+The substitution method is based on the chain rule for derivatives.
+
+General Process:
+1. Identify a substitution u = g(x)
+2. Find du = g'(x) dx
+3. Rewrite the integral in terms of u
+4. Integrate with respect to u
+5. Substitute back to get the answer in terms of x
+
+Example 1: ∫ 2x(x^2 + 1)^5 dx
+
+Let u = x^2 + 1
+Then du = 2x dx
+
+The integral becomes:
+∫ u^5 du = u^6/6 + C = (x^2 + 1)^6/6 + C
+
+Example 2: ∫ x/√(1 - x^2) dx
+
+Let u = 1 - x^2
+Then du = -2x dx, so x dx = -du/2
+
+∫ x/√(1 - x^2) dx = ∫ 1/√u · (-du/2) = -1/2 ∫ u^(-1/2) du
+= -1/2 · 2u^(1/2) + C = -√(1 - x^2) + C
+
+Example 3: ∫ e^(3x) dx
+
+Let u = 3x
+Then du = 3 dx, so dx = du/3
+
+∫ e^(3x) dx = ∫ e^u · (du/3) = (1/3)e^u + C = (1/3)e^(3x) + C
+
+Common Substitution Patterns:
+- For ∫ f(g(x))g'(x) dx, let u = g(x)
+- For ∫ f(ax + b) dx, let u = ax + b
+- For ∫ x^n f(x^(n+1)) dx, let u = x^(n+1)
+
+================================================================================
+3. INTEGRATION BY PARTS
+================================================================================
+
+Based on the product rule: d/dx[u·v] = u'v + uv'
+
+Integration by Parts Formula:
+∫ u dv = uv - ∫ v du
+
+Choosing u and dv (LIATE rule):
+L - Logarithmic functions
+I - Inverse trigonometric functions
+A - Algebraic functions
+T - Trigonometric functions
+E - Exponential functions
+
+Choose u from the function that appears first in LIATE.
+
+Example 1: ∫ x·e^x dx
+
+Let u = x (Algebraic), dv = e^x dx
+Then du = dx, v = e^x
+
+∫ x·e^x dx = x·e^x - ∫ e^x dx = x·e^x - e^x + C = e^x(x - 1) + C
+
+Example 2: ∫ ln(x) dx
+
+Let u = ln(x), dv = dx
+Then du = (1/x) dx, v = x
+
+∫ ln(x) dx = x·ln(x) - ∫ x·(1/x) dx = x·ln(x) - ∫ 1 dx = x·ln(x) - x + C
+
+Example 3: ∫ x^2·sin(x) dx
+
+Let u = x^2, dv = sin(x) dx
+Then du = 2x dx, v = -cos(x)
+
+∫ x^2·sin(x) dx = -x^2·cos(x) - ∫ -cos(x)·2x dx
+= -x^2·cos(x) + 2∫ x·cos(x) dx
+
+Now apply integration by parts again to ∫ x·cos(x) dx:
+Let u = x, dv = cos(x) dx
+Then du = dx, v = sin(x)
+
+∫ x·cos(x) dx = x·sin(x) - ∫ sin(x) dx = x·sin(x) + cos(x) + C
+
+Therefore:
+∫ x^2·sin(x) dx = -x^2·cos(x) + 2[x·sin(x) + cos(x)] + C
+= -x^2·cos(x) + 2x·sin(x) + 2cos(x) + C
+
+================================================================================
+4. TRIGONOMETRIC INTEGRALS
+================================================================================
+
+Strategies for integrating powers and products of trigonometric functions.
+
+Type 1: ∫ sin^m(x)·cos^n(x) dx
+
+Case 1: m or n is odd
+- If m is odd, save one sin(x), convert rest to cos(x) using sin^2(x) = 1 - cos^2(x)
+- If n is odd, save one cos(x), convert rest to sin(x) using cos^2(x) = 1 - sin^2(x)
+
+Example: ∫ sin^3(x)·cos^2(x) dx
+= ∫ sin^2(x)·cos^2(x)·sin(x) dx
+= ∫ (1 - cos^2(x))·cos^2(x)·sin(x) dx
+
+Let u = cos(x), du = -sin(x) dx
+= -∫ (1 - u^2)·u^2 du = -∫ (u^2 - u^4) du
+= -[u^3/3 - u^5/5] + C = -cos^3(x)/3 + cos^5(x)/5 + C
+
+Case 2: Both m and n are even
+Use half-angle formulas:
+sin^2(x) = (1 - cos(2x))/2
+cos^2(x) = (1 + cos(2x))/2
+
+Type 2: ∫ tan^n(x) dx or ∫ sec^n(x) dx
+
+For ∫ tan^n(x) dx:
+Use tan^2(x) = sec^2(x) - 1 to reduce the power
+
+Example: ∫ tan^3(x) dx
+= ∫ tan(x)·tan^2(x) dx = ∫ tan(x)·(sec^2(x) - 1) dx
+= ∫ tan(x)·sec^2(x) dx - ∫ tan(x) dx
+
+For the first integral, let u = tan(x), du = sec^2(x) dx:
+= u^2/2 - (-ln|cos(x)|) + C = tan^2(x)/2 + ln|cos(x)| + C
+
+================================================================================
+5. TRIGONOMETRIC SUBSTITUTION
+================================================================================
+
+Used for integrals containing √(a^2 - x^2), √(a^2 + x^2), or √(x^2 - a^2).
+
+Form 1: √(a^2 - x^2)
+Substitute: x = a·sin(θ), dx = a·cos(θ) dθ
+Then: √(a^2 - x^2) = a·cos(θ)
+
+Example: ∫ √(9 - x^2) dx
+Let x = 3sin(θ), dx = 3cos(θ) dθ
+√(9 - x^2) = √(9 - 9sin^2(θ)) = 3cos(θ)
+
+∫ √(9 - x^2) dx = ∫ 3cos(θ)·3cos(θ) dθ = 9∫ cos^2(θ) dθ
+= 9∫ (1 + cos(2θ))/2 dθ = 9/2[θ + sin(2θ)/2] + C
+= 9/2[θ + sin(θ)cos(θ)] + C
+
+Since sin(θ) = x/3 and cos(θ) = √(9 - x^2)/3:
+= 9/2[arcsin(x/3) + (x/3)·(√(9 - x^2)/3)] + C
+= 9/2·arcsin(x/3) + x·√(9 - x^2)/2 + C
+
+Form 2: √(a^2 + x^2)
+Substitute: x = a·tan(θ), dx = a·sec^2(θ) dθ
+Then: √(a^2 + x^2) = a·sec(θ)
+
+Form 3: √(x^2 - a^2)
+Substitute: x = a·sec(θ), dx = a·sec(θ)tan(θ) dθ
+Then: √(x^2 - a^2) = a·tan(θ)
+
+================================================================================
+6. PARTIAL FRACTION DECOMPOSITION
+================================================================================
+
+Used for integrating rational functions P(x)/Q(x) where deg(P) < deg(Q).
+
+Step 1: Factor the denominator Q(x) completely
+Step 2: Write the partial fraction decomposition
+Step 3: Find the constants
+Step 4: Integrate each term
+
+Case 1: Distinct Linear Factors
+If Q(x) = (x - a)(x - b)(x - c), then:
+P(x)/Q(x) = A/(x - a) + B/(x - b) + C/(x - c)
+
+Example: ∫ (2x + 3)/[(x - 1)(x + 2)] dx
+
+2x + 3 = A(x + 2) + B(x - 1)
+
+Setting x = 1: 5 = 3A, so A = 5/3
+Setting x = -2: -1 = -3B, so B = 1/3
+
+∫ (2x + 3)/[(x - 1)(x + 2)] dx = ∫ [5/3/(x - 1) + 1/3/(x + 2)] dx
+= 5/3·ln|x - 1| + 1/3·ln|x + 2| + C
+
+Case 2: Repeated Linear Factors
+If Q(x) = (x - a)^n, then:
+P(x)/Q(x) = A₁/(x - a) + A₂/(x - a)^2 + ... + Aₙ/(x - a)^n
+
+Case 3: Irreducible Quadratic Factors
+If Q(x) = (x - a)(x^2 + bx + c) where x^2 + bx + c cannot be factored, then:
+P(x)/Q(x) = A/(x - a) + (Bx + C)/(x^2 + bx + c)
+
+Example: ∫ (3x^2 + 2x + 1)/[x(x^2 + 1)] dx
+
+3x^2 + 2x + 1 = A(x^2 + 1) + (Bx + C)x
+
+Setting x = 0: 1 = A
+Comparing coefficients:
+x^2: 3 = A + B, so B = 2
+x^1: 2 = C
+
+∫ (3x^2 + 2x + 1)/[x(x^2 + 1)] dx = ∫ [1/x + (2x + 2)/(x^2 + 1)] dx
+= ln|x| + ∫ 2x/(x^2 + 1) dx + ∫ 2/(x^2 + 1) dx
+= ln|x| + ln(x^2 + 1) + 2arctan(x) + C
+
+================================================================================
+7. IMPROPER INTEGRALS
+================================================================================
+
+Integrals with infinite limits or discontinuous integrands.
+
+Type 1: Infinite Limits
+∫[a to ∞] f(x) dx = lim[b→∞] ∫[a to b] f(x) dx
+
+Example: ∫[1 to ∞] 1/x^2 dx
+= lim[b→∞] ∫[1 to b] x^(-2) dx = lim[b→∞] [-1/x][1 to b]
+= lim[b→∞] [-1/b - (-1)] = lim[b→∞] [1 - 1/b] = 1
+
+The integral converges to 1.
+
+Type 2: Discontinuous Integrand
+If f(x) has a discontinuity at x = c in [a, b]:
+∫[a to b] f(x) dx = lim[t→c⁻] ∫[a to t] f(x) dx + lim[t→c⁺] ∫[t to b] f(x) dx
+
+Example: ∫[0 to 4] 1/√x dx
+The function has a discontinuity at x = 0.
+
+∫[0 to 4] 1/√x dx = lim[t→0⁺] ∫[t to 4] x^(-1/2) dx
+= lim[t→0⁺] [2√x][t to 4] = lim[t→0⁺] [2√4 - 2√t]
+= 4 - 0 = 4
+
+Convergence Tests:
+1. p-integral: ∫[1 to ∞] 1/x^p dx converges if p > 1, diverges if p ≤ 1
+2. Comparison test: If 0 ≤ f(x) ≤ g(x) and ∫ g(x) dx converges, then ∫ f(x) dx converges
+
+================================================================================
+8. PRACTICE PROBLEMS WITH SOLUTIONS
+================================================================================
+
+Problem 1: ∫ x√(x + 1) dx
+
+Solution: Let u = x + 1, then x = u - 1 and dx = du
+∫ (u - 1)√u du = ∫ (u^(3/2) - u^(1/2)) du
+= (2/5)u^(5/2) - (2/3)u^(3/2) + C
+= (2/5)(x + 1)^(5/2) - (2/3)(x + 1)^(3/2) + C
+
+Problem 2: ∫ e^x·cos(x) dx
+
+Solution: Use integration by parts twice
+Let u = e^x, dv = cos(x) dx
+Then du = e^x dx, v = sin(x)
+
+∫ e^x·cos(x) dx = e^x·sin(x) - ∫ e^x·sin(x) dx
+
+For ∫ e^x·sin(x) dx:
+Let u = e^x, dv = sin(x) dx
+Then du = e^x dx, v = -cos(x)
+
+∫ e^x·sin(x) dx = -e^x·cos(x) + ∫ e^x·cos(x) dx
+
+Substituting back:
+∫ e^x·cos(x) dx = e^x·sin(x) - [-e^x·cos(x) + ∫ e^x·cos(x) dx]
+∫ e^x·cos(x) dx = e^x·sin(x) + e^x·cos(x) - ∫ e^x·cos(x) dx
+2∫ e^x·cos(x) dx = e^x(sin(x) + cos(x))
+∫ e^x·cos(x) dx = (e^x/2)(sin(x) + cos(x)) + C
+
+Problem 3: ∫ 1/(x^2 + 4x + 13) dx
+
+Solution: Complete the square
+x^2 + 4x + 13 = (x + 2)^2 + 9
+
+Let u = x + 2, du = dx
+∫ 1/[(x + 2)^2 + 9] dx = ∫ 1/(u^2 + 9) du
+= (1/3)arctan(u/3) + C = (1/3)arctan((x + 2)/3) + C
+
+Problem 4: ∫[0 to π/2] sin^4(x) dx
+
+Solution: Use reduction formula or half-angle formulas
+sin^4(x) = (sin^2(x))^2 = ((1 - cos(2x))/2)^2
+= (1 - 2cos(2x) + cos^2(2x))/4
+= 1/4 - cos(2x)/2 + (1 + cos(4x))/8
+
+∫[0 to π/2] sin^4(x) dx = ∫[0 to π/2] [3/8 - cos(2x)/2 + cos(4x)/8] dx
+= [3x/8 - sin(2x)/4 + sin(4x)/32][0 to π/2]
+= 3π/16 - 0 + 0 = 3π/16
+
+Problem 5: ∫ (x^3 + 2x)/(x^2 + 1)^2 dx
+
+Solution: Use substitution
+Let u = x^2 + 1, then du = 2x dx
+
+Rewrite: ∫ (x^3 + 2x)/(x^2 + 1)^2 dx = ∫ x^2·x/(x^2 + 1)^2 dx + ∫ 2x/(x^2 + 1)^2 dx
+
+For the first integral: x^2 = u - 1
+∫ (u - 1)/(2u^2) du = 1/2 ∫ (1/u - 1/u^2) du
+= 1/2[ln|u| + 1/u] = 1/2[ln(x^2 + 1) + 1/(x^2 + 1)]
+
+For the second integral:
+∫ 2x/(x^2 + 1)^2 dx = ∫ 1/u^2 du = -1/u = -1/(x^2 + 1)
+
+Total: 1/2·ln(x^2 + 1) + 1/[2(x^2 + 1)] - 1/(x^2 + 1) + C
+= 1/2·ln(x^2 + 1) - 1/[2(x^2 + 1)] + C
+
+Summary of Integration Techniques:
+1. Basic integration rules and formulas
+2. u-substitution for composite functions
+3. Integration by parts for products
+4. Trigonometric identities for trig integrals
+5. Trigonometric substitution for radicals
+6. Partial fractions for rational functions
+7. Improper integrals for infinite limits or discontinuities
+
+Remember: Practice is key to mastering integration! 

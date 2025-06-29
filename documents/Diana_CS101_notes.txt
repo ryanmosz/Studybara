@@ -1,0 +1,91 @@
+CS101 - INTRO TO COMPUTER SCIENCE
+Student: Diana
+Weeks 1-2 Notes
+
+ALGORITHM ANALYSIS:
+1. Time Complexity:
+   - Best/average/worst case
+   - Asymptotic notation
+   - Common complexity classes
+
+2. Space Complexity:
+   - Auxiliary space
+   - Input space
+   - Tradeoffs
+
+3. Empirical Analysis:
+   - Benchmarking
+   - Profiling tools
+   - Scaling tests
+
+DATA STRUCTURES:
+1. Linear Structures:
+   - Arrays vs linked lists
+   - Stacks
+   - Queues
+
+2. Hierarchical Structures:
+   - Binary trees
+   - Heaps
+   - Trie structures
+
+3. Graph Structures:
+   - Adjacency matrix
+   - Adjacency list
+   - Graph algorithms
+
+SOFTWARE ENGINEERING:
+1. Development Methodologies:
+   - Agile principles
+   - Scrum framework
+   - Kanban system
+
+2. Version Control:
+   - Git fundamentals
+   - Branching strategies
+   - Merge conflicts
+
+3. Testing Approaches:
+   - Unit testing
+   - Integration testing
+   - Test-driven development
+
+ETHICAL COMPUTING:
+1. Privacy Issues:
+   - Data collection
+   - Surveillance
+   - Anonymization
+
+2. Algorithmic Bias:
+   - Fairness metrics
+   - Transparency
+   - Accountability
+
+3. Security Ethics:
+   - Responsible disclosure
+   - White hat hacking
+   - Bug bounty programs
+
+EMERGING TECHNOLOGIES:
+1. Quantum Computing:
+   - Qubits
+   - Superposition
+   - Quantum algorithms
+
+2. Artificial Intelligence:
+   - Machine learning
+   - Neural networks
+   - Ethical considerations
+
+3. Blockchain Technology:
+   - Distributed ledger
+   - Smart contracts
+   - Cryptocurrency
+
+STUDY STRATEGY:
+- Complexity analysis drills
+- Data structure diagrams
+- Git command practice
+- Ethics case studies
+- Technology research briefs
+- Code review exercises

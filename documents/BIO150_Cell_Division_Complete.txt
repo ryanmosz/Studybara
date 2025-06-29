@@ -1,0 +1,551 @@
+BIOLOGY 150: General Biology
+Lecture 12 - Cell Division: Mitosis and Meiosis
+Professor Davis
+Date: Week 6
+
+TABLE OF CONTENTS
+1. Introduction to Cell Division
+2. The Cell Cycle
+3. Mitosis: Somatic Cell Division
+4. Meiosis: Gamete Formation
+5. Comparison of Mitosis and Meiosis
+6. Regulation of Cell Division
+7. Errors in Cell Division and Cancer
+8. Laboratory Techniques and Observations
+
+================================================================================
+1. INTRODUCTION TO CELL DIVISION
+================================================================================
+
+Why Do Cells Divide?
+
+Cell division is fundamental to all life. It serves multiple purposes:
+1. Growth - Multicellular organisms grow by increasing cell number
+2. Repair - Replace damaged or dead cells
+3. Reproduction - Create offspring (asexual or sexual)
+4. Development - Transform from zygote to complex organism
+
+Key Concepts:
+- Cells arise only from pre-existing cells (Cell Theory)
+- Genetic information must be accurately transmitted
+- Division must be carefully regulated
+- Different types of division for different purposes
+
+Types of Cell Division:
+1. Binary Fission - Prokaryotes (bacteria, archaea)
+2. Mitosis - Eukaryotic somatic (body) cells
+3. Meiosis - Eukaryotic gamete (sex cell) formation
+
+Chromosomes: The Genetic Carriers
+- DNA + proteins = Chromatin
+- Condensed chromatin = Chromosomes
+- Humans have 46 chromosomes (23 pairs)
+- Homologous pairs: maternal and paternal copies
+
+Key Terminology:
+- Diploid (2n) - Two sets of chromosomes
+- Haploid (n) - One set of chromosomes
+- Sister chromatids - Identical copies joined at centromere
+- Centromere - Region where sister chromatids attach
+- Kinetochore - Protein structure at centromere
+
+================================================================================
+2. THE CELL CYCLE
+================================================================================
+
+The cell cycle is the ordered sequence of events from one division to the next.
+
+Major Phases:
+1. Interphase (90-95% of cycle)
+   - G1 Phase (Gap 1)
+   - S Phase (Synthesis)
+   - G2 Phase (Gap 2)
+2. M Phase (Mitotic Phase)
+   - Mitosis (nuclear division)
+   - Cytokinesis (cytoplasmic division)
+
+INTERPHASE - The Preparation Phase
+
+G1 Phase (Gap 1):
+- Cell growth and normal metabolism
+- Accumulation of materials and energy
+- Duration: Highly variable (hours to years)
+- Cell performs its specialized functions
+- Synthesis of enzymes required for DNA replication
+- G1/S checkpoint: "Should the cell divide?"
+
+Critical Decision: Some cells exit to G0 (G-zero)
+- G0 = Quiescent state (non-dividing)
+- Examples: Neurons, muscle cells
+- Can sometimes re-enter cycle if needed
+
+S Phase (Synthesis):
+- DNA replication occurs
+- Duration: 6-8 hours typically
+- Centrosome duplication begins
+- Histone proteins synthesized
+- By end: Each chromosome consists of two sister chromatids
+
+DNA Replication Details:
+- Semi-conservative replication
+- DNA polymerase enzymes
+- Origins of replication
+- Error rate: ~1 in 10 billion bases
+- Proofreading mechanisms
+
+G2 Phase (Gap 2):
+- Continued growth and protein synthesis
+- Duration: 2-5 hours typically
+- Proteins necessary for mitosis produced
+- Tubulin for spindle fibers
+- Condensin proteins
+- G2/M checkpoint: "Is DNA properly replicated?"
+
+Cell Cycle Duration:
+- Typical mammalian cell: 18-24 hours
+- Embryonic cells: 30 minutes
+- Liver cells: 1 year
+- Neurons: No division (G0)
+
+================================================================================
+3. MITOSIS: SOMATIC CELL DIVISION
+================================================================================
+
+Mitosis produces two genetically identical daughter cells from one parent cell.
+
+Overview:
+- Purpose: Growth, repair, asexual reproduction
+- Result: 2 diploid cells identical to parent
+- Occurs in somatic (body) cells
+- Maintains chromosome number
+
+The Five Stages of Mitosis:
+
+1. PROPHASE
+-----------
+Early Prophase:
+- Chromatin condenses into visible chromosomes
+- Each chromosome = 2 sister chromatids joined at centromere
+- Centrioles migrate to opposite poles
+- Nuclear envelope begins to fragment
+
+Late Prophase (Prometaphase):
+- Nuclear envelope completely disintegrates
+- Spindle apparatus forms
+  * Kinetochore microtubules
+  * Polar microtubules
+  * Aster microtubules
+- Chromosomes begin moving
+
+Spindle Checkpoint: Are all kinetochores attached?
+
+2. METAPHASE
+------------
+- Chromosomes align at cell equator (metaphase plate)
+- Each chromosome attached to both spindle poles
+- Maximum condensation of chromosomes
+- Cell arrests here if problems detected
+- Metaphase checkpoint: "Are all chromosomes properly attached?"
+
+Key Structure: Kinetochore
+- Protein complex at centromere
+- Attachment site for spindle fibers
+- Contains motor proteins
+- Monitors tension
+
+3. ANAPHASE
+-----------
+Anaphase A:
+- Sister chromatids separate (disjunction)
+- Cohesion proteins cleaved
+- Individual chromosomes move to poles
+- Kinetochore microtubules shorten
+
+Anaphase B:
+- Spindle poles move apart
+- Cell elongates
+- Polar microtubules slide past each other
+
+Movement Mechanisms:
+- Kinetochore "walking" along microtubules
+- Microtubule depolymerization
+- Motor proteins (dynein, kinesin)
+
+4. TELOPHASE
+------------
+- Chromosomes arrive at poles
+- Chromosomes begin to decondense
+- Nuclear envelopes reform
+- Spindle apparatus disassembles
+- Golgi and ER reform
+
+Essentially reverses prophase events
+
+5. CYTOKINESIS
+--------------
+Division of the cytoplasm
+
+In Animal Cells:
+- Contractile ring forms (actin + myosin)
+- Cleavage furrow appears
+- Ring contracts, pinching cell
+- Two daughter cells separate
+
+In Plant Cells:
+- Cell plate forms at center
+- Vesicles from Golgi fuse
+- New cell wall material deposited
+- Cell plate extends outward
+- Two daughter cells with walls
+
+Timing: Usually begins in anaphase
+
+================================================================================
+4. MEIOSIS: GAMETE FORMATION
+================================================================================
+
+Meiosis produces four haploid cells from one diploid cell, with genetic variation.
+
+Overview:
+- Purpose: Sexual reproduction
+- Result: 4 haploid cells (gametes)
+- Two consecutive divisions: Meiosis I and II
+- Reduces chromosome number by half
+- Introduces genetic variation
+
+MEIOSIS I - Reductional Division
+
+Prophase I - The Longest Phase
+Five substages:
+
+1. Leptotene (Thin threads)
+- Chromosomes begin condensing
+- Homologous chromosomes start pairing
+
+2. Zygotene (Paired threads)
+- Synapsis: Homologous chromosomes pair
+- Synaptonemal complex forms
+- Bivalents (tetrads) visible
+
+3. Pachytene (Thick threads)
+- Crossing over occurs
+- DNA breaks and rejoins
+- Genetic recombination
+- Multiple crossovers per bivalent
+
+4. Diplotene (Two threads)
+- Synaptonemal complex dissolves
+- Chiasmata visible (crossover points)
+- Chromosomes held together at chiasmata
+
+5. Diakinesis (Moving through)
+- Maximum chromosome condensation
+- Nuclear envelope breaks down
+- Spindle forms
+
+Metaphase I:
+- Bivalents align at metaphase plate
+- Random orientation (independent assortment)
+- Kinetochores of sister chromatids face same pole
+
+Anaphase I:
+- Homologous chromosomes separate
+- Sister chromatids remain together
+- Reduction in chromosome number
+
+Telophase I and Cytokinesis:
+- Two haploid cells form
+- Each with one chromosome from each homologous pair
+- Brief interkinesis (no DNA replication)
+
+MEIOSIS II - Equational Division
+
+Similar to mitosis but:
+- Starts with haploid cells
+- No DNA replication between divisions
+
+Prophase II:
+- Chromosomes recondense
+- Spindle apparatus forms
+
+Metaphase II:
+- Chromosomes align individually
+- Sister chromatids attached to opposite poles
+
+Anaphase II:
+- Sister chromatids separate
+- Individual chromosomes move to poles
+
+Telophase II and Cytokinesis:
+- Four haploid cells produced
+- Each genetically unique
+
+Sources of Genetic Variation:
+1. Crossing Over (Prophase I)
+   - Exchange of DNA between homologs
+   - Creates new allele combinations
+
+2. Independent Assortment (Metaphase I)
+   - Random orientation of bivalents
+   - 2^n possible combinations (humans: 2^23)
+
+3. Random Fertilization
+   - Any sperm can fertilize any egg
+   - Multiplies variation
+
+================================================================================
+5. COMPARISON OF MITOSIS AND MEIOSIS
+================================================================================
+
+Key Differences:
+
+Feature          | Mitosis              | Meiosis
+-----------------|---------------------|----------------------
+Purpose          | Growth, repair      | Sexual reproduction
+# of divisions   | One                 | Two
+# daughter cells | Two                 | Four
+Chromosome #     | Maintained (2n→2n)  | Reduced (2n→n)
+Genetic identity | Identical to parent | Different from parent
+Crossing over    | No                  | Yes (Prophase I)
+Synapsis         | No                  | Yes (Prophase I)
+When occurs      | Throughout life     | Only for gametes
+
+Detailed Comparison:
+
+DNA Replication:
+- Mitosis: Once before division
+- Meiosis: Once before two divisions
+
+Chromosome Behavior:
+- Mitosis: Individual chromosomes
+- Meiosis I: Homologous pairs
+
+Sister Chromatids:
+- Mitosis: Separate in anaphase
+- Meiosis: Separate in anaphase II
+
+Cell Types:
+- Mitosis: Somatic cells
+- Meiosis: Germ cells only
+
+Evolutionary Significance:
+- Mitosis: Maintains genetic stability
+- Meiosis: Creates genetic diversity
+
+================================================================================
+6. REGULATION OF CELL DIVISION
+================================================================================
+
+Cell Cycle Control System
+
+The cell cycle is regulated by molecular checkpoints.
+
+Major Checkpoints:
+
+1. G1/S Checkpoint (Restriction Point)
+   - Most important checkpoint
+   - Checks: Cell size, nutrients, growth signals, DNA damage
+   - Decision: Enter S phase or exit to G0
+
+2. S Checkpoint
+   - Monitors DNA replication
+   - Checks for replication errors
+   - Can slow S phase if problems
+
+3. G2/M Checkpoint
+   - Checks: DNA properly replicated
+   - All proteins present for mitosis
+   - Cell size adequate
+
+4. Spindle Checkpoint (M Checkpoint)
+   - During metaphase
+   - All chromosomes attached to spindle?
+   - Prevents anaphase until ready
+
+Molecular Players:
+
+Cyclins and CDKs (Cyclin-Dependent Kinases):
+- Cyclins: Regulatory proteins that fluctuate
+- CDKs: Enzymes that phosphorylate targets
+- Different cyclin-CDK complexes for each phase
+
+Examples:
+- G1/S: Cyclin E + CDK2
+- S: Cyclin A + CDK2
+- G2/M: Cyclin B + CDK1 (formerly cdc2)
+
+Regulation Mechanisms:
+1. Synthesis and degradation of cyclins
+2. Phosphorylation/dephosphorylation of CDKs
+3. CDK inhibitor proteins (CKIs)
+4. Ubiquitin-mediated proteolysis
+
+Checkpoint Proteins:
+- p53: "Guardian of the genome"
+- ATM/ATR: DNA damage sensors
+- Chk1/Chk2: Checkpoint kinases
+- APC/C: Anaphase promoting complex
+
+External Signals:
+- Growth factors (e.g., PDGF, EGF)
+- Cell-cell contact (contact inhibition)
+- Cell-matrix interactions
+- Nutrients and energy status
+
+================================================================================
+7. ERRORS IN CELL DIVISION AND CANCER
+================================================================================
+
+When Cell Division Goes Wrong
+
+Chromosome Abnormalities:
+
+1. Nondisjunction
+   - Failure of chromosomes to separate
+   - Results in aneuploidy
+   - Can occur in meiosis I or II
+   
+   Examples:
+   - Down syndrome (Trisomy 21)
+   - Turner syndrome (45, X)
+   - Klinefelter syndrome (47, XXY)
+
+2. Chromosome Structure Errors
+   - Deletions
+   - Duplications
+   - Inversions
+   - Translocations
+
+Cancer: Loss of Cell Cycle Control
+
+Cancer is fundamentally a disease of the cell cycle.
+
+Hallmarks of Cancer Cells:
+1. Ignore growth-inhibitory signals
+2. Evade apoptosis
+3. Unlimited replicative potential
+4. Sustained angiogenesis
+5. Tissue invasion and metastasis
+6. Self-sufficiency in growth signals
+
+Molecular Basis:
+1. Oncogenes (accelerators stuck "on")
+   - Mutated proto-oncogenes
+   - Examples: ras, myc, src
+   - Promote cell division
+
+2. Tumor Suppressors (brakes broken)
+   - Normal genes that inhibit division
+   - Examples: p53, Rb, APC
+   - Loss of function → cancer
+
+The p53 Gene:
+- Mutated in >50% of cancers
+- Functions:
+  * Arrests cell cycle for repair
+  * Triggers apoptosis if damage severe
+  * Activates DNA repair genes
+
+Multi-Hit Hypothesis:
+- Multiple mutations required
+- Accumulate over time
+- Age correlation with cancer
+
+Cancer Therapies Targeting Cell Division:
+1. Chemotherapy
+   - Targets rapidly dividing cells
+   - DNA synthesis inhibitors
+   - Spindle poisons (taxol, vincristine)
+
+2. Radiation
+   - Damages DNA
+   - Triggers checkpoint/apoptosis
+
+3. Targeted Therapies
+   - Specific molecular targets
+   - Kinase inhibitors
+   - Antibodies
+
+================================================================================
+8. LABORATORY TECHNIQUES AND OBSERVATIONS
+================================================================================
+
+Studying Cell Division in the Lab
+
+Preparing Slides:
+
+Root Tip Squash Technique:
+1. Use actively growing root tips (onion, garlic)
+2. Fix in acetic acid/ethanol
+3. Hydrolyze in HCl to soften
+4. Stain with acetocarmine or orcein
+5. Squash under coverslip
+
+Identifying Mitotic Stages:
+- Interphase: Most common, chromatin diffuse
+- Prophase: Condensed chromosomes visible
+- Metaphase: Chromosomes lined up
+- Anaphase: Chromosomes moving to poles
+- Telophase: Two nuclei forming
+
+Calculating Mitotic Index:
+MI = (# cells in mitosis / total # cells) × 100
+
+Typical values:
+- Root tips: 5-10%
+- Embryonic tissue: 25-30%
+- Adult tissue: <1%
+
+Advanced Techniques:
+
+1. Flow Cytometry
+   - Measures DNA content
+   - Determines cell cycle phase
+   - Uses fluorescent dyes
+
+2. Immunofluorescence
+   - Antibodies to specific proteins
+   - Visualize spindle, kinetochores
+   - Track chromosome movement
+
+3. Live Cell Imaging
+   - GFP-tagged proteins
+   - Time-lapse microscopy
+   - Track division in real time
+
+4. Karyotyping
+   - Arrest cells in metaphase
+   - Photograph and arrange chromosomes
+   - Detect abnormalities
+
+5. Cell Synchronization
+   - Arrest cells at specific phase
+   - Release to study progression
+   - Methods: serum starvation, drugs
+
+Common Stains and Dyes:
+- DAPI/Hoechst: DNA (blue fluorescence)
+- Propidium iodide: DNA (red fluorescence)
+- Anti-tubulin: Spindle fibers
+- Anti-phospho-histone H3: Mitotic cells
+
+Experimental Drugs:
+- Colchicine: Prevents spindle formation
+- Cytochalasin B: Blocks cytokinesis
+- Hydroxyurea: Blocks DNA synthesis
+- Nocodazole: Depolymerizes microtubules
+
+Key Observations:
+- Duration of phases varies by cell type
+- Temperature affects division rate
+- Chemicals can arrest at specific stages
+- Errors more common in aged cells
+
+Summary Points:
+1. Cell division is essential for life
+2. Tightly regulated process
+3. Two main types: mitosis and meiosis
+4. Errors can lead to disease
+5. Understanding helps develop therapies
+
+Remember: The cell cycle is a continuous process, and understanding its regulation is key to understanding both normal development and disease! 

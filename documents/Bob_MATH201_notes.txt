@@ -1,0 +1,94 @@
+MATH201 - CALCULUS I
+Student: Bob
+Weeks 1-2 Notes
+
+FOUNDATIONAL CONCEPTS:
+1. Limits & Continuity:
+   - Formal Definition:
+     ∀ε>0, ∃δ>0 : 0<|x-a|<δ → |f(x)-L|<ε
+     * Practical interpretation: For any error tolerance ε, we can find an interval around a where f(x) stays within ε of L
+     * Example: Prove limₓ→₂ (3x-1) = 5
+       Given ε>0, choose δ=ε/3 → |(3x-1)-5| = 3|x-2| < 3(ε/3) = ε
+   - Evaluation Techniques:
+     * L'Hôpital's Rule applied to limₓ→₀ sinx/x = cosx/1 = 1
+     * Squeeze theorem example: -1 ≤ cos(1/x) ≤ 1 → -x² ≤ x²cos(1/x) ≤ x² → 0 as x→0
+   - Continuity Requirements:
+     Counterexample: f(x) = |x|/x at x=0 fails all 3 conditions
+     Real-world application: Temperature change over time must be continuous
+
+2. Derivatives:
+   - Physical interpretation:
+     * Velocity as derivative of position: v(t) = ds/dt
+     * Economics: Marginal cost = dC/dq (cost change per unit quantity)
+   - Example calculation using limit definition:
+     f(x)=x² → f'(x)=limₕ→₀ [(x+h)²-x²]/h = limₕ→₀ (2xh+h²)/h = 2x
+
+DIFFERENTIATION RULES:
+1. Basic Rules:
+   - Constant: d/dx[c] = 0
+   - Power: d/dx[xⁿ] = nxⁿ⁻¹
+   - Constant Multiple: d/dx[cf(x)] = cf'(x)
+   - Sum/Difference: d/dx[f±g] = f'±g'
+
+2. Product Rule:
+   d/dx[fg] = f'g + fg'
+
+3. Quotient Rule:
+   d/dx[f/g] = (f'g - fg')/g²
+
+4. Chain Rule:
+   d/dx[f(g(x))] = f'(g(x))·g'(x)
+
+DERIVATIVES OF TRIG FUNCTIONS:
+- d/dx[sin x] = cos x
+- d/dx[cos x] = -sin x
+- d/dx[tan x] = sec²x
+- d/dx[sec x] = sec x tan x
+- d/dx[csc x] = -csc x cot x
+- d/dx[cot x] = -csc²x
+
+APPLICATIONS:
+1. Tangent/Normal Lines:
+   - Slope: mₜ = f'(x₀)
+   - Equation: y - y₀ = mₜ(x - x₀)
+   - Normal slope: mₙ = -1/mₜ
+
+2. Related Rates Procedure:
+   a) Sketch diagram
+   b) Identify variables/constants
+   c) Write relating equation
+   d) Differentiate implicitly w.r.t time
+   e) Substitute known values
+   f) Solve for unknown rate
+
+3. Motion Analysis:
+   - Position: s(t)
+   - Velocity: v(t) = s'(t)
+   - Acceleration: a(t) = v'(t) = s''(t)
+   - Speeding up: v·a > 0
+
+IMPLICIT DIFFERENTIATION:
+1. Differentiate both sides w.r.t x
+2. Treat y as y(x) → use chain rule
+3. Solve for dy/dx
+Example:
+   x² + y² = 25
+   2x + 2y dy/dx = 0
+   dy/dx = -x/y
+
+HIGHER-ORDER DERIVATIVES:
+- Second derivative: f''(x) = d²y/dx²
+- Concavity:
+   f''(x) > 0 → concave up
+   f''(x) < 0 → concave down
+- Inflection points: Where concavity changes
+
+STUDY STRATEGY:
+- Derivative rules flashcards
+- Practice implicit differentiation with 3 variables
+- Related rates: categorize problems (cones, ladders, circles)
+- Graphical analysis exercises
+- Common derivatives cheat sheet:
+   d/dx[eˣ] = eˣ
+   d/dx[ln|x|] = 1/x
+   d/dx[aˣ] = aˣ ln a

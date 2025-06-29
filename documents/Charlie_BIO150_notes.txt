@@ -1,0 +1,91 @@
+BIO150 - INTRODUCTORY BIOLOGY
+Student: Charlie
+Weeks 1-2 Notes
+
+GENETICS PRINCIPLES:
+1. Mendelian Inheritance:
+   - Law of segregation
+   - Law of independent assortment
+   - Test cross methodology
+
+2. Chromosome Theory:
+   - Linkage maps
+   - Crossing over
+   - Sex-linked inheritance
+
+3. Molecular Genetics:
+   - DNA replication mechanism
+   - Transcription process
+   - Genetic code properties
+
+CELL SIGNALING:
+1. Signal Transduction:
+   - Receptor types
+   - Second messengers
+   - Amplification cascade
+
+2. Apoptosis Pathways:
+   - Caspase activation
+   - Mitochondrial role
+   - Survival signals
+
+3. Cell Cycle Control:
+   - Cyclin-dependent kinases
+   - Restriction point
+   - Cancer connections
+
+IMMUNOLOGY:
+1. Adaptive Immunity:
+   - Clonal selection
+   - MHC presentation
+   - Immunological memory
+
+2. Immune Disorders:
+   - Autoimmune diseases
+   - Immunodeficiency
+   - Hypersensitivity
+
+3. Vaccine Development:
+   - Attenuated pathogens
+   - Subunit vaccines
+   - mRNA technology
+
+PLANT BIOLOGY:
+1. Photosynthesis:
+   - C3 vs C4 pathways
+   - Photorespiration
+   - Chloroplast structure
+
+2. Transport Systems:
+   - Xylem/phloem
+   - Transpiration pull
+   - Pressure flow hypothesis
+
+3. Plant Defenses:
+   - Secondary metabolites
+   - Wound responses
+   - Systemic resistance
+
+DEVELOPMENTAL BIOLOGY:
+1. Embryogenesis:
+   - Cleavage patterns
+   - Gastrulation movements
+   - Organogenesis
+
+2. Pattern Formation:
+   - Morphogen gradients
+   - Hox genes
+   - Induction signaling
+
+3. Stem Cell Types:
+   - Totipotent vs pluripotent
+   - Adult stem cells
+   - Regenerative medicine
+
+STUDY STRATEGY:
+- Pedigree analysis practice
+- Signal pathway diagrams
+- Immune response timelines
+- Plant anatomy sketches
+- Developmental stage cards
+- Research paper abstracts
