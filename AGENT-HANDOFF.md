@@ -487,13 +487,53 @@ The app now has a fully functional AND SECURE AI assistant that can:
 - Show source citations for transparency
 - All without exposing API keys to users
 
-## Next Steps: T403 - Study Guide Generator
+## T403.4 - Study Guide Upload Fix ✅ COMPLETE
 
-The UI is already built in AssistantTab. Need to:
-1. Wire up document selection checkboxes
-2. Connect "Generate Study Guide" button
-3. Implement guide formatting
-4. Test with multiple documents
+### Problem Fixed
+When generating a study guide, the app was failing with:
+```
+ERROR [uploadDocument] Error reading file: [Error: Calling the 'readAsStringAsync' function has failed
+→ Caused by: File '' is not readable]
+```
+
+The issue was in `StudyGuideModal.tsx` - it was creating a data URI instead of a proper file.
+
+### Solution Implemented
+Modified `StudyGuideModal.tsx` to:
+1. Create a temporary file using FileSystem API
+2. Write the study guide content to the temp file
+3. Upload the temp file (not a data URI)
+4. Clean up the temp file after upload
+5. Handle the "no embeddings found" error gracefully
+
+### Code Changes
+```javascript
+// Now creates a proper temporary file
+const tempFileUri = `${FileSystem.documentDirectory}${filename}`;
+await FileSystem.writeAsStringAsync(tempFileUri, content, {
+  encoding: FileSystem.EncodingType.UTF8,
+});
+
+// Clean up after upload
+await FileSystem.deleteAsync(tempFileUri, { idempotent: true });
+```
+
+### Testing the Fix
+1. Open the app in Expo Go or iOS Simulator
+2. Login as Alice (a@test.com / 123456)
+3. Go to CS101 Study Group → Documents tab
+4. Long press to select 2-3 documents
+5. Tap Generate Study Guide button
+6. Should either:
+   - Generate successfully if documents have embeddings
+   - Show friendly error if documents are too new (no embeddings yet)
+
+## Next Steps: Complete T403 Testing & Move to T404
+
+The core functionality is complete. Need to:
+1. Verify end-to-end flow in app
+2. Test edge cases
+3. Move on to T404 - Assistant Q&A improvements
 
 ## Testing Instructions
 
