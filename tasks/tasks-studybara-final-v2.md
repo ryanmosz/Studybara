@@ -139,10 +139,10 @@
   - [x] T403.2 Implement guide generation logic
   - [x] T403.3 Wire up save functionality
   - [x] T403.4 Test study guide creation
-- [ ] T404 Activate Practice Questions
-  - [ ] T404.1 Connect quiz UI to OpenAI
-  - [ ] T404.2 Implement question generation
-  - [ ] T404.3 Wire up feedback system
+- [x] T404 Activate Practice Questions
+  - [x] T404.1 Connect quiz UI to OpenAI
+  - [x] T404.2 Implement question generation
+  - [x] T404.3 Wire up feedback system
   - [ ] T404.4 Test complete quiz flow
 
 ### Phase 5: Polish & Testing (Days 11-12)

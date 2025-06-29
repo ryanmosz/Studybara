@@ -23,11 +23,9 @@ import { useAuth } from '../../hooks/useAuth';
 import { useDocuments } from '../../hooks/useDocuments';
 import {
   answerQuestion,
-  generateStudyGuide,
   generateQuizQuestions,
 } from '../../services/rag-langchain';
-import * as FileSystem from 'expo-file-system';
-import { encode } from 'base64-arraybuffer';
+import { QuizQuestion } from '../../services/openai';
 
 // Message types for assistant
 export interface AssistantMessage {
@@ -36,52 +34,6 @@ export interface AssistantMessage {
   content: string;
   timestamp: Date;
 }
-
-// Study tool options
-export interface StudyTool {
-  id: string;
-  title: string;
-  description: string;
-  icon: string;
-}
-
-// Mock conversation
-const mockMessages: AssistantMessage[] = [
-  {
-    id: '1',
-    type: 'assistant',
-    content: 'Hi! I\'m your study assistant. I can help you understand your uploaded documents, answer questions, and create study materials. What would you like to work on today?',
-    timestamp: new Date(Date.now() - 10 * 60 * 1000), // 10 mins ago
-  },
-  {
-    id: '2',
-    type: 'user',
-    content: 'Can you help me understand the main concepts from Chapter 5?',
-    timestamp: new Date(Date.now() - 8 * 60 * 1000), // 8 mins ago
-  },
-  {
-    id: '3',
-    type: 'assistant',
-    content: 'I\'d be happy to help! Based on Chapter_5_Notes.txt, here are the main concepts:\n\n1. **Newton\'s Laws of Motion**\n   - First Law: Objects at rest stay at rest\n   - Second Law: F = ma\n   - Third Law: Equal and opposite reactions\n\n2. **Force and Acceleration**\n   - Direct relationship between force and acceleration\n   - Inverse relationship with mass\n\nWould you like me to explain any of these in more detail?',
-    timestamp: new Date(Date.now() - 7 * 60 * 1000), // 7 mins ago
-  },
-];
-
-// Study tools available
-const studyTools: StudyTool[] = [
-  {
-    id: '1',
-    title: 'Generate Study Guide',
-    description: 'Create a comprehensive study guide from your documents',
-    icon: 'auto-stories',
-  },
-  {
-    id: '2',
-    title: 'Socratic Learning',
-    description: 'Learn through guided questions and discovery',
-    icon: 'psychology',
-  },
-];
 
 interface AssistantTabProps {
   groupId: string;
@@ -99,14 +51,14 @@ interface AssistantTabProps {
 export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
   const { theme, mode } = useTheme();
   const { user } = useAuth();
-  const { documents, uploadFile } = useDocuments(groupId);
+  const { documents } = useDocuments(groupId);
   const [messages, setMessages] = useState<AssistantMessage[]>([]);
   const [inputText, setInputText] = useState('');
-  const [showTools, setShowTools] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [sessionId] = useState(() => `session-${Date.now()}`);
   const [askedQuestions, setAskedQuestions] = useState<Set<string>>(new Set());
   const [topicsCovered, setTopicsCovered] = useState<Set<string>>(new Set());
+  const [currentQuestion, setCurrentQuestion] = useState<QuizQuestion | null>(null);
   const flatListRef = useRef<FlatList<AssistantMessage>>(null);
 
   // Initialize with welcome message
@@ -116,8 +68,8 @@ export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
         id: 'welcome',
         type: 'assistant',
         content: documents.length > 0
-          ? `Hi! I'm your study assistant. I can help you understand the ${documents.length} document${documents.length === 1 ? '' : 's'} in this group, answer questions, and create study materials. What would you like to work on today?`
-          : 'Hi! I\'m your study assistant. Upload some documents to get started - I can help you understand course materials, answer questions, and create study guides!',
+          ? `Hi, I'm your AI study partner. I learn from and can quiz you on all the material from the Documents section to my left. It's meant to be a conversation. Click the graduation cap when you're ready to start.`
+          : `Hi, I'm your AI study partner. I learn from and can quiz you on all the material from the Documents section to my left. It's meant to be a conversation. Click the graduation cap when you're ready to start.`,
         timestamp: new Date(),
       };
       setMessages([welcomeMessage]);
@@ -159,39 +111,77 @@ export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
     setIsProcessing(true);
 
     try {
-      // Get answer from RAG
-      const response = await answerQuestion(
-        inputText.trim(),
-        groupId,
-        sessionId
-      );
+      // If there's a current question, provide feedback
+      if (currentQuestion) {
+        const userAnswer = inputText.trim();
+        
+        // Create a conversational prompt for feedback
+        const feedbackPrompt = `The student was asked: "${currentQuestion.question}"
+        
+The correct answer is: ${currentQuestion.correctAnswer}
 
-      // Format response with sources
-      let formattedResponse = response.answer;
-      if (response.sources && response.sources.length > 0) {
-        formattedResponse += '\n\n📚 Sources:';
-        response.sources.forEach(source => {
-          formattedResponse += `\n• ${source.filename}`;
-        });
+The student answered: "${userAnswer}"
+
+Please provide conversational feedback that:
+1. Acknowledges what the student said
+2. Explains whether they're correct, partially correct, or incorrect
+3. If they're close, guide them toward the right answer
+4. Provide the explanation in a supportive, educational way
+5. End with: "Ready for another question? Click the graduation cap button!"`;
+
+        // Get conversational feedback from AI
+        const response = await answerQuestion(
+          feedbackPrompt,
+          groupId,
+          sessionId
+        );
+        
+        // Add feedback message
+        const feedbackMessage: AssistantMessage = {
+          id: (Date.now() + 1).toString(),
+          type: 'assistant',
+          content: response.answer,
+          timestamp: new Date(),
+        };
+        setMessages(prev => [...prev, feedbackMessage]);
+        
+        // Clear current question
+        setCurrentQuestion(null);
       } else {
-        // No sources found - might be indexing delay
-        formattedResponse += '\n\n💡 Note: If you just uploaded documents, it may take 15-20 seconds before I can access them. Try again in a moment!';
-      }
+        // Regular Q&A flow
+        const response = await answerQuestion(
+          inputText.trim(),
+          groupId,
+          sessionId
+        );
 
-      // Add assistant response
-      const assistantMessage: AssistantMessage = {
-        id: (Date.now() + 1).toString(),
-        type: 'assistant',
-        content: formattedResponse,
-        timestamp: new Date(),
-      };
-      setMessages(prev => [...prev, assistantMessage]);
+        // Format response with sources
+        let formattedResponse = response.answer;
+        if (response.sources && response.sources.length > 0) {
+          formattedResponse += '\n\n📚 Sources:';
+          response.sources.forEach(source => {
+            formattedResponse += `\n• ${source.filename}`;
+          });
+        } else {
+          // No sources found - might be indexing delay
+          formattedResponse += '\n\n💡 Note: If you just uploaded documents, it may take 15-20 seconds before I can access them. Try again in a moment!';
+        }
+
+        // Add assistant response
+        const assistantMessage: AssistantMessage = {
+          id: (Date.now() + 1).toString(),
+          type: 'assistant',
+          content: formattedResponse,
+          timestamp: new Date(),
+        };
+        setMessages(prev => [...prev, assistantMessage]);
+      }
     } catch (error) {
-      console.error('Error getting answer:', error);
+      console.error('Error processing message:', error);
       const errorMessage: AssistantMessage = {
         id: (Date.now() + 1).toString(),
         type: 'assistant',
-        content: 'I\'m sorry, I encountered an error while processing your question. Please try again.',
+        content: 'I\'m sorry, I encountered an error while processing your message. Please try again.',
         timestamp: new Date(),
       };
       setMessages(prev => [...prev, errorMessage]);
@@ -200,101 +190,25 @@ export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
     }
   };
 
-  const handleToolPress = async (tool: StudyTool) => {
+  const handleGenerateQuestion = async () => {
     if (documents.length === 0) {
       Alert.alert(
         'No Documents',
-        'Please upload some documents first!',
+        'Please upload some documents first so I can create practice questions!',
         [{ text: 'OK' }]
       );
       return;
     }
 
-    setShowTools(false);
     setIsProcessing(true);
 
     try {
-      if (tool.id === '1') {
-        // Generate Study Guide
-        await handleGenerateStudyGuide();
-      } else if (tool.id === '2') {
-        // Socratic Learning
-        await handleSocraticLearning();
-      }
-    } catch (error) {
-      console.error('Error with tool:', error);
-      Alert.alert('Error', 'Something went wrong. Please try again.');
-    } finally {
-      setIsProcessing(false);
-    }
-  };
-
-  const handleGenerateStudyGuide = async () => {
-    if (!user) return;
-
-    // Add processing message
-    const processingMessage: AssistantMessage = {
-      id: Date.now().toString(),
-      type: 'assistant',
-      content: '📚 Generating your study guide from the available documents...',
-      timestamp: new Date(),
-    };
-    setMessages(prev => [...prev, processingMessage]);
-
-    try {
-      // Generate the study guide
-      const studyGuideContent = await generateStudyGuide(groupId);
-      
-      // Determine subject from documents
-      const subject = documents[0]?.filename.split('.')[0] || 'Course';
-      const filename = `${user.display_name}'s ${subject} Study Guide AI.txt`;
-      
-      // Create temporary file
-      const fileUri = FileSystem.documentDirectory + 'temp_study_guide.txt';
-      await FileSystem.writeAsStringAsync(fileUri, studyGuideContent);
-      
-      // Upload as document
-      await uploadFile({
-        uri: fileUri,
-        name: filename,
-        size: studyGuideContent.length,
-      });
-      
-      // Clean up temp file
-      await FileSystem.deleteAsync(fileUri, { idempotent: true });
-      
-      // Update message
-      const successMessage: AssistantMessage = {
-        id: (Date.now() + 1).toString(),
-        type: 'assistant',
-        content: `✅ I've created your study guide and saved it as "${filename}"!\n\nIt's now available in the Documents tab for everyone in the group to access. The study guide covers all the key concepts from the uploaded materials.`,
-        timestamp: new Date(),
-      };
-      setMessages(prev => prev.map(msg => 
-        msg.id === processingMessage.id ? successMessage : msg
-      ));
-    } catch (error) {
-      console.error('Error generating study guide:', error);
-      const errorMessage: AssistantMessage = {
-        id: (Date.now() + 1).toString(),
-        type: 'assistant',
-        content: 'I encountered an error while generating the study guide. Please try again.',
-        timestamp: new Date(),
-      };
-      setMessages(prev => prev.map(msg => 
-        msg.id === processingMessage.id ? errorMessage : msg
-      ));
-    }
-  };
-
-  const handleSocraticLearning = async () => {
-    try {
-      // Generate questions with variety, excluding previously asked
+      // Generate one question with variety
       const questions = await generateQuizQuestions(
         groupId,
-        1, // One question at a time for Socratic method
-        undefined, // Let it choose topic based on coverage
-        Array.from(askedQuestions) // Pass previously asked questions
+        1, // One question at a time
+        undefined, // Let it choose topic
+        Array.from(askedQuestions) // Avoid repetition
       );
 
       if (questions.length === 0) {
@@ -306,16 +220,19 @@ export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
       // Track this question to avoid repetition
       setAskedQuestions(prev => new Set(prev).add(question.question));
       
-      // Present as conversational prompt
-      const socraticMessage: AssistantMessage = {
+      // Store current question for feedback
+      setCurrentQuestion(question);
+      
+      // Add question to chat
+      const questionMessage: AssistantMessage = {
         id: Date.now().toString(),
         type: 'assistant',
-        content: `💭 Let's explore this concept:\n\n${question.question}\n\nTake your time to think about it, then share your thoughts. I'll help guide you to understand the concept better!`,
+        content: question.question,
         timestamp: new Date(),
       };
-      setMessages(prev => [...prev, socraticMessage]);
+      setMessages(prev => [...prev, questionMessage]);
     } catch (error) {
-      console.error('Error generating Socratic question:', error);
+      console.error('Error generating question:', error);
       const errorMessage: AssistantMessage = {
         id: Date.now().toString(),
         type: 'assistant',
@@ -323,6 +240,8 @@ export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
         timestamp: new Date(),
       };
       setMessages(prev => [...prev, errorMessage]);
+    } finally {
+      setIsProcessing(false);
     }
   };
 
@@ -396,74 +315,34 @@ export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
     );
   };
 
-  const renderTool = ({ item }: { item: StudyTool }) => (
-    <TouchableOpacity
-      style={[styles.toolCard, { backgroundColor: theme.colors.card }]}
-      onPress={() => handleToolPress(item)}
-      activeOpacity={0.7}
-    >
-      <MaterialIcons
-        name={item.icon as any}
-        size={28}
-        color={theme.colors.accent}
-      />
-      <Text style={[styles.toolTitle, { color: theme.colors.text }]}>
-        {item.title}
-      </Text>
-      <Text style={[styles.toolDescription, { color: theme.colors.placeholder }]}>
-        {item.description}
-      </Text>
-    </TouchableOpacity>
-  );
-
   return (
     <KeyboardAvoidingView
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       keyboardVerticalOffset={Platform.OS === 'ios' ? 180 : 0}
     >
-      {/* Messages or Tools */}
-      {showTools ? (
-        <View style={styles.toolsContainer}>
-          <View style={styles.toolsHeader}>
-            <Text style={[styles.toolsTitle, { color: theme.colors.text }]}>
-              Study Tools
-            </Text>
-            <TouchableOpacity onPress={() => setShowTools(false)}>
-              <MaterialIcons name="close" size={24} color={theme.colors.text} />
-            </TouchableOpacity>
-          </View>
-          <FlatList
-            data={studyTools}
-            renderItem={renderTool}
-            keyExtractor={(item) => item.id}
-            numColumns={2}
-            columnWrapperStyle={styles.toolRow}
-            contentContainerStyle={styles.toolsGrid}
-          />
-        </View>
-      ) : (
-        <FlatList
-          ref={flatListRef}
-          data={messages}
-          renderItem={renderMessage}
-          keyExtractor={(item) => item.id}
-          contentContainerStyle={styles.messagesList}
-          showsVerticalScrollIndicator={false}
-          onContentSizeChange={() => flatListRef.current?.scrollToEnd({ animated: true })}
-          onLayout={() => flatListRef.current?.scrollToEnd({ animated: false })}
-        />
-      )}
+      {/* Messages */}
+      <FlatList
+        ref={flatListRef}
+        data={messages}
+        renderItem={renderMessage}
+        keyExtractor={(item) => item.id}
+        contentContainerStyle={styles.messagesList}
+        showsVerticalScrollIndicator={false}
+        onContentSizeChange={() => flatListRef.current?.scrollToEnd({ animated: true })}
+        onLayout={() => flatListRef.current?.scrollToEnd({ animated: false })}
+      />
 
       {/* Input Area */}
       <View style={[styles.inputContainer, { backgroundColor: theme.colors.background }]}>
         <TouchableOpacity
           style={[styles.toolsButton, { backgroundColor: theme.colors.card }]}
-          onPress={() => setShowTools(!showTools)}
+          onPress={handleGenerateQuestion}
           activeOpacity={0.7}
+          disabled={isProcessing}
         >
           <MaterialIcons
-            name={showTools ? 'chat' : 'school'}
+            name="school"
             size={24}
             color={theme.colors.accent}
           />
@@ -484,7 +363,7 @@ export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
           placeholderTextColor={theme.colors.placeholder}
           multiline={false}
           maxLength={500}
-          editable={!showTools}
+          editable={true}
           blurOnSubmit={false}
           returnKeyType="send"
           onSubmitEditing={handleSend}
@@ -556,44 +435,6 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderRadius: 22,
     fontSize: 16,
-  },
-  toolsContainer: {
-    flex: 1,
-  },
-  toolsHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 16,
-  },
-  toolsTitle: {
-    fontSize: 20,
-    fontWeight: '600',
-  },
-  toolsGrid: {
-    paddingHorizontal: 12,
-  },
-  toolRow: {
-    justifyContent: 'space-between',
-  },
-  toolCard: {
-    flex: 0.47,
-    padding: 16,
-    margin: 4,
-    borderRadius: 12,
-    alignItems: 'center',
-    gap: 8,
-  },
-  toolTitle: {
-    fontSize: 14,
-    fontWeight: '600',
-    textAlign: 'center',
-  },
-  toolDescription: {
-    fontSize: 12,
-    textAlign: 'center',
-    lineHeight: 16,
   },
   processingContainer: {
     flexDirection: 'row',

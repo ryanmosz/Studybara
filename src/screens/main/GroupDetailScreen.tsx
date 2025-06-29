@@ -178,7 +178,7 @@ export const GroupDetailScreen: React.FC<GroupDetailScreenProps> = ({
               { color: activeTab === 'assistant' ? theme.colors.accent : theme.colors.placeholder }
             ]}
           >
-            Assistant
+            Q  &  A
           </Text>
           {activeTab === 'assistant' && (
             <View style={[styles.tabIndicator, { backgroundColor: theme.colors.accent }]} />
