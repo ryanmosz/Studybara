@@ -509,19 +509,12 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
             </Animated.View>
           )}
           
-          {/* Navigation Chevrons */}
+          {/* Navigation Chevron - Only left since there's a screen to the left */}
           <TouchableOpacity 
             style={styles.leftArrow}
             onPress={onNavigateLeft}
           >
             <Text style={[styles.chevron, { color: '#FBFF12' }]}>‹</Text>
-          </TouchableOpacity>
-          
-          <TouchableOpacity 
-            style={styles.rightArrow}
-            onPress={onNavigateRight}
-          >
-            <Text style={[styles.chevron, { color: '#00A8E8' }]}>›</Text>
           </TouchableOpacity>
           
           {/* Camera submenu (when visible) */}

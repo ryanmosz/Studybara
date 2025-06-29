@@ -341,78 +341,120 @@ export async function getDocumentContent(fileUrl: string): Promise<string | null
   try {
     console.log('[getDocumentContent] Fetching content from:', fileUrl);
     
-    // Extract the file path from the URL
-    const urlParts = fileUrl.split('/');
-    const bucketName = 'documents';
-    
-    // Try different path extraction strategies
-    let filePath = urlParts.slice(-2).join('/'); // group_id/filename
-    
-    // First attempt: direct download
-    console.log('[getDocumentContent] Trying path:', filePath);
-    let { data, error } = await supabase.storage
-      .from(bucketName)
-      .download(filePath);
-    
-    // If direct path fails, try to find the file
-    if (error || !data) {
-      console.log('[getDocumentContent] Direct path failed, searching for file...');
+    // For React Native, it's simpler to fetch directly from the public URL
+    // This avoids blob handling issues
+    try {
+      console.log('[getDocumentContent] Using direct fetch from public URL');
+      const response = await fetch(fileUrl);
       
-      // Extract group ID and filename
-      const groupId = urlParts[urlParts.length - 2];
-      const filename = urlParts[urlParts.length - 1];
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
       
-      // List files in the group folder
-      const { data: files, error: listError } = await supabase.storage
+      const text = await response.text();
+      console.log('[getDocumentContent] Content retrieved via fetch! Length:', text.length);
+      return text;
+      
+    } catch (fetchError) {
+      console.log('[getDocumentContent] Direct fetch failed, trying Supabase storage API:', fetchError);
+      
+      // Fallback to storage API if direct fetch fails
+      const urlParts = fileUrl.split('/');
+      const bucketName = 'documents';
+      let filePath = urlParts.slice(-2).join('/'); // group_id/filename
+      
+      console.log('[getDocumentContent] Trying storage API with path:', filePath);
+      let { data, error } = await supabase.storage
         .from(bucketName)
-        .list(groupId, { limit: 1000 });
+        .download(filePath);
+      
+      // If direct path fails, try to find the file
+      if (error || !data) {
+        console.log('[getDocumentContent] Direct path failed, searching for file...');
         
-      if (!listError && files && files.length > 0) {
-        // Try to find a matching file
-        const cleanFilename = decodeURIComponent(filename);
-        const baseFilename = cleanFilename.replace(/^\d+_/, ''); // Remove timestamp prefix
+        // Extract group ID and filename
+        const groupId = urlParts[urlParts.length - 2];
+        const filename = urlParts[urlParts.length - 1];
         
-        // Look for exact match first
-        let matchingFile = files.find(f => f.name === cleanFilename);
-        
-        // If not found, look for file ending with the base filename
-        if (!matchingFile) {
-          matchingFile = files.find(f => f.name.endsWith(baseFilename));
-        }
-        
-        // If still not found, look for partial match
-        if (!matchingFile) {
-          const nameWithoutExt = baseFilename.replace('.txt', '');
-          matchingFile = files.find(f => 
-            f.name.includes(nameWithoutExt) && f.name.endsWith('.txt')
-          );
-        }
-        
-        if (matchingFile) {
-          console.log('[getDocumentContent] Found matching file:', matchingFile.name);
-          filePath = `${groupId}/${matchingFile.name}`;
+        // List files in the group folder
+        const { data: files, error: listError } = await supabase.storage
+          .from(bucketName)
+          .list(groupId, { limit: 1000 });
           
-          // Try downloading with the corrected path
-          const result = await supabase.storage
-            .from(bucketName)
-            .download(filePath);
+        if (!listError && files && files.length > 0) {
+          // Try to find a matching file
+          const cleanFilename = decodeURIComponent(filename);
+          const baseFilename = cleanFilename.replace(/^\d+_/, ''); // Remove timestamp prefix
+          
+          // Look for exact match first
+          let matchingFile = files.find(f => f.name === cleanFilename);
+          
+          // If not found, look for file ending with the base filename
+          if (!matchingFile) {
+            matchingFile = files.find(f => f.name.endsWith(baseFilename));
+          }
+          
+          // If still not found, look for partial match
+          if (!matchingFile) {
+            const nameWithoutExt = baseFilename.replace('.txt', '');
+            matchingFile = files.find(f => 
+              f.name.includes(nameWithoutExt) && f.name.endsWith('.txt')
+            );
+          }
+          
+          if (matchingFile) {
+            console.log('[getDocumentContent] Found matching file:', matchingFile.name);
+            filePath = `${groupId}/${matchingFile.name}`;
             
-          data = result.data;
-          error = result.error;
+            // Try downloading with the corrected path
+            const result = await supabase.storage
+              .from(bucketName)
+              .download(filePath);
+              
+            data = result.data;
+            error = result.error;
+          }
         }
       }
-    }
-    
-    if (error || !data) {
-      console.error('[getDocumentContent] Error downloading file:', error);
+      
+      if (error || !data) {
+        console.error('[getDocumentContent] Storage API download failed:', error);
+        return null;
+      }
+      
+      // In React Native, the download response might be different
+      // Try multiple approaches to read the content
+      console.log('[getDocumentContent] Download successful, data type:', typeof data);
+      
+      // Approach 1: If it's already a string
+      if (typeof data === 'string') {
+        console.log('[getDocumentContent] Data is already a string');
+        return data;
+      }
+      
+      // Approach 2: If it has a text() method
+      if (data && typeof data.text === 'function') {
+        console.log('[getDocumentContent] Using text() method');
+        const text = await data.text();
+        return text;
+      }
+      
+      // Approach 3: Try to read as JSON which might contain the text
+      if (data && typeof data === 'object') {
+        console.log('[getDocumentContent] Data is object, checking for text property');
+        // Sometimes Supabase returns the content directly in an object
+        if ('text' in data) {
+          return (data as any).text;
+        }
+        if ('data' in data) {
+          return (data as any).data;
+        }
+      }
+      
+      console.error('[getDocumentContent] Unable to extract text from download response');
+      console.log('[getDocumentContent] Response object keys:', data ? Object.keys(data) : 'null');
       return null;
     }
-    
-    // Convert blob to text
-    const text = await data.text();
-    console.log('[getDocumentContent] Content retrieved! Length:', text.length);
-    
-    return text;
   } catch (error) {
     console.error('[getDocumentContent] Error fetching document content:', error);
     return null;
