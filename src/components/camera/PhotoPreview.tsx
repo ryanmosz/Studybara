@@ -1,6 +1,6 @@
 /**
  * @file PhotoPreview.tsx
- * @description Photo preview screen with retake/confirm buttons
+ * @description Photo preview screen with retake/confirm buttons and caption input
  * @module components/camera
  */
 
@@ -13,6 +13,9 @@ import {
   Text,
   Dimensions,
   Animated,
+  TextInput,
+  KeyboardAvoidingView,
+  Platform,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
@@ -28,13 +31,17 @@ export interface PhotoPreviewProps {
   /** Callback when user wants to retake the photo */
   onRetake: () => void;
   /** Callback when user confirms the photo */
-  onConfirm: (photoUri: string) => void;
+  onConfirm: (photoUri: string, caption?: string) => void;
   /** Whether buttons are disabled (e.g., during save) */
   disabled?: boolean;
+  /** Selected group ID (if any) */
+  selectedGroupId?: string | null;
+  /** Selected group name (if any) */
+  selectedGroupName?: string | null;
 }
 
 /**
- * Photo preview component with retake/confirm actions
+ * Photo preview component with retake/confirm actions and caption input
  * @param {PhotoPreviewProps} props - Component props
  * @returns {React.ReactElement} Photo preview component
  */
@@ -43,9 +50,12 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
   onRetake,
   onConfirm,
   disabled = false,
+  selectedGroupId = null,
+  selectedGroupName = null,
 }) => {
   const { theme, mode } = useTheme();
   const [imageLoaded, setImageLoaded] = useState(false);
+  const [caption, setCaption] = useState('');
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
@@ -63,18 +73,24 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
 
   const handleConfirm = () => {
     if (!disabled) {
-      onConfirm(photoUri);
+      onConfirm(photoUri, caption);
     }
   };
 
   const handleRetake = () => {
     if (!disabled) {
+      setCaption(''); // Clear caption on retake
       onRetake();
     }
   };
 
+  const isGroupSelected = selectedGroupId !== null;
+
   return (
-    <View style={styles.container}>
+    <KeyboardAvoidingView 
+      style={styles.container}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+    >
       {/* Keep camera view visible until image loads to prevent black flash */}
       <Animated.View style={[StyleSheet.absoluteFill, { opacity: fadeAnim }]}>
         {/* Photo Display - full screen to match camera view */}
@@ -88,6 +104,22 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
         {/* Controls overlay - only show after image loads */}
         {imageLoaded && (
           <View style={styles.controlsOverlay}>
+            {/* Caption input */}
+            {isGroupSelected && (
+              <View style={[styles.captionContainer, { backgroundColor: theme.colors.background + 'E6' }]}>
+                <TextInput
+                  style={[styles.captionInput, { color: theme.colors.text }]}
+                  placeholder="Add a caption..."
+                  placeholderTextColor={theme.colors.placeholder}
+                  value={caption}
+                  onChangeText={setCaption}
+                  multiline
+                  maxLength={200}
+                  editable={!disabled}
+                />
+              </View>
+            )}
+            
             {/* Action buttons */}
             <View style={styles.buttonsRow}>
               {/* Retake button */}
@@ -104,7 +136,7 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                 <Text style={styles.buttonText}>Retake</Text>
               </TouchableOpacity>
 
-              {/* Confirm button */}
+              {/* Confirm/Send button */}
               <TouchableOpacity 
                 style={[
                   styles.actionButton, 
@@ -115,14 +147,29 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                 onPress={handleConfirm}
                 disabled={disabled}
               >
-                <MaterialIcons name="check" size={24} color="#FFFFFF" />
-                <Text style={styles.buttonText}>Save</Text>
+                <MaterialIcons 
+                  name={isGroupSelected ? "send" : "check"} 
+                  size={24} 
+                  color="#FFFFFF" 
+                />
+                <Text style={styles.buttonText}>
+                  {isGroupSelected ? 'Send' : 'Save to Gallery'}
+                </Text>
               </TouchableOpacity>
             </View>
+            
+            {/* Selected group indicator */}
+            {isGroupSelected && (
+              <View style={styles.groupIndicator}>
+                <Text style={[styles.groupIndicatorText, { color: theme.colors.placeholder }]}>
+                  Sending to: {selectedGroupName}
+                </Text>
+              </View>
+            )}
           </View>
         )}
       </Animated.View>
-    </View>
+    </KeyboardAvoidingView>
   );
 };
 
@@ -142,6 +189,18 @@ const styles = StyleSheet.create({
     right: 0,
     paddingBottom: 50,
   },
+  captionContainer: {
+    marginHorizontal: 20,
+    marginBottom: 16,
+    borderRadius: 12,
+    padding: 12,
+    maxHeight: 100,
+  },
+  captionInput: {
+    fontSize: 16,
+    minHeight: 24,
+    maxHeight: 60,
+  },
   buttonsRow: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -157,7 +216,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   confirmButton: {
-    minWidth: 120,
+    minWidth: 140,
     justifyContent: 'center',
   },
   buttonText: {
@@ -167,5 +226,12 @@ const styles = StyleSheet.create({
   },
   disabledButton: {
     opacity: 0.6,
+  },
+  groupIndicator: {
+    marginTop: 12,
+    alignItems: 'center',
+  },
+  groupIndicatorText: {
+    fontSize: 14,
   },
 }); 
