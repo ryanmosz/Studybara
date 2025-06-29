@@ -51,13 +51,12 @@ export const PageIndicator: React.FC<PageIndicatorProps> = ({
           style={[
             styles.dot,
             {
-              width: dotSize,
+              width: index === currentIndex ? dotSize * 2.5 : dotSize,
               height: dotSize,
               borderRadius: dotSize / 2,
               backgroundColor: index === currentIndex ? activeDotColor : inactiveDotColor,
               marginHorizontal: dotSpacing / 2,
               opacity: index === currentIndex ? 1 : 0.3,
-              transform: [{ scale: index === currentIndex ? 1.2 : 1 }],
             },
           ]}
         />

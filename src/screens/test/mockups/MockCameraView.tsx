@@ -20,9 +20,10 @@ interface MockCameraViewProps {
   onNavigateRight: () => void;
   onExit?: () => void;
   onLogout?: () => void;
+  isInTestMode?: boolean; // Add prop to determine context
 }
 
-export const MockCameraView = ({ mode, onModeToggle, onNavigateLeft, onNavigateRight, onExit, onLogout }: MockCameraViewProps) => {
+export const MockCameraView = ({ mode, onModeToggle, onNavigateLeft, onNavigateRight, onExit, onLogout, isInTestMode = false }: MockCameraViewProps) => {
   const [showControls, setShowControls] = useState(false);
   const [showCameraSubmenu, setShowCameraSubmenu] = useState(false);
   const [flashMode, setFlashMode] = useState<'off' | 'on' | 'auto'>('off');
@@ -219,7 +220,7 @@ export const MockCameraView = ({ mode, onModeToggle, onNavigateLeft, onNavigateR
                   color={theme.colors.text}
                 />
                 <Text style={[styles.controlLabel, { color: theme.colors.text }]}>
-                  Enter Test Mode
+                  {isInTestMode ? 'Exit Test Mode' : 'Enter Test Mode'}
                 </Text>
               </TouchableOpacity>
             )}

@@ -6,6 +6,7 @@
 
 import { useContext } from 'react';
 import { ThemeContext, ThemeContextValue } from '../contexts/ThemeContext';
+import { dayTheme } from '../constants/themes';
 
 /**
  * Hook to access theme context
@@ -16,7 +17,14 @@ export const useTheme = (): ThemeContextValue => {
   const context = useContext(ThemeContext);
   
   if (!context) {
-    throw new Error('useTheme must be used within a ThemeProvider');
+    // During initialization, return a default theme to prevent crashes
+    console.warn('useTheme: ThemeContext not found, returning default theme');
+    return {
+      theme: dayTheme,
+      mode: 'day',
+      setMode: () => console.warn('setMode called before ThemeProvider is ready'),
+      toggleMode: () => console.warn('toggleMode called before ThemeProvider is ready'),
+    };
   }
   
   return context;

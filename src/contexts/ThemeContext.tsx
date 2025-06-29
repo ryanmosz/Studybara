@@ -52,14 +52,23 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
         if (savedMode === 'social' || savedMode === 'night') {
           setModeState('night');
           setTheme(nightTheme);
-        } else if (savedMode === 'study') {
-          // Migrate old 'study' to 'day'
+        } else if (savedMode === 'study' || savedMode === 'day') {
+          // Migrate old 'study' to 'day' or keep 'day'
           setModeState('day');
           setTheme(dayTheme);
-          await AsyncStorage.setItem(MODE_STORAGE_KEY, 'day');
+          if (savedMode === 'study') {
+            await AsyncStorage.setItem(MODE_STORAGE_KEY, 'day');
+          }
+        } else {
+          // No saved mode, keep default (day)
+          setModeState('day');
+          setTheme(dayTheme);
         }
       } catch (error) {
         console.error('Error loading saved mode:', error);
+        // On error, ensure we have a valid theme
+        setModeState('day');
+        setTheme(dayTheme);
       }
     };
     loadSavedMode();

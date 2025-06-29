@@ -8,13 +8,12 @@ import React, { useState, useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { GluestackUIProvider } from '@gluestack-ui/themed';
 import { config } from '@gluestack-ui/config';
 import { LoginScreen } from './src/screens/auth/LoginScreen';
 import { SignupScreen } from './src/screens/auth/SignupScreen';
 import { RootStackParamList, AuthStackParamList, RootNavigationProp } from './src/types/navigation';
-import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator, ScrollView, Platform, SafeAreaView, Alert, Image } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator, ScrollView, Platform, SafeAreaView, Alert, Image, Animated } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { ThemeProvider } from './src/contexts/ThemeContext';
 import { AuthProvider } from './src/contexts/AuthContext';
@@ -26,6 +25,9 @@ import { ModeToggle } from './src/components/camera/ModeToggle';
 import * as MediaLibrary from 'expo-media-library';
 import UIMockupScreen from './src/screens/test/UIMockupScreen';
 import { MockCameraView } from './src/screens/test/mockups/MockCameraView';
+import { SwipeableScreens } from './src/components/ui/layout/SwipeableScreens';
+import { GroupListScreen } from './src/screens/main/GroupListScreen';
+import { PageIndicator } from './src/components/ui/layout/PageIndicator';
 
 // Create navigation stacks
 const RootStack = createNativeStackNavigator<RootStackParamList>();
@@ -95,6 +97,51 @@ const MainTabs = () => {
   const [isTestMode, setIsTestMode] = React.useState(false);
   const [activeTest, setActiveTest] = React.useState<string | null>(null);
   const [showOriginalMain, setShowOriginalMain] = React.useState(false);
+  const [currentPage, setCurrentPage] = React.useState(1); // Start on Camera
+  const [showIndicators, setShowIndicators] = React.useState(true);
+  const fadeTimeoutRef = React.useRef<NodeJS.Timeout | null>(null);
+  const indicatorOpacity = React.useRef(new Animated.Value(1)).current;
+  
+  // Auto-hide indicators after 3 seconds
+  const startFadeTimer = React.useCallback(() => {
+    // Clear any existing timer
+    if (fadeTimeoutRef.current) {
+      clearTimeout(fadeTimeoutRef.current);
+    }
+    
+    // Set new timer
+    fadeTimeoutRef.current = setTimeout(() => {
+      setShowIndicators(false);
+    }, 500);
+  }, []);
+  
+  // Show indicators and restart timer
+  const handlePageChange = React.useCallback((index: number) => {
+    setCurrentPage(index);
+    setShowIndicators(true);
+    startFadeTimer();
+  }, [startFadeTimer]);
+  
+  // Initial fade timer
+  React.useEffect(() => {
+    startFadeTimer();
+    
+    // Cleanup on unmount
+    return () => {
+      if (fadeTimeoutRef.current) {
+        clearTimeout(fadeTimeoutRef.current);
+      }
+    };
+  }, [startFadeTimer]);
+  
+  // Animate indicator opacity
+  React.useEffect(() => {
+    Animated.timing(indicatorOpacity, {
+      toValue: showIndicators ? 1 : 0,
+      duration: 200,
+      useNativeDriver: true,
+    }).start();
+  }, [showIndicators, indicatorOpacity]);
   
   const handleLogout = async () => {
     try {
@@ -219,16 +266,45 @@ const MainTabs = () => {
     );
   }
 
-  // Main interface - Camera screen
+  // Main interface - Swipeable screens (GroupList on left, Camera on right)
+  // Start on Camera screen (index 1)
   return (
-    <MockCameraView
-      mode={mode}
-      onModeToggle={toggleMode}
-      onNavigateLeft={() => console.log('Navigate left')}
-      onNavigateRight={() => console.log('Navigate right')}
-      onExit={() => setIsTestMode(true)}
-      onLogout={handleLogout}
-    />
+    <View style={{ flex: 1 }}>
+      <SwipeableScreens 
+        initialIndex={1}
+        onPageChange={handlePageChange}
+      >
+        <GroupListScreen />
+        <MockCameraView
+          mode={mode}
+          onModeToggle={toggleMode}
+          onNavigateLeft={() => console.log('Navigate left')}
+          onNavigateRight={() => console.log('Navigate right')}
+          onExit={() => setIsTestMode(true)}
+          onLogout={handleLogout}
+        />
+      </SwipeableScreens>
+      
+      {/* Page indicators like in the mockup */}
+      <Animated.View
+        style={{
+          position: 'absolute',
+          bottom: 20,
+          left: 0,
+          right: 0,
+          alignItems: 'center',
+          opacity: indicatorOpacity,
+        }}
+        pointerEvents={showIndicators ? 'auto' : 'none'}
+      >
+        <PageIndicator 
+          currentIndex={currentPage} 
+          total={2}
+          activeColor={mode === 'day' ? theme.colors.accent : '#FFFC00'}
+          inactiveColor={mode === 'day' ? theme.colors.accent : '#FFFC00'}
+        />
+      </Animated.View>
+    </View>
   );
 };
 
@@ -482,56 +558,6 @@ const AuthNavigator = () => (
 );
 
 /**
- * App navigator with auth state handling
- * @returns {React.ReactElement} Navigation based on auth state
- */
-const AppNavigator = () => {
-  const { user, loading } = useAuth();
-  
-  // Show simple loading screen while checking auth state
-  if (loading) {
-    return (
-      <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#007EA7" />
-      </View>
-    );
-  }
-  
-  return (
-    <NavigationContainer>
-      <RootStack.Navigator
-        screenOptions={{
-          headerShown: false,
-          animation: 'fade', // Add smooth transition
-          animationDuration: 200,
-        }}
-      >
-        {user ? (
-          // User is authenticated - show main app
-          <RootStack.Screen 
-            name="MainTabs" 
-            component={MainTabs}
-            options={{
-              animation: 'slide_from_right',
-            }}
-          />
-        ) : (
-          // User is not authenticated - show auth screens
-          <RootStack.Screen 
-            name="Auth" 
-            component={AuthNavigator}
-            options={{
-              animation: 'slide_from_left',
-            }}
-          />
-        )}
-      </RootStack.Navigator>
-      <StatusBar style="auto" />
-    </NavigationContainer>
-  );
-};
-
-/**
  * Main App component for Studybara
  * @returns {React.ReactElement} The root application component
  */
@@ -541,6 +567,56 @@ export default function App(): React.ReactElement {
   console.log('React Native version: 0.79.4');
   console.log('TypeScript version: 5.8.3');
   console.log('Navigation structure loaded');
+  
+  /**
+   * App navigator with auth state handling
+   * @returns {React.ReactElement} Navigation based on auth state
+   */
+  const AppNavigator = () => {
+    const { user, loading } = useAuth();
+    
+    // Show simple loading screen while checking auth state
+    if (loading) {
+      return (
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color="#007EA7" />
+        </View>
+      );
+    }
+    
+    return (
+      <NavigationContainer>
+        <RootStack.Navigator
+          screenOptions={{
+            headerShown: false,
+            animation: 'fade', // Add smooth transition
+            animationDuration: 200,
+          }}
+        >
+          {user ? (
+            // User is authenticated - show main app
+            <RootStack.Screen 
+              name="MainTabs" 
+              component={MainTabs}
+              options={{
+                animation: 'slide_from_right',
+              }}
+            />
+          ) : (
+            // User is not authenticated - show auth screens
+            <RootStack.Screen 
+              name="Auth" 
+              component={AuthNavigator}
+              options={{
+                animation: 'slide_from_left',
+              }}
+            />
+          )}
+        </RootStack.Navigator>
+        <StatusBar style="auto" />
+      </NavigationContainer>
+    );
+  };
   
   return (
     <GluestackUIProvider config={config}>
