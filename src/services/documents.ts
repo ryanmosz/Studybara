@@ -21,14 +21,47 @@ export async function uploadDocument(
   userId: string
 ): Promise<Document> {
   try {
-    // 1. Read file content
-    const response = await fetch(file.uri);
-    const blob = await response.blob();
+    console.log('[uploadDocument] Starting upload:', file.name, 'size:', file.size);
+    
+    // 1. Read file content - handle React Native file URIs properly
+    let blob: Blob;
+    
+    try {
+      const response = await fetch(file.uri);
+      
+      // Check if response is ok
+      if (!response.ok) {
+        throw new Error(`Failed to fetch file: ${response.status}`);
+      }
+      
+      // Try to get blob directly
+      blob = await response.blob();
+      
+      // Validate blob size
+      if (blob.size === 0) {
+        console.error('[uploadDocument] Blob is empty, trying text approach');
+        // If blob is empty, try reading as text and creating new blob
+        const textResponse = await fetch(file.uri);
+        const text = await textResponse.text();
+        if (text.length > 0) {
+          blob = new Blob([text], { type: 'text/plain' });
+        } else {
+          throw new Error('File content is empty');
+        }
+      }
+      
+      console.log('[uploadDocument] Blob size:', blob.size);
+    } catch (fetchError) {
+      console.error('[uploadDocument] Error fetching file:', fetchError);
+      throw new Error(`Failed to read file content: ${fetchError.message}`);
+    }
 
     // 2. Generate unique filename
     const timestamp = Date.now();
     const cleanName = file.name.replace(/[^a-zA-Z0-9.-]/g, '_');
     const fileName = `${groupId}/${timestamp}_${cleanName}`;
+
+    console.log('[uploadDocument] Uploading to storage:', fileName);
 
     // 3. Upload to Supabase storage
     const { data: uploadData, error: uploadError } = await supabase.storage
@@ -36,22 +69,30 @@ export async function uploadDocument(
       .upload(fileName, blob, {
         contentType: 'text/plain',
         cacheControl: '3600',
+        upsert: false,
       });
 
-    if (uploadError) throw uploadError;
+    if (uploadError) {
+      console.error('[uploadDocument] Storage upload error:', uploadError);
+      throw uploadError;
+    }
+
+    console.log('[uploadDocument] Upload successful:', uploadData);
 
     // 4. Get public URL
     const { data: { publicUrl } } = supabase.storage
       .from('documents')
       .getPublicUrl(fileName);
 
-    // 5. Create document metadata
+    console.log('[uploadDocument] Public URL:', publicUrl);
+
+    // 5. Create document metadata - use actual blob size instead of file.size
     const { data: document, error: dbError } = await supabase
       .from('documents')
       .insert({
         filename: file.name,
         file_url: publicUrl,
-        file_size: file.size,
+        file_size: blob.size, // Use actual blob size
         description: file.name,
         group_id: groupId,
         uploaded_by: userId,

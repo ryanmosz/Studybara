@@ -36,29 +36,51 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
 
   useEffect(() => {
     if (visible && document) {
+      // Reset state when opening
+      setContent('');
+      setError(null);
+      setIsLoading(true);
+      
       loadDocument();
     }
-  }, [visible, document]);
+    
+    // Cleanup when closing
+    return () => {
+      if (!visible) {
+        setContent('');
+        setError(null);
+        setIsLoading(false);
+      }
+    };
+  }, [visible, document?.id]); // Use document.id instead of document object
 
   const loadDocument = async () => {
     if (!document) return;
 
-    setIsLoading(true);
-    setError(null);
-    setContent('');
-
     try {
+      console.log('[DocumentViewer] Loading document:', document.filename);
+      console.log('[DocumentViewer] URL:', document.file_url);
+      
       const response = await fetch(document.file_url);
       if (!response.ok) {
-        throw new Error('Failed to load document');
+        throw new Error(`Failed to load document: ${response.status}`);
       }
+      
       const text = await response.text();
       console.log('[DocumentViewer] Loaded content length:', text.length);
-      console.log('[DocumentViewer] First 100 chars:', text.substring(0, 100));
-      setContent(text);
+      
+      if (text.length === 0) {
+        setError('Document is empty');
+        setContent('');
+      } else {
+        console.log('[DocumentViewer] First 100 chars:', text.substring(0, 100));
+        setContent(text);
+        setError(null);
+      }
     } catch (err) {
-      console.error('Error loading document:', err);
-      setError('Failed to load document content');
+      console.error('[DocumentViewer] Error loading document:', err);
+      setError(err.message || 'Failed to load document content');
+      setContent('');
     } finally {
       setIsLoading(false);
     }
