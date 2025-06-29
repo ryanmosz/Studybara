@@ -135,9 +135,9 @@
   - [x] T402.3 Wire up loading states
   - [x] T402.4 Test Q&A functionality
 - [ ] T403 Activate Study Guide Generator
-  - [ ] T403.1 Connect document selection to backend
-  - [ ] T403.2 Implement guide generation logic
-  - [ ] T403.3 Wire up save functionality
+  - [x] T403.1 Connect document selection to backend
+  - [x] T403.2 Implement guide generation logic
+  - [x] T403.3 Wire up save functionality
   - [ ] T403.4 Test study guide creation
 - [ ] T404 Activate Practice Questions
   - [ ] T404.1 Connect quiz UI to OpenAI

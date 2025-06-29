@@ -196,16 +196,29 @@ export async function generateStudyGuide(
 ): Promise<string> {
   try {
     console.log('[RAG] Generating study guide for group:', groupId);
+    if (selectedDocumentIds && selectedDocumentIds.length > 0) {
+      console.log('[RAG] Using selected documents:', selectedDocumentIds);
+    }
     
     // Create a broad query to get relevant content
     const queryText = "key concepts main topics important information summary";
     const queryEmbedding = await embeddings.embedQuery(queryText);
     
     // Query Pinecone for more content
-    const queryResponse = await securePineconeClient.query(queryEmbedding, 15, groupId);
+    const queryResponse = await securePineconeClient.query(queryEmbedding, 30, groupId); // Get more results to filter
     
-    // Extract documents
-    const documents = queryResponse.matches.map((match: any) => match.metadata.text || '');
+    // Extract documents, filtering by selectedDocumentIds if provided
+    let matches = queryResponse.matches;
+    if (selectedDocumentIds && selectedDocumentIds.length > 0) {
+      // Filter to only include chunks from selected documents
+      matches = matches.filter((match: any) => {
+        const documentId = match.metadata.documentId;
+        return selectedDocumentIds.includes(documentId);
+      });
+      console.log(`[RAG] Filtered to ${matches.length} chunks from selected documents`);
+    }
+    
+    const documents = matches.map((match: any) => match.metadata.text || '');
     const context = documents.join('\n\n---\n\n');
     
     if (documents.length === 0) {
@@ -213,6 +226,7 @@ export async function generateStudyGuide(
     }
     
     // Create study guide prompt
+    const isSelectedDocs = selectedDocumentIds && selectedDocumentIds.length > 0;
     const prompt = ChatPromptTemplate.fromMessages([
       SystemMessagePromptTemplate.fromTemplate(
         `You are an expert educator creating study guides for college students. 
@@ -220,16 +234,17 @@ export async function generateStudyGuide(
         Focus on concepts the professor emphasized and include specific examples from lectures.`
       ),
       HumanMessagePromptTemplate.fromTemplate(
-        `Based on the following course materials, create a study guide with:
+        `Based on the following ${isSelectedDocs ? 'selected ' : ''}course materials, create a study guide with:
         1. A bullet-point outline of all key topics and concepts
         2. Summary paragraphs that explain the main ideas in detail
         3. Important examples from the materials
         4. Key terms and definitions
+        5. Practice questions to test understanding
         
         Materials:
         {context}
         
-        Create a well-structured study guide:`
+        Create a well-structured study guide that helps students master these concepts:`
       ),
     ]);
 

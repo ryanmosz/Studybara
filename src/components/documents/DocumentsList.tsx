@@ -13,6 +13,7 @@ import {
   TouchableOpacity,
   Alert,
   ActivityIndicator,
+  Animated,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
@@ -21,6 +22,8 @@ import { useAuth } from '../../hooks/useAuth';
 import { LoadingIndicator } from '../ui/status/LoadingIndicator';
 import { DocumentUploadOverlay } from './DocumentUploadOverlay';
 import { DocumentViewer } from './DocumentViewer';
+import { StudyGuideModal } from './StudyGuideModal';
+import { FloatingActionButton } from '../ui/navigation/FloatingActionButton';
 
 /**
  * Get icon for document type
@@ -79,9 +82,16 @@ export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
   const [showUploadOverlay, setShowUploadOverlay] = useState(false);
   const [selectedDoc, setSelectedDoc] = useState<any>(null);
   const [showDocumentViewer, setShowDocumentViewer] = useState(false);
+  const [selectedDocIds, setSelectedDocIds] = useState<Set<string>>(new Set());
+  const [isSelectionMode, setIsSelectionMode] = useState(false);
+  const [showStudyGuideModal, setShowStudyGuideModal] = useState(false);
 
   // Extract group name from somewhere - for now, just use a placeholder
   const groupName = 'Current Group'; // TODO: Pass this from parent
+
+  // Filter out AI-generated documents for selection
+  const selectableDocuments = documents.filter(doc => !doc.filename.endsWith('Study Guide AI.txt'));
+  const hasSelectableDocuments = selectableDocuments.length > 0;
 
   const handleUpload = () => {
     setShowUploadOverlay(true);
@@ -93,18 +103,75 @@ export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
   };
 
   const handleDocumentPress = (doc: any) => {
-    setSelectedDoc(doc);
-    Alert.alert(
-      doc.filename,
-      `Size: ${formatFileSize(doc.file_size || 0)}\nUploaded by: ${doc.uploader?.display_name || 'Unknown'}\nDate: ${formatUploadDate(doc.created_at)}`,
-      [
-        { text: 'View', onPress: () => viewDocument(doc) },
-        ...(user && doc.uploaded_by === user.id ? [
-          { text: 'Delete', onPress: () => confirmDelete(doc), style: 'destructive' as const }
-        ] : []),
-        { text: 'Cancel', style: 'cancel' },
-      ]
-    );
+    if (isSelectionMode && !doc.filename.endsWith('Study Guide AI.txt')) {
+      toggleDocumentSelection(doc.id);
+    } else {
+      setSelectedDoc(doc);
+      Alert.alert(
+        doc.filename,
+        `Size: ${formatFileSize(doc.file_size || 0)}\nUploaded by: ${doc.uploader?.display_name || 'Unknown'}\nDate: ${formatUploadDate(doc.created_at)}`,
+        [
+          { text: 'View', onPress: () => viewDocument(doc) },
+          ...(user && doc.uploaded_by === user.id ? [
+            { text: 'Delete', onPress: () => confirmDelete(doc), style: 'destructive' as const }
+          ] : []),
+          { text: 'Cancel', style: 'cancel' },
+        ]
+      );
+    }
+  };
+
+  const handleDocumentLongPress = (doc: any) => {
+    if (!doc.filename.endsWith('Study Guide AI.txt')) {
+      setIsSelectionMode(true);
+      toggleDocumentSelection(doc.id);
+    }
+  };
+
+  const toggleDocumentSelection = (docId: string) => {
+    setSelectedDocIds(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(docId)) {
+        newSet.delete(docId);
+      } else {
+        newSet.add(docId);
+      }
+      
+      // Exit selection mode if no documents selected
+      if (newSet.size === 0) {
+        setIsSelectionMode(false);
+      }
+      
+      return newSet;
+    });
+  };
+
+  const handleSelectAll = () => {
+    if (selectedDocIds.size === selectableDocuments.length) {
+      // Deselect all
+      setSelectedDocIds(new Set());
+      setIsSelectionMode(false);
+    } else {
+      // Select all non-AI documents
+      const allIds = new Set(selectableDocuments.map(doc => doc.id));
+      setSelectedDocIds(allIds);
+    }
+  };
+
+  const handleCancelSelection = () => {
+    setSelectedDocIds(new Set());
+    setIsSelectionMode(false);
+  };
+
+  const handleGenerateStudyGuide = () => {
+    if (selectedDocIds.size === 0) return;
+    setShowStudyGuideModal(true);
+  };
+
+  const handleStudyGuideClose = () => {
+    setShowStudyGuideModal(false);
+    setSelectedDocIds(new Set());
+    setIsSelectionMode(false);
   };
 
   const viewDocument = (doc: any) => {
@@ -125,13 +192,32 @@ export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
 
   const renderDocument = ({ item }: { item: any }) => {
     const isAIGenerated = item.filename.endsWith('Study Guide AI.txt');
+    const isSelected = selectedDocIds.has(item.id);
+    const canSelect = !isAIGenerated;
     
     return (
       <TouchableOpacity
-        style={[styles.documentItem, { backgroundColor: theme.colors.card }]}
+        style={[
+          styles.documentItem, 
+          { backgroundColor: theme.colors.card },
+          isSelected && styles.selectedDocument,
+          isSelected && { borderColor: theme.colors.accent, borderWidth: 2 }
+        ]}
         onPress={() => handleDocumentPress(item)}
+        onLongPress={() => handleDocumentLongPress(item)}
         activeOpacity={0.7}
+        disabled={isSelectionMode && !canSelect}
       >
+        {isSelectionMode && canSelect && (
+          <View style={styles.checkboxContainer}>
+            <MaterialIcons
+              name={isSelected ? 'check-box' : 'check-box-outline-blank'}
+              size={24}
+              color={isSelected ? theme.colors.accent : theme.colors.placeholder}
+            />
+          </View>
+        )}
+        
         <View style={[
           styles.iconContainer, 
           { backgroundColor: isAIGenerated ? theme.colors.accent + '40' : theme.colors.accent + '20' }
@@ -146,7 +232,11 @@ export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
         <View style={styles.documentInfo}>
           <View style={styles.nameRow}>
             <Text
-              style={[styles.documentName, { color: theme.colors.text }]}
+              style={[
+                styles.documentName, 
+                { color: theme.colors.text },
+                isSelectionMode && !canSelect && styles.disabledText
+              ]}
               numberOfLines={1}
               ellipsizeMode="middle"
             >
@@ -174,64 +264,100 @@ export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
         </View>
       </View>
       
-        <MaterialIcons
-          name="more-vert"
-          size={24}
-          color={theme.colors.placeholder}
-        />
+        {!isSelectionMode && (
+          <MaterialIcons
+            name="more-vert"
+            size={24}
+            color={theme.colors.placeholder}
+          />
+        )}
       </TouchableOpacity>
     );
   };
 
   const renderHeader = () => (
     <View style={styles.header}>
-      <TouchableOpacity
-        style={[
-          styles.uploadButton, 
-          { backgroundColor: theme.colors.accent },
-          isUploading && styles.uploadButtonDisabled
-        ]}
-        onPress={handleUpload}
-        activeOpacity={0.8}
-        disabled={isUploading}
-      >
-        {isUploading ? (
-          <>
-            <ActivityIndicator size="small" color={mode === 'night' ? '#000000' : '#FFFFFF'} />
-            <Text style={[
-              styles.uploadButtonText,
-              { color: mode === 'night' ? '#000000' : '#FFFFFF' }
-            ]}>
-              Uploading...
+      {isSelectionMode ? (
+        <View style={[styles.selectionHeader, { backgroundColor: theme.colors.card }]}>
+          <TouchableOpacity onPress={handleCancelSelection}>
+            <MaterialIcons name="close" size={24} color={theme.colors.text} />
+          </TouchableOpacity>
+          <Text style={[styles.selectionText, { color: theme.colors.text }]}>
+            {selectedDocIds.size} selected
+          </Text>
+          <TouchableOpacity onPress={handleSelectAll}>
+            <Text style={[styles.selectAllText, { color: theme.colors.accent }]}>
+              {selectedDocIds.size === selectableDocuments.length ? 'Deselect all' : 'Select all'}
             </Text>
-          </>
-        ) : (
-          <>
+          </TouchableOpacity>
+        </View>
+      ) : (
+        <>
+          <TouchableOpacity
+            style={[
+              styles.uploadButton, 
+              { backgroundColor: theme.colors.accent },
+              isUploading && styles.uploadButtonDisabled
+            ]}
+            onPress={handleUpload}
+            activeOpacity={0.8}
+            disabled={isUploading}
+          >
+            {isUploading ? (
+              <>
+                <ActivityIndicator size="small" color={mode === 'night' ? '#000000' : '#FFFFFF'} />
+                <Text style={[
+                  styles.uploadButtonText,
+                  { color: mode === 'night' ? '#000000' : '#FFFFFF' }
+                ]}>
+                  Uploading...
+                </Text>
+              </>
+            ) : (
+              <>
+                <MaterialIcons
+                  name="cloud-upload"
+                  size={24}
+                  color={mode === 'night' ? '#000000' : '#FFFFFF'}
+                />
+                <Text style={[
+                  styles.uploadButtonText,
+                  { color: mode === 'night' ? '#000000' : '#FFFFFF' }
+                ]}>
+                  Upload Text File
+                </Text>
+              </>
+            )}
+          </TouchableOpacity>
+          
+          <View style={[styles.uploadHint, { backgroundColor: theme.colors.card }]}>
             <MaterialIcons
-              name="cloud-upload"
-              size={24}
-              color={mode === 'night' ? '#000000' : '#FFFFFF'}
+              name="info-outline"
+              size={16}
+              color={theme.colors.placeholder}
             />
-            <Text style={[
-              styles.uploadButtonText,
-              { color: mode === 'night' ? '#000000' : '#FFFFFF' }
-            ]}>
-              Upload Text File
+            <Text style={[styles.hintText, { color: theme.colors.placeholder }]}>
+              Text files only (.txt) - Auto-generates a message in the group
             </Text>
-          </>
-        )}
-      </TouchableOpacity>
-      
-      <View style={[styles.uploadHint, { backgroundColor: theme.colors.card }]}>
-        <MaterialIcons
-          name="info-outline"
-          size={16}
-          color={theme.colors.placeholder}
-        />
-        <Text style={[styles.hintText, { color: theme.colors.placeholder }]}>
-          Text files only (.txt) - Auto-generates a message in the group
-        </Text>
-      </View>
+          </View>
+          
+          {hasSelectableDocuments && (
+            <TouchableOpacity
+              style={[styles.selectionHint, { backgroundColor: theme.colors.card }]}
+              onPress={() => Alert.alert('Tip', 'Long press any document to start selecting multiple documents for study guide generation.')}
+            >
+              <MaterialIcons
+                name="lightbulb-outline"
+                size={16}
+                color={theme.colors.placeholder}
+              />
+              <Text style={[styles.hintText, { color: theme.colors.placeholder }]}>
+                Long press to select documents for study guide
+              </Text>
+            </TouchableOpacity>
+          )}
+        </>
+      )}
     </View>
   );
 
@@ -272,6 +398,20 @@ export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
         showsVerticalScrollIndicator={false}
       />
 
+      {isSelectionMode && selectedDocIds.size > 0 && (
+        <FloatingActionButton
+          onPress={handleGenerateStudyGuide}
+          position="bottom-right"
+          style={{ bottom: 20 }}
+        >
+          <MaterialIcons
+            name="auto-stories"
+            size={24}
+            color={mode === 'night' ? '#000000' : '#FFFFFF'}
+          />
+        </FloatingActionButton>
+      )}
+
       <DocumentUploadOverlay
         visible={showUploadOverlay}
         groupId={groupId}
@@ -288,6 +428,14 @@ export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
           setSelectedDoc(null);
         }}
       />
+
+      <StudyGuideModal
+        visible={showStudyGuideModal}
+        onClose={handleStudyGuideClose}
+        groupId={groupId}
+        selectedDocIds={selectedDocIds}
+        documents={documents}
+      />
     </>
   );
 };
@@ -302,6 +450,21 @@ const styles = StyleSheet.create({
   header: {
     padding: 16,
     gap: 12,
+  },
+  selectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: 12,
+    borderRadius: 12,
+  },
+  selectionText: {
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  selectAllText: {
+    fontSize: 14,
+    fontWeight: '600',
   },
   uploadButton: {
     flexDirection: 'row',
@@ -325,6 +488,13 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     gap: 8,
   },
+  selectionHint: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 12,
+    borderRadius: 8,
+    gap: 8,
+  },
   hintText: {
     fontSize: 13,
     flex: 1,
@@ -337,6 +507,13 @@ const styles = StyleSheet.create({
     padding: 12,
     borderRadius: 12,
     gap: 12,
+  },
+  selectedDocument: {
+    marginHorizontal: 14,
+    marginVertical: 3,
+  },
+  checkboxContainer: {
+    marginRight: 4,
   },
   iconContainer: {
     width: 48,
@@ -358,6 +535,9 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '500',
     flex: 1,
+  },
+  disabledText: {
+    opacity: 0.5,
   },
   aiTag: {
     paddingHorizontal: 8,
