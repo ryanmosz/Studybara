@@ -100,7 +100,14 @@ export const MessageList: React.FC<MessageListProps> = ({ groupId }) => {
               activeOpacity={0.9}
               onPress={() => setSelectedPhoto(item.media_url || '')}
             >
-              <Image source={{ uri: item.media_url || '' }} style={styles.messageImage} />
+              <Image 
+                source={{ uri: item.media_url || '' }} 
+                style={styles.messageImage}
+                onError={(e) => {
+                  console.error('Image failed to load:', item.media_url, e.nativeEvent.error);
+                }}
+                defaultSource={require('../../../assets/icon.png')} // Fallback image
+              />
               {item.text_content && (
                 <Text
                   style={[
@@ -150,7 +157,14 @@ export const MessageList: React.FC<MessageListProps> = ({ groupId }) => {
 
   // Show loading state
   if (loading) {
-    return <LoadingSpinner message="Loading messages..." />;
+    return (
+      <View style={styles.loadingContainer}>
+        <LoadingSpinner />
+        <Text style={[styles.loadingText, { color: theme.colors.placeholder }]}>
+          Loading messages...
+        </Text>
+      </View>
+    );
   }
 
   // Show error state
@@ -280,5 +294,14 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '600',
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  loadingText: {
+    fontSize: 16,
+    marginTop: 12,
   },
 }); 
