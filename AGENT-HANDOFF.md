@@ -1,8 +1,8 @@
 # Agent Handoff Document
 
-## Current Task: T202 - Wire Up Messaging System
+## Current Task: T202 - Wire Up Messaging System ✅ COMPLETE
 
-### Status: Starting fresh on T202 after completing T201
+### Status: T202 fully implemented and tested
 
 ### Context
 T201 is complete! Group management backend is fully implemented and tested:
@@ -39,104 +39,60 @@ Now starting T202 to implement the messaging system backend.
   - useGroups hook implemented
   - All UI components connected
   - Automated tests passed
-  - Note: Real-time subscriptions need fixing
+  - Real-time subscriptions fixed
+- ✅ T202: Wire Up Messaging System
+  - Messages service created with Supabase
+  - MessageList connected to real data
+  - Real-time messaging working perfectly
+  - Camera photo sending implemented
+  - Storage bucket configured for media uploads
 
-## Starting T202: Wire Up Messaging System
+## T202 Implementation Summary
 
-### T202 Sub-tasks:
-- [ ] T202.1 Create messages service with Supabase
-- [ ] T202.2 Connect MessageList to real data
-- [ ] T202.3 Add real-time subscription setup (fix existing subscriptions)
-- [ ] T202.4 Implement message sending from camera
-- [ ] T202.5 Add message type handling
-- [ ] T202.6 Test real-time message updates
+### What Was Built:
+1. **Messages Service** (`src/services/messages.ts`)
+   - `sendPhotoMessage()` - Send photos with optional captions
+   - `sendDocumentMessage()` - Auto-notifications for documents
+   - No text-only or video messages supported
 
-### Key Implementation Areas:
-1. Create `src/services/messages.ts` or `src/hooks/useMessages.ts`
-2. Update `CameraScreen` to actually save photos/messages
-3. Update `MessageList` to display real messages
-4. Fix real-time subscriptions (currently not working)
-5. Handle different message types (text, photo, video)
+2. **Real-time Messaging**
+   - Fixed Supabase real-time (required enabling on tables)
+   - Messages appear instantly without refresh
+   - Proper sender identification (blue for own, gray for others)
 
-## Current Status
-- Task: T202.3 - Add real-time subscription setup ✅ COMPLETE (with debugging)
-- **Issue Found**: Real-time messages not appearing instantly
-  - Messages appear after navigating away and back
-  - Added enhanced logging to debug subscription issues
-  - Need to verify subscription is establishing properly
-- Implementation Summary:
-  - Updated useMessages hook with Supabase real-time channel
-  - Listens for INSERT events filtered by group_id
-  - Handles new messages with deduplication
-  - Fetches sender profiles as needed
-  - Proper cleanup on unmount
-- Testing performed:
-  - Messages insert correctly but don't appear instantly
-  - Need to check console logs for subscription status
-- Next task: T202.4 - Implement message sending from camera (can't fully test until T301)
+3. **Photo Storage & Display**
+   - Created public media bucket in Supabase storage
+   - Photos upload with user folder structure
+   - Successfully tested with actual JPEGs from assets
+   - Photos display correctly in message bubbles
 
-## Task T202.3 Summary
-- **Real-time Implementation**:
-  - Added Supabase channel subscription in useMessages hook
-  - Filters for only photo/document message types
-  - Avoids duplicates with ID checking
-  - Maintains profiles cache for performance
-  - Fetches unknown sender profiles asynchronously
-- **Features**:
-  - Messages should appear instantly when inserted
-  - Proper sort order maintained (newest first)
-  - Clean subscription management on component unmount
-  - Enhanced console logging for debugging
-- **Current Issue**: Real-time updates not triggering properly
+4. **Camera Integration**
+   - CameraScreen now uploads and sends photos
+   - Converts local URIs to blobs for upload
+   - Shows loading states and error handling
+   - Returns to preview on error for retry
 
-## Testing Limitations for Upcoming Tasks
-- T202.4 (Camera sending): Can implement, can't test until T301
-- T202.5 (Message handling): Already complete (photo/document only)
-- T202.6 (Real-time testing): Limited testing without camera
+### Key Learnings:
+- Supabase requires explicit real-time enabling per table
+- Storage buckets must be public for photo URLs to work
+- Large files (>~10MB) hit API limits, not storage limits
+- Inverted FlatList needs ListHeaderComponent for bottom spacing
 
-## Task T202.2 Summary
-- **Hook Created**: `src/hooks/useMessages.ts`
-  - Fetches messages with sender profiles (using separate queries)
-  - Filters for photo/document types only (text messages are ignored)
-  - Includes loading, error, and refresh functionality
-- **MessageList Updated**:
-  - Uses database Message type
-  - Renders only photo and document messages
-  - Shows sender names from profiles
-  - Proper timestamp formatting
-  - Loading spinner and error states
-  - Pull-to-refresh support
-- **Database Seeded**: 
-  - Test Group: 14 messages
-  - CS101 Study Group: 5 photo/document messages
+## Next Task: T203 - Activate Navigation Features
 
-## Previous Tasks Completed
-- T201 Group Management Backend - COMPLETE
-- T202.1 Create messages service - COMPLETE
-- T202.2 Connect MessageList to real data - COMPLETE & VERIFIED
-- T202.3 Add real-time subscription setup - COMPLETE (debugging issue)
+### T203 Sub-tasks:
+- [ ] T203.1 Connect group list to group details navigation
+- [ ] T203.2 Wire up "Respond" button to camera
+- [ ] T203.3 Implement group context passing
+- [ ] T203.4 Test complete navigation flow
 
-## Text Messaging Analysis
-- Backend already supports text messages (content field in messages table)
-- Would require UI changes:
-  - Text input component
-  - Modified respond button (slider menu or action sheet)
-  - Updated MessageCard display
-- Estimated time: 2-3 hours for basic implementation
-- Difficulty: 4-5/10 (moderate)
+### Implementation Notes:
+- Navigation between GroupListScreen and GroupDetailScreen
+- Pass group context when navigating from "Respond" button
+- Ensure camera knows which group to send to
+- Test the complete flow: Group → Messages → Respond → Camera → Send
 
-## Awaiting Decision
-- Option A: Continue with camera-only for MVP
-- Option B: Add text messaging now (would delay timeline by 0.5-1 day)
 
-## Last Updated
-- Discussion about text messaging feature addition
-- Backend analysis shows infrastructure already supports it
-
-## Manual Verification Needed
-- Check console for subscription status logs
-- Verify real-time events are being received
-- Test if messages appear instantly after debugging
 
 ## Important Clarifications
 - Photo messages = photo (required) + caption (optional)
@@ -145,6 +101,10 @@ Now starting T202 to implement the messaging system backend.
 - NO video messages (camera only supports photos)
 - All messaging is content-based (photos or documents)
 - Real-time only processes photo/document messages
+
+## Migrations Created
+1. **005_enable_realtime.sql** - Enables real-time on messages, groups, group_members tables
+2. **006_create_storage_buckets.sql** - Creates media bucket with proper policies
 
 ## T202.3 Real-time Resolution ✅ COMPLETE
 - **Issue**: Real-time subscriptions were not receiving events
