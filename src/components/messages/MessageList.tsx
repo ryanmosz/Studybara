@@ -13,92 +13,25 @@ import {
   Image,
   TouchableOpacity,
   Dimensions,
+  ActivityIndicator,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
 import { useAuth } from '../../hooks/useAuth';
+import { useMessages, MessageWithSender } from '../../hooks/useMessages';
 import { EmptyState } from '../ui/cards/EmptyState';
 import { PhotoViewerOverlay } from '../ui/media/PhotoViewerOverlay';
+import { LoadingSpinner } from '../ui/LoadingSpinner';
 
 const { width: screenWidth } = Dimensions.get('window');
-
-// Message types
-export type MessageType = 'text' | 'photo' | 'video' | 'document';
-
-export interface Message {
-  id: string;
-  type: MessageType;
-  content: string; // text content or media URL
-  caption?: string; // for media messages
-  senderName: string;
-  senderId: string;
-  timestamp: Date;
-  documentName?: string; // for document type
-  documentSize?: number; // in bytes
-  videoDuration?: number; // in seconds
-}
-
-// Mock messages for UI development
-const mockMessages: Message[] = [
-  {
-    id: '1',
-    type: 'text',
-    content: 'Hey everyone! Did anyone finish the homework for tomorrow?',
-    senderName: 'Alice Johnson',
-    senderId: 'user1',
-    timestamp: new Date(Date.now() - 60 * 60 * 1000), // 1 hour ago
-  },
-  {
-    id: '2',
-    type: 'photo',
-    content: 'https://picsum.photos/300/400',
-    caption: 'Here are my notes from today\'s lecture',
-    senderName: 'You',
-    senderId: 'currentUser',
-    timestamp: new Date(Date.now() - 45 * 60 * 1000), // 45 mins ago
-  },
-  {
-    id: '3',
-    type: 'text',
-    content: 'Thanks! That\'s really helpful 🙏',
-    senderName: 'Bob Smith',
-    senderId: 'user2',
-    timestamp: new Date(Date.now() - 40 * 60 * 1000), // 40 mins ago
-  },
-  {
-    id: '4',
-    type: 'document',
-    content: 'https://example.com/doc.pdf',
-    documentName: 'Chapter_3_Summary.txt',
-    documentSize: 2457600, // 2.4MB
-    senderName: 'Carol Davis',
-    senderId: 'user3',
-    timestamp: new Date(Date.now() - 30 * 60 * 1000), // 30 mins ago
-  },
-  {
-    id: '5',
-    type: 'video',
-    content: 'https://example.com/video.mp4',
-    caption: 'Professor explaining the key concept',
-    videoDuration: 180, // 3 minutes
-    senderName: 'David Lee',
-    senderId: 'user4',
-    timestamp: new Date(Date.now() - 20 * 60 * 1000), // 20 mins ago
-  },
-  {
-    id: '6',
-    type: 'text',
-    content: 'Anyone want to study together at the library later?',
-    senderName: 'You',
-    senderId: 'currentUser',
-    timestamp: new Date(Date.now() - 5 * 60 * 1000), // 5 mins ago
-  },
-];
 
 /**
  * Format timestamp for display
  */
-const formatTimestamp = (date: Date): string => {
+const formatTimestamp = (dateString: string | null): string => {
+  if (!dateString) return '';
+  
+  const date = new Date(dateString);
   const now = new Date();
   const diff = now.getTime() - date.getTime();
   const minutes = Math.floor(diff / 60000);
@@ -113,21 +46,12 @@ const formatTimestamp = (date: Date): string => {
 };
 
 /**
- * Format file size for display
+ * Extract filename from document message text
  */
-const formatFileSize = (bytes: number): string => {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-};
-
-/**
- * Format video duration for display
- */
-const formatDuration = (seconds: number): string => {
-  const mins = Math.floor(seconds / 60);
-  const secs = seconds % 60;
-  return `${mins}:${secs.toString().padStart(2, '0')}`;
+const extractDocumentName = (text: string): string => {
+  // Format: "User uploaded 📄 filename.txt at time"
+  const match = text.match(/📄 ([^\s]+) at/);
+  return match ? match[1] : 'Document';
 };
 
 interface MessageListProps {
@@ -142,11 +66,11 @@ interface MessageListProps {
 export const MessageList: React.FC<MessageListProps> = ({ groupId }) => {
   const { theme, mode } = useTheme();
   const { user } = useAuth();
-  const currentUserId = 'currentUser'; // Mock current user ID
+  const { messages, loading, error, refresh } = useMessages(groupId);
   const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
 
-  const renderMessage = ({ item }: { item: Message }) => {
-    const isOwnMessage = item.senderId === currentUserId;
+  const renderMessage = ({ item }: { item: MessageWithSender }) => {
+    const isOwnMessage = item.sender_id === user?.id;
 
     return (
       <View
@@ -164,66 +88,33 @@ export const MessageList: React.FC<MessageListProps> = ({ groupId }) => {
           ]}
         >
           {/* Sender name (not shown for own messages) */}
-          {!isOwnMessage && (
+          {!isOwnMessage && item.sender && (
             <Text style={[styles.senderName, { color: theme.colors.accent }]}>
-              {item.senderName}
+              {item.sender.display_name}
             </Text>
           )}
 
           {/* Message content based on type */}
-          {item.type === 'text' && (
-            <Text
-              style={[
-                styles.messageText,
-                { color: isOwnMessage ? (mode === 'night' ? '#000000' : '#FFFFFF') : theme.colors.text }
-              ]}
-            >
-              {item.content}
-            </Text>
-          )}
-
-          {item.type === 'photo' && (
+          {item.content_type === 'photo' && (
             <TouchableOpacity 
               activeOpacity={0.9}
-              onPress={() => setSelectedPhoto(item.content)}
+              onPress={() => setSelectedPhoto(item.media_url || '')}
             >
-              <Image source={{ uri: item.content }} style={styles.messageImage} />
-              {item.caption && (
+              <Image source={{ uri: item.media_url || '' }} style={styles.messageImage} />
+              {item.text_content && (
                 <Text
                   style={[
                     styles.caption,
                     { color: isOwnMessage ? (mode === 'night' ? '#000000' : '#FFFFFF') : theme.colors.text }
                   ]}
                 >
-                  {item.caption}
+                  {item.text_content}
                 </Text>
               )}
             </TouchableOpacity>
           )}
 
-          {item.type === 'video' && (
-            <TouchableOpacity
-              style={[styles.videoContainer, { backgroundColor: theme.colors.background }]}
-              activeOpacity={0.9}
-            >
-              <MaterialIcons name="play-circle-filled" size={48} color={theme.colors.accent} />
-              <Text style={[styles.videoDuration, { color: theme.colors.text }]}>
-                {formatDuration(item.videoDuration || 0)}
-              </Text>
-              {item.caption && (
-                <Text
-                  style={[
-                    styles.caption,
-                    { color: isOwnMessage ? (mode === 'night' ? '#000000' : '#FFFFFF') : theme.colors.text }
-                  ]}
-                >
-                  {item.caption}
-                </Text>
-              )}
-            </TouchableOpacity>
-          )}
-
-          {item.type === 'document' && (
+          {item.content_type === 'document' && (
             <TouchableOpacity
               style={[styles.documentContainer, { backgroundColor: theme.colors.background + '20' }]}
               activeOpacity={0.9}
@@ -232,20 +123,12 @@ export const MessageList: React.FC<MessageListProps> = ({ groupId }) => {
               <View style={styles.documentInfo}>
                 <Text
                   style={[
-                    styles.documentName,
+                    styles.documentText,
                     { color: isOwnMessage ? (mode === 'night' ? '#000000' : '#FFFFFF') : theme.colors.text }
                   ]}
-                  numberOfLines={1}
+                  numberOfLines={2}
                 >
-                  {item.documentName}
-                </Text>
-                <Text
-                  style={[
-                    styles.documentSize,
-                    { color: isOwnMessage ? (mode === 'night' ? '#000000' : '#FFFFFF') : theme.colors.placeholder }
-                  ]}
-                >
-                  {formatFileSize(item.documentSize || 0)}
+                  {item.text_content}
                 </Text>
               </View>
             </TouchableOpacity>
@@ -258,29 +141,52 @@ export const MessageList: React.FC<MessageListProps> = ({ groupId }) => {
               { color: isOwnMessage ? (mode === 'night' ? '#000000' : '#FFFFFF') + '80' : theme.colors.placeholder }
             ]}
           >
-            {formatTimestamp(item.timestamp)}
+            {formatTimestamp(item.created_at)}
           </Text>
         </View>
       </View>
     );
   };
 
+  // Show loading state
+  if (loading) {
+    return <LoadingSpinner message="Loading messages..." />;
+  }
+
+  // Show error state
+  if (error) {
+    return (
+      <View style={styles.errorContainer}>
+        <MaterialIcons name="error-outline" size={48} color={theme.colors.error} />
+        <Text style={[styles.errorText, { color: theme.colors.text }]}>{error}</Text>
+        <TouchableOpacity
+          style={[styles.retryButton, { backgroundColor: theme.colors.accent }]}
+          onPress={refresh}
+        >
+          <Text style={styles.retryButtonText}>Try Again</Text>
+        </TouchableOpacity>
+      </View>
+    );
+  }
+
   return (
     <>
       <FlatList
-        data={mockMessages}
+        data={messages}
         renderItem={renderMessage}
         keyExtractor={(item) => item.id}
-        contentContainerStyle={[styles.listContent, mockMessages.length === 0 && styles.emptyContent]}
+        contentContainerStyle={[styles.listContent, messages.length === 0 && styles.emptyContent]}
         inverted
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={
           <EmptyState
             icon="chat-bubble-outline"
             title="No messages yet"
-            description="Start the conversation by sending a photo or message"
+            description="Start the conversation by sending a photo or uploading a document"
           />
         }
+        onRefresh={refresh}
+        refreshing={loading}
       />
       
       {/* Photo Viewer Overlay */}
@@ -323,30 +229,11 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     marginBottom: 4,
   },
-  messageText: {
-    fontSize: 16,
-    lineHeight: 22,
-  },
   messageImage: {
     width: 200,
     height: 200,
     borderRadius: 8,
     marginBottom: 8,
-  },
-  videoContainer: {
-    width: 200,
-    height: 150,
-    borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 8,
-  },
-  videoDuration: {
-    position: 'absolute',
-    bottom: 8,
-    right: 8,
-    fontSize: 12,
-    fontWeight: '600',
   },
   documentContainer: {
     flexDirection: 'row',
@@ -359,13 +246,9 @@ const styles = StyleSheet.create({
   documentInfo: {
     flex: 1,
   },
-  documentName: {
+  documentText: {
     fontSize: 14,
-    fontWeight: '600',
-    marginBottom: 2,
-  },
-  documentSize: {
-    fontSize: 12,
+    lineHeight: 20,
   },
   caption: {
     fontSize: 14,
@@ -374,5 +257,27 @@ const styles = StyleSheet.create({
   timestamp: {
     fontSize: 12,
     marginTop: 4,
+  },
+  errorContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 32,
+  },
+  errorText: {
+    fontSize: 16,
+    marginTop: 16,
+    marginBottom: 24,
+    textAlign: 'center',
+  },
+  retryButton: {
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    borderRadius: 8,
+  },
+  retryButtonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '600',
   },
 }); 

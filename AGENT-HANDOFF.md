@@ -56,4 +56,61 @@ Now starting T202 to implement the messaging system backend.
 2. Update `CameraScreen` to actually save photos/messages
 3. Update `MessageList` to display real messages
 4. Fix real-time subscriptions (currently not working)
-5. Handle different message types (text, photo, video) 
+5. Handle different message types (text, photo, video)
+
+## Current Status
+- Task: T202.2 - Connect MessageList to real data ✅ COMPLETE & VERIFIED
+- **User Confirmed**: Messages displaying correctly in CS101 Study Group
+  - Photo messages visible with proper alignment
+  - Document notifications showing
+  - Sender names and timestamps working
+- Ready to proceed to: T202.3 - Add real-time subscription setup
+
+## Task T202.2 Summary
+- **Hook Created**: `src/hooks/useMessages.ts`
+  - Fetches messages with sender profiles (using separate queries)
+  - Filters for photo/document types only (text messages are ignored)
+  - Includes loading, error, and refresh functionality
+- **MessageList Updated**:
+  - Uses database Message type
+  - Renders only photo and document messages
+  - Shows sender names from profiles
+  - Proper timestamp formatting
+  - Loading spinner and error states
+  - Pull-to-refresh support
+- **Database Seeded**: 
+  - Test Group: 14 messages
+  - CS101 Study Group: 5 photo/document messages (was showing empty due to text-only messages)
+
+## Previous Tasks Completed
+- T201 Group Management Backend - COMPLETE
+- T202.1 Create messages service - COMPLETE
+- T202.2 Connect MessageList to real data - COMPLETE & VERIFIED
+
+## Text Messaging Analysis
+- Backend already supports text messages (content field in messages table)
+- Would require UI changes:
+  - Text input component
+  - Modified respond button (slider menu or action sheet)
+  - Updated MessageCard display
+- Estimated time: 2-3 hours for basic implementation
+- Difficulty: 4-5/10 (moderate)
+
+## Awaiting Decision
+- Option A: Continue with camera-only for MVP
+- Option B: Add text messaging now (would delay timeline by 0.5-1 day)
+
+## Last Updated
+- Discussion about text messaging feature addition
+- Backend analysis shows infrastructure already supports it
+
+## Manual Verification Needed
+- None - T202.2 fully verified
+
+## Important Clarifications
+- Photo messages = photo (required) + caption (optional)
+- Document messages = auto-notification when .txt file uploaded
+- NO text-only messages exist in this system
+- NO video messages (camera only supports photos)
+- All messaging is content-based (photos or documents)
+- Text messages in database are filtered out by useMessages hook 

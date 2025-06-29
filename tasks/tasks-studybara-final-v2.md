@@ -90,8 +90,8 @@
   - [x] T201.6 Connect blue dot unread indicators
   - [x] T201.7 Test group operations with real data
 - [ ] T202 Wire Up Messaging System
-  - [ ] T202.1 Create messages service with Supabase
-  - [ ] T202.2 Connect MessageList to real data
+  - [x] T202.1 Create messages service with Supabase
+  - [x] T202.2 Connect MessageList to real data
   - [ ] T202.3 Add real-time subscription setup
   - [ ] T202.4 Implement message sending from camera
   - [ ] T202.5 Add message type handling
