@@ -8,6 +8,7 @@ import { supabase } from './supabase';
 import { Document } from '../types/database';
 import { sendDocumentMessage } from './messages';
 import * as FileSystem from 'expo-file-system';
+import { decode } from 'base64-arraybuffer';
 
 /**
  * Upload a document to Supabase storage and create metadata
@@ -25,26 +26,20 @@ export async function uploadDocument(
     console.log('[uploadDocument] Starting upload:', file.name, 'size:', file.size);
     console.log('[uploadDocument] File URI:', file.uri);
     
-    // 1. Read file content using Expo FileSystem
-    let fileContent: string;
-    let blob: Blob;
+    // 1. Read file content using Expo FileSystem as base64
+    let base64Data: string;
     
     try {
-      // Use FileSystem to read the file content
-      fileContent = await FileSystem.readAsStringAsync(file.uri, {
-        encoding: FileSystem.EncodingType.UTF8,
+      // Read file as base64 (required for React Native)
+      base64Data = await FileSystem.readAsStringAsync(file.uri, {
+        encoding: FileSystem.EncodingType.Base64,
       });
       
-      console.log('[uploadDocument] File content length:', fileContent.length);
-      console.log('[uploadDocument] First 100 chars:', fileContent.substring(0, 100));
+      console.log('[uploadDocument] Base64 data length:', base64Data.length);
       
-      if (fileContent.length === 0) {
+      if (base64Data.length === 0) {
         throw new Error('File content is empty');
       }
-      
-      // Create blob from the file content
-      blob = new Blob([fileContent], { type: 'text/plain' });
-      console.log('[uploadDocument] Blob size:', blob.size);
     } catch (fileError) {
       console.error('[uploadDocument] Error reading file:', fileError);
       throw new Error(`Failed to read file content: ${fileError.message}`);
@@ -57,10 +52,13 @@ export async function uploadDocument(
 
     console.log('[uploadDocument] Uploading to storage:', fileName);
 
-    // 3. Upload to Supabase storage
-    const { data: uploadData, error: uploadError } = await supabase.storage
+    // 3. Convert base64 to ArrayBuffer and upload
+    const arrayBuffer = decode(base64Data);
+    console.log('[uploadDocument] ArrayBuffer size:', arrayBuffer.byteLength);
+
+    const { data: storageData, error: uploadError } = await supabase.storage
       .from('documents')
-      .upload(fileName, blob, {
+      .upload(fileName, arrayBuffer, {
         contentType: 'text/plain',
         cacheControl: '3600',
         upsert: false,
@@ -71,7 +69,7 @@ export async function uploadDocument(
       throw uploadError;
     }
 
-    console.log('[uploadDocument] Upload successful:', uploadData);
+    console.log('[uploadDocument] Upload successful:', storageData);
 
     // 4. Get public URL
     const { data: { publicUrl } } = supabase.storage
@@ -80,13 +78,25 @@ export async function uploadDocument(
 
     console.log('[uploadDocument] Public URL:', publicUrl);
 
-    // 5. Create document metadata - use actual blob size instead of file.size
+    // 5. Verify the upload by checking the file
+    try {
+      const verifyResponse = await fetch(publicUrl);
+      const verifyText = await verifyResponse.text();
+      console.log('[uploadDocument] Verification - uploaded file size:', verifyText.length);
+      if (verifyText.length === 0) {
+        console.warn('[uploadDocument] WARNING: Uploaded file appears to be empty!');
+      }
+    } catch (verifyError) {
+      console.error('[uploadDocument] Could not verify upload:', verifyError);
+    }
+
+    // 6. Create document metadata
     const { data: document, error: dbError } = await supabase
       .from('documents')
       .insert({
         filename: file.name,
         file_url: publicUrl,
-        file_size: blob.size, // Use actual blob size
+        file_size: arrayBuffer.byteLength, // Use actual size
         description: file.name,
         group_id: groupId,
         uploaded_by: userId,
@@ -100,7 +110,7 @@ export async function uploadDocument(
       throw dbError;
     }
 
-    // 6. Send auto-generated message for the document
+    // 7. Send auto-generated message for the document
     await sendDocumentMessage(groupId, document.id, document.filename);
 
     return document;
