@@ -52,12 +52,12 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
   const shutterAnimation = useRef(new Animated.Value(0)).current;
   const sendingOpacity = useRef(new Animated.Value(0)).current;
   
-  // Mock groups data for now
+  // Mock groups data for now - MUST match IDs from GroupListScreen
   const mockGroups = [
-    { id: '1', name: 'CS61A Study Group', memberCount: 12 },
-    { id: '2', name: 'Physics 7A', memberCount: 8 },
-    { id: '3', name: 'Math 1B Help', memberCount: 15 },
-    { id: '4', name: 'Chem Lab Partners', memberCount: 4 },
+    { id: '1', name: 'CS 101 Study Group', memberCount: 8 },
+    { id: '2', name: 'John Doe', memberCount: 1 },
+    { id: '3', name: 'Math 201 Group', memberCount: 5 },
+    { id: '4', name: 'Sarah Wilson', memberCount: 1 },
   ];
   
   const toggleFlashMode = () => {
