@@ -22,15 +22,15 @@ async function testSecurePinecone() {
     // Step 1: Authenticate
     console.log('1️⃣ Authenticating...');
     const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
-      email: 'test@example.com', // Use your test account
-      password: 'password123', // Use your test password
+      email: 'a@test.com',  // Using Alice test user
+      password: '123456',   // Test password
     });
     
     if (authError) {
       throw new Error(`Authentication failed: ${authError.message}`);
     }
     
-    console.log('✅ Authenticated successfully\n');
+    console.log('✅ Authenticated successfully as Alice\n');
     
     // Step 2: Get user's groups
     console.log('2️⃣ Getting user groups...');
@@ -114,16 +114,16 @@ async function testSecurePinecone() {
     
     console.log('🎉 All tests passed! Secure Pinecone integration is working.');
     console.log('\n📝 Next steps:');
-    console.log('1. Add PINECONE_API_KEY and PINECONE_HOST to Supabase Dashboard');
-    console.log('2. Remove EXPO_PUBLIC_PINECONE_* from .env.local');
-    console.log('3. The app will automatically use the secure client');
+    console.log('1. The app will now use the secure client automatically');
+    console.log('2. You can safely remove EXPO_PUBLIC_PINECONE_* from .env.local');
+    console.log('3. All Pinecone operations are now secure!');
     
   } catch (error) {
     console.error('\n❌ Test failed:', error.message);
-    console.error('\n💡 Make sure to:');
-    console.error('1. Set up the edge function environment variables in Supabase');
-    console.error('2. Use valid test credentials');
-    console.error('3. Ensure the user is a member of at least one group');
+    console.error('\n💡 Common issues:');
+    console.error('1. Make sure PINECONE_API_KEY and PINECONE_HOST are set in Supabase');
+    console.error('2. Check that the values match your .env.local values exactly');
+    console.error('3. View edge function logs: https://app.supabase.com/project/hordiavathuwzaggjuwy/functions/pinecone-api/logs');
   } finally {
     await supabase.auth.signOut();
   }
