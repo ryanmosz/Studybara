@@ -16,6 +16,8 @@ import {
   TextInput,
   KeyboardAvoidingView,
   Platform,
+  Keyboard,
+  ScrollView,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
@@ -56,6 +58,7 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
   const { theme, mode } = useTheme();
   const [imageLoaded, setImageLoaded] = useState(false);
   const [caption, setCaption] = useState('');
+  const [keyboardHeight, setKeyboardHeight] = useState(0);
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
@@ -70,6 +73,26 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
       }).start();
     });
   }, [photoUri]);
+
+  useEffect(() => {
+    const keyboardWillShow = Keyboard.addListener(
+      Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow',
+      (e) => {
+        setKeyboardHeight(e.endCoordinates.height);
+      }
+    );
+    const keyboardWillHide = Keyboard.addListener(
+      Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide',
+      () => {
+        setKeyboardHeight(0);
+      }
+    );
+
+    return () => {
+      keyboardWillShow.remove();
+      keyboardWillHide.remove();
+    };
+  }, []);
 
   const handleConfirm = () => {
     if (!disabled) {
@@ -87,10 +110,7 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
   const isGroupSelected = selectedGroupId !== null;
 
   return (
-    <KeyboardAvoidingView 
-      style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-    >
+    <View style={styles.container}>
       {/* Keep camera view visible until image loads to prevent black flash */}
       <Animated.View style={[StyleSheet.absoluteFill, { opacity: fadeAnim }]}>
         {/* Photo Display - full screen to match camera view */}
@@ -103,73 +123,79 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
 
         {/* Controls overlay - only show after image loads */}
         {imageLoaded && (
-          <View style={styles.controlsOverlay}>
-            {/* Caption input */}
-            {isGroupSelected && (
-              <View style={[styles.captionContainer, { backgroundColor: theme.colors.background + 'E6' }]}>
-                <TextInput
-                  style={[styles.captionInput, { color: theme.colors.text }]}
-                  placeholder="Add a caption..."
-                  placeholderTextColor={theme.colors.placeholder}
-                  value={caption}
-                  onChangeText={setCaption}
-                  multiline
-                  maxLength={200}
-                  editable={!disabled}
-                />
-              </View>
-            )}
-            
-            {/* Action buttons */}
-            <View style={styles.buttonsRow}>
-              {/* Retake button */}
-              <TouchableOpacity 
-                style={[
-                  styles.actionButton, 
-                  { backgroundColor: theme.colors.error },
-                  disabled && styles.disabledButton
-                ]}
-                onPress={handleRetake}
-                disabled={disabled}
-              >
-                <MaterialIcons name="refresh" size={24} color="#FFFFFF" />
-                <Text style={styles.buttonText}>Retake</Text>
-              </TouchableOpacity>
+          <KeyboardAvoidingView 
+            style={[styles.controlsContainer, { paddingBottom: keyboardHeight > 0 ? keyboardHeight : 50 }]}
+            behavior={Platform.OS === 'ios' ? 'position' : 'height'}
+            keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
+          >
+            <View style={styles.controlsOverlay}>
+              {/* Caption input */}
+              {isGroupSelected && (
+                <View style={[styles.captionContainer, { backgroundColor: theme.colors.background + 'E6' }]}>
+                  <TextInput
+                    style={[styles.captionInput, { color: theme.colors.text }]}
+                    placeholder="Add a caption..."
+                    placeholderTextColor={theme.colors.placeholder}
+                    value={caption}
+                    onChangeText={setCaption}
+                    multiline
+                    maxLength={200}
+                    editable={!disabled}
+                  />
+                </View>
+              )}
+              
+              {/* Action buttons */}
+              <View style={styles.buttonsRow}>
+                {/* Retake button */}
+                <TouchableOpacity 
+                  style={[
+                    styles.actionButton, 
+                    { backgroundColor: theme.colors.error },
+                    disabled && styles.disabledButton
+                  ]}
+                  onPress={handleRetake}
+                  disabled={disabled}
+                >
+                  <MaterialIcons name="refresh" size={24} color="#FFFFFF" />
+                  <Text style={styles.buttonText}>Retake</Text>
+                </TouchableOpacity>
 
-              {/* Confirm/Send button */}
-              <TouchableOpacity 
-                style={[
-                  styles.actionButton, 
-                  styles.confirmButton,
-                  { backgroundColor: mode === 'day' ? theme.colors.primary : theme.colors.secondary },
-                  disabled && styles.disabledButton
-                ]}
-                onPress={handleConfirm}
-                disabled={disabled}
-              >
-                <MaterialIcons 
-                  name={isGroupSelected ? "send" : "check"} 
-                  size={24} 
-                  color="#FFFFFF" 
-                />
-                <Text style={styles.buttonText}>
-                  {isGroupSelected ? 'Send' : 'Save to Gallery'}
-                </Text>
-              </TouchableOpacity>
-            </View>
-            
-            {/* Selected group indicator */}
-            {isGroupSelected && (
-              <View style={styles.groupIndicator}>
-                <Text style={[styles.groupIndicatorText, { color: theme.colors.placeholder }]}>
-                  Sending to: {selectedGroupName}
-                </Text>
+                {/* Confirm/Send button */}
+                <TouchableOpacity 
+                  style={[
+                    styles.actionButton, 
+                    styles.confirmButton,
+                    { backgroundColor: mode === 'day' ? theme.colors.primary : theme.colors.secondary },
+                    disabled && styles.disabledButton
+                  ]}
+                  onPress={handleConfirm}
+                  disabled={disabled}
+                >
+                  <MaterialIcons 
+                    name={isGroupSelected ? "send" : "check"} 
+                    size={24} 
+                    color="#FFFFFF" 
+                  />
+                  <Text style={styles.buttonText}>
+                    {isGroupSelected ? 'Send' : 'Save to Gallery'}
+                  </Text>
+                </TouchableOpacity>
               </View>
-            )}
-          </View>
+              
+              {/* Selected group indicator */}
+              {isGroupSelected && (
+                <View style={styles.groupIndicator}>
+                  <Text style={[styles.groupIndicatorText, { color: theme.colors.placeholder }]}>
+                    Sending to: {selectedGroupName}
+                  </Text>
+                </View>
+              )}
+            </View>
+          </KeyboardAvoidingView>
         )}
       </Animated.View>
-    </KeyboardAvoidingView>
+    </View>
   );
 };
 
@@ -182,15 +208,16 @@ const styles = StyleSheet.create({
     width: screenWidth,
     height: screenHeight,
   },
-  controlsOverlay: {
+  controlsContainer: {
     position: 'absolute',
     bottom: 0,
     left: 0,
     right: 0,
-    paddingBottom: 50,
+  },
+  controlsOverlay: {
+    paddingHorizontal: 20,
   },
   captionContainer: {
-    marginHorizontal: 20,
     marginBottom: 16,
     borderRadius: 12,
     padding: 12,
@@ -204,7 +231,6 @@ const styles = StyleSheet.create({
   buttonsRow: {
     flexDirection: 'row',
     justifyContent: 'center',
-    paddingHorizontal: 20,
     gap: 12,
   },
   actionButton: {

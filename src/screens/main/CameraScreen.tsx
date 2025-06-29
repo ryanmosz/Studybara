@@ -161,12 +161,12 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
         setTimeout(() => {
           Animated.timing(sendingOpacity, {
             toValue: 0,
-            duration: 300,
+            duration: 200,
             useNativeDriver: true,
           }).start(() => {
             setShowSendingOverlay(false);
           });
-        }, 1200);
+        }, 600);
       }, 1000);
     } else {
       // Save to gallery
@@ -224,12 +224,12 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
       setTimeout(() => {
         Animated.timing(sendingOpacity, {
           toValue: 0,
-          duration: 300,
+          duration: 200,
           useNativeDriver: true,
         }).start(() => {
           setShowSendingOverlay(false);
         });
-      }, 1500);
+      }, 750);
     }, 1000);
   };
   
@@ -745,7 +745,7 @@ const styles = StyleSheet.create({
   },
   sendingOverlay: {
     position: 'absolute',
-    bottom: 150,
+    bottom: 100,
     left: 0,
     right: 0,
     alignItems: 'center',
