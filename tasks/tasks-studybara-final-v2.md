@@ -143,7 +143,7 @@
   - [x] T404.1 Connect quiz UI to OpenAI
   - [x] T404.2 Implement question generation
   - [x] T404.3 Wire up feedback system
-  - [ ] T404.4 Test complete quiz flow
+  - [x] T404.4 Test complete quiz flow
 
 ### Phase 5: Polish & Testing (Days 11-12)
 - [ ] T501 UI Polish
