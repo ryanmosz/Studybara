@@ -387,10 +387,18 @@ Pinecone free tier requires ~20 seconds for document indexing before retrieval w
 
 ### Branch: T402-activate-assistant-tab
 
+## Critical Update: Pinecone SDK Compatibility
+
+**Issue**: The official Pinecone SDK (`@pinecone-database/pinecone`) is incompatible with React Native due to Node.js dependencies (fs module).
+
+**Solution**: Created a minimal HTTP client (`src/services/pinecone-client.ts`) that uses fetch API instead of the official SDK. This works perfectly in React Native.
+
+**Required**: Add `EXPO_PUBLIC_PINECONE_HOST` to your `.env.local` file. See `PINECONE_SETUP.md` for instructions.
+
 ## What's Been Completed
 
 ### T401 - OpenAI Integration ✅
-- Set up complete RAG pipeline using Pinecone + LangChain
+- Set up complete RAG pipeline using custom Pinecone client + LangChain
 - Integrated OpenAI with o3-mini model
 - Implemented document vectorization and retrieval
 - Added LangSmith tracing for debugging
@@ -424,6 +432,7 @@ Pinecone free tier requires ~20 seconds for document indexing before retrieval w
 ## Key Technical Decisions
 
 ### Pinecone Configuration
+- Using custom HTTP client instead of official SDK (React Native compatibility)
 - Using `pinecone-index-1536` (not 3072) for OpenAI embeddings
 - 20-second indexing delay is per-document, not cold start
 - Implemented synchronous waiting with progress feedback
@@ -455,12 +464,13 @@ The UI is already built in AssistantTab. Need to:
 
 ## Testing Instructions
 
-1. Run the app: `npm run ios`
-2. Upload a document to any group
-3. Wait for "Processing with AI" to complete (~20-30s)
-4. Go to Assistant tab
-5. Ask questions about the document
-6. Try generating a study guide
+1. Add `EXPO_PUBLIC_PINECONE_HOST` to `.env.local` (see PINECONE_SETUP.md)
+2. Run the app: `npm run ios`
+3. Upload a document to any group
+4. Wait for "Processing with AI" to complete (~20-30s)
+5. Go to Assistant tab
+6. Ask questions about the document
+7. Try generating a study guide
 
 ## Environment Variables in Use
 
@@ -468,6 +478,7 @@ The UI is already built in AssistantTab. Need to:
 EXPO_PUBLIC_OPENAI_API_KEY
 EXPO_PUBLIC_PINECONE_API_KEY
 EXPO_PUBLIC_PINECONE_INDEX_TWO=pinecone-index-1536
+EXPO_PUBLIC_PINECONE_HOST=your-index-host.pinecone.io  # NEW - REQUIRED!
 EXPO_PUBLIC_LANGCHAIN_API_KEY
 EXPO_PUBLIC_LANGCHAIN_TRACING_V2=true
 EXPO_PUBLIC_LANGCHAIN_PROJECT=Studybara
@@ -478,15 +489,18 @@ EXPO_PUBLIC_LANGCHAIN_PROJECT=Studybara
 1. **Document Processing Time**: ~20-30 seconds per document is expected
 2. **Model Availability**: Using o3-mini as requested - verify model exists
 3. **Token Limits**: Large documents are automatically chunked
+4. **Pinecone SDK**: Official SDK doesn't work in React Native - using custom HTTP client
 
 ## File Changes Summary
 
-- `src/services/rag-langchain.ts` - Complete RAG implementation
+- `src/services/pinecone-client.ts` - NEW: Minimal Pinecone HTTP client
+- `src/services/rag-langchain.ts` - Updated to use custom client
 - `src/components/assistant/AssistantTab.tsx` - Fully connected to backend
 - `src/components/documents/DocumentsList.tsx` - Shows AI badge
 - `src/components/documents/DocumentUploadOverlay.tsx` - Progress feedback
 - `src/services/documents.ts` - Auto-processes with RAG
-- Multiple test scripts for verification
+- `polyfills.js` - Added for React Native compatibility
+- `metro.config.js` - Configured for Node.js module handling
 
 ## Helpful Commands
 
