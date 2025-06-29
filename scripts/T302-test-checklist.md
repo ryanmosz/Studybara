@@ -85,8 +85,13 @@
 - [x] Document viewer shows empty - FIXED
 - [x] Blue-on-blue visibility - FIXED
 - [x] Real-time deletion not updating messages - FIXED (added UPDATE event subscription)
-- [x] Blue dot not updating in real-time - FIXED (simplified to refresh groups on new messages)
-- [x] Real-time subscription mismatch error - FIXED (unique channel names, proper cleanup, stable refs)
+- [x] Blue dot not updating in real-time - ATTEMPTED FIX (simplified subscription, removed multi-table binding)
+- [x] Real-time subscription mismatch error - ATTEMPTED FIX (unique channel names, simplified approach)
+
+## Current Status
+- Real-time message insertion works (verified with test script)
+- Blue dot may still not update immediately (needs testing with latest changes)
+- Subscription errors should be reduced with simplified approach
 
 ## Performance Checks
 - [ ] Documents list loads quickly
