@@ -1,178 +1,390 @@
 # Agent Handoff Document
 
-## Current Task: T302 - Activate Documents Feature
+## Current Task: T401 - Set Up OpenAI Integration ✅ COMPLETE
 
-### Status: Starting T302 implementation
+### Status: All T401 subtasks successfully completed!
+
+### What Was Implemented:
+
+#### T401.1 - OpenAI API Key Configuration ✅
+- Confirmed `.env.local` has working OpenAI API key
+- Created `.env.example` with format for future developers
+
+#### T401.2 - OpenAI Service Wrapper ✅
+- Created `src/services/openai.ts` with:
+  - Embedding generation (single and batch)
+  - Chat completions with context support
+  - Study guide generation
+  - Quiz question generation (multiple formats)
+  - Text chunking utilities
+  - Error handling and token estimation
+
+#### T401.3 - Document Vectorization ✅
+- Added pgvector extension to database
+- Created migration adding embeddings columns:
+  - `embeddings` - vector(1536) for OpenAI embeddings
+  - `embedding_model` - tracks model used
+  - `embedding_chunks` - metadata for large documents
+- Updated `uploadDocument` to auto-generate embeddings
+- Handles chunking for documents > 4000 chars
+
+#### T401.4 - RAG Retrieval Logic ✅
+- Created `match_documents` SQL function for vector similarity search
+- Implemented `retrieveRelevantDocuments` with:
+  - Query embedding generation
+  - Cosine similarity search (0.7 threshold)
+  - Group-scoped retrieval
+  - Fallback text search if vectors unavailable
+- Added `generateRAGResponse` for complete RAG pipeline
+
+#### T401.5 - API Connectivity Testing ✅
+- Created comprehensive test script `scripts/test-openai-integration.js`
+- All tests passed:
+  - ✅ Rate limit check
+  - ✅ Embedding generation (1536 dimensions)
+  - ✅ Chat completion
+  - ✅ Study guide generation
+  - ✅ Quiz question generation
+
+### Key Technical Details:
+- **Model**: Using `gpt-4o-mini` for chat/generation
+- **Embeddings**: `text-embedding-ada-002` (1536 dimensions)
+- **Vector Search**: pgvector with IVFFlat index
+- **Chunking**: ~1000 tokens per chunk with overlap
+- **Security**: API key in env vars, group-scoped retrieval
+
+### Database Changes:
+- pgvector extension enabled
+- Documents table has embedding columns
+- Vector similarity search function created
+- TypeScript types updated
+
+### Next Steps (T402):
+The foundation is ready! Next task will connect the Assistant tab UI to use these services:
+1. Wire up chat interface to `generateRAGResponse`
+2. Implement real-time streaming responses
+3. Add loading states
+4. Test with actual group documents
+
+### Development Plan Summary:
+1. **T401.1**: Add OpenAI API key to environment (10 min)
+   - Need API key from user
+   - Will add EXPO_PUBLIC_OPENAI_API_KEY to .env.local
+   
+2. **T401.2**: Create OpenAI service wrapper (30 min)
+   - Install openai@^4.0.0 package
+   - Create src/services/openai.ts
+   - Implement embedding, chat, study guide, and quiz methods
+   
+3. **T401.3**: Implement document vectorization (40 min)
+   - Add pgvector extension and embeddings column
+   - Auto-vectorize documents on upload
+   - Use text-embedding-ada-002 (1536 dimensions)
+   
+4. **T401.4**: Set up RAG retrieval logic (45 min)
+   - Implement similarity search
+   - Group-scoped document retrieval
+   - Context building for LLM
+   
+5. **T401.5**: Test basic API connectivity (15 min)
+   - Verify all components work
+   - Test error handling
+
+### Key Technical Decisions:
+- **Vector Storage**: Supabase pgvector (integrated, efficient)
+- **Embedding Model**: OpenAI text-embedding-ada-002
+- **Chunking**: ~1000 tokens with context overlap
+- **Security**: Group-scoped retrieval, API key in env vars
+
+### Awaiting:
+- OpenAI API key from user
+- Approval to proceed with implementation
 
 ### Context
-T301 Camera functionality is complete! Photos upload successfully and all features work:
-- ✅ Photo capture and upload (fixed 0-byte issue)
-- ✅ Both navigation paths work (Respond button and direct camera)
-- ✅ Real-time messaging displays photos correctly
-- ✅ Group selection from modal uses real UUIDs
+Phase 3 (Content Sharing) is 100% COMPLETE! All photo and document features are working:
+- ✅ T301: Camera functionality with photo upload
+- ✅ T302: Document upload with viewer  
+- ✅ T303: Response flow (already implemented)
 
-Now starting T302 to implement document upload and management.
+Now starting T401 to implement OpenAI integration for the AI Assistant tab.
 
 ### What's Working:
-- ✅ All group management features
-- ✅ Complete messaging system with real-time updates
-- ✅ Camera photo capture and upload
-- ✅ Photo messages with captions
-- ✅ Photo viewer (tap to expand)
-- ✅ Theme toggle (Day/Night)
-- ✅ Navigation between all screens
+- ✅ All group management features with real-time blue dots
+- ✅ Complete messaging system with photo/document support
+- ✅ Camera with both direct access and Respond button flows
+- ✅ Document upload (.txt files) with automatic message generation
+- ✅ Document viewer with fullscreen text display
+- ✅ Real-time updates for messages, documents, and blue dots
+- ✅ Theme toggle (Day/Night) in camera menu
+- ✅ Navigation between all screens with proper state management
 
-### T302 Sub-tasks:
-- [ ] T302.1 Implement document upload service
-- [ ] T302.2 Connect upload UI to backend
-- [ ] T302.3 Wire up document list display
-- [ ] T302.4 Implement auto-message generation
-- [ ] T302.5 Add document viewer functionality
-- [ ] T302.6 Test document management flow
+### T401 Sub-tasks:
+- [ ] T401.1 Add OpenAI API key to environment
+- [ ] T401.2 Create OpenAI service wrapper
+- [ ] T401.3 Implement document vectorization
+- [ ] T401.4 Set up RAG retrieval logic
+- [ ] T401.5 Test basic API connectivity
 
 ### Implementation Notes:
-- Document storage already configured (documents bucket exists)
-- Only .txt files supported initially
-- Auto-generates message when document uploaded
-- Document viewer should display text content
-- Messages show document icon with filename
+- Assistant tab UI already exists (placeholder)
+- Need to implement chat interface
+- RAG should work with uploaded documents in group
+- Consider token limits and cost optimization
+- Store vectors in Supabase or use OpenAI's retrieval
+
+## T302 Documents Feature ✅ COMPLETE
+
+### What Was Built:
+1. **Document Service** (`src/services/documents.ts`)
+   - Full CRUD operations for documents
+   - Automatic message generation on upload
+   - Real-time subscriptions for document changes
+   - File validation (only .txt files allowed)
+
+2. **Document Upload**
+   - Beautiful upload UI with drag hints
+   - File size validation and progress tracking
+   - Converts files to base64 for reliable upload
+   - Uses base64-arraybuffer for proper conversion
+
+3. **Document Viewer**
+   - Fullscreen modal with proper text display
+   - Smooth animations and backdrop blur
+   - Pinch-to-zoom and scroll support
+   - Loading states and error handling
+
+4. **Real-time Updates**
+   - Documents appear instantly when uploaded
+   - Deletion updates in real-time
+   - Blue dot notifications work correctly
+   - No loading spinner flash (silent refresh)
+
+### Key Issues Fixed:
+- **Empty file uploads** - Fixed with base64-arraybuffer conversion
+- **Document viewer blank** - Fixed content display logic
+- **Duplicate keys warning** - Added deduplication
+- **Blue dot not updating** - Fixed with force update + await
+- **Loading spinner flash** - Added silent refresh option
+- **Real-time mismatch errors** - Simplified subscription approach
+
+### Test Data:
+- Abraham Lincoln text file in assets/
+- Multiple test documents uploaded to CS101 Study Group
+- Document deletion tested and working
+- Real-time updates confirmed working
+
+## T303 Response Flow ✅ COMPLETE
+
+### Status: Already Implemented!
+
+### Key Discovery:
+T303 was already fully implemented during earlier phases:
+- Respond button in GroupDetailScreen navigates to camera
+- Camera receives preselectedGroupId and preselectedGroupName
+- PhotoPreview shows "Sending to: {groupName}" when preselected
+- Dual flow support: Respond (preselected) and direct camera (select after)
+
+### Test Results:
+Successfully tested complete flow:
+1. Open group → tap Respond → camera opens with group badge
+2. Take photo → add caption → send
+3. Message appears in group with correct sender
+4. Navigation state properly managed
+
+## Previous Work Completed
+- ✅ T104: Complete UI Structure
+- ✅ T201: Group Management Backend  
+- ✅ T202: Wire Up Messaging System
+- ✅ T203: Activate Navigation Features
+- ✅ T301: Activate Camera Functionality
+- ✅ T302: Activate Documents Feature
+- ✅ T303: Complete Response Flow
+
+## Test Data Available
+- Easy test users: a@test.com through e@test.com (password: 123456)
+- CS101 Study Group has photos and documents
+- Bob (b@test.com) and Alice (a@test.com) in CS101
+- Multiple test groups for various scenarios
+
+## Next Steps for T401
+1. Add `EXPO_PUBLIC_OPENAI_API_KEY` to .env.local
+2. Create service wrapper in `src/services/openai.ts`
+3. Implement vector storage strategy
+4. Build RAG pipeline for document retrieval
+5. Test with existing documents in groups
+
+## Key Technical Decisions
+- Using Supabase for all backend operations
+- Raw fetch API for file uploads (SDK has issues)
+- Real-time subscriptions require table configuration
+- Silent refresh prevents UI flashing
+- Base64 conversion ensures reliable uploads 
+
+## Current Status Update
+- ✅ T401 - Set Up OpenAI Integration COMPLETE
+- ✅ Created comprehensive RAG implementation plan
+- ✅ LangSmith fully configured and verified working
+- ✅ All LangChain + Pinecone packages installed
+- ✅ Test script confirms LangSmith tracing is active
+- Project name in LangSmith: "Studybara"
+- Ready to refactor OpenAI service to use Pinecone + LangChain
+- Next: Implement document processing pipeline with LangChain
+- Then: Create mock academic documents for testing RAG system
+
+## Current Status: LangSmith Verified ✅ - Ready for Pinecone + LangChain RAG Implementation
+
+### Latest Update:
+✅ **LangSmith is fully configured and working!**
+- Project name: "Studybara"
+- Tracing confirmed working with test script
+- All environment variables properly set in `.env.local`
+
+### Completed Work Summary:
+
+#### T401 - OpenAI Integration ✅
+1. **Environment Setup**
+   - OpenAI API key configured
+   - Created `.env.example` with all API key formats
+   
+2. **Initial OpenAI Service** (to be refactored)
+   - Created `src/services/openai.ts` with basic methods
+   - Implemented embedding generation
+   - Added pgvector to database (will migrate to Pinecone)
+   
+3. **RAG Planning & Architecture**
+   - Comprehensive plan in `project-planning/rag-implementation-plan.md`
+   - Clear user benefits documented
+   - Technical architecture defined
+   
+4. **LangChain + Pinecone Setup**
+   - All packages installed (langchain, @langchain/openai, @langchain/pinecone, etc.)
+   - Pinecone indexes ready: `pinecone-index-1536` (main), `pinecone-index-3072` (future)
+   - LangSmith configured for development debugging
+
+### Environment Variables Configured:
+```
+# In .env.local:
+EXPO_PUBLIC_OPENAI_API_KEY=✅
+EXPO_PUBLIC_PINECONE_API_KEY=✅
+EXPO_PUBLIC_PINECONE_INDEX=pinecone-index-1536
+EXPO_PUBLIC_PINECONE_INDEX_TWO=pinecone-index-3072
+EXPO_PUBLIC_LANGCHAIN_API_KEY=✅
+EXPO_PUBLIC_LANGCHAIN_TRACING_V2=true
+EXPO_PUBLIC_LANGCHAIN_PROJECT=Studybara
+```
+
+### Next Immediate Steps:
+1. **Create new RAG service** (`src/services/rag-langchain.ts`)
+   - Replace current OpenAI service with LangChain + Pinecone
+   - Implement document processing pipeline
+   - Add retrieval chains with proper tracing
+
+2. **Update document upload**
+   - Use LangChain text splitters
+   - Store in Pinecone with metadata
+   - Remove pgvector dependency
+
+3. **Create mock academic documents**
+   - CS 101, HIST 201, BIO 150, MATH 220
+   - Various document types (lectures, assignments, textbooks)
+
+4. **Implement RAG chains**
+   - Conversational Q&A
+   - Study guide generation
+   - Practice questions
+
+### Key Technical Decisions:
+- **Vector DB**: Pinecone (not pgvector) for scale and performance
+- **Orchestration**: LangChain for document processing and chains
+- **Monitoring**: LangSmith for development debugging
+- **Embeddings**: OpenAI text-embedding-ada-002 (1536 dimensions)
+- **LLM**: GPT-4o-mini for cost efficiency
 
 ### Test Data Available:
 - Easy test users: a@test.com through e@test.com (password: 123456)
-- CS101 Study Group has photo messages
-- Several other groups available for testing
-- Bob (b@test.com) is in CS101 Study Group
+- CS101 Study Group has existing photos and documents
+- Ready to add RAG-powered features to these groups
 
-## Previous Work Completed
-- ✅ T104: Complete UI Structure (all screens and navigation)
-- ✅ T201: Group Management Backend (create, join, leave groups)
-  - useGroups hook implemented
-  - All UI components connected
-  - Automated tests passed
-  - Real-time subscriptions fixed
-- ✅ T202: Wire Up Messaging System
-  - Messages service created with Supabase
-  - MessageList connected to real data
-  - Real-time messaging working perfectly
-  - Camera photo sending implemented
-  - Storage bucket configured for media uploads
+### Files Created/Modified:
+- `src/services/openai.ts` - Initial service (to be refactored)
+- `scripts/test-openai-integration.js` - API connectivity tests
+- `scripts/test-langsmith-connection.js` - LangSmith verification
+- `project-planning/rag-implementation-plan.md` - Comprehensive RAG plan
+- `project-planning/langsmith-setup-guide.md` - LangSmith setup instructions
+- `.env.example` - Updated with all API key formats
+- `src/types/database.ts` - Updated with embedding columns (to be removed)
+- `src/services/documents.ts` - Has embedding logic (to be updated)
 
-## T202 Implementation Summary
+### Migration Notes:
+- Current implementation uses pgvector in Supabase
+- Need to migrate to Pinecone for better scale
+- Document upload flow needs update for LangChain pipeline
+- Assistant tab UI already exists, just needs backend connection
 
-### What Was Built:
-1. **Messages Service** (`src/services/messages.ts`)
-   - `sendPhotoMessage()` - Send photos with optional captions
-   - `sendDocumentMessage()` - Auto-notifications for documents
-   - No text-only or video messages supported
+## Status Update
 
-2. **Real-time Messaging**
-   - Fixed Supabase real-time (required enabling on tables)
-   - Messages appear instantly without refresh
-   - Proper sender identification (blue for own, gray for others)
+### Current Branch: T401-openai-integration
 
-3. **Photo Storage & Display**
-   - Created public media bucket in Supabase storage
-   - Photos upload with user folder structure
-   - Successfully tested with actual JPEGs from assets
-   - Photos display correctly in message bubbles
+### What Was Done Today
 
-4. **Camera Integration**
-   - CameraScreen now uploads and sends photos
-   - Converts local URIs to blobs for upload
-   - Shows loading states and error handling
-   - Returns to preview on error for retry
+1. **Completed T401 - Set Up OpenAI Integration** ✅
+   - Created comprehensive OpenAI service wrapper (`src/services/openai.ts`)
+   - Implemented Pinecone + LangChain RAG service (`src/services/rag-langchain.ts`)
+   - Configured LangSmith for development debugging
+   - Updated document service to auto-generate embeddings on upload
+   - Created test scripts verifying all integrations work
 
-### Key Learnings:
-- Supabase requires explicit real-time enabling per table
-- Storage buckets must be public for photo URLs to work
-- Large files (>~10MB) hit API limits, not storage limits
-- Inverted FlatList needs ListHeaderComponent for bottom spacing
+2. **Key Technical Decisions**
+   - Chose Pinecone over pgvector for vector storage (learning opportunity)
+   - Using LangChain for RAG orchestration (better debugging with LangSmith)
+   - Implemented group isolation using Pinecone namespaces
+   - Using OpenAI's "o3-mini" model per user preference
+   - Using 1536-dimension Pinecone index for OpenAI embeddings
 
-## T203 Navigation Features ✅ COMPLETE
+3. **Environment Variables Configured**
+   ```
+   EXPO_PUBLIC_OPENAI_API_KEY=sk-proj-...
+   EXPO_PUBLIC_PINECONE_API_KEY=pc-...
+   EXPO_PUBLIC_PINECONE_INDEX_TWO=pinecone-index-1536
+   EXPO_PUBLIC_LANGCHAIN_API_KEY=lsv2_pt_...
+   EXPO_PUBLIC_LANGCHAIN_TRACING_V2=true
+   EXPO_PUBLIC_LANGCHAIN_PROJECT=Studybara
+   ```
 
-### What Was Already Implemented:
-- T203.1 - Group list → details navigation was already working
-- T203.2 - Respond button → camera navigation was already connected
-- T203.3 - Group context passing was already implemented in App.tsx
-- T203.4 - Successfully tested complete flow
+### Test Coverage
+- ✅ OpenAI API connectivity
+- ✅ Embedding generation
+- ✅ Chat completions
+- ✅ Study guide generation
+- ✅ Quiz question generation
+- ✅ Pinecone connectivity and operations
+- ✅ LangSmith tracing
+- ✅ Complete RAG pipeline
 
-### Key Discovery:
-The navigation features were already fully implemented! Testing confirmed:
-1. Tapping a group opens GroupDetailScreen ✅
-2. Tapping "Respond" navigates to camera with group preselected ✅
-3. Camera shows "Sending to: [Group Name]" badge ✅
-4. Photos are sent to the correct group ✅
+### Next Steps: T402 - Activate Assistant Tab
+Ready to connect the existing Assistant UI to the RAG backend:
+- Wire up chat interface to `answerQuestion()`
+- Implement conversation state management
+- Add loading states and error handling
+- Test with real uploaded documents
 
-### Known Issue:
-- Camera captures photos but uploads them as 0-byte files
-- This is a camera implementation issue, not navigation
-- Will be fixed in T301 (Camera Functionality)
+### Technical Context
+- **RAG Service**: `src/services/rag-langchain.ts` exports:
+  - `processDocument()` - Called automatically by document upload
+  - `answerQuestion()` - For chat Q&A
+  - `generateStudyGuide()` - For study guide creation
+  - `generateQuizQuestions()` - For practice questions
+  - `searchDocuments()` - For similarity search
+- **Group Isolation**: Each group's documents are stored in separate Pinecone namespaces
+- **LangSmith**: All LangChain operations are traced for debugging at https://smith.langchain.com
 
-## Next Task: T301 - Activate Camera Functionality ✅ COMPLETE
-
-### Status: T301 Successfully Completed! 🎉
-
-### What's Been Done:
-- ✅ T301.1 - Fixed 0-byte photo upload issue with base64 fallback
-- ✅ T301.2 - Group selection already working (modal in PhotoPreview)
-- ✅ T301.3 - Caption functionality already implemented
-- ✅ T301.4 - Send button already connected to message service
-- ✅ T301.5 - Theme toggle already in camera menu (ModeToggle component)
-- ✅ T301.6 - Successfully tested photo capture and sending!
-
-### Key Fixes That Solved the Upload Issue:
-1. **Base64 Fallback**: Capture photos with base64 enabled as backup
-2. **Data URL Conversion**: Use `data:image/jpeg;base64,${base64}` format
-3. **Raw Fetch API**: Replaced Supabase SDK upload with raw fetch (this was the solution!)
-4. **Real Groups**: Fixed PhotoPreview to use real group UUIDs instead of mock IDs
-
-### Final Working Solution:
-- Supabase JS SDK has issues with blob uploads in React Native
-- Using raw fetch API with proper auth headers works perfectly
-- Photos now upload with full content (1.9MB tested successfully)
-- Real-time messaging displays photos correctly
-- Photo viewer overlay works (tap to expand, X to close)
-
-### Test Scripts Created:
-- `scripts/test-camera-upload.js` - Verifies upload functionality
-- `scripts/cleanup-empty-photos.js` - Removes 0-byte files from storage
-- `scripts/cleanup-invalid-messages.js` - Removes messages with invalid URLs
-- `scripts/test-manual-upload.js` - Tests upload from Node.js (works perfectly)
-
-
-
-## Previous Work Completed
-- ✅ T104: Complete UI Structure (all screens and navigation)
-- ✅ T201: Group Management Backend (create, join, leave groups)
-  - useGroups hook implemented
-  - All UI components connected
-  - Automated tests passed
-  - Real-time subscriptions fixed
-- ✅ T202: Wire Up Messaging System
-  - Messages service created with Supabase
-  - MessageList connected to real data
-  - Real-time messaging working perfectly
-  - Camera photo sending implemented
-  - Storage bucket configured for media uploads
-
-## Migrations Created
-1. **005_enable_realtime.sql** - Enables real-time on messages, groups, group_members tables
-2. **006_create_storage_buckets.sql** - Creates media bucket with proper policies
-
-## T202.3 Real-time Resolution ✅ COMPLETE
-- **Issue**: Real-time subscriptions were not receiving events
-- **Root Cause**: Real-time was not enabled on database tables
-- **Solution**: 
-  1. Created migration 005_enable_realtime.sql
-  2. Applied `ALTER TABLE ... REPLICA IDENTITY FULL` to messages, groups, group_members
-  3. Added tables to `supabase_realtime` publication
-- **Result**: Real-time messages now appear instantly in UI
-- **Note**: Photo URLs need to be proper asset references or Supabase storage URLs for images to display
-
-## Important Clarifications
-- Photo messages = photo (required) + caption (optional)
-- Document messages = auto-notification when .txt file uploaded
-- NO text-only messages exist in this system
-- NO video messages (camera only supports photos)
-- All messaging is content-based (photos or documents)
-- Real-time only processes photo/document messages 
+### Current Task List Status
+- [x] T401 Set Up OpenAI Integration
+  - [x] T401.1 Add OpenAI API key to environment
+  - [x] T401.2 Create OpenAI service wrapper
+  - [x] T401.3 Implement document vectorization
+  - [x] T401.4 Set up RAG retrieval logic
+  - [x] T401.5 Test basic API connectivity
+- [ ] T402 Activate Assistant Tab (Next)
+- [ ] T403 Activate Study Guide Generator
+- [ ] T404 Activate Practice Questions 

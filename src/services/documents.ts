@@ -9,6 +9,7 @@ import { Document } from '../types/database';
 import { sendDocumentMessage } from './messages';
 import * as FileSystem from 'expo-file-system';
 import { decode } from 'base64-arraybuffer';
+import { processDocument, deleteDocumentEmbeddings } from './rag-langchain';
 
 /**
  * Upload a document to Supabase storage and create metadata
@@ -28,6 +29,7 @@ export async function uploadDocument(
     
     // 1. Read file content using Expo FileSystem as base64
     let base64Data: string;
+    let textContent: string = '';
     
     try {
       // Read file as base64 (required for React Native)
@@ -40,6 +42,13 @@ export async function uploadDocument(
       if (base64Data.length === 0) {
         throw new Error('File content is empty');
       }
+      
+      // Also read as text for RAG processing
+      textContent = await FileSystem.readAsStringAsync(file.uri, {
+        encoding: FileSystem.EncodingType.UTF8,
+      });
+      
+      console.log('[uploadDocument] Text content length:', textContent.length);
     } catch (fileError) {
       console.error('[uploadDocument] Error reading file:', fileError);
       throw new Error(`Failed to read file content: ${fileError.message}`);
@@ -78,29 +87,19 @@ export async function uploadDocument(
 
     console.log('[uploadDocument] Public URL:', publicUrl);
 
-    // 5. Verify the upload by checking the file
-    try {
-      const verifyResponse = await fetch(publicUrl);
-      const verifyText = await verifyResponse.text();
-      console.log('[uploadDocument] Verification - uploaded file size:', verifyText.length);
-      if (verifyText.length === 0) {
-        console.warn('[uploadDocument] WARNING: Uploaded file appears to be empty!');
-      }
-    } catch (verifyError) {
-      console.error('[uploadDocument] Could not verify upload:', verifyError);
-    }
+    // 5. Create document metadata in database (without embeddings)
+    const documentData = {
+      filename: file.name,
+      file_url: publicUrl,
+      file_size: arrayBuffer.byteLength,
+      description: file.name,
+      group_id: groupId,
+      uploaded_by: userId,
+    };
 
-    // 6. Create document metadata
     const { data: document, error: dbError } = await supabase
       .from('documents')
-      .insert({
-        filename: file.name,
-        file_url: publicUrl,
-        file_size: arrayBuffer.byteLength, // Use actual size
-        description: file.name,
-        group_id: groupId,
-        uploaded_by: userId,
-      })
+      .insert(documentData)
       .select()
       .single();
 
@@ -108,6 +107,25 @@ export async function uploadDocument(
       // Clean up uploaded file on database error
       await supabase.storage.from('documents').remove([fileName]);
       throw dbError;
+    }
+
+    // 6. Process document with Pinecone RAG service
+    try {
+      console.log('[uploadDocument] Processing document with RAG service...');
+      
+      await processDocument(textContent, {
+        documentId: document.id,
+        groupId: groupId,
+        filename: file.name,
+        uploadedBy: userId,
+        documentType: 'text', // You can make this dynamic based on file extension
+      });
+      
+      console.log('[uploadDocument] RAG processing complete');
+    } catch (ragError) {
+      console.error('[uploadDocument] RAG processing error:', ragError);
+      // Don't fail the upload if RAG processing fails - the document is still usable
+      // Could implement a retry mechanism here
     }
 
     // 7. Send auto-generated message for the document
@@ -242,7 +260,16 @@ export async function deleteDocument(
       // Continue anyway - the file might already be gone
     }
 
-    // 5. Delete from database
+    // 5. Delete embeddings from Pinecone
+    try {
+      await deleteDocumentEmbeddings(documentId, document.group_id);
+      console.log('Document embeddings deleted from Pinecone');
+    } catch (pineconeError) {
+      console.error('Error deleting from Pinecone:', pineconeError);
+      // Continue anyway - the document can still be deleted
+    }
+
+    // 6. Delete from database
     const { error: deleteError } = await supabase
       .from('documents')
       .delete()
