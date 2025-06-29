@@ -85,13 +85,14 @@
 - [x] Document viewer shows empty - FIXED
 - [x] Blue-on-blue visibility - FIXED
 - [x] Real-time deletion not updating messages - FIXED (added UPDATE event subscription)
-- [x] Blue dot not updating in real-time - ATTEMPTED FIX v2 (added force update trigger + await)
+- [x] Blue dot not updating in real-time - FIXED (force update trigger + await fetchUserGroups)
 - [x] Real-time subscription mismatch error - FIXED (simplified approach)
 
 ## Current Status
-- Real-time message insertion works (verified with test script)
-- Blue dot issue: Added force update mechanism with state trigger
-- To test: While Alice is on group list, run `node scripts/send-test-document.js`
+- Real-time message insertion works ✅
+- Blue dot updates immediately when new messages arrive ✅
+- Document upload and viewing working correctly ✅
+- Real-time deletion updates working ✅
 
 ## Performance Checks
 - [ ] Documents list loads quickly
