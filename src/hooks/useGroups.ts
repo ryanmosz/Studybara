@@ -33,6 +33,7 @@ export const useGroups = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [groupsChannel, setGroupsChannel] = useState<RealtimeChannel | null>(null);
+  const [updateTrigger, setUpdateTrigger] = useState(0); // Force update trigger
 
   /**
    * Fetch groups the current user is a member of
@@ -164,7 +165,7 @@ export const useGroups = () => {
           schema: 'public',
           table: 'messages'
         },
-        (payload: any) => {
+        async (payload: any) => {
           console.log('[useGroups] New message detected:', {
             groupId: payload.new.group_id,
             senderId: payload.new.sender_id,
@@ -174,7 +175,10 @@ export const useGroups = () => {
           
           // Just call fetchUserGroups directly - it's memoized with useCallback
           console.log('[useGroups] Refreshing groups...');
-          fetchUserGroups();
+          await fetchUserGroups();
+          
+          // Force a state update to ensure React re-renders
+          setUpdateTrigger(prev => prev + 1);
         }
       )
       .subscribe((status, error) => {
