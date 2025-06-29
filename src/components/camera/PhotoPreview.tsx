@@ -4,7 +4,7 @@
  * @module components/camera
  */
 
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
   StyleSheet,
@@ -12,7 +12,7 @@ import {
   TouchableOpacity,
   Text,
   Dimensions,
-  SafeAreaView,
+  Animated,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
@@ -29,6 +29,8 @@ export interface PhotoPreviewProps {
   onRetake: () => void;
   /** Callback when user confirms the photo */
   onConfirm: (photoUri: string) => void;
+  /** Whether buttons are disabled (e.g., during save) */
+  disabled?: boolean;
 }
 
 /**
@@ -40,73 +42,105 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
   photoUri,
   onRetake,
   onConfirm,
+  disabled = false,
 }) => {
   const { theme, mode } = useTheme();
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    // Preload the image
+    Image.prefetch(photoUri).then(() => {
+      setImageLoaded(true);
+      // Fade in the preview
+      Animated.timing(fadeAnim, {
+        toValue: 1,
+        duration: 200,
+        useNativeDriver: true,
+      }).start();
+    });
+  }, [photoUri]);
 
   const handleConfirm = () => {
-    onConfirm(photoUri);
+    if (!disabled) {
+      onConfirm(photoUri);
+    }
+  };
+
+  const handleRetake = () => {
+    if (!disabled) {
+      onRetake();
+    }
   };
 
   return (
-    <SafeAreaView style={[styles.container, { backgroundColor: theme.colors.background }]}>
-      {/* Photo Display */}
-      <View style={styles.photoContainer}>
+    <View style={styles.container}>
+      {/* Keep camera view visible until image loads to prevent black flash */}
+      <Animated.View style={[StyleSheet.absoluteFill, { opacity: fadeAnim }]}>
+        {/* Photo Display - full screen to match camera view */}
         <Image 
           source={{ uri: photoUri }} 
           style={styles.photo}
-          resizeMode="contain"
+          resizeMode="cover"
+          onLoadEnd={() => setImageLoaded(true)}
         />
-      </View>
 
-      {/* Controls */}
-      <View style={styles.controlsContainer}>
-        {/* Action buttons */}
-        <View style={styles.buttonsRow}>
-          {/* Retake button */}
-          <TouchableOpacity 
-            style={[styles.actionButton, { backgroundColor: theme.colors.error }]}
-            onPress={onRetake}
-          >
-            <MaterialIcons name="refresh" size={24} color="#FFFFFF" />
-            <Text style={styles.buttonText}>Retake</Text>
-          </TouchableOpacity>
+        {/* Controls overlay - only show after image loads */}
+        {imageLoaded && (
+          <View style={styles.controlsOverlay}>
+            {/* Action buttons */}
+            <View style={styles.buttonsRow}>
+              {/* Retake button */}
+              <TouchableOpacity 
+                style={[
+                  styles.actionButton, 
+                  { backgroundColor: theme.colors.error },
+                  disabled && styles.disabledButton
+                ]}
+                onPress={handleRetake}
+                disabled={disabled}
+              >
+                <MaterialIcons name="refresh" size={24} color="#FFFFFF" />
+                <Text style={styles.buttonText}>Retake</Text>
+              </TouchableOpacity>
 
-          {/* Confirm button */}
-          <TouchableOpacity 
-            style={[
-              styles.actionButton, 
-              styles.confirmButton,
-              { backgroundColor: mode === 'day' ? theme.colors.primary : theme.colors.secondary }
-            ]}
-            onPress={handleConfirm}
-          >
-            <MaterialIcons name="check" size={24} color="#FFFFFF" />
-            <Text style={styles.buttonText}>Save</Text>
-          </TouchableOpacity>
-        </View>
-      </View>
-    </SafeAreaView>
+              {/* Confirm button */}
+              <TouchableOpacity 
+                style={[
+                  styles.actionButton, 
+                  styles.confirmButton,
+                  { backgroundColor: mode === 'day' ? theme.colors.primary : theme.colors.secondary },
+                  disabled && styles.disabledButton
+                ]}
+                onPress={handleConfirm}
+                disabled={disabled}
+              >
+                <MaterialIcons name="check" size={24} color="#FFFFFF" />
+                <Text style={styles.buttonText}>Save</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        )}
+      </Animated.View>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-  },
-  photoContainer: {
-    flex: 1,
-    position: 'relative',
+    backgroundColor: 'transparent', // Changed from black to transparent
   },
   photo: {
-    width: '100%',
-    height: '100%',
+    width: screenWidth,
+    height: screenHeight,
   },
-  controlsContainer: {
+  controlsOverlay: {
     position: 'absolute',
     bottom: 0,
     left: 0,
     right: 0,
-    paddingBottom: 40,
+    paddingBottom: 50,
   },
   buttonsRow: {
     flexDirection: 'row',
@@ -130,5 +164,8 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '600',
+  },
+  disabledButton: {
+    opacity: 0.6,
   },
 }); 

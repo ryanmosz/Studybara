@@ -64,14 +64,14 @@
   - [x] T102.5 Run migrations and verify schema
   - [x] T102.6 Update TypeScript database types
 - [x] T103 Set Up Navigation Structure
-  - [x] T103.1 Install gesture handler dependencies (SKIPPED - already installed)
-  - [x] T103.2 Create SwipeNavigator component (SKIPPED - using existing SwipeableScreens)
+  - [x] T103.1 (SKIPPED - already installed)
+  - [x] T103.2 (SKIPPED - using existing SwipeableScreens)
   - [x] T103.3 Set up 2-screen navigation flow
   - [x] T103.4 Test swipe gestures work smoothly
 - [ ] T104 Build Complete UI Structure (NEW)
-  - [ ] T104.1 Create all main screens with placeholder content
-  - [ ] T104.2 Build GroupListScreen UI with mock data
-  - [ ] T104.3 Create GroupDetailScreen with 3-tab layout
+  - [x] T104.1 Create all main screens with placeholder content
+  - [x] T104.2 Build GroupListScreen UI with mock data
+  - [x] T104.3 Create GroupDetailScreen with 3-tab layout
   - [ ] T104.4 Design Messages tab interface
   - [ ] T104.5 Design Documents tab interface
   - [ ] T104.6 Design Assistant tab interface

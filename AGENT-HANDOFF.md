@@ -146,3 +146,132 @@ After reviewing the codebase, the existing `SwipeableScreens` component already 
 
 ### Next Steps
 T103 complete. Ready to mark task as done and proceed to T104.
+
+## Current Task: T104 - Build Complete UI Structure
+
+### Completed Tasks:
+- ✅ T104.1 Create all main screens with placeholder content
+- ✅ T104.2 Build GroupListScreen UI with mock data 
+- ✅ T104.3 Create GroupDetailScreen with 3-tab layout
+
+### What was accomplished:
+1. **Created CameraScreen** (renamed from MockCameraView)
+   - Full camera functionality with capture → preview → save flow
+   - All controls working: flash, flip, zoom, gallery, theme toggle
+   - Groups menu placeholder (to be implemented in T104.7)
+   - Professional transitions with black shutter animation
+   - No gray screen flashes anywhere
+
+2. **Created GroupDetailScreen**
+   - Full 3-tab layout (Messages, Documents, Assistant)
+   - Working tab switching with active indicators
+   - Floating "Respond" button
+   - Header with back navigation
+   - Placeholder content for each tab
+   - Temporary navigation from group list
+
+3. **Updated GroupListScreen**
+   - Full UI with mock data (groups and direct messages)
+   - Collapsible "All Groups" section
+   - Blue dot unread indicators
+   - Floating action button for creating groups
+   - Proper theming throughout
+   - Groups navigate to GroupDetailScreen (using state, not proper navigation)
+
+### Bug Fixes:
+1. **Duplicate Controls Issue**:
+   - **Issue**: Two control buttons were overlapping on camera screen
+   - **Cause**: CameraScreen was adding its own controls on top of CameraView's existing controls
+   - **Solution**: Removed duplicate by not using CameraView component wrapper
+
+2. **Missing Controls Issue**:
+   - **Issue**: Accidentally removed all menu items (Gallery, Groups, Test Mode, Log Out)
+   - **Cause**: Tried to use CameraView component which only has basic camera controls
+   - **Solution**: Restored full CameraScreen implementation with all menu items
+   - **Implementation**: CameraScreen now directly uses ExpoCamera and implements all controls
+
+3. **Gray Screen Flash Issue**:
+   - **Issue**: Gray screen appeared for ~1 second after save/retake
+   - **Cause**: Camera was resetting immediately without loading states
+   - **Solution**: 
+     - Added loading overlay during save operation
+     - Added camera ready state to prevent gray flash on retake
+     - Disabled buttons during save to prevent multiple presses
+     - Shows activity indicator while camera initializes
+
+4. **Camera Transition Overhaul**:
+   - **Issue**: Multiple gray screens during all camera transitions
+   - **Cause**: Camera component was unmounting/remounting causing re-initialization
+   - **Solution**:
+     - Camera now stays mounted at all times
+     - PhotoPreview overlays on top (camera still running underneath)
+     - Added black shutter animation for photo capture (instead of gray flash)
+     - Changed PhotoPreview background to black
+     - Removed center message ("Capture the moment")
+     - Smooth fade transitions between states
+
+5. **Double Flash & Visible Controls**:
+   - **Issue**: After shutter animation, there was a second gray flash + controls stayed visible
+   - **Cause**: Had both shutter animation AND fade animation running
+   - **Solution**:
+     - Removed fade animation (only shutter animation now)
+     - All UI controls now hidden when showing PhotoPreview
+     - Clean transition with single black shutter effect
+
+6. **Photo Zoom Effect**:
+   - **Issue**: Photo preview was zoomed out compared to camera view
+   - **Cause**: Using resizeMode="contain" which scales image to fit
+   - **Solution**: Changed to resizeMode="cover" to maintain camera scale
+
+7. **Preview Loading Flash**:
+   - **Issue**: Black flash when photo preview loaded
+   - **Cause**: Black background showing before image loaded
+   - **Solution**: 
+     - Image preloading before showing preview
+     - Transparent background
+     - Smooth fade-in animation
+     - Delayed button display
+
+### Current Camera Implementation:
+- CameraScreen has full control over all UI elements
+- Camera stays mounted to prevent re-initialization
+- Black shutter animation on capture
+- Smooth transitions without any gray/black flashes
+- Photo preview maintains camera scale
+- Professional UX throughout
+
+### Temporary Navigation:
+- Groups in GroupListScreen navigate to GroupDetailScreen when clicked
+- Uses component state instead of proper navigation (temporary solution)
+- Allows testing of the 3-tab layout in GroupDetailScreen
+- Back button returns to group list
+- Proper navigation will be implemented in Phase 2
+
+### Key Changes:
+- App.tsx imports CameraScreen instead of MockCameraView
+- All screens properly themed with day/night support
+- Navigation placeholders ready for Phase 2 implementation
+- Camera has professional transitions and UX
+
+### Next Task: T104.4
+- Design Messages tab interface
+- Create message components for different types (text, photo, video, document)
+
+### Storage Setup Complete:
+- ✅ Supabase storage buckets created:
+  - `media` bucket (private)
+  - `documents` bucket (private)
+- Ready for Phase 3 implementation
+
+### Testing Status:
+- [x] Camera capture → preview → save to gallery flow
+- [x] All menu items work (Gallery, Test Mode, Log Out)
+- [x] Camera controls work (flash, flip, zoom)
+- [x] Group navigation to detail screen (temporary)
+- [x] 3-tab layout in GroupDetailScreen
+- [x] Smooth camera transitions (no gray screen)
+- [x] Black shutter animation on capture
+- [x] Photo maintains scale in preview
+- [ ] Test on physical iPhone for camera performance
+
+---

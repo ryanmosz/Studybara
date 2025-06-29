@@ -1,12 +1,100 @@
 /**
  * @file GroupListScreen.tsx - Main group list interface
- * @description Displays list of user's groups and group discovery. Basic version for navigation testing.
+ * @description Displays list of user's groups and group discovery with full UI
  * @module screens/main
  */
 
-import React from 'react';
-import { View, Text, StyleSheet, SafeAreaView } from 'react-native';
+import React, { useState } from 'react';
+import { 
+  View, 
+  Text, 
+  StyleSheet, 
+  SafeAreaView, 
+  FlatList,
+  TouchableOpacity,
+  SectionList
+} from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
+import { GroupDetailScreen } from './GroupDetailScreen';
+
+// Mock data types
+interface Group {
+  id: string;
+  name: string;
+  hasUnread: boolean;
+  isDirect?: boolean;
+  memberCount?: number;
+  lastMessage?: {
+    text: string;
+    timestamp: Date;
+  };
+}
+
+// Mock data for groups
+const mockUserGroups: Group[] = [
+  { 
+    id: '1', 
+    name: 'CS 101 Study Group', 
+    hasUnread: true, 
+    memberCount: 8,
+    lastMessage: {
+      text: 'Anyone doing the homework?',
+      timestamp: new Date(Date.now() - 5 * 60 * 1000), // 5 mins ago
+    }
+  },
+  { 
+    id: '2', 
+    name: 'John Doe', 
+    hasUnread: false, 
+    isDirect: true,
+    lastMessage: {
+      text: 'Thanks for the notes!',
+      timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000), // 2 hours ago
+    }
+  },
+  { 
+    id: '3', 
+    name: 'Math 201 Group', 
+    hasUnread: true, 
+    memberCount: 5,
+    lastMessage: {
+      text: 'Exam is next week',
+      timestamp: new Date(Date.now() - 30 * 60 * 1000), // 30 mins ago
+    }
+  },
+  { 
+    id: '4', 
+    name: 'Sarah Wilson', 
+    hasUnread: false, 
+    isDirect: true,
+    lastMessage: {
+      text: 'See you in class!',
+      timestamp: new Date(Date.now() - 24 * 60 * 60 * 1000), // 1 day ago
+    }
+  },
+];
+
+const mockAllGroups: Group[] = [
+  { id: '5', name: 'Physics 301', hasUnread: false, memberCount: 12 },
+  { id: '6', name: 'Chemistry Lab Partners', hasUnread: false, memberCount: 4 },
+  { id: '7', name: 'Study Cafe Regulars', hasUnread: false, memberCount: 15 },
+];
+
+/**
+ * Format timestamp for display
+ */
+const formatTimestamp = (date: Date): string => {
+  const now = new Date();
+  const diff = now.getTime() - date.getTime();
+  const minutes = Math.floor(diff / 60000);
+  const hours = Math.floor(diff / 3600000);
+  const days = Math.floor(diff / 86400000);
+  
+  if (minutes < 60) return `${minutes}m`;
+  if (hours < 24) return `${hours}h`;
+  return `${days}d`;
+};
 
 /**
  * Main screen displaying user's groups and group discovery
@@ -14,6 +102,105 @@ import { useTheme } from '../../hooks/useTheme';
  */
 export const GroupListScreen: React.FC = () => {
   const { theme } = useTheme();
+  const [showAllGroups, setShowAllGroups] = useState(false);
+  const [selectedGroup, setSelectedGroup] = useState<Group | null>(null);
+
+  // If a group is selected, show the detail screen
+  if (selectedGroup) {
+    return (
+      <GroupDetailScreen
+        groupId={selectedGroup.id}
+        groupName={selectedGroup.name}
+        onBack={() => setSelectedGroup(null)}
+      />
+    );
+  }
+
+  const renderGroupItem = ({ item }: { item: Group }) => (
+    <TouchableOpacity 
+      style={[styles.groupItem, { backgroundColor: theme.colors.card }]}
+      onPress={() => {
+        console.log('Navigate to group:', item.name);
+        setSelectedGroup(item); // Temporarily show detail screen
+      }}
+    >
+      {/* Avatar/Icon */}
+      <View style={[styles.avatar, { backgroundColor: theme.colors.primary + '20' }]}>
+        <MaterialIcons 
+          name={item.isDirect ? 'person' : 'group'} 
+          size={24} 
+          color={theme.colors.primary} 
+        />
+      </View>
+      
+      {/* Group Info */}
+      <View style={styles.groupInfo}>
+        <View style={styles.groupHeader}>
+          <Text style={[styles.groupName, { color: theme.colors.text }]}>
+            {item.name}
+          </Text>
+          {item.lastMessage && (
+            <Text style={[styles.timestamp, { color: theme.colors.placeholder }]}>
+              {formatTimestamp(item.lastMessage.timestamp)}
+            </Text>
+          )}
+        </View>
+        
+        <View style={styles.groupSubInfo}>
+          {item.lastMessage ? (
+            <Text 
+              style={[styles.lastMessage, { color: theme.colors.placeholder }]} 
+              numberOfLines={1}
+            >
+              {item.lastMessage.text}
+            </Text>
+          ) : (
+            <Text style={[styles.memberCount, { color: theme.colors.placeholder }]}>
+              {item.memberCount} members
+            </Text>
+          )}
+        </View>
+      </View>
+      
+      {/* Unread Indicator */}
+      {item.hasUnread && (
+        <View style={[styles.unreadDot, { backgroundColor: theme.colors.primary }]} />
+      )}
+    </TouchableOpacity>
+  );
+
+  const renderAllGroupItem = ({ item }: { item: Group }) => (
+    <View style={[styles.allGroupItem, { backgroundColor: theme.colors.card }]}>
+      <View style={styles.allGroupInfo}>
+        <Text style={[styles.groupName, { color: theme.colors.text }]}>
+          {item.name}
+        </Text>
+        <Text style={[styles.memberCount, { color: theme.colors.placeholder }]}>
+          {item.memberCount} members
+        </Text>
+      </View>
+      
+      <TouchableOpacity 
+        style={[styles.joinButton, { backgroundColor: theme.colors.primary }]}
+        onPress={() => console.log('Join group:', item.name)}
+      >
+        <Text style={styles.joinButtonText}>Join</Text>
+      </TouchableOpacity>
+    </View>
+  );
+
+  const sections = [
+    {
+      title: 'Your Groups',
+      data: mockUserGroups,
+      renderItem: renderGroupItem,
+    },
+    {
+      title: 'All Groups',
+      data: showAllGroups ? mockAllGroups : [],
+      renderItem: renderAllGroupItem,
+    },
+  ];
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: theme.colors.background }]}>
@@ -23,14 +210,48 @@ export const GroupListScreen: React.FC = () => {
         </Text>
       </View>
       
-      <View style={styles.content}>
-        <Text style={[styles.placeholder, { color: theme.colors.placeholder }]}>
-          Group list will appear here
-        </Text>
-        <Text style={[styles.subtext, { color: theme.colors.placeholder }]}>
-          Full UI coming in T104
-        </Text>
-      </View>
+      <SectionList
+        sections={sections}
+        keyExtractor={(item) => item.id}
+        renderSectionHeader={({ section }) => {
+          if (section.title === 'All Groups') {
+            return (
+              <TouchableOpacity
+                style={[styles.sectionHeader, { backgroundColor: theme.colors.background }]}
+                onPress={() => setShowAllGroups(!showAllGroups)}
+              >
+                <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
+                  {section.title}
+                </Text>
+                <MaterialIcons 
+                  name={showAllGroups ? 'expand-less' : 'expand-more'} 
+                  size={24} 
+                  color={theme.colors.text} 
+                />
+              </TouchableOpacity>
+            );
+          }
+          
+          return (
+            <View style={[styles.sectionHeader, { backgroundColor: theme.colors.background }]}>
+              <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
+                {section.title}
+              </Text>
+            </View>
+          );
+        }}
+        renderSectionFooter={() => <View style={styles.sectionFooter} />}
+        stickySectionHeadersEnabled={false}
+        contentContainerStyle={styles.listContent}
+      />
+      
+      {/* Floating Action Button */}
+      <TouchableOpacity
+        style={[styles.fab, { backgroundColor: theme.colors.primary }]}
+        onPress={() => console.log('Create new group')}
+      >
+        <MaterialIcons name="add" size={28} color="#FFFFFF" />
+      </TouchableOpacity>
     </SafeAreaView>
   );
 };
@@ -49,17 +270,109 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: '700',
   },
-  content: {
-    flex: 1,
-    justifyContent: 'center',
+  listContent: {
+    paddingBottom: 100,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 20,
+    paddingTop: 24,
+    paddingBottom: 12,
   },
-  placeholder: {
-    fontSize: 18,
-    marginBottom: 8,
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: '600',
   },
-  subtext: {
+  sectionFooter: {
+    height: 8,
+  },
+  groupItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    marginHorizontal: 16,
+    marginVertical: 4,
+    borderRadius: 12,
+  },
+  avatar: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  groupInfo: {
+    flex: 1,
+    marginLeft: 12,
+  },
+  groupHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 4,
+  },
+  groupName: {
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  timestamp: {
+    fontSize: 12,
+  },
+  groupSubInfo: {
+    flexDirection: 'row',
+  },
+  lastMessage: {
     fontSize: 14,
+    flex: 1,
+  },
+  memberCount: {
+    fontSize: 14,
+  },
+  unreadDot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    marginLeft: 8,
+  },
+  allGroupItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    marginHorizontal: 16,
+    marginVertical: 4,
+    borderRadius: 12,
+  },
+  allGroupInfo: {
+    flex: 1,
+  },
+  joinButton: {
+    paddingHorizontal: 20,
+    paddingVertical: 8,
+    borderRadius: 20,
+  },
+  joinButtonText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  fab: {
+    position: 'absolute',
+    bottom: 24,
+    right: 20,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    alignItems: 'center',
+    justifyContent: 'center',
+    elevation: 4,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
   },
 }); 

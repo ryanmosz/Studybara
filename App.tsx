@@ -24,7 +24,7 @@ import { PhotoPreview } from './src/components/camera/PhotoPreview';
 import { ModeToggle } from './src/components/camera/ModeToggle';
 import * as MediaLibrary from 'expo-media-library';
 import UIMockupScreen from './src/screens/test/UIMockupScreen';
-import { MockCameraView } from './src/screens/test/mockups/MockCameraView';
+import { CameraScreen } from './src/screens/main/CameraScreen';
 import { SwipeableScreens } from './src/components/ui/layout/SwipeableScreens';
 import { GroupListScreen } from './src/screens/main/GroupListScreen';
 import { PageIndicator } from './src/components/ui/layout/PageIndicator';
@@ -275,7 +275,7 @@ const MainTabs = () => {
         onPageChange={handlePageChange}
       >
         <GroupListScreen />
-        <MockCameraView
+        <CameraScreen
           mode={mode}
           onModeToggle={toggleMode}
           onNavigateLeft={() => console.log('Navigate left')}
