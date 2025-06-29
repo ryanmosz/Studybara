@@ -506,6 +506,32 @@ Modified `StudyGuideModal.tsx` to:
 4. Clean up the temp file after upload
 5. Handle the "no embeddings found" error gracefully
 
+## T403.5 - On-Demand Embedding Generation ✅ COMPLETE
+
+### Enhancement Implemented
+Previously, users had to wait 15-20 seconds after uploading documents before they could generate study guides. Now embeddings are generated on-demand when needed!
+
+### How It Works
+1. User uploads documents (no automatic embedding generation)
+2. User selects documents for study guide
+3. When "Generate" is pressed:
+   - System checks if documents have embeddings
+   - If not, fetches content from storage
+   - Processes embeddings on-the-fly
+   - Generates study guide immediately
+4. Shows progress: "Processing documents..." → "Indexing documents..." → "Formatting study guide..."
+
+### Code Changes
+- `rag-langchain.ts`: Added on-demand embedding check and processing
+- `documents.ts`: Added `getDocumentContent()` to fetch from storage
+- `StudyGuideModal.tsx`: Better progress messages and retry logic
+
+### Benefits
+- ✅ No waiting after document upload
+- ✅ Immediate study guide generation
+- ✅ Better user experience
+- ✅ Embeddings only generated when needed (saves resources)
+
 ### Code Changes
 ```javascript
 // Now creates a proper temporary file
