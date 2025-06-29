@@ -7,6 +7,7 @@
 import { supabase } from './supabase';
 import { Document } from '../types/database';
 import { sendDocumentMessage } from './messages';
+import * as FileSystem from 'expo-file-system';
 
 /**
  * Upload a document to Supabase storage and create metadata
@@ -22,38 +23,31 @@ export async function uploadDocument(
 ): Promise<Document> {
   try {
     console.log('[uploadDocument] Starting upload:', file.name, 'size:', file.size);
+    console.log('[uploadDocument] File URI:', file.uri);
     
-    // 1. Read file content - handle React Native file URIs properly
+    // 1. Read file content using Expo FileSystem
+    let fileContent: string;
     let blob: Blob;
     
     try {
-      const response = await fetch(file.uri);
+      // Use FileSystem to read the file content
+      fileContent = await FileSystem.readAsStringAsync(file.uri, {
+        encoding: FileSystem.EncodingType.UTF8,
+      });
       
-      // Check if response is ok
-      if (!response.ok) {
-        throw new Error(`Failed to fetch file: ${response.status}`);
+      console.log('[uploadDocument] File content length:', fileContent.length);
+      console.log('[uploadDocument] First 100 chars:', fileContent.substring(0, 100));
+      
+      if (fileContent.length === 0) {
+        throw new Error('File content is empty');
       }
       
-      // Try to get blob directly
-      blob = await response.blob();
-      
-      // Validate blob size
-      if (blob.size === 0) {
-        console.error('[uploadDocument] Blob is empty, trying text approach');
-        // If blob is empty, try reading as text and creating new blob
-        const textResponse = await fetch(file.uri);
-        const text = await textResponse.text();
-        if (text.length > 0) {
-          blob = new Blob([text], { type: 'text/plain' });
-        } else {
-          throw new Error('File content is empty');
-        }
-      }
-      
+      // Create blob from the file content
+      blob = new Blob([fileContent], { type: 'text/plain' });
       console.log('[uploadDocument] Blob size:', blob.size);
-    } catch (fetchError) {
-      console.error('[uploadDocument] Error fetching file:', fetchError);
-      throw new Error(`Failed to read file content: ${fetchError.message}`);
+    } catch (fileError) {
+      console.error('[uploadDocument] Error reading file:', fileError);
+      throw new Error(`Failed to read file content: ${fileError.message}`);
     }
 
     // 2. Generate unique filename
