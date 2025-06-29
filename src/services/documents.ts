@@ -143,15 +143,33 @@ export async function deleteDocument(
 
     // 2. Check if user has permission (uploader or group admin)
     if (document.uploaded_by !== userId) {
-      // Could add group admin check here
+      console.log('User does not have permission to delete this document');
       return false;
     }
 
-    // 3. Delete from storage
-    const fileName = document.file_url.split('/').slice(-2).join('/');
-    await supabase.storage.from('documents').remove([fileName]);
+    // 3. Update any messages that reference this document
+    const { error: updateError } = await supabase
+      .from('messages')
+      .update({ document_id: null })
+      .eq('document_id', documentId);
 
-    // 4. Delete from database
+    if (updateError) {
+      console.error('Error updating messages:', updateError);
+      throw updateError;
+    }
+
+    // 4. Delete from storage
+    const fileName = document.file_url.split('/').slice(-2).join('/');
+    const { error: storageError } = await supabase.storage
+      .from('documents')
+      .remove([fileName]);
+
+    if (storageError) {
+      console.error('Error deleting from storage:', storageError);
+      // Continue anyway - the file might already be gone
+    }
+
+    // 5. Delete from database
     const { error: deleteError } = await supabase
       .from('documents')
       .delete()
@@ -159,6 +177,7 @@ export async function deleteDocument(
 
     if (deleteError) throw deleteError;
 
+    console.log('Document deleted successfully:', documentId);
     return true;
   } catch (error) {
     console.error('Error deleting document:', error);

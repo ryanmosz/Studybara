@@ -17,6 +17,7 @@ import {
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
 import { useDocuments } from '../../hooks/useDocuments';
+import { useAuth } from '../../hooks/useAuth';
 import { LoadingIndicator } from '../ui/status/LoadingIndicator';
 import { DocumentUploadOverlay } from './DocumentUploadOverlay';
 import { DocumentViewer } from './DocumentViewer';
@@ -73,6 +74,7 @@ interface DocumentsListProps {
  */
 export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
   const { theme, mode } = useTheme();
+  const { user } = useAuth();
   const { documents, isLoading, isUploading, uploadFile, deleteDoc, refresh } = useDocuments(groupId);
   const [showUploadOverlay, setShowUploadOverlay] = useState(false);
   const [selectedDoc, setSelectedDoc] = useState<any>(null);
@@ -97,7 +99,7 @@ export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
       `Size: ${formatFileSize(doc.file_size || 0)}\nUploaded by: ${doc.uploader?.display_name || 'Unknown'}\nDate: ${formatUploadDate(doc.created_at)}`,
       [
         { text: 'View', onPress: () => viewDocument(doc) },
-        ...(doc.uploaded_by === doc.uploader?.id ? [
+        ...(user && doc.uploaded_by === user.id ? [
           { text: 'Delete', onPress: () => confirmDelete(doc), style: 'destructive' as const }
         ] : []),
         { text: 'Cancel', style: 'cancel' },
