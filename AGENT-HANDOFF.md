@@ -158,21 +158,23 @@ T103 complete. Ready to mark task as done and proceed to T104.
 
 ### T104.5 What was accomplished:
 1. **Created DocumentsList Component** (`src/components/documents/DocumentsList.tsx`)
-   - Upload button with accent color and readable text
-   - Document list with rich metadata:
-     - File type icons (PDF, Word, images, spreadsheets, etc.)
+   - Upload button for text files only
+   - Document list showing text file metadata:
+     - File type icons (different for .txt and .md files)
      - File names with ellipsis for long names
      - File sizes (formatted as KB/MB)
      - Upload date/time (smart formatting: "2h ago", "Yesterday", etc.)
      - Uploader name
    - Pull-to-refresh functionality
-   - Empty state with helpful message and icon
+   - Empty state with message about text file requirement
    - Tap document for info alert (placeholder for Phase 3 viewer)
-   - Upload hint showing supported file types
-   - Mock data showing variety of document types
+   - Upload hint: "Text files only (.txt, .md) for AI study assistance"
+   - Mock data showing only text files for RAG support
 
 2. **Updated GroupDetailScreen**
    - Replaced documents tab placeholder with actual DocumentsList component
+
+**Note**: Documents are limited to text files (.txt, .md) for RAG (Retrieval-Augmented Generation) support in the AI assistant feature.
 
 ### T104.4 What was accomplished:
 1. **Created MessageList Component** (`src/components/messages/MessageList.tsx`)
