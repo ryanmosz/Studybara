@@ -9,7 +9,7 @@ import { Document } from '../types/database';
 import { sendDocumentMessage } from './messages';
 import * as FileSystem from 'expo-file-system';
 import { decode } from 'base64-arraybuffer';
-import { generateEmbedding, chunkText } from './openai';
+import { processDocument, deleteDocumentEmbeddings } from './rag-langchain';
 
 /**
  * Upload a document to Supabase storage and create metadata
@@ -43,7 +43,7 @@ export async function uploadDocument(
         throw new Error('File content is empty');
       }
       
-      // Also read as text for embedding generation
+      // Also read as text for RAG processing
       textContent = await FileSystem.readAsStringAsync(file.uri, {
         encoding: FileSystem.EncodingType.UTF8,
       });
@@ -87,40 +87,8 @@ export async function uploadDocument(
 
     console.log('[uploadDocument] Public URL:', publicUrl);
 
-    // 5. Generate embeddings for the document
-    let embeddings: number[] | null = null;
-    let embeddingChunks: any[] | null = null;
-    
-    try {
-      console.log('[uploadDocument] Generating embeddings...');
-      
-      // For smaller documents, generate a single embedding
-      if (textContent.length < 4000) { // ~1000 tokens
-        embeddings = await generateEmbedding(textContent);
-      } else {
-        // For larger documents, chunk and store the first chunk's embedding
-        const chunks = chunkText(textContent);
-        console.log(`[uploadDocument] Document chunked into ${chunks.length} parts`);
-        
-        // Generate embedding for the first chunk as the document embedding
-        embeddings = await generateEmbedding(chunks[0]);
-        
-        // Store chunk information for future retrieval
-        embeddingChunks = chunks.map((chunk, index) => ({
-          index,
-          text: chunk.substring(0, 200), // Store preview only
-          length: chunk.length
-        }));
-      }
-      
-      console.log('[uploadDocument] Embeddings generated successfully');
-    } catch (embeddingError) {
-      console.error('[uploadDocument] Error generating embeddings:', embeddingError);
-      // Continue without embeddings - they can be generated later
-    }
-
-    // 6. Create document metadata with embeddings
-    const documentData: any = {
+    // 5. Create document metadata in database (without embeddings)
+    const documentData = {
       filename: file.name,
       file_url: publicUrl,
       file_size: arrayBuffer.byteLength,
@@ -128,16 +96,6 @@ export async function uploadDocument(
       group_id: groupId,
       uploaded_by: userId,
     };
-    
-    // Add embeddings if generated successfully
-    if (embeddings) {
-      documentData.embeddings = JSON.stringify(embeddings);
-      documentData.embedding_model = 'text-embedding-ada-002';
-      
-      if (embeddingChunks) {
-        documentData.embedding_chunks = embeddingChunks;
-      }
-    }
 
     const { data: document, error: dbError } = await supabase
       .from('documents')
@@ -149,6 +107,25 @@ export async function uploadDocument(
       // Clean up uploaded file on database error
       await supabase.storage.from('documents').remove([fileName]);
       throw dbError;
+    }
+
+    // 6. Process document with Pinecone RAG service
+    try {
+      console.log('[uploadDocument] Processing document with RAG service...');
+      
+      await processDocument(textContent, {
+        documentId: document.id,
+        groupId: groupId,
+        filename: file.name,
+        uploadedBy: userId,
+        documentType: 'text', // You can make this dynamic based on file extension
+      });
+      
+      console.log('[uploadDocument] RAG processing complete');
+    } catch (ragError) {
+      console.error('[uploadDocument] RAG processing error:', ragError);
+      // Don't fail the upload if RAG processing fails - the document is still usable
+      // Could implement a retry mechanism here
     }
 
     // 7. Send auto-generated message for the document
@@ -283,7 +260,16 @@ export async function deleteDocument(
       // Continue anyway - the file might already be gone
     }
 
-    // 5. Delete from database
+    // 5. Delete embeddings from Pinecone
+    try {
+      await deleteDocumentEmbeddings(documentId, document.group_id);
+      console.log('Document embeddings deleted from Pinecone');
+    } catch (pineconeError) {
+      console.error('Error deleting from Pinecone:', pineconeError);
+      // Continue anyway - the document can still be deleted
+    }
+
+    // 6. Delete from database
     const { error: deleteError } = await supabase
       .from('documents')
       .delete()
