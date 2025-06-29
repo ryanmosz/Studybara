@@ -4,7 +4,7 @@
  * @module components/assistant
  */
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   View,
   Text,
@@ -104,6 +104,16 @@ export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
   const [messages, setMessages] = useState<AssistantMessage[]>(mockMessages);
   const [inputText, setInputText] = useState('');
   const [showTools, setShowTools] = useState(false);
+  const flatListRef = useRef<FlatList<AssistantMessage>>(null);
+
+  // Auto-scroll to bottom when messages change
+  useEffect(() => {
+    if (flatListRef.current && messages.length > 0) {
+      setTimeout(() => {
+        flatListRef.current?.scrollToEnd({ animated: true });
+      }, 100);
+    }
+  }, [messages]);
 
   const handleSend = () => {
     if (!inputText.trim()) return;
@@ -241,11 +251,14 @@ export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
         </View>
       ) : (
         <FlatList
+          ref={flatListRef}
           data={messages}
           renderItem={renderMessage}
           keyExtractor={(item) => item.id}
           contentContainerStyle={styles.messagesList}
           showsVerticalScrollIndicator={false}
+          onContentSizeChange={() => flatListRef.current?.scrollToEnd({ animated: true })}
+          onLayout={() => flatListRef.current?.scrollToEnd({ animated: false })}
         />
       )}
 
