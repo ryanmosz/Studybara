@@ -16,6 +16,9 @@ import { useCamera } from '../../hooks/useCamera';
 import { dayTheme, nightTheme } from '../../constants/themes';
 import { Toast } from '../../components/ui/Toast';
 import { useTheme } from '../../hooks/useTheme';
+import { sendPhotoMessage } from '../../services/messages';
+import { supabase } from '../../services/supabase';
+import { useAuth } from '../../hooks/useAuth';
 
 interface CameraScreenProps {
   mode: 'day' | 'night';
@@ -49,6 +52,7 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
   const theme = mode === 'day' ? dayTheme : nightTheme;
   const cameraRef = useRef<ExpoCamera | null>(null);
   const { isGranted } = useCamera();
+  const { user } = useAuth();
   
   // Animation values for shutter effect
   const shutterAnimation = useRef(new Animated.Value(0)).current;
@@ -148,20 +152,16 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
     
     if (groupId && caption !== undefined) {
       // Sending to a specific group with caption
-      // Try to find the group name from mock data or use preselected name
-      const mockGroups = [
-        { id: '1', name: 'CS 101 Study Group' },
-        { id: '2', name: 'John Doe' },
-        { id: '3', name: 'Math 201 Group' },
-        { id: '4', name: 'Sarah Wilson' },
-        { id: '5', name: 'Physics 301' },
-        { id: '6', name: 'Chemistry Lab Partners' },
-        { id: '7', name: 'Study Cafe Regulars' },
-      ];
+      if (!user) {
+        console.error('No authenticated user');
+        setToastMessage('Please sign in to send photos');
+        setToastType('error');
+        setShowToast(true);
+        return;
+      }
       
-      const groupName = mockGroups.find(g => g.id === groupId)?.name || 
-                       preselectedGroupName || 
-                       'Unknown Group';
+      // Use real group names once we have real groups
+      const groupName = preselectedGroupName || 'Group';
       
       console.log(`Sending to group ${groupId} (${groupName}): "${caption}"`);
       
@@ -171,33 +171,93 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
       // Show sending overlay
       setSendingGroupName(groupName);
       setShowSendingOverlay(true);
+      setIsSending(true);
       
-      // Animate the overlay
-      Animated.sequence([
-        Animated.timing(sendingOpacity, {
-          toValue: 1,
-          duration: 200,
-          useNativeDriver: true,
-        }),
-        Animated.delay(1500),
+      // Start animation
+      Animated.timing(sendingOpacity, {
+        toValue: 1,
+        duration: 200,
+        useNativeDriver: true,
+      }).start();
+      
+      try {
+        // Convert local URI to blob for upload
+        const response = await fetch(photoUri);
+        const blob = await response.blob();
+        
+        // Upload to Supabase storage
+        const fileName = `${user.id}/${Date.now()}-photo.jpg`;
+        const { data: uploadData, error: uploadError } = await supabase.storage
+          .from('media')
+          .upload(fileName, blob, {
+            contentType: 'image/jpeg',
+          });
+        
+        if (uploadError) {
+          throw uploadError;
+        }
+        
+        // Get public URL
+        const { data: urlData } = supabase.storage
+          .from('media')
+          .getPublicUrl(fileName);
+        
+        const publicUrl = urlData.publicUrl;
+        
+        // Send the message
+        const message = await sendPhotoMessage(groupId, publicUrl, caption);
+        
+        if (!message) {
+          throw new Error('Failed to send message');
+        }
+        
+        console.log('Photo message sent successfully:', message.id);
+        
+        // Success animation
+        Animated.sequence([
+          Animated.delay(800),
+          Animated.timing(sendingOpacity, {
+            toValue: 0,
+            duration: 200,
+            useNativeDriver: true,
+          }),
+        ]).start(() => {
+          setShowSendingOverlay(false);
+          setIsSending(false);
+          
+          // Show success toast
+          setToastMessage(`Sent to ${groupName}!`);
+          setToastType('success');
+          setShowToast(true);
+          
+          // Call parent callback if provided
+          if (onPhotoSent) {
+            onPhotoSent();
+          }
+        });
+        
+      } catch (error) {
+        console.error('Failed to send photo:', error);
+        
+        // Hide overlay
         Animated.timing(sendingOpacity, {
           toValue: 0,
           duration: 200,
           useNativeDriver: true,
-        }),
-      ]).start(() => {
-        setShowSendingOverlay(false);
+        }).start(() => {
+          setShowSendingOverlay(false);
+          setIsSending(false);
+        });
         
-        // Show success toast
-        setToastMessage(`Sent to ${groupName}!`);
-        setToastType('success');
+        // Show error toast
+        setToastMessage('Failed to send photo');
+        setToastType('error');
         setShowToast(true);
         
-        // Call parent callback if provided
-        if (onPhotoSent) {
-          onPhotoSent();
-        }
-      });
+        // Go back to preview so user can retry
+        setCapturedPhoto(photoUri);
+      }
+      
     } else {
       // Just saving to gallery
       setIsSaving(true);

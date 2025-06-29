@@ -89,13 +89,13 @@
   - [x] T201.5 Add real-time group updates
   - [x] T201.6 Connect blue dot unread indicators
   - [x] T201.7 Test group operations with real data
-- [ ] T202 Wire Up Messaging System
+- [x] T202 Wire Up Messaging System
   - [x] T202.1 Create messages service with Supabase
   - [x] T202.2 Connect MessageList to real data
   - [x] T202.3 Add real-time subscription setup
-  - [ ] T202.4 Implement message sending from camera
-  - [ ] T202.5 Add message type handling
-  - [ ] T202.6 Test real-time message updates
+  - [x] T202.4 Implement message sending from camera
+  - [x] T202.5 Add message type handling
+  - [x] T202.6 Test real-time message updates
 - [ ] T203 Activate Navigation Features
   - [ ] T203.1 Connect group list to group details navigation
   - [ ] T203.2 Wire up "Respond" button to camera
