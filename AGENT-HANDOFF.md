@@ -438,6 +438,7 @@ Please confirm all tests pass! 🎉
 8. **Corrected AssistantTab fix** - Applied the WORKING fix: removed send button, use keyboard Send key (commit: fb6573f)
 9. **Fixed Send key behavior** - Changed blurOnSubmit to true so Send actually sends (commit: a92b1be)
 10. **Added auto-scroll to AssistantTab** - Chat now scrolls to show new messages automatically (commit: 18feee2)
+11. **Documented iOS keyboard limitation** - Multiline inputs always show "return" on iOS, even though it acts as send (commit: d2d2328)
 
 ### Keyboard Double-Tap Fix Applied To:
 - ✅ **PhotoPreview** - Uses keyboard Send key with blurOnSubmit={false} (single-line input)
@@ -448,6 +449,7 @@ Please confirm all tests pass! 🎉
 - For single-line inputs: blurOnSubmit={false} works
 - For multiline inputs: blurOnSubmit={true} required to make Send key actually send
 - The ScrollView approach does NOT work for this double-tap issue
+- **iOS Limitation**: With multiline TextInputs, iOS always shows "return" instead of "send" on the keyboard, even with returnKeyType="send". The functionality works correctly (tapping return sends the message), but the visual label cannot be changed. This is a known iOS behavior with no workaround.
 
 ### Ready for Testing:
 - Complete T104 verification checklist above

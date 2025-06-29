@@ -93,8 +93,7 @@ interface AssistantTabProps {
  * AI Assistant tab component
  * 
  * NOTE: Uses keyboard Send key instead of separate button to fix iOS double-tap issue.
- * returnKeyType="send" with onSubmitEditing handles message sending.
- * This prevents the keyboard blur/tap issue that occurs with separate buttons.
+ * Single-line input to show proper "Send" key and match behavior.
  * 
  * @param {AssistantTabProps} props - Component props
  * @returns {JSX.Element} Assistant tab interface
@@ -289,11 +288,11 @@ export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
           onChangeText={setInputText}
           placeholder="Ask a question..."
           placeholderTextColor={theme.colors.placeholder}
-          multiline
+          multiline={false}
           maxLength={500}
           editable={!showTools}
-          blurOnSubmit={true}  // This makes it send instead of newline
-          returnKeyType="send"  // iOS shows "return" with multiline, but it acts as send
+          blurOnSubmit={false}
+          returnKeyType="send"
           onSubmitEditing={handleSend}
         />
       </View>
@@ -352,8 +351,7 @@ const styles = StyleSheet.create({
   },
   textInput: {
     flex: 1,
-    minHeight: 44,
-    maxHeight: 120,
+    height: 44,
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderRadius: 22,
