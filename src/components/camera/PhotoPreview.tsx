@@ -186,43 +186,8 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                 </View>
               )}
               
-              {/* Caption input - only show when group is selected */}
-              {selectedGroup && (
-                <>
-                  <View style={[
-                    styles.captionContainer,
-                    { 
-                      backgroundColor: theme.colors.background + 'E6',
-                      borderColor: theme.colors.accent,
-                      borderWidth: 2,
-                    }
-                  ]}>
-                    <TextInput
-                      ref={captionInputRef}
-                      style={[styles.captionInput, { color: theme.colors.text }]}
-                      placeholder="Add a caption (optional)..."
-                      placeholderTextColor={theme.colors.placeholder}
-                      value={caption}
-                      onChangeText={setCaption}
-                      multiline
-                      maxLength={200}
-                      editable={!disabled}
-                      blurOnSubmit={true}
-                      returnKeyType="send"
-                      onSubmitEditing={() => {
-                        if (!disabled) {
-                          handleSend();
-                        }
-                      }}
-                    />
-                  </View>
-                  {/* Massive spacer for keyboard on iOS - fuck it, let's go big */}
-                  {Platform.OS === 'ios' && <View style={{ height: 300 }} />}
-                </>
-              )}
-              
-              {/* Action buttons */}
-              <View style={[styles.buttonsRow, selectedGroup && { marginBottom: 20 }]}>
+              {/* Action buttons - show FIRST when group is selected */}
+              <View style={[styles.buttonsRow, selectedGroup && { marginBottom: 12 }]}>
                 {/* Retake button */}
                 <Pressable 
                   style={({ pressed }) => [
@@ -280,6 +245,41 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                   </Pressable>
                 )}
               </View>
+              
+              {/* Caption input - show AFTER buttons when group is selected */}
+              {selectedGroup && (
+                <>
+                  <View style={[
+                    styles.captionContainer,
+                    { 
+                      backgroundColor: theme.colors.background + 'E6',
+                      borderColor: theme.colors.accent,
+                      borderWidth: 2,
+                    }
+                  ]}>
+                    <TextInput
+                      ref={captionInputRef}
+                      style={[styles.captionInput, { color: theme.colors.text }]}
+                      placeholder="Add a caption (optional)..."
+                      placeholderTextColor={theme.colors.placeholder}
+                      value={caption}
+                      onChangeText={setCaption}
+                      multiline
+                      maxLength={200}
+                      editable={!disabled}
+                      blurOnSubmit={true}
+                      returnKeyType="send"
+                      onSubmitEditing={() => {
+                        if (!disabled) {
+                          handleSend();
+                        }
+                      }}
+                    />
+                  </View>
+                  {/* Spacer for keyboard on iOS */}
+                  {Platform.OS === 'ios' && <View style={{ height: 200 }} />}
+                </>
+              )}
             </View>
           </View>
         )}
