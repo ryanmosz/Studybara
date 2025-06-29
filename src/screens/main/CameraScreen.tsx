@@ -28,8 +28,6 @@ interface CameraScreenProps {
 export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRight, onExit, onLogout, isInTestMode = false }: CameraScreenProps) => {
   const [showControls, setShowControls] = useState(false);
   const [showCameraSubmenu, setShowCameraSubmenu] = useState(false);
-  const [showGroupsSubmenu, setShowGroupsSubmenu] = useState(false);
-  const [selectedGroup, setSelectedGroup] = useState<string | null>(null);
   const [showSendingOverlay, setShowSendingOverlay] = useState(false);
   const [flashMode, setFlashMode] = useState<'off' | 'on' | 'auto'>('off');
   const [zoomLevel, setZoomLevel] = useState(0);
@@ -38,6 +36,7 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
   const [isCapturing, setIsCapturing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isCameraReady, setIsCameraReady] = useState(false);
+  const [sendingGroupName, setSendingGroupName] = useState<string>('');
   const theme = mode === 'day' ? dayTheme : nightTheme;
   const cameraRef = useRef<ExpoCamera | null>(null);
   const { isGranted } = useCamera();
@@ -135,13 +134,14 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
   };
   
   // Handle confirm - saves to camera roll with loading state or sends to group
-  const handleConfirm = async (photoUri: string, caption?: string) => {
-    console.log('Photo confirmed:', photoUri, 'Caption:', caption);
+  const handleConfirm = async (photoUri: string, caption?: string, groupId?: string) => {
+    console.log('Photo confirmed:', photoUri, 'Caption:', caption, 'Group:', groupId);
     setIsSaving(true);
     
-    if (selectedGroup) {
+    if (groupId) {
       // Send to group (mock for now)
-      const groupName = mockGroups.find(g => g.id === selectedGroup)?.name;
+      const groupName = mockGroups.find(g => g.id === groupId)?.name || '';
+      setSendingGroupName(groupName);
       console.log(`Sending photo to ${groupName} with caption: ${caption}`);
       
       // Show sending overlay
@@ -165,6 +165,7 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
             useNativeDriver: true,
           }).start(() => {
             setShowSendingOverlay(false);
+            setSendingGroupName('');
           });
         }, 500);
       }, 1000);
@@ -203,34 +204,6 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
     }
   };
   
-  // Handle group selection
-  const handleGroupSelect = (groupId: string, groupName: string) => {
-    setSelectedGroup(groupId);
-    
-    // Close menu immediately and show toast right away
-    setShowGroupsSubmenu(false);
-    setShowControls(false);
-    
-    // Show sending overlay immediately
-    setShowSendingOverlay(true);
-    Animated.timing(sendingOpacity, {
-      toValue: 1,
-      duration: 150,
-      useNativeDriver: true,
-    }).start();
-    
-    // Hide overlay after just 500ms
-    setTimeout(() => {
-      Animated.timing(sendingOpacity, {
-        toValue: 0,
-        duration: 2000,
-        useNativeDriver: true,
-      }).start(() => {
-        setShowSendingOverlay(false);
-      });
-    }, 500);
-  };
-  
   return (
     <View style={styles.container}>
       {/* Camera View - always mounted */}
@@ -257,8 +230,6 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
             onRetake={handleRetake}
             onConfirm={handleConfirm}
             disabled={isSaving}
-            selectedGroupId={selectedGroup}
-            selectedGroupName={mockGroups.find(g => g.id === selectedGroup)?.name}
           />
           {/* Loading overlay while saving */}
           {isSaving && (
@@ -266,7 +237,7 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
               <View style={[styles.loadingContainer, { backgroundColor: theme.colors.background }]}>
                 <ActivityIndicator size="large" color={theme.colors.primary} />
                 <Text style={[styles.loadingText, { color: theme.colors.text }]}>
-                  {selectedGroup ? 'Sending...' : 'Saving to gallery...'}
+                  Saving...
                 </Text>
               </View>
             </View>
@@ -303,7 +274,7 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
               <View style={[styles.sendingContainer, { backgroundColor: theme.colors.background }]}>
                 <MaterialIcons name="send" size={24} color={theme.colors.accent} />
                 <Text style={[styles.sendingText, { color: theme.colors.text }]}>
-                  Sending to {mockGroups.find(g => g.id === selectedGroup)?.name}
+                  Sending to {sendingGroupName}
                 </Text>
               </View>
             </Animated.View>
@@ -382,51 +353,8 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
             </View>
           )}
           
-          {/* Groups submenu (when visible) */}
-          {showGroupsSubmenu && (
-            <View style={styles.groupsSubmenuContainer}>
-              <View style={[styles.groupsSubmenu, { backgroundColor: theme.colors.background + 'E6' }]}>
-                <TouchableOpacity 
-                  style={styles.submenuHeader}
-                  onPress={() => setShowGroupsSubmenu(false)}
-                >
-                  <MaterialIcons name="arrow-back" size={24} color={theme.colors.text} />
-                  <Text style={[styles.submenuTitle, { color: theme.colors.text, marginLeft: 12 }]}>
-                    Select Group
-                  </Text>
-                </TouchableOpacity>
-                
-                {/* Group list with radio buttons */}
-                {mockGroups.map((group) => (
-                  <TouchableOpacity
-                    key={group.id}
-                    style={[
-                      styles.groupItem,
-                      selectedGroup === group.id && { backgroundColor: theme.colors.accent + '20' }
-                    ]}
-                    onPress={() => handleGroupSelect(group.id, group.name)}
-                  >
-                    <View style={styles.radioButton}>
-                      {selectedGroup === group.id && (
-                        <View style={[styles.radioButtonDot, { backgroundColor: theme.colors.accent }]} />
-                      )}
-                    </View>
-                    <View style={styles.groupInfo}>
-                      <Text style={[styles.groupName, { color: theme.colors.text }]}>
-                        {group.name}
-                      </Text>
-                      <Text style={[styles.groupMembers, { color: theme.colors.placeholder }]}>
-                        {group.memberCount} members
-                      </Text>
-                    </View>
-                  </TouchableOpacity>
-                ))}
-              </View>
-            </View>
-          )}
-          
           {/* Expanded controls menu (when visible) */}
-          {showControls && !showCameraSubmenu && !showGroupsSubmenu && (
+          {showControls && !showCameraSubmenu && (
             <View style={styles.expandedControlsContainer}>
               <View style={[styles.expandedControls, { backgroundColor: theme.colors.background + 'E6' }]}>
                 
@@ -450,27 +378,6 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
                   />
                   <Text style={[styles.controlLabel, { color: theme.colors.text }]}>
                     Camera
-                  </Text>
-                  <MaterialIcons
-                    name="chevron-right"
-                    size={20}
-                    color={theme.colors.text}
-                    style={{ marginLeft: 'auto' }}
-                  />
-                </TouchableOpacity>
-                
-                {/* Groups submenu button - placeholder for now */}
-                <TouchableOpacity 
-                  style={styles.controlItem} 
-                  onPress={() => setShowGroupsSubmenu(true)}
-                >
-                  <MaterialIcons
-                    name="group"
-                    size={24}
-                    color={theme.colors.text}
-                  />
-                  <Text style={[styles.controlLabel, { color: theme.colors.text }]}>
-                    Groups
                   </Text>
                   <MaterialIcons
                     name="chevron-right"
@@ -531,11 +438,10 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
               onPress={() => {
                 setShowControls(!showControls);
                 if (showCameraSubmenu) setShowCameraSubmenu(false);
-                if (showGroupsSubmenu) setShowGroupsSubmenu(false);
               }}
             >
               <MaterialIcons
-                name={(showControls || showCameraSubmenu || showGroupsSubmenu) ? "close" : "tune"}
+                name={(showControls || showCameraSubmenu) ? "close" : "tune"}
                 size={28}
                 color={theme.colors.background}
               />
@@ -697,49 +603,6 @@ const styles = StyleSheet.create({
   loadingText: {
     fontSize: 16,
     fontWeight: '500',
-  },
-  groupsSubmenuContainer: {
-    position: 'absolute',
-    bottom: 120,
-    left: 20,
-  },
-  groupsSubmenu: {
-    borderRadius: 20,
-    padding: 16,
-    minWidth: 180,
-    gap: 16,
-  },
-  groupItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    paddingVertical: 8,
-    paddingHorizontal: 8,
-    borderRadius: 8,
-  },
-  radioButton: {
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    borderWidth: 2,
-    borderColor: '#888',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  radioButtonDot: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-  },
-  groupInfo: {
-    flex: 1,
-  },
-  groupName: {
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  groupMembers: {
-    fontSize: 12,
   },
   sendingOverlay: {
     position: 'absolute',

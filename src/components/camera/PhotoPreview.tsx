@@ -33,13 +33,9 @@ export interface PhotoPreviewProps {
   /** Callback when user wants to retake the photo */
   onRetake: () => void;
   /** Callback when user confirms the photo */
-  onConfirm: (photoUri: string, caption?: string) => void;
+  onConfirm: (photoUri: string, caption?: string, groupId?: string) => void;
   /** Whether buttons are disabled (e.g., during save) */
   disabled?: boolean;
-  /** Selected group ID (if any) */
-  selectedGroupId?: string | null;
-  /** Selected group name (if any) */
-  selectedGroupName?: string | null;
 }
 
 /**
@@ -52,15 +48,23 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
   onRetake,
   onConfirm,
   disabled = false,
-  selectedGroupId = null,
-  selectedGroupName = null,
 }) => {
   const { theme, mode } = useTheme();
   const [imageLoaded, setImageLoaded] = useState(false);
   const [caption, setCaption] = useState('');
+  const [selectedGroup, setSelectedGroup] = useState<{ id: string; name: string } | null>(null);
+  const [showGroupSelection, setShowGroupSelection] = useState(false);
   const [keyboardHeight, setKeyboardHeight] = useState(0);
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const captionInputRef = useRef<TextInput>(null);
+
+  // Mock groups data for now
+  const mockGroups = [
+    { id: '1', name: 'CS61A Study Group', memberCount: 12 },
+    { id: '2', name: 'Physics 7A', memberCount: 8 },
+    { id: '3', name: 'Math 1B Help', memberCount: 15 },
+    { id: '4', name: 'Chem Lab Partners', memberCount: 4 },
+  ];
 
   useEffect(() => {
     // Preload the image
@@ -99,8 +103,26 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
     if (!disabled) {
       captionInputRef.current?.blur(); // Blur input first
       Keyboard.dismiss(); // Dismiss keyboard immediately
-      onConfirm(photoUri, caption);
+      // Save to gallery
+      onConfirm(photoUri);
     }
+  };
+
+  const handleSend = () => {
+    if (selectedGroup) {
+      // If group is selected, send the photo
+      captionInputRef.current?.blur();
+      Keyboard.dismiss();
+      onConfirm(photoUri, caption, selectedGroup.id);
+    } else {
+      // Show group selection
+      setShowGroupSelection(true);
+    }
+  };
+
+  const handleGroupSelect = (group: { id: string; name: string }) => {
+    setSelectedGroup(group);
+    setShowGroupSelection(false);
   };
 
   const handleRetake = () => {
@@ -108,11 +130,10 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
       captionInputRef.current?.blur(); // Blur input first
       Keyboard.dismiss(); // Dismiss keyboard immediately
       setCaption(''); // Clear caption on retake
+      setSelectedGroup(null); // Clear group selection
       onRetake();
     }
   };
-
-  const isGroupSelected = selectedGroupId !== null;
 
   return (
     <View style={styles.container}>
@@ -139,8 +160,8 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                 paddingBottom: 50,
               }
             ]}>
-              {/* Selected group indicator - moved above caption */}
-              {isGroupSelected && (
+              {/* Show selected group if any */}
+              {selectedGroup && (
                 <View style={[
                   styles.groupIndicator, 
                   { backgroundColor: theme.colors.background + 'CC' }
@@ -149,13 +170,13 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                     styles.groupIndicatorText, 
                     { color: mode === 'day' ? theme.colors.primary : theme.colors.secondary }
                   ]}>
-                    Sending to: {selectedGroupName}
+                    Sending to: {selectedGroup.name}
                   </Text>
                 </View>
               )}
               
-              {/* Caption input */}
-              {isGroupSelected && (
+              {/* Caption input - only show when group is selected */}
+              {selectedGroup && (
                 <View style={[styles.captionContainer, { backgroundColor: theme.colors.background + 'E6' }]}>
                   <TextInput
                     ref={captionInputRef}
@@ -191,12 +212,33 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                   <Text style={styles.buttonText}>Retake</Text>
                 </TouchableOpacity>
 
-                {/* Confirm/Send button */}
+                {/* Send button */}
                 <TouchableOpacity 
                   style={[
                     styles.actionButton, 
-                    styles.confirmButton,
                     { backgroundColor: mode === 'day' ? theme.colors.primary : theme.colors.secondary },
+                    disabled && styles.disabledButton
+                  ]}
+                  onPress={handleSend}
+                  disabled={disabled}
+                  activeOpacity={0.7}
+                  delayPressIn={0}
+                >
+                  <MaterialIcons 
+                    name="send" 
+                    size={24} 
+                    color="#FFFFFF" 
+                  />
+                  <Text style={styles.buttonText}>
+                    {selectedGroup ? 'Send' : 'Send to...'}
+                  </Text>
+                </TouchableOpacity>
+
+                {/* Save to Gallery button */}
+                <TouchableOpacity 
+                  style={[
+                    styles.actionButton, 
+                    { backgroundColor: theme.colors.card },
                     disabled && styles.disabledButton
                   ]}
                   onPress={handleConfirm}
@@ -205,19 +247,62 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                   delayPressIn={0}
                 >
                   <MaterialIcons 
-                    name={isGroupSelected ? "send" : "check"} 
-                    size={24} 
-                    color="#FFFFFF" 
+                    name="save-alt" 
+                    size={20} 
+                    color={theme.colors.text} 
                   />
-                  <Text style={styles.buttonText}>
-                    {isGroupSelected ? 'Send' : 'Save to Gallery'}
-                  </Text>
+                  <Text style={[styles.buttonText, { color: theme.colors.text }]}>Save</Text>
                 </TouchableOpacity>
               </View>
             </View>
           </KeyboardAvoidingView>
         )}
       </Animated.View>
+
+      {/* Group Selection Modal */}
+      {showGroupSelection && (
+        <View style={styles.modalOverlay}>
+          <View style={[styles.modalContent, { backgroundColor: theme.colors.background }]}>
+            <Text style={[styles.modalTitle, { color: theme.colors.text }]}>
+              Select Group
+            </Text>
+            
+            {mockGroups.map((group) => (
+              <TouchableOpacity
+                key={group.id}
+                style={[
+                  styles.groupItem,
+                  selectedGroup?.id === group.id && { backgroundColor: theme.colors.accent + '20' }
+                ]}
+                onPress={() => handleGroupSelect(group)}
+              >
+                <View style={styles.radioButton}>
+                  {selectedGroup?.id === group.id && (
+                    <View style={[styles.radioButtonDot, { backgroundColor: theme.colors.accent }]} />
+                  )}
+                </View>
+                <View style={styles.groupInfo}>
+                  <Text style={[styles.groupName, { color: theme.colors.text }]}>
+                    {group.name}
+                  </Text>
+                  <Text style={[styles.groupMembers, { color: theme.colors.placeholder }]}>
+                    {group.memberCount} members
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            ))}
+            
+            <TouchableOpacity
+              style={[styles.modalCancelButton, { borderColor: theme.colors.border }]}
+              onPress={() => setShowGroupSelection(false)}
+            >
+              <Text style={[styles.modalCancelText, { color: theme.colors.placeholder }]}>
+                Cancel
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      )}
     </View>
   );
 };
@@ -264,10 +349,6 @@ const styles = StyleSheet.create({
     borderRadius: 25,
     gap: 8,
   },
-  confirmButton: {
-    minWidth: 140,
-    justifyContent: 'center',
-  },
   buttonText: {
     color: '#FFFFFF',
     fontSize: 16,
@@ -285,6 +366,71 @@ const styles = StyleSheet.create({
   },
   groupIndicatorText: {
     fontSize: 14,
+    fontWeight: '500',
+  },
+  modalOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(0, 0, 0, 0.7)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalContent: {
+    padding: 24,
+    borderRadius: 20,
+    width: '85%',
+    maxHeight: '70%',
+  },
+  modalTitle: {
+    fontSize: 20,
+    fontWeight: '600',
+    marginBottom: 20,
+    textAlign: 'center',
+  },
+  groupItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 16,
+    marginBottom: 12,
+    borderRadius: 12,
+  },
+  radioButton: {
+    width: 24,
+    height: 24,
+    borderWidth: 2,
+    borderColor: '#888',
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 12,
+  },
+  radioButtonDot: {
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+  },
+  groupInfo: {
+    flex: 1,
+  },
+  groupName: {
+    fontSize: 16,
+    fontWeight: '500',
+  },
+  groupMembers: {
+    fontSize: 14,
+    marginTop: 2,
+  },
+  modalCancelButton: {
+    padding: 16,
+    borderRadius: 12,
+    alignItems: 'center',
+    marginTop: 8,
+  },
+  modalCancelText: {
+    fontSize: 16,
     fontWeight: '500',
   },
 }); 
