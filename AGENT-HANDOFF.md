@@ -153,8 +153,30 @@ T103 complete. Ready to mark task as done and proceed to T104.
 - ✅ T104.1 Create all main screens with placeholder content
 - ✅ T104.2 Build GroupListScreen UI with mock data 
 - ✅ T104.3 Create GroupDetailScreen with 3-tab layout
+- ✅ T104.4 Design Messages tab interface
 
-### What was accomplished:
+### T104.4 What was accomplished:
+1. **Created MessageList Component** (`src/components/messages/MessageList.tsx`)
+   - Full support for all message types:
+     - Text messages with sender names
+     - Photo messages with images and optional captions
+     - Video messages with play icon and duration display
+     - Document messages with file name and size
+   - Proper message bubble styling:
+     - Own messages: Right-aligned with accent background
+     - Other messages: Left-aligned with card background
+   - Smart text color handling:
+     - Black text on yellow bubbles in night mode
+     - White text on blue bubbles in day mode
+   - Mock data showing variety of message types
+   - Inverted list (newest at bottom like standard messaging apps)
+   - Timestamp formatting (Just now, 5m ago, 1h ago, etc.)
+
+2. **Updated GroupDetailScreen**
+   - Replaced placeholder with actual MessageList component
+   - Changed ScrollView to View since MessageList has its own FlatList
+
+### Previous Accomplishments:
 1. **Created CameraScreen** (renamed from MockCameraView)
    - Full camera functionality with capture → preview → save flow
    - All controls working: flash, flip, zoom, gallery, theme toggle
@@ -167,8 +189,7 @@ T103 complete. Ready to mark task as done and proceed to T104.
    - Working tab switching with active indicators
    - Floating "Respond" button
    - Header with back navigation
-   - Placeholder content for each tab
-   - Temporary navigation from group list
+   - Messages tab now shows actual message list
 
 3. **Updated GroupListScreen**
    - Full UI with mock data (groups and direct messages)
@@ -178,90 +199,32 @@ T103 complete. Ready to mark task as done and proceed to T104.
    - Proper theming throughout
    - Groups navigate to GroupDetailScreen (using state, not proper navigation)
 
-### Bug Fixes:
-1. **Duplicate Controls Issue**:
-   - **Issue**: Two control buttons were overlapping on camera screen
-   - **Cause**: CameraScreen was adding its own controls on top of CameraView's existing controls
-   - **Solution**: Removed duplicate by not using CameraView component wrapper
+### UI Consistency Updates:
+- All floating buttons positioned at bottom: 50px
+- All accent-colored elements use readable text:
+  - Night mode: Black text on yellow
+  - Day mode: White text on blue
+- Consistent use of accent color across all screens
 
-2. **Missing Controls Issue**:
-   - **Issue**: Accidentally removed all menu items (Gallery, Groups, Test Mode, Log Out)
-   - **Cause**: Tried to use CameraView component which only has basic camera controls
-   - **Solution**: Restored full CameraScreen implementation with all menu items
-   - **Implementation**: CameraScreen now directly uses ExpoCamera and implements all controls
+### Key Implementation Details:
+- MessageList uses FlatList with inverted prop for chat-like behavior
+- Message bubbles have proper rounded corners (sharp corner on sender side)
+- Support for media messages ready for Phase 3 implementation
+- All message types properly themed for both day/night modes
 
-3. **Gray Screen Flash Issue**:
-   - **Issue**: Gray screen appeared for ~1 second after save/retake
-   - **Cause**: Camera was resetting immediately without loading states
-   - **Solution**: 
-     - Added loading overlay during save operation
-     - Added camera ready state to prevent gray flash on retake
-     - Disabled buttons during save to prevent multiple presses
-     - Shows activity indicator while camera initializes
-
-4. **Camera Transition Overhaul**:
-   - **Issue**: Multiple gray screens during all camera transitions
-   - **Cause**: Camera component was unmounting/remounting causing re-initialization
-   - **Solution**:
-     - Camera now stays mounted at all times
-     - PhotoPreview overlays on top (camera still running underneath)
-     - Added black shutter animation for photo capture (instead of gray flash)
-     - Changed PhotoPreview background to black
-     - Removed center message ("Capture the moment")
-     - Smooth fade transitions between states
-
-5. **Double Flash & Visible Controls**:
-   - **Issue**: After shutter animation, there was a second gray flash + controls stayed visible
-   - **Cause**: Had both shutter animation AND fade animation running
-   - **Solution**:
-     - Removed fade animation (only shutter animation now)
-     - All UI controls now hidden when showing PhotoPreview
-     - Clean transition with single black shutter effect
-
-6. **Photo Zoom Effect**:
-   - **Issue**: Photo preview was zoomed out compared to camera view
-   - **Cause**: Using resizeMode="contain" which scales image to fit
-   - **Solution**: Changed to resizeMode="cover" to maintain camera scale
-
-7. **Preview Loading Flash**:
-   - **Issue**: Black flash when photo preview loaded
-   - **Cause**: Black background showing before image loaded
-   - **Solution**: 
-     - Image preloading before showing preview
-     - Transparent background
-     - Smooth fade-in animation
-     - Delayed button display
-
-### Current Camera Implementation:
-- CameraScreen has full control over all UI elements
-- Camera stays mounted to prevent re-initialization
-- Black shutter animation on capture
-- Smooth transitions without any gray/black flashes
-- Photo preview maintains camera scale
-- Professional UX throughout
-
-### Temporary Navigation:
-- Groups in GroupListScreen navigate to GroupDetailScreen when clicked
-- Uses component state instead of proper navigation (temporary solution)
-- Allows testing of the 3-tab layout in GroupDetailScreen
-- Back button returns to group list
-- Proper navigation will be implemented in Phase 2
-
-### Key Changes:
-- App.tsx imports CameraScreen instead of MockCameraView
-- All screens properly themed with day/night support
-- Navigation placeholders ready for Phase 2 implementation
-- Camera has professional transitions and UX
-
-### Next Task: T104.4
-- Design Messages tab interface
-- Create message components for different types (text, photo, video, document)
+### Next Task: T104.5
+- Design Documents tab interface
+- Create document list and upload components
 
 ### Storage Setup Complete:
 - ✅ Supabase storage buckets created:
   - `media` bucket (private)
   - `documents` bucket (private)
 - Ready for Phase 3 implementation
+
+### Manual Scripts Added:
+- `scripts/manual/commit-all.sh` - Easy commit script that stages all files
+- Includes validation and clear status display
 
 ### Testing Status:
 - [x] Camera capture → preview → save to gallery flow
@@ -272,6 +235,7 @@ T103 complete. Ready to mark task as done and proceed to T104.
 - [x] Smooth camera transitions (no gray screen)
 - [x] Black shutter animation on capture
 - [x] Photo maintains scale in preview
-- [ ] Test on physical iPhone for camera performance
+- [x] Messages tab displays all message types
+- [ ] Test on physical iPhone for performance
 
 ---

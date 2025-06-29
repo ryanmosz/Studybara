@@ -72,7 +72,7 @@
   - [x] T104.1 Create all main screens with placeholder content
   - [x] T104.2 Build GroupListScreen UI with mock data
   - [x] T104.3 Create GroupDetailScreen with 3-tab layout
-  - [ ] T104.4 Design Messages tab interface
+  - [x] T104.4 Design Messages tab interface
   - [ ] T104.5 Design Documents tab interface
   - [ ] T104.6 Design Assistant tab interface
   - [ ] T104.7 Build CameraScreen UI with controls
