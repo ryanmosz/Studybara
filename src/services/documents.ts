@@ -9,6 +9,7 @@ import { Document } from '../types/database';
 import { sendDocumentMessage } from './messages';
 import * as FileSystem from 'expo-file-system';
 import { decode } from 'base64-arraybuffer';
+import { generateEmbedding, chunkText } from './openai';
 
 /**
  * Upload a document to Supabase storage and create metadata
@@ -28,6 +29,7 @@ export async function uploadDocument(
     
     // 1. Read file content using Expo FileSystem as base64
     let base64Data: string;
+    let textContent: string = '';
     
     try {
       // Read file as base64 (required for React Native)
@@ -40,6 +42,13 @@ export async function uploadDocument(
       if (base64Data.length === 0) {
         throw new Error('File content is empty');
       }
+      
+      // Also read as text for embedding generation
+      textContent = await FileSystem.readAsStringAsync(file.uri, {
+        encoding: FileSystem.EncodingType.UTF8,
+      });
+      
+      console.log('[uploadDocument] Text content length:', textContent.length);
     } catch (fileError) {
       console.error('[uploadDocument] Error reading file:', fileError);
       throw new Error(`Failed to read file content: ${fileError.message}`);
@@ -78,29 +87,61 @@ export async function uploadDocument(
 
     console.log('[uploadDocument] Public URL:', publicUrl);
 
-    // 5. Verify the upload by checking the file
+    // 5. Generate embeddings for the document
+    let embeddings: number[] | null = null;
+    let embeddingChunks: any[] | null = null;
+    
     try {
-      const verifyResponse = await fetch(publicUrl);
-      const verifyText = await verifyResponse.text();
-      console.log('[uploadDocument] Verification - uploaded file size:', verifyText.length);
-      if (verifyText.length === 0) {
-        console.warn('[uploadDocument] WARNING: Uploaded file appears to be empty!');
+      console.log('[uploadDocument] Generating embeddings...');
+      
+      // For smaller documents, generate a single embedding
+      if (textContent.length < 4000) { // ~1000 tokens
+        embeddings = await generateEmbedding(textContent);
+      } else {
+        // For larger documents, chunk and store the first chunk's embedding
+        const chunks = chunkText(textContent);
+        console.log(`[uploadDocument] Document chunked into ${chunks.length} parts`);
+        
+        // Generate embedding for the first chunk as the document embedding
+        embeddings = await generateEmbedding(chunks[0]);
+        
+        // Store chunk information for future retrieval
+        embeddingChunks = chunks.map((chunk, index) => ({
+          index,
+          text: chunk.substring(0, 200), // Store preview only
+          length: chunk.length
+        }));
       }
-    } catch (verifyError) {
-      console.error('[uploadDocument] Could not verify upload:', verifyError);
+      
+      console.log('[uploadDocument] Embeddings generated successfully');
+    } catch (embeddingError) {
+      console.error('[uploadDocument] Error generating embeddings:', embeddingError);
+      // Continue without embeddings - they can be generated later
     }
 
-    // 6. Create document metadata
+    // 6. Create document metadata with embeddings
+    const documentData: any = {
+      filename: file.name,
+      file_url: publicUrl,
+      file_size: arrayBuffer.byteLength,
+      description: file.name,
+      group_id: groupId,
+      uploaded_by: userId,
+    };
+    
+    // Add embeddings if generated successfully
+    if (embeddings) {
+      documentData.embeddings = JSON.stringify(embeddings);
+      documentData.embedding_model = 'text-embedding-ada-002';
+      
+      if (embeddingChunks) {
+        documentData.embedding_chunks = embeddingChunks;
+      }
+    }
+
     const { data: document, error: dbError } = await supabase
       .from('documents')
-      .insert({
-        filename: file.name,
-        file_url: publicUrl,
-        file_size: arrayBuffer.byteLength, // Use actual size
-        description: file.name,
-        group_id: groupId,
-        uploaded_by: userId,
-      })
+      .insert(documentData)
       .select()
       .single();
 

@@ -123,12 +123,12 @@
   - [x] T303.3 Test quick response workflow
 
 ### Phase 4: AI Assistant (Days 8-10)
-- [ ] T401 Set Up OpenAI Integration
-  - [ ] T401.1 Add OpenAI API key to environment
-  - [ ] T401.2 Create OpenAI service wrapper
-  - [ ] T401.3 Implement document vectorization
-  - [ ] T401.4 Set up RAG retrieval logic
-  - [ ] T401.5 Test basic API connectivity
+- [x] T401 Set Up OpenAI Integration
+  - [x] T401.1 Add OpenAI API key to environment
+  - [x] T401.2 Create OpenAI service wrapper
+  - [x] T401.3 Implement document vectorization
+  - [x] T401.4 Set up RAG retrieval logic
+  - [x] T401.5 Test basic API connectivity
 - [ ] T402 Activate Assistant Tab
   - [ ] T402.1 Connect chat interface to OpenAI
   - [ ] T402.2 Implement group-scoped RAG queries
