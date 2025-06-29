@@ -560,4 +560,59 @@ node scripts/test-rag-basic.js
 
 # Test assistant integration
 node scripts/test-assistant-integration.js
-``` 
+```
+
+## Current Status: Starting T403 - Study Guide Generator
+
+### Branch: T403-study-guide-generator
+
+## Previous Work (T402) ✅
+
+Successfully implemented secure Assistant Tab with:
+- Pinecone integration via Supabase Edge Functions
+- Full RAG Q&A functionality
+- Study guide generation (basic version working)
+- Socratic learning questions
+- All API keys secure on server side
+
+## T403 Objectives
+
+From the task list:
+- [ ] T403.1 Connect document selection checkboxes
+- [ ] T403.2 Implement guide generation logic
+- [ ] T403.3 Wire up save functionality
+- [ ] T403.4 Test study guide creation
+
+## Current State
+
+The study guide functionality is partially implemented:
+- Basic generation works in AssistantTab
+- Saves as "{User}'s {Subject} Study Guide AI.txt"
+- Shows AI badge in document list
+
+## What Needs Enhancement
+
+1. **Document Selection UI**
+   - Add checkboxes to DocumentsList for multi-select
+   - Add "Generate Study Guide" button when documents selected
+   - Pass selected documents to generation
+
+2. **Enhanced Generation**
+   - Use only selected documents (not all group documents)
+   - Better formatting and structure
+   - Progress feedback during generation
+
+3. **Save Functionality**
+   - Already saves as document
+   - May need to enhance metadata or formatting
+
+## Technical Context
+
+- Using secure Pinecone client (edge functions)
+- OpenAI embeddings + o3-mini model
+- Pinecone Starter tier = fast indexing (1-5 seconds)
+- LangSmith tracing enabled
+
+## Next Steps
+
+Start with T403.1 - Add document selection UI to DocumentsList component. 
