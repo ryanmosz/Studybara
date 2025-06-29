@@ -63,7 +63,7 @@ export const DocumentUploadOverlay: React.FC<DocumentUploadOverlayProps> = ({
         
         setTimeout(() => {
           setUploadProgress(0.5);
-          setUploadStatus('Processing with AI (this may take 20-30 seconds)...');
+          setUploadStatus('Processing with AI...');
         }, 1500);
         
         // Actually upload the document
@@ -135,7 +135,7 @@ export const DocumentUploadOverlay: React.FC<DocumentUploadOverlayProps> = ({
                   />
                 </View>
                 <Text style={[styles.progressHint, { color: theme.textTertiary }]}>
-                  Documents are indexed for AI search - this ensures accurate answers
+                  Indexing for intelligent search and answers
                 </Text>
               </View>
             ) : (
