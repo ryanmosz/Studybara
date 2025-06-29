@@ -89,23 +89,46 @@ export const StudyGuideModal: React.FC<StudyGuideModalProps> = ({
 
     try {
       // Generate study guide from selected documents
-      setProgress('Analyzing documents...');
+      setProgress('Processing documents...');
       
       const content = await generateStudyGuide(
         groupId,
         Array.from(selectedDocIds)  // Pass selected document IDs
       );
 
-      // Check if we got the "no documents found" error
-      if (content.includes('Study Guide Not Available')) {
-        setError('No documents with embeddings found. Please wait a moment for documents to process or try again.');
+      // Check if we got the "processing" message
+      if (content.includes('being processed')) {
+        setProgress('Indexing documents...');
+        // Show progress for a moment then retry
+        await new Promise(resolve => setTimeout(resolve, 3000));
+        
+        // Try again
+        const retryContent = await generateStudyGuide(
+          groupId,
+          Array.from(selectedDocIds)
+        );
+        
+        if (retryContent.includes('Study Guide Not Available') || retryContent.includes('being processed')) {
+          setError('Documents are still processing. Please try again in a few seconds.');
+          setProgress('');
+          setIsGenerating(false);
+          return;
+        }
+        
+        // Use the retry content
+        setGeneratedContent(retryContent);
+        setProgress('Formatting study guide...');
+      } else if (content.includes('Study Guide Not Available')) {
+        setError('Unable to generate study guide. Please ensure documents contain text content.');
         setProgress('');
         setIsGenerating(false);
         return;
+      } else {
+        setGeneratedContent(content);
+        setProgress('Formatting study guide...');
       }
 
-      setProgress('Formatting study guide...');
-      setGeneratedContent(content);
+
 
       // Generate filename
       const subjectName = subject || 'General';

@@ -330,4 +330,41 @@ export function subscribeToDocuments(
   return () => {
     supabase.removeChannel(channel);
   };
+}
+
+/**
+ * Fetch document content from storage
+ * @param fileUrl - The file URL from document metadata
+ * @returns Document text content or null if not found
+ */
+export async function getDocumentContent(fileUrl: string): Promise<string | null> {
+  try {
+    console.log('[getDocumentContent] Fetching content from:', fileUrl);
+    
+    // Extract the file path from the URL
+    const urlParts = fileUrl.split('/');
+    const bucketName = 'documents';
+    const filePath = urlParts.slice(-2).join('/'); // group_id/filename
+    
+    console.log('[getDocumentContent] File path:', filePath);
+    
+    // Download the file
+    const { data, error } = await supabase.storage
+      .from(bucketName)
+      .download(filePath);
+    
+    if (error) {
+      console.error('[getDocumentContent] Error downloading file:', error);
+      return null;
+    }
+    
+    // Convert blob to text
+    const text = await data.text();
+    console.log('[getDocumentContent] Content length:', text.length);
+    
+    return text;
+  } catch (error) {
+    console.error('[getDocumentContent] Error fetching document content:', error);
+    return null;
+  }
 } 

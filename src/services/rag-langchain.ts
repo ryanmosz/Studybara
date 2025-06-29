@@ -16,6 +16,8 @@ import {
 } from '@langchain/core/prompts';
 import { StringOutputParser } from '@langchain/core/output_parsers';
 import { RunnableSequence } from '@langchain/core/runnables';
+import { getDocumentById, getDocumentContent } from './documents';
+import { supabase } from './supabase';
 
 // Initialize OpenAI embeddings
 const embeddings = new OpenAIEmbeddings({
@@ -198,6 +200,65 @@ export async function generateStudyGuide(
     console.log('[RAG] Generating study guide for group:', groupId);
     if (selectedDocumentIds && selectedDocumentIds.length > 0) {
       console.log('[RAG] Using selected documents:', selectedDocumentIds);
+      
+      // Process selected documents if they don't have embeddings
+      console.log('[RAG] Checking and processing documents for embeddings...');
+      
+      for (const docId of selectedDocumentIds) {
+        try {
+          // Check if document has embeddings by querying with a simple test
+          const testEmbedding = await embeddings.embedQuery('test');
+          const testQuery = await securePineconeClient.query(testEmbedding, 1, groupId);
+          
+          // Check if this document has any chunks
+          const hasEmbeddings = testQuery.matches.some((match: any) => 
+            match.metadata.documentId === docId
+          );
+          
+          if (!hasEmbeddings) {
+            console.log(`[RAG] Document ${docId} needs embedding processing`);
+            
+            // Fetch document metadata
+            const document = await getDocumentById(docId);
+            if (!document) {
+              console.error(`[RAG] Document ${docId} not found`);
+              continue;
+            }
+            
+            // Skip AI-generated study guides
+            if (document.filename.endsWith('Study Guide AI.txt')) {
+              console.log('[RAG] Skipping AI-generated study guide:', document.filename);
+              continue;
+            }
+            
+            // Fetch document content
+            const content = await getDocumentContent(document.file_url);
+            if (!content) {
+              console.error(`[RAG] Could not fetch content for document ${docId}`);
+              continue;
+            }
+            
+            // Process the document
+            console.log(`[RAG] Processing document: ${document.filename}`);
+            await processDocument(content, {
+              documentId: document.id,
+              groupId: document.group_id,
+              filename: document.filename,
+              uploadedBy: document.uploaded_by,
+              documentType: 'text',
+            });
+            
+            console.log(`[RAG] Document ${document.filename} processed successfully`);
+          }
+        } catch (error) {
+          console.error(`[RAG] Error processing document ${docId}:`, error);
+          // Continue with other documents
+        }
+      }
+      
+      // Wait a moment for Pinecone to index the new embeddings
+      console.log('[RAG] Waiting for embeddings to be indexed...');
+      await new Promise(resolve => setTimeout(resolve, 3000));
     }
     
     // Create a broad query to get relevant content
@@ -223,19 +284,80 @@ export async function generateStudyGuide(
     
     if (documents.length === 0) {
       console.log('[RAG] No documents found with embeddings for study guide generation');
-      return `# Study Guide Not Available
+      
+      // If we have selected documents but no embeddings, try to process them all
+      if (selectedDocumentIds && selectedDocumentIds.length > 0) {
+        console.log('[RAG] Attempting to process all selected documents...');
+        
+        // Fetch all selected documents from database
+        const { data: selectedDocs, error } = await supabase
+          .from('documents')
+          .select('*')
+          .in('id', selectedDocumentIds);
+        
+        if (error || !selectedDocs || selectedDocs.length === 0) {
+          return `# Study Guide Not Available
 
-No documents were found to generate a study guide. This could be because:
+No documents were found to generate a study guide. Please try uploading documents to this group first.`;
+        }
+        
+        // Process each document
+        let processedCount = 0;
+        for (const doc of selectedDocs) {
+          if (doc.filename.endsWith('Study Guide AI.txt')) continue;
+          
+          const content = await getDocumentContent(doc.file_url);
+          if (content) {
+            await processDocument(content, {
+              documentId: doc.id,
+              groupId: doc.group_id,
+              filename: doc.filename,
+              uploadedBy: doc.uploaded_by,
+              documentType: 'text',
+            });
+            processedCount++;
+          }
+        }
+        
+        if (processedCount > 0) {
+          // Wait for indexing and try again
+          console.log(`[RAG] Processed ${processedCount} documents, waiting for indexing...`);
+          await new Promise(resolve => setTimeout(resolve, 5000));
+          
+          // Retry the query
+          const retryResponse = await securePineconeClient.query(queryEmbedding, 30, groupId);
+          const retryMatches = retryResponse.matches.filter((match: any) => 
+            selectedDocumentIds.includes(match.metadata.documentId)
+          );
+          
+          if (retryMatches.length > 0) {
+            const retryDocs = retryMatches.map((match: any) => match.metadata.text || '');
+            const retryContext = retryDocs.join('\n\n---\n\n');
+            
+            // Continue with study guide generation
+            matches = retryMatches;
+            documents.push(...retryDocs);
+            context = retryContext;
+          }
+        }
+      }
+      
+      // If still no documents after processing
+      if (documents.length === 0) {
+        return `# Study Guide Not Available
 
-1. **No documents have been uploaded** to this group yet
-2. **Documents need processing** - recently uploaded documents may still be generating embeddings
-3. **Technical issue** - there may be a temporary problem with the document search
+The selected documents are being processed. This usually takes 10-15 seconds. Please try again in a moment.
 
-## What to do:
-- Upload course materials (lecture notes, assignments, etc.) to this group
-- Wait a few moments for processing if you just uploaded documents
-- Try again in a minute if documents were recently uploaded
-- Contact support if the issue persists`;
+## What's happening:
+- Documents are being analyzed and indexed
+- This process ensures high-quality study guides
+- Processing happens automatically
+
+## Tips:
+- Wait about 15 seconds after uploading new documents
+- Try selecting different documents
+- Make sure documents contain substantial text content`;
+      }
     }
     
     // Create study guide prompt
