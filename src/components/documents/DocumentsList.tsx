@@ -20,7 +20,7 @@ import { useTheme } from '../../hooks/useTheme';
 export interface Document {
   id: string;
   name: string;
-  type: 'txt' | 'md' | 'text';
+  type: 'txt';
   size: number; // in bytes
   uploadedAt: Date;
   uploadedBy: string;
@@ -40,12 +40,12 @@ const mockDocuments: Document[] = [
   },
   {
     id: '2',
-    name: 'Study_Guide_Midterm.md',
-    type: 'md',
+    name: 'Study_Guide_Midterm.txt',
+    type: 'txt',
     size: 51200, // 50KB
     uploadedAt: new Date(Date.now() - 24 * 60 * 60 * 1000), // 1 day ago
     uploadedBy: 'You',
-    url: 'https://example.com/doc2.md',
+    url: 'https://example.com/doc2.txt',
   },
   {
     id: '3',
@@ -67,12 +67,12 @@ const mockDocuments: Document[] = [
   },
   {
     id: '5',
-    name: 'Exam_Topics.md',
-    type: 'md',
+    name: 'Exam_Topics.txt',
+    type: 'txt',
     size: 76800, // 75KB
     uploadedAt: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000), // 2 weeks ago
     uploadedBy: 'David Lee',
-    url: 'https://example.com/doc5.md',
+    url: 'https://example.com/doc5.txt',
   },
 ];
 
@@ -80,14 +80,7 @@ const mockDocuments: Document[] = [
  * Get icon for document type
  */
 const getDocumentIcon = (type: Document['type']): string => {
-  switch (type) {
-    case 'md':
-      return 'code';
-    case 'txt':
-    case 'text':
-    default:
-      return 'description';
-  }
+  return 'description';
 };
 
 /**
@@ -139,7 +132,7 @@ export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
     // Placeholder for upload functionality
     Alert.alert(
       'Upload Text File',
-      'Text file upload (.txt, .md) will be implemented in Phase 3',
+      'Text file upload (.txt) will be implemented in Phase 3',
       [{ text: 'OK' }]
     );
   };
@@ -235,7 +228,7 @@ export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
           color={theme.colors.placeholder}
         />
         <Text style={[styles.hintText, { color: theme.colors.placeholder }]}>
-          Text files only (.txt, .md) for AI study assistance
+          Text files only (.txt)
         </Text>
       </View>
     </View>
@@ -252,7 +245,7 @@ export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
         No documents yet
       </Text>
       <Text style={[styles.emptySubtext, { color: theme.colors.placeholder }]}>
-        Upload text files (.txt, .md) for AI-powered study help
+        Upload text files (.txt) to share with the group
       </Text>
     </View>
   );
