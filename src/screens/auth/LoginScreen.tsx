@@ -150,12 +150,12 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
   /**
    * Handles test user login for demo purposes
    */
-  const handleTestUserLogin = async () => {
-    console.log('Demo user login activated');
+  const handleTestUserLogin = async (testUser: 'bob' | 'a') => {
+    console.log(`Demo user login activated for ${testUser}`);
     
     // Use real demo credentials
-    const demoEmail = 'demo@university.edu';
-    const demoPassword = 'DemoUser123!';
+    const demoEmail = testUser === 'bob' ? 'b@test.com' : 'a@test.com';
+    const demoPassword = '123456';
     
     setDemoLoading(true);
     try {
@@ -305,16 +305,36 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
                 {loginLoading ? <LoadingSpinner size="small" color="#FFFFFF" /> : <Text style={styles.buttonText}>Log In</Text>}
               </Button>
 
-              {/* Demo Login Button */}
-              <Button
-                size="lg"
-                variant="outline"
-                onPress={handleTestUserLogin}
-                isDisabled={loginLoading || demoLoading}
-                style={styles.demoButton}
-              >
-                {demoLoading ? <LoadingSpinner size="small" color="#00A8E8" /> : <Text style={styles.demoButtonText}>Demo Login</Text>}
-              </Button>
+              {/* Demo Login Buttons */}
+              <HStack space="md" style={styles.demoButtonContainer}>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  onPress={() => handleTestUserLogin('bob')}
+                  isDisabled={loginLoading || demoLoading}
+                  style={[styles.demoButton, { flex: 1 }]}
+                >
+                  {demoLoading ? (
+                    <LoadingSpinner size="small" color="#00A8E8" />
+                  ) : (
+                    <Text style={styles.demoButtonText}>Demo - Bob</Text>
+                  )}
+                </Button>
+                
+                <Button
+                  size="lg"
+                  variant="outline"
+                  onPress={() => handleTestUserLogin('a')}
+                  isDisabled={loginLoading || demoLoading}
+                  style={[styles.demoButton, { flex: 1 }]}
+                >
+                  {demoLoading ? (
+                    <LoadingSpinner size="small" color="#00A8E8" />
+                  ) : (
+                    <Text style={styles.demoButtonText}>Demo - A</Text>
+                  )}
+                </Button>
+              </HStack>
             </VStack>
 
             {/* Divider */}
@@ -396,6 +416,9 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontWeight: '600',
     fontSize: 16,
+  },
+  demoButtonContainer: {
+    alignItems: 'center',
   },
   demoButton: {
     backgroundColor: 'transparent',
