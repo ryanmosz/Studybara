@@ -86,6 +86,7 @@
 - [x] Blue-on-blue visibility - FIXED
 - [x] Real-time deletion not updating messages - FIXED (added UPDATE event subscription)
 - [x] Blue dot not updating in real-time - FIXED (simplified to refresh groups on new messages)
+- [x] Real-time subscription mismatch error - FIXED (unique channel names, proper cleanup, stable refs)
 
 ## Performance Checks
 - [ ] Documents list loads quickly
