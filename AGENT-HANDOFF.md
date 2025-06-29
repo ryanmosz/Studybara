@@ -160,21 +160,21 @@ T103 complete. Ready to mark task as done and proceed to T104.
 1. **Created DocumentsList Component** (`src/components/documents/DocumentsList.tsx`)
    - Upload button for text files only
    - Document list showing text file metadata:
-     - File type icons (different for .txt and .md files)
+     - Simple text file icon for all documents
      - File names with ellipsis for long names
      - File sizes (formatted as KB/MB)
      - Upload date/time (smart formatting: "2h ago", "Yesterday", etc.)
      - Uploader name
    - Pull-to-refresh functionality
-   - Empty state with message about text file requirement
+   - Empty state: "Upload text files (.txt) to share with the group"
    - Tap document for info alert (placeholder for Phase 3 viewer)
-   - Upload hint: "Text files only (.txt, .md) for AI study assistance"
-   - Mock data showing only text files for RAG support
+   - Upload hint: "Text files only (.txt)"
+   - Mock data showing only .txt files
 
 2. **Updated GroupDetailScreen**
    - Replaced documents tab placeholder with actual DocumentsList component
 
-**Note**: Documents are limited to text files (.txt, .md) for RAG (Retrieval-Augmented Generation) support in the AI assistant feature.
+**Note**: Documents are limited to text files (.txt) only for this early version.
 
 ### T104.4 What was accomplished:
 1. **Created MessageList Component** (`src/components/messages/MessageList.tsx`)
