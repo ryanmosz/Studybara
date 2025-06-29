@@ -16,13 +16,13 @@ import { MaterialIcons } from '@expo/vector-icons';
 import * as DocumentPicker from 'expo-document-picker';
 import { useTheme } from '../../hooks/useTheme';
 import { Toast } from '../ui/Toast';
-import { useDocuments } from '../../hooks/useDocuments';
 
 interface DocumentUploadOverlayProps {
   visible: boolean;
   groupId: string;
   groupName: string;
   onClose: () => void;
+  onUpload: (file: { uri: string; name: string; size: number }) => Promise<void>;
 }
 
 export const DocumentUploadOverlay: React.FC<DocumentUploadOverlayProps> = ({
@@ -30,9 +30,9 @@ export const DocumentUploadOverlay: React.FC<DocumentUploadOverlayProps> = ({
   groupId,
   groupName,
   onClose,
+  onUpload,
 }) => {
   const { theme } = useTheme();
-  const { uploadDocument } = useDocuments();
   const [isUploading, setIsUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [uploadStatus, setUploadStatus] = useState<string>('');
@@ -43,7 +43,7 @@ export const DocumentUploadOverlay: React.FC<DocumentUploadOverlayProps> = ({
   const handlePickDocument = async () => {
     try {
       const result = await DocumentPicker.getDocumentAsync({
-        type: ['application/pdf', 'text/plain', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'],
+        type: ['text/plain'],
         copyToCacheDirectory: true,
       });
 
@@ -51,11 +51,15 @@ export const DocumentUploadOverlay: React.FC<DocumentUploadOverlayProps> = ({
         setIsUploading(true);
         const asset = result.assets[0];
         
-        // Show initial status
+        if (!asset.name.toLowerCase().endsWith('.txt')) {
+          showToastMessage('Only .txt files are supported', 'error');
+          setIsUploading(false);
+          return;
+        }
+        
         setUploadProgress(0.1);
         setUploadStatus('Reading file...');
         
-        // Simulate progress during upload
         setTimeout(() => {
           setUploadProgress(0.3);
           setUploadStatus('Uploading to cloud...');
@@ -66,13 +70,11 @@ export const DocumentUploadOverlay: React.FC<DocumentUploadOverlayProps> = ({
           setUploadStatus('Processing with AI...');
         }, 1500);
         
-        // Actually upload the document
-        await uploadDocument(
-          asset.uri,
-          asset.name,
-          asset.mimeType || 'application/octet-stream',
-          groupId
-        );
+        await onUpload({
+          uri: asset.uri,
+          name: asset.name,
+          size: asset.size || 0,
+        });
         
         showToastMessage('Document uploaded successfully!', 'success');
         setTimeout(() => {
@@ -151,7 +153,7 @@ export const DocumentUploadOverlay: React.FC<DocumentUploadOverlayProps> = ({
 
             {/* Info text */}
             <Text style={[styles.infoText, { color: theme.textSecondary }]}>
-              Supports PDF, TXT, DOC, and DOCX files
+              Only .txt files are supported
             </Text>
 
             {/* Cancel button */}
