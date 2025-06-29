@@ -16,6 +16,7 @@ import {
   Platform,
   Keyboard,
   Pressable,
+  KeyboardAvoidingView,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
@@ -134,7 +135,11 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
   };
 
   return (
-    <View style={styles.container}>
+    <KeyboardAvoidingView 
+      style={styles.container} 
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
+    >
       {/* Photo Display - Always full screen */}
       <Animated.View style={[styles.photoContainer, { opacity: fadeAnim }]}>
         <Image 
@@ -150,7 +155,8 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
         style={styles.scrollContainer}
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
-        extraScrollHeight={Platform.OS === 'ios' ? 200 : 100}
+        extraScrollHeight={Platform.OS === 'ios' ? 350 : 100}
+        extraHeight={150}
         enableOnAndroid={true}
         enableAutomaticScroll={true}
         bounces={false}
@@ -179,33 +185,37 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
               
               {/* Caption input - only show when group is selected */}
               {selectedGroup && (
-                <View style={[
-                  styles.captionContainer,
-                  { 
-                    backgroundColor: theme.colors.background + 'E6',
-                    borderColor: theme.colors.accent,
-                    borderWidth: 2,
-                  }
-                ]}>
-                  <TextInput
-                    ref={captionInputRef}
-                    style={[styles.captionInput, { color: theme.colors.text }]}
-                    placeholder="Add a caption (optional)..."
-                    placeholderTextColor={theme.colors.placeholder}
-                    value={caption}
-                    onChangeText={setCaption}
-                    multiline
-                    maxLength={200}
-                    editable={!disabled}
-                    blurOnSubmit={true}
-                    returnKeyType="send"
-                    onSubmitEditing={() => {
-                      if (!disabled) {
-                        handleSend();
-                      }
-                    }}
-                  />
-                </View>
+                <>
+                  <View style={[
+                    styles.captionContainer,
+                    { 
+                      backgroundColor: theme.colors.background + 'E6',
+                      borderColor: theme.colors.accent,
+                      borderWidth: 2,
+                    }
+                  ]}>
+                    <TextInput
+                      ref={captionInputRef}
+                      style={[styles.captionInput, { color: theme.colors.text }]}
+                      placeholder="Add a caption (optional)..."
+                      placeholderTextColor={theme.colors.placeholder}
+                      value={caption}
+                      onChangeText={setCaption}
+                      multiline
+                      maxLength={200}
+                      editable={!disabled}
+                      blurOnSubmit={true}
+                      returnKeyType="send"
+                      onSubmitEditing={() => {
+                        if (!disabled) {
+                          handleSend();
+                        }
+                      }}
+                    />
+                  </View>
+                  {/* Spacer for keyboard on iOS */}
+                  {Platform.OS === 'ios' && <View style={{ height: 50 }} />}
+                </>
               )}
               
               {/* Action buttons */}
@@ -334,7 +344,7 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
           </Pressable>
         </Pressable>
       )}
-    </View>
+    </KeyboardAvoidingView>
   );
 };
 
@@ -355,7 +365,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     minHeight: screenHeight,
     justifyContent: 'flex-end',
-    paddingBottom: Platform.OS === 'ios' ? 50 : 20,
+    paddingBottom: 20,
   },
   photo: {
     width: screenWidth,
@@ -374,7 +384,7 @@ const styles = StyleSheet.create({
   },
   controlsContainer: {
     padding: 20,
-    paddingBottom: Platform.OS === 'ios' ? 100 : 80,
+    paddingBottom: 40,
   },
   groupIndicator: {
     marginBottom: 12,
