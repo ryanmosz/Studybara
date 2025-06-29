@@ -52,7 +52,7 @@ export async function uploadDocument(
         filename: file.name,
         file_url: publicUrl,
         file_size: file.size,
-        description: `${file.name} uploaded to group`,
+        description: file.name,
         group_id: groupId,
         uploaded_by: userId,
       })
