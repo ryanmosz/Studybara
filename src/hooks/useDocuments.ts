@@ -52,7 +52,14 @@ export function useDocuments(groupId: string): UseDocumentsReturn {
     try {
       setIsLoading(true);
       const data = await getGroupDocuments(groupId);
-      setDocuments(data as DocumentWithUploader[]);
+      // Deduplicate documents based on ID
+      const uniqueDocuments = data.reduce((acc: DocumentWithUploader[], doc: DocumentWithUploader) => {
+        if (!acc.find(d => d.id === doc.id)) {
+          acc.push(doc);
+        }
+        return acc;
+      }, []);
+      setDocuments(uniqueDocuments);
     } catch (error) {
       console.error('Error fetching documents:', error);
       Alert.alert('Error', 'Failed to load documents');
@@ -79,22 +86,11 @@ export function useDocuments(groupId: string): UseDocumentsReturn {
         setUploadProgress((prev) => Math.min(prev + 10, 90));
       }, 200);
 
-      const document = await uploadDocument(file, groupId, user.id);
+      // Upload the document - real-time subscription will handle adding it to the list
+      await uploadDocument(file, groupId, user.id);
 
       clearInterval(progressInterval);
       setUploadProgress(100);
-
-      // Add to local state immediately
-      const documentWithUploader: DocumentWithUploader = {
-        ...document,
-        uploader: {
-          id: user.id,
-          display_name: user.user_metadata?.display_name || 'Unknown',
-          email: user.email || '',
-        },
-      };
-
-      setDocuments((prev) => [documentWithUploader, ...prev]);
 
       // Show success
       Alert.alert('Success', 'Document uploaded successfully');
@@ -143,7 +139,14 @@ export function useDocuments(groupId: string): UseDocumentsReturn {
         // Fetch the document with uploader info
         try {
           const data = await getGroupDocuments(groupId);
-          setDocuments(data as DocumentWithUploader[]);
+          // Deduplicate documents based on ID
+          const uniqueDocuments = data.reduce((acc: DocumentWithUploader[], doc: DocumentWithUploader) => {
+            if (!acc.find(d => d.id === doc.id)) {
+              acc.push(doc);
+            }
+            return acc;
+          }, []);
+          setDocuments(uniqueDocuments);
         } catch (error) {
           console.error('Error fetching updated documents:', error);
         }

@@ -246,7 +246,7 @@ export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
       <FlatList
         data={documents}
         renderItem={renderDocument}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item, index) => item.id || `doc-${index}`}
         ListHeaderComponent={renderHeader}
         ListEmptyComponent={renderEmpty}
         contentContainerStyle={[
