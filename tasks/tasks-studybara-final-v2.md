@@ -104,11 +104,11 @@
 
 ### Phase 3: Content Sharing (Days 6-7)
 - [ ] T301 Activate Camera Functionality
-  - [ ] T301.1 Connect camera capture to existing UI
-  - [ ] T301.2 Wire up group selection in slider menu
-  - [ ] T301.3 Implement caption functionality
-  - [ ] T301.4 Connect send button to message service
-  - [ ] T301.5 Add theme toggle functionality
+  - [x] T301.1 Connect camera capture to existing UI
+  - [x] T301.2 Wire up group selection in slider menu
+  - [x] T301.3 Implement caption functionality
+  - [x] T301.4 Connect send button to message service
+  - [x] T301.5 Add theme toggle functionality
   - [ ] T301.6 Test photo/video capture and sending
 - [ ] T302 Activate Documents Feature
   - [ ] T302.1 Implement document upload service

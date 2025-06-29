@@ -100,15 +100,33 @@ The navigation features were already fully implemented! Testing confirmed:
 
 ## Next Task: T301 - Activate Camera Functionality
 
-### T301 Sub-tasks:
-- [ ] T301.1 Connect camera capture to existing UI
-- [ ] T301.2 Wire up group selection in slider menu
-- [ ] T301.3 Implement caption functionality
-- [ ] T301.4 Connect send button to message service
-- [ ] T301.5 Add theme toggle functionality
-- [ ] T301.6 Test photo/video capture and sending
+### Status: T301.1-T301.5 Complete, Ready for Testing
 
+### What's Been Done:
+- ✅ T301.1 - Fixed 0-byte photo upload issue with base64 fallback
+- ✅ T301.2 - Group selection already working (modal in PhotoPreview)
+- ✅ T301.3 - Caption functionality already implemented
+- ✅ T301.4 - Send button already connected to message service
+- ✅ T301.5 - Theme toggle already in camera menu (ModeToggle component)
 
+### Key Fix: 0-Byte Upload Issue
+- **Problem**: Photos were uploading as 0-byte files on physical devices
+- **Cause**: fetch() API doesn't handle local file URIs properly on devices
+- **Solution**: Capture photos with base64 enabled, use as fallback when fetch fails
+- **Result**: Photos should now upload with actual image data
+
+### Test Scripts Created:
+- `scripts/test-camera-upload.js` - Verifies upload functionality
+- `scripts/cleanup-empty-photos.js` - Removes 0-byte files from storage
+
+### Ready for T301.6 Testing:
+The camera should now be fully functional. Need to test:
+1. Photo capture and preview
+2. Caption entry
+3. Group selection (if not preselected)
+4. Photo upload with proper file size
+5. Message appears in group with photo
+6. Theme toggle persists
 
 ## Important Clarifications
 - Photo messages = photo (required) + caption (optional)
