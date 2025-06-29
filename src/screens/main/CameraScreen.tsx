@@ -157,7 +157,7 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
         setCapturedPhoto(null);
         setIsSaving(false);
         
-        // Hide overlay after 500ms
+        // Hide overlay after 2000ms (2 seconds)
         setTimeout(() => {
           Animated.timing(sendingOpacity, {
             toValue: 0,
@@ -167,7 +167,7 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
             setShowSendingOverlay(false);
             setSendingGroupName('');
           });
-        }, 500);
+        }, 2000);
       }, 1000);
     } else {
       // Save to gallery
