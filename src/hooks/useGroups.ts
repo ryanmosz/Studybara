@@ -4,7 +4,7 @@
  * @module hooks/useGroups
  */
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '../services/supabase';
 import { useAuth } from './useAuth';
 import type { Group, GroupMember, Profile } from '../types/database';
@@ -33,10 +33,6 @@ export const useGroups = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [groupsChannel, setGroupsChannel] = useState<RealtimeChannel | null>(null);
-
-  // Store stable references to fetch functions for use in subscriptions
-  const fetchUserGroupsRef = useRef<() => Promise<void>>();
-  const fetchAllGroupsRef = useRef<() => Promise<void>>();
 
   /**
    * Fetch groups the current user is a member of
@@ -139,11 +135,88 @@ export const useGroups = () => {
     }
   }, []);
 
-  // Update refs whenever callbacks change
+  /**
+   * Set up real-time subscriptions - moved after ref initialization
+   */
   useEffect(() => {
-    fetchUserGroupsRef.current = fetchUserGroups;
-    fetchAllGroupsRef.current = fetchAllGroups;
-  }, [fetchUserGroups, fetchAllGroups]);
+    if (!user) {
+      console.log('[useGroups] No user, skipping subscription');
+      return;
+    }
+
+    console.log('[useGroups] Setting up real-time subscriptions for user:', user.id);
+
+    // Clean up any existing channel first
+    if (groupsChannel) {
+      console.log('[useGroups] Cleaning up existing channel');
+      supabase.removeChannel(groupsChannel);
+    }
+
+    // Create a simple channel just for new messages
+    const channelName = `user-groups-${user.id}-${Date.now()}`; // Add timestamp to ensure uniqueness
+    
+    const channel = supabase
+      .channel(channelName)
+      .on(
+        'postgres_changes',
+        {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'messages'
+        },
+        (payload: any) => {
+          console.log('[useGroups] New message detected:', {
+            groupId: payload.new.group_id,
+            senderId: payload.new.sender_id,
+            type: payload.new.content_type,
+            time: new Date().toLocaleTimeString()
+          });
+          
+          // Just call fetchUserGroups directly - it's memoized with useCallback
+          console.log('[useGroups] Refreshing groups...');
+          fetchUserGroups();
+        }
+      )
+      .subscribe((status, error) => {
+        console.log('[useGroups] Subscription status:', status);
+        if (error) {
+          console.error('[useGroups] Subscription error:', error);
+        }
+      });
+
+    setGroupsChannel(channel);
+
+    // Cleanup
+    return () => {
+      console.log('[useGroups] Cleaning up subscription');
+      supabase.removeChannel(channel);
+    };
+  }, [user?.id, fetchUserGroups]); // Include fetchUserGroups in dependencies
+
+  // Separate effect for group/member changes (less critical for real-time)
+  useEffect(() => {
+    if (!user) return;
+
+    // Poll for group changes less frequently
+    const interval = setInterval(() => {
+      fetchUserGroups();
+      fetchAllGroups();
+    }, 30000); // Every 30 seconds
+
+    return () => clearInterval(interval);
+  }, [user?.id, fetchUserGroups, fetchAllGroups]);
+
+  // Initial data fetch
+  useEffect(() => {
+    if (user) {
+      fetchUserGroups();
+      fetchAllGroups();
+    } else {
+      setGroups([]);
+      setAllGroups([]);
+      setLoading(false);
+    }
+  }, [user, fetchUserGroups, fetchAllGroups]);
 
   /**
    * Create a new group
@@ -305,100 +378,6 @@ export const useGroups = () => {
       console.error('[useGroups] Error marking group as read:', err);
     }
   }, [user]);
-
-  /**
-   * Set up real-time subscriptions
-   */
-  useEffect(() => {
-    if (!user) return;
-
-    console.log('[useGroups] Setting up real-time subscriptions');
-
-    // Clean up any existing channel first
-    if (groupsChannel) {
-      console.log('[useGroups] Cleaning up existing channel before creating new one');
-      supabase.removeChannel(groupsChannel);
-      setGroupsChannel(null);
-    }
-
-    // Create a unique channel name for this user
-    const channelName = `groups-changes-${user.id}`;
-    
-    const channel = supabase.channel(channelName)
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'groups'
-        },
-        (payload: RealtimePostgresChangesPayload<Group>) => {
-          console.log('[useGroups] Group change:', payload.eventType, payload.new);
-          fetchUserGroupsRef.current?.(); // Refresh on any group change
-          fetchAllGroupsRef.current?.(); // Also refresh all groups for discovery
-        }
-      )
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'group_members'
-        },
-        (payload: RealtimePostgresChangesPayload<GroupMember>) => {
-          console.log('[useGroups] Member change:', payload.eventType);
-          fetchUserGroupsRef.current?.(); // Refresh on any member change
-        }
-      )
-      .on(
-        'postgres_changes',
-        {
-          event: 'INSERT',
-          schema: 'public',
-          table: 'messages'
-        },
-        async (payload: any) => {
-          const newMessage = payload.new;
-          console.log('[useGroups] New message in group:', newMessage.group_id);
-          
-          // Simply refresh the groups to get the latest hasUnread status
-          // This is more reliable than trying to update state manually
-          fetchUserGroupsRef.current?.();
-        }
-      )
-      .subscribe((status, error) => {
-        console.log('[useGroups] Subscription status:', status);
-        if (error) {
-          console.error('[useGroups] Subscription error:', error);
-        }
-        if (status === 'SUBSCRIBED') {
-          console.log('[useGroups] Successfully subscribed to real-time updates');
-        }
-      });
-
-    setGroupsChannel(channel);
-
-    // Cleanup
-    return () => {
-      console.log('[useGroups] Cleaning up subscriptions');
-      if (channel) {
-        console.log('[useGroups] Channel state before cleanup:', channel.state);
-        supabase.removeChannel(channel);
-      }
-    };
-  }, [user?.id]); // Only re-subscribe when user changes
-
-  // Initial data fetch
-  useEffect(() => {
-    if (user) {
-      fetchUserGroups();
-      fetchAllGroups();
-    } else {
-      setGroups([]);
-      setAllGroups([]);
-      setLoading(false);
-    }
-  }, [user, fetchUserGroups, fetchAllGroups]);
 
   return {
     groups,
