@@ -996,3 +996,58 @@ Complete step-by-step guide created in `T403-TEST-README.md` including:
 - T403.2 ✅ Study guide generation logic 
 - T403.3 ✅ Save functionality
 - T403.4 ✅ Comprehensive testing
+
+## T403.5 - Embedding Generation On-Demand ✅ COMPLETE
+
+### Problem Fixed
+Documents weren't automatically generating embeddings when selected for study guide generation. Users had to wait 20-30 seconds after upload before documents could be used.
+
+### Solution Implemented
+- Study guide generation now checks if selected documents have embeddings
+- If not, it fetches content and processes them on-demand
+- Shows progress: "Processing documents..." → "Indexing documents..." → "Formatting study guide..."
+- Waits for Pinecone indexing (3-5 seconds) before proceeding
+
+### Technical Details
+- `generateStudyGuide()` now calls `processDocument()` for unembedded documents
+- Uses `getDocumentContent()` to fetch from storage
+- Filters out AI-generated study guides from processing
+- Provides real-time feedback during the multi-step process
+
+## T403.6 - UI Improvements and Fixes ✅ COMPLETE
+
+### Problems Fixed
+
+1. **Document Upload Function Name Mismatch**
+   - `DocumentUploadOverlay` was trying to use `uploadDocument` from useDocuments
+   - But `useDocuments` actually exports `uploadFile`
+   - Fixed by using the onUpload prop that was already being passed
+
+2. **Document Picker Cancel Issue**
+   - When user cancelled the native file picker, modal stayed open
+   - User had to force close the app to escape
+   - Fixed by handling `result.canceled` and closing modal
+
+3. **Upload Modal Cancel Button Visibility**
+   - Cancel button was hard to see/getting obscured
+   - Added:
+     - Close X button at top-right corner
+     - Increased spacing and padding
+     - Made cancel button more prominent with accent color
+     - Better contrast with card background
+
+4. **Camera Screen Right Chevron**
+   - Blue right-facing chevron removed (no screen to the right)
+   - Yellow left-facing chevron kept (screen to the left)
+
+5. **Document Content Fetching Error**
+   - Error: `data.text is not a function (it is undefined)`
+   - React Native's Blob handling differs from web
+   - Fixed by using direct fetch from public URL first
+   - Added multiple fallback approaches for content reading
+
+### Technical Details
+- Fixed theme color inconsistencies throughout upload modal
+- Added vertical padding to prevent modal edge clipping
+- Minimum width on cancel button for better tap target
+- Direct fetch approach avoids React Native Blob issues
