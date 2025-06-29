@@ -3,13 +3,14 @@
  * @description Modal for joining groups - shows group info and join/cancel buttons
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Modal,
   View,
   Text,
   TouchableOpacity,
   StyleSheet,
+  ActivityIndicator,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
@@ -20,7 +21,7 @@ interface JoinGroupModalProps {
   groupDescription?: string;
   memberCount?: number;
   onClose: () => void;
-  onJoin: () => void;
+  onJoin: () => Promise<void>;
 }
 
 export const JoinGroupModal: React.FC<JoinGroupModalProps> = ({
@@ -32,9 +33,29 @@ export const JoinGroupModal: React.FC<JoinGroupModalProps> = ({
   onJoin,
 }) => {
   const { theme, mode } = useTheme();
+  const [isJoining, setIsJoining] = useState(false);
 
-  const handleJoin = () => {
-    onJoin();
+  const handleJoin = async () => {
+    setIsJoining(true);
+    console.log('[JoinGroupModal] Joining group:', groupName);
+    
+    try {
+      await onJoin();
+      console.log('[JoinGroupModal] Successfully joined group');
+      // onJoin should handle closing the modal after success
+    } catch (error) {
+      console.error('[JoinGroupModal] Error joining group:', error);
+      // Error handling is done in the parent component
+    } finally {
+      setIsJoining(false);
+    }
+  };
+
+  const handleClose = () => {
+    if (isJoining) {
+      // Don't allow closing while joining
+      return;
+    }
     onClose();
   };
 
@@ -43,7 +64,7 @@ export const JoinGroupModal: React.FC<JoinGroupModalProps> = ({
       visible={visible}
       animationType="slide"
       transparent={true}
-      onRequestClose={onClose}
+      onRequestClose={handleClose}
     >
       <View style={styles.modalOverlay}>
         <View style={[styles.modalContent, { backgroundColor: theme.colors.background }]}>
@@ -58,9 +79,9 @@ export const JoinGroupModal: React.FC<JoinGroupModalProps> = ({
           </Text>
 
           {/* Member Count */}
-          {memberCount && (
+          {memberCount !== undefined && (
             <Text style={[styles.memberCount, { color: theme.colors.placeholder }]}>
-              {memberCount} members
+              {memberCount} {memberCount === 1 ? 'member' : 'members'}
             </Text>
           )}
 
@@ -79,8 +100,9 @@ export const JoinGroupModal: React.FC<JoinGroupModalProps> = ({
                 styles.cancelButton,
                 { backgroundColor: theme.colors.card }
               ]}
-              onPress={onClose}
+              onPress={handleClose}
               activeOpacity={0.7}
+              disabled={isJoining}
             >
               <Text style={[styles.buttonText, { color: theme.colors.text }]}>
                 Cancel
@@ -91,14 +113,25 @@ export const JoinGroupModal: React.FC<JoinGroupModalProps> = ({
               style={[
                 styles.button,
                 styles.joinButton,
-                { backgroundColor: theme.colors.accent }
+                { 
+                  backgroundColor: theme.colors.accent,
+                  opacity: isJoining ? 0.7 : 1,
+                }
               ]}
               onPress={handleJoin}
               activeOpacity={0.7}
+              disabled={isJoining}
             >
-              <Text style={[styles.buttonText, { color: mode === 'night' ? '#000000' : '#FFFFFF' }]}>
-                Join
-              </Text>
+              {isJoining ? (
+                <ActivityIndicator 
+                  color={mode === 'night' ? '#000000' : '#FFFFFF'} 
+                  size="small" 
+                />
+              ) : (
+                <Text style={[styles.buttonText, { color: mode === 'night' ? '#000000' : '#FFFFFF' }]}>
+                  Join Group
+                </Text>
+              )}
             </TouchableOpacity>
           </View>
         </View>

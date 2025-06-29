@@ -81,14 +81,14 @@
   - [x] T104.10 Test complete UI navigation flow
 
 ### Phase 2: Core Features (Days 4-5)
-- [ ] T201 Implement Group Management Backend
-  - [ ] T201.1 Implement useGroups hook with Supabase
-  - [ ] T201.2 Connect group creation modal to backend
-  - [ ] T201.3 Wire up group joining functionality
-  - [ ] T201.4 Implement leave group feature
-  - [ ] T201.5 Add real-time group updates
-  - [ ] T201.6 Connect blue dot unread indicators
-  - [ ] T201.7 Test group operations with real data
+- [x] T201 Implement Group Management Backend ✅ COMPLETE
+  - [x] T201.1 Implement useGroups hook with Supabase
+  - [x] T201.2 Connect group creation modal to backend
+  - [x] T201.3 Wire up group joining functionality
+  - [x] T201.4 Implement leave group feature
+  - [x] T201.5 Add real-time group updates
+  - [x] T201.6 Connect blue dot unread indicators
+  - [x] T201.7 Test group operations with real data
 - [ ] T202 Wire Up Messaging System
   - [ ] T202.1 Create messages service with Supabase
   - [ ] T202.2 Connect MessageList to real data

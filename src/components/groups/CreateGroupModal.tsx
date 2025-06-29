@@ -12,43 +12,80 @@ import {
   TouchableOpacity,
   StyleSheet,
   Dimensions,
+  ActivityIndicator,
+  Alert,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { useTheme } from '../../hooks/useTheme';
+import { useGroups } from '../../hooks/useGroups';
 
 const { width: screenWidth } = Dimensions.get('window');
 
 interface CreateGroupModalProps {
   visible: boolean;
   onClose: () => void;
-  onCreateGroup: (name: string, description: string) => void;
+  onCreateSuccess?: () => void;
 }
 
 export const CreateGroupModal: React.FC<CreateGroupModalProps> = ({
   visible,
   onClose,
-  onCreateGroup,
+  onCreateSuccess,
 }) => {
   const { theme } = useTheme();
+  const { createGroup } = useGroups();
   const [groupName, setGroupName] = useState('');
   const [description, setDescription] = useState('');
   const [nameError, setNameError] = useState(false);
+  const [isCreating, setIsCreating] = useState(false);
 
-  const handleCreate = () => {
+  const handleCreate = async () => {
     if (!groupName.trim()) {
       setNameError(true);
       return;
     }
     
-    onCreateGroup(groupName.trim(), description.trim());
-    // Reset form
-    setGroupName('');
-    setDescription('');
-    setNameError(false);
+    setIsCreating(true);
+    console.log('[CreateGroupModal] Creating group:', groupName);
+    
+    try {
+      // For now, create a group with no initial members (except the creator)
+      // In the future, we'll add user selection UI
+      await createGroup([], groupName.trim(), description.trim());
+      
+      console.log('[CreateGroupModal] Group created successfully');
+      
+      // Reset form
+      setGroupName('');
+      setDescription('');
+      setNameError(false);
+      
+      // Call success callback if provided
+      if (onCreateSuccess) {
+        onCreateSuccess();
+      }
+      
+      // Close modal
+      onClose();
+    } catch (error) {
+      console.error('[CreateGroupModal] Error creating group:', error);
+      Alert.alert(
+        'Error',
+        'Failed to create group. Please try again.',
+        [{ text: 'OK' }]
+      );
+    } finally {
+      setIsCreating(false);
+    }
   };
 
   const handleClose = () => {
+    if (isCreating) {
+      // Don't allow closing while creating
+      return;
+    }
+    
     setGroupName('');
     setDescription('');
     setNameError(false);
@@ -80,6 +117,7 @@ export const CreateGroupModal: React.FC<CreateGroupModalProps> = ({
                 style={styles.closeButton}
                 onPress={handleClose}
                 activeOpacity={0.7}
+                disabled={isCreating}
               >
                 <MaterialIcons name="close" size={24} color={theme.colors.text} />
               </TouchableOpacity>
@@ -110,6 +148,7 @@ export const CreateGroupModal: React.FC<CreateGroupModalProps> = ({
                 autoFocus
                 returnKeyType="next"
                 blurOnSubmit={false}
+                editable={!isCreating}
               />
               {nameError && (
                 <Text style={[styles.errorText, { color: theme.colors.error }]}>
@@ -142,9 +181,18 @@ export const CreateGroupModal: React.FC<CreateGroupModalProps> = ({
                 textAlignVertical="top"
                 returnKeyType="done"
                 blurOnSubmit={true}
+                editable={!isCreating}
               />
               <Text style={[styles.charCount, { color: theme.colors.placeholder }]}>
                 {description.length}/200
+              </Text>
+            </View>
+
+            {/* Note about adding members */}
+            <View style={styles.noteContainer}>
+              <MaterialIcons name="info" size={20} color={theme.colors.placeholder} />
+              <Text style={[styles.noteText, { color: theme.colors.placeholder }]}>
+                You can add members after creating the group
               </Text>
             </View>
 
@@ -158,6 +206,7 @@ export const CreateGroupModal: React.FC<CreateGroupModalProps> = ({
                 ]}
                 onPress={handleClose}
                 activeOpacity={0.7}
+                disabled={isCreating}
               >
                 <Text style={[styles.buttonText, { color: theme.colors.text }]}>
                   Cancel
@@ -168,14 +217,22 @@ export const CreateGroupModal: React.FC<CreateGroupModalProps> = ({
                 style={[
                   styles.button,
                   styles.createButton,
-                  { backgroundColor: theme.colors.primary }
+                  { 
+                    backgroundColor: theme.colors.primary,
+                    opacity: isCreating ? 0.7 : 1,
+                  }
                 ]}
                 onPress={handleCreate}
                 activeOpacity={0.7}
+                disabled={isCreating}
               >
-                <Text style={[styles.buttonText, { color: '#FFFFFF' }]}>
-                  Create Group
-                </Text>
+                {isCreating ? (
+                  <ActivityIndicator color="#FFFFFF" size="small" />
+                ) : (
+                  <Text style={[styles.buttonText, { color: '#FFFFFF' }]}>
+                    Create Group
+                  </Text>
+                )}
               </TouchableOpacity>
             </View>
           </View>
@@ -244,6 +301,17 @@ const styles = StyleSheet.create({
     fontSize: 12,
     textAlign: 'right',
     marginTop: 4,
+  },
+  noteContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 20,
+    paddingHorizontal: 8,
+  },
+  noteText: {
+    fontSize: 14,
+    marginLeft: 8,
+    flex: 1,
   },
   buttonContainer: {
     flexDirection: 'row',

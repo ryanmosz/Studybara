@@ -12,10 +12,12 @@ import {
   SafeAreaView, 
   TouchableOpacity,
   ScrollView,
-  Dimensions
+  Dimensions,
+  Alert
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
+import { useGroups } from '../../hooks/useGroups';
 import { MessageList } from '../../components/messages/MessageList';
 import { DocumentsList } from '../../components/documents/DocumentsList';
 import { AssistantTab } from '../../components/assistant/AssistantTab';
@@ -43,7 +45,45 @@ export const GroupDetailScreen: React.FC<GroupDetailScreenProps> = ({
   onNavigateToCamera,
 }) => {
   const { theme, mode } = useTheme();
+  const { leaveGroup } = useGroups();
   const [activeTab, setActiveTab] = useState<TabType>('messages');
+  const [isLeaving, setIsLeaving] = useState(false);
+
+  const handleLeaveGroup = () => {
+    Alert.alert(
+      'Leave Group',
+      `Are you sure you want to leave "${groupName}"?`,
+      [
+        {
+          text: 'Cancel',
+          style: 'cancel',
+        },
+        {
+          text: 'Leave',
+          style: 'destructive',
+          onPress: async () => {
+            setIsLeaving(true);
+            console.log('[GroupDetailScreen] Leaving group:', groupId);
+            
+            try {
+              await leaveGroup(groupId);
+              console.log('[GroupDetailScreen] Successfully left group');
+              // Navigate back to group list
+              onBack();
+            } catch (error) {
+              console.error('[GroupDetailScreen] Error leaving group:', error);
+              Alert.alert(
+                'Error',
+                'Failed to leave group. Please try again.',
+                [{ text: 'OK' }]
+              );
+              setIsLeaving(false);
+            }
+          },
+        },
+      ]
+    );
+  };
 
   const renderTabContent = () => {
     switch (activeTab) {
@@ -70,7 +110,17 @@ export const GroupDetailScreen: React.FC<GroupDetailScreenProps> = ({
           {groupName}
         </Text>
         
-        <View style={styles.headerSpacer} />
+        <TouchableOpacity 
+          onPress={handleLeaveGroup} 
+          style={styles.menuButton}
+          disabled={isLeaving}
+        >
+          <MaterialIcons 
+            name="more-vert" 
+            size={24} 
+            color={isLeaving ? theme.colors.placeholder : theme.colors.text} 
+          />
+        </TouchableOpacity>
       </View>
 
       {/* Tab Bar */}
@@ -146,7 +196,7 @@ export const GroupDetailScreen: React.FC<GroupDetailScreenProps> = ({
         <TouchableOpacity
           style={[styles.respondButton, { backgroundColor: theme.colors.accent }]}
           onPress={() => {
-            console.log('Navigate to camera with group selected:', groupName);
+            console.log('[GroupDetailScreen] Navigate to camera with group selected:', groupName);
             onNavigateToCamera?.(groupId, groupName);
           }}
         >
@@ -178,6 +228,9 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     marginHorizontal: 16,
     textAlign: 'center',
+  },
+  menuButton: {
+    padding: 4,
   },
   headerSpacer: {
     width: 32,

@@ -12,104 +12,26 @@ import {
   SafeAreaView, 
   FlatList,
   TouchableOpacity,
-  SectionList
+  SectionList,
+  Alert
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
+import { useGroups } from '../../hooks/useGroups';
 import { GroupDetailScreen } from './GroupDetailScreen';
 import { EmptyState } from '../../components/ui/cards/EmptyState';
 import { LoadingIndicator } from '../../components/ui/status/LoadingIndicator';
 import { CreateGroupModal } from '../../components/groups/CreateGroupModal';
 import { JoinGroupModal } from '../../components/groups/JoinGroupModal';
-
-// Mock data types
-interface Group {
-  id: string;
-  name: string;
-  hasUnread: boolean;
-  isDirect?: boolean;
-  memberCount?: number;
-  description?: string;
-  lastMessage?: {
-    text: string;
-    timestamp: Date;
-  };
-}
-
-// Mock data for groups
-const mockUserGroups: Group[] = [
-  { 
-    id: '1', 
-    name: 'CS 101 Study Group', 
-    hasUnread: true, 
-    memberCount: 8,
-    lastMessage: {
-      text: 'Anyone doing the homework?',
-      timestamp: new Date(Date.now() - 5 * 60 * 1000), // 5 mins ago
-    }
-  },
-  { 
-    id: '2', 
-    name: 'John Doe', 
-    hasUnread: false, 
-    isDirect: true,
-    lastMessage: {
-      text: 'Thanks for the notes!',
-      timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000), // 2 hours ago
-    }
-  },
-  { 
-    id: '3', 
-    name: 'Math 201 Group', 
-    hasUnread: true, 
-    memberCount: 5,
-    lastMessage: {
-      text: 'Exam is next week',
-      timestamp: new Date(Date.now() - 30 * 60 * 1000), // 30 mins ago
-    }
-  },
-  { 
-    id: '4', 
-    name: 'Sarah Wilson', 
-    hasUnread: false, 
-    isDirect: true,
-    lastMessage: {
-      text: 'See you in class!',
-      timestamp: new Date(Date.now() - 24 * 60 * 60 * 1000), // 1 day ago
-    }
-  },
-];
-
-const mockAllGroups: Group[] = [
-  { 
-    id: '5', 
-    name: 'Physics 301', 
-    hasUnread: false, 
-    memberCount: 12,
-    description: 'Advanced physics course study group focusing on quantum mechanics and relativity'
-  },
-  { 
-    id: '6', 
-    name: 'Chemistry Lab Partners', 
-    hasUnread: false, 
-    memberCount: 4,
-    description: 'Small group for chemistry lab collaboration and report writing'
-  },
-  { 
-    id: '7', 
-    name: 'Study Cafe Regulars', 
-    hasUnread: false, 
-    memberCount: 15,
-    description: 'Regular meetup group at campus cafe for focused study sessions'
-  },
-];
+import type { GroupWithMeta } from '../../hooks/useGroups';
 
 /**
  * Format timestamp for display
  */
-const formatTimestamp = (date: Date): string => {
+const formatTimestamp = (date: Date | string): string => {
+  const timestamp = typeof date === 'string' ? new Date(date) : date;
   const now = new Date();
-  const diff = now.getTime() - date.getTime();
+  const diff = now.getTime() - timestamp.getTime();
   const minutes = Math.floor(diff / 60000);
   const hours = Math.floor(diff / 3600000);
   const days = Math.floor(diff / 86400000);
@@ -129,37 +51,41 @@ interface GroupListScreenProps {
  */
 export const GroupListScreen: React.FC<GroupListScreenProps> = ({ onNavigateToCamera }) => {
   const { theme, mode } = useTheme();
+  const { groups, allGroups, loading, joinGroup, markGroupAsRead } = useGroups();
   const [showAllGroups, setShowAllGroups] = useState(false);
-  const [selectedGroup, setSelectedGroup] = useState<Group | null>(null);
-  const [isLoading, setIsLoading] = useState(false); // Mock loading state
+  const [selectedGroup, setSelectedGroup] = useState<GroupWithMeta | null>(null);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showJoinModal, setShowJoinModal] = useState(false);
-  const [selectedJoinGroup, setSelectedJoinGroup] = useState<Group | null>(null);
+  const [selectedJoinGroup, setSelectedJoinGroup] = useState<GroupWithMeta | null>(null);
 
   // If a group is selected, show the detail screen
   if (selectedGroup) {
     return (
       <GroupDetailScreen
         groupId={selectedGroup.id}
-        groupName={selectedGroup.name}
+        groupName={selectedGroup.name || 'Group'}
         onBack={() => setSelectedGroup(null)}
         onNavigateToCamera={onNavigateToCamera}
       />
     );
   }
 
-  const renderGroupItem = ({ item }: { item: Group }) => (
+  const renderGroupItem = ({ item }: { item: GroupWithMeta }) => (
     <TouchableOpacity 
       style={[styles.groupItem, { backgroundColor: theme.colors.card }]}
       onPress={() => {
-        console.log('Navigate to group:', item.name);
-        setSelectedGroup(item); // Temporarily show detail screen
+        console.log('[GroupListScreen] Navigate to group:', item.name);
+        // Mark as read when opening
+        if (item.hasUnread) {
+          markGroupAsRead(item.id);
+        }
+        setSelectedGroup(item);
       }}
     >
       {/* Avatar/Icon */}
       <View style={[styles.avatar, { backgroundColor: theme.colors.accent + '20' }]}>
         <MaterialIcons 
-          name={item.isDirect ? 'person' : 'group'} 
+          name={item.is_direct_message ? 'person' : 'group'} 
           size={24} 
           color={theme.colors.accent} 
         />
@@ -169,11 +95,11 @@ export const GroupListScreen: React.FC<GroupListScreenProps> = ({ onNavigateToCa
       <View style={styles.groupInfo}>
         <View style={styles.groupHeader}>
           <Text style={[styles.groupName, { color: theme.colors.text }]}>
-            {item.name}
+            {item.name || 'Unnamed Group'}
           </Text>
           {item.lastMessage && (
             <Text style={[styles.timestamp, { color: theme.colors.placeholder }]}>
-              {formatTimestamp(item.lastMessage.timestamp)}
+              {formatTimestamp(item.lastMessage.created_at)}
             </Text>
           )}
         </View>
@@ -184,11 +110,11 @@ export const GroupListScreen: React.FC<GroupListScreenProps> = ({ onNavigateToCa
               style={[styles.lastMessage, { color: theme.colors.placeholder }]} 
               numberOfLines={1}
             >
-              {item.lastMessage.text}
+              {item.lastMessage.text_content || `[${item.lastMessage.content_type}]`}
             </Text>
           ) : (
             <Text style={[styles.memberCount, { color: theme.colors.placeholder }]}>
-              {item.memberCount} members
+              {item.memberCount || 0} members
             </Text>
           )}
         </View>
@@ -201,38 +127,55 @@ export const GroupListScreen: React.FC<GroupListScreenProps> = ({ onNavigateToCa
     </TouchableOpacity>
   );
 
-  const renderAllGroupItem = ({ item }: { item: Group }) => (
-    <View style={[styles.allGroupItem, { backgroundColor: theme.colors.card }]}>
-      <View style={styles.allGroupInfo}>
-        <Text style={[styles.groupName, { color: theme.colors.text }]}>
-          {item.name}
-        </Text>
-        <Text style={[styles.memberCount, { color: theme.colors.placeholder }]}>
-          {item.memberCount} members
-        </Text>
+  const renderAllGroupItem = ({ item }: { item: GroupWithMeta }) => {
+    // Check if user is already a member of this group
+    const isJoined = groups.some(g => g.id === item.id);
+    
+    return (
+      <View style={[styles.allGroupItem, { backgroundColor: theme.colors.card }]}>
+        <View style={styles.allGroupInfo}>
+          <Text style={[styles.groupName, { color: theme.colors.text }]}>
+            {item.name || 'Unnamed Group'}
+          </Text>
+          <Text style={[styles.memberCount, { color: theme.colors.placeholder }]}>
+            {item.memberCount || 0} members
+          </Text>
+          {item.description && (
+            <Text 
+              style={[styles.groupDescription, { color: theme.colors.placeholder }]} 
+              numberOfLines={2}
+            >
+              {item.description}
+            </Text>
+          )}
+        </View>
+        
+        {!isJoined && (
+          <TouchableOpacity 
+            style={[styles.joinButton, { backgroundColor: theme.colors.accent }]}
+            onPress={() => {
+              setSelectedJoinGroup(item);
+              setShowJoinModal(true);
+            }}
+          >
+            <Text style={[styles.joinButtonText, { color: mode === 'night' ? '#000000' : '#FFFFFF' }]}>
+              Join
+            </Text>
+          </TouchableOpacity>
+        )}
       </View>
-      
-      <TouchableOpacity 
-        style={[styles.joinButton, { backgroundColor: theme.colors.accent }]}
-        onPress={() => {
-          setSelectedJoinGroup(item);
-          setShowJoinModal(true);
-        }}
-      >
-        <Text style={[styles.joinButtonText, { color: mode === 'night' ? '#000000' : '#FFFFFF' }]}>Join</Text>
-      </TouchableOpacity>
-    </View>
-  );
+    );
+  };
 
   const sections = [
     {
       title: 'Your Groups',
-      data: mockUserGroups,
+      data: groups,
       renderItem: renderGroupItem,
     },
     {
       title: 'All Groups',
-      data: showAllGroups ? mockAllGroups : [],
+      data: showAllGroups ? allGroups.filter(g => !groups.some(ug => ug.id === g.id)) : [],
       renderItem: renderAllGroupItem,
     },
   ];
@@ -245,9 +188,9 @@ export const GroupListScreen: React.FC<GroupListScreenProps> = ({ onNavigateToCa
         </Text>
       </View>
       
-      {isLoading ? (
+      {loading ? (
         <LoadingIndicator message="Loading groups..." />
-      ) : mockUserGroups.length === 0 && mockAllGroups.length === 0 ? (
+      ) : groups.length === 0 && allGroups.length === 0 ? (
         <View style={styles.emptyContainer}>
           <EmptyState
             icon="groups"
@@ -304,10 +247,8 @@ export const GroupListScreen: React.FC<GroupListScreenProps> = ({ onNavigateToCa
       <CreateGroupModal
         visible={showCreateModal}
         onClose={() => setShowCreateModal(false)}
-        onCreateGroup={(groupName, description) => {
-          console.log('Creating group:', groupName, 'Description:', description);
-          setShowCreateModal(false);
-          // TODO: Actually create the group
+        onCreateSuccess={() => {
+          console.log('[GroupListScreen] Group created successfully');
         }}
       />
       
@@ -320,9 +261,22 @@ export const GroupListScreen: React.FC<GroupListScreenProps> = ({ onNavigateToCa
           setShowJoinModal(false);
           setSelectedJoinGroup(null);
         }}
-        onJoin={() => {
-          console.log('Joining group:', selectedJoinGroup?.name);
-          // TODO: Actually join the group
+        onJoin={async () => {
+          if (selectedJoinGroup) {
+            console.log('[GroupListScreen] Joining group:', selectedJoinGroup.name);
+            try {
+              await joinGroup(selectedJoinGroup.id);
+              setShowJoinModal(false);
+              setSelectedJoinGroup(null);
+            } catch (error) {
+              console.error('[GroupListScreen] Error joining group:', error);
+              Alert.alert(
+                'Error',
+                'Failed to join group. You may already be a member or the group may no longer exist.',
+                [{ text: 'OK' }]
+              );
+            }
+          }
         }}
       />
     </SafeAreaView>
@@ -422,6 +376,10 @@ const styles = StyleSheet.create({
   },
   allGroupInfo: {
     flex: 1,
+  },
+  groupDescription: {
+    fontSize: 13,
+    marginTop: 4,
   },
   joinButton: {
     paddingHorizontal: 20,
