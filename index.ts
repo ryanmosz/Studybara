@@ -1,3 +1,6 @@
+// Import polyfills FIRST before any other code
+import './polyfills';
+
 import { registerRootComponent } from 'expo';
 
 import App from './App';
