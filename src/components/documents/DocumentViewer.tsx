@@ -53,6 +53,8 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
         throw new Error('Failed to load document');
       }
       const text = await response.text();
+      console.log('[DocumentViewer] Loaded content length:', text.length);
+      console.log('[DocumentViewer] First 100 chars:', text.substring(0, 100));
       setContent(text);
     } catch (err) {
       console.error('Error loading document:', err);
@@ -110,7 +112,7 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
               <Text style={styles.retryButtonText}>Retry</Text>
             </TouchableOpacity>
           </View>
-        ) : (
+        ) : content ? (
           <ScrollView
             style={styles.scrollView}
             contentContainerStyle={styles.scrollContent}
@@ -120,6 +122,13 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
               {content}
             </Text>
           </ScrollView>
+        ) : (
+          <View style={styles.emptyContainer}>
+            <MaterialIcons name="insert-drive-file" size={48} color={theme.colors.placeholder} />
+            <Text style={[styles.emptyText, { color: theme.colors.placeholder }]}>
+              Document is empty
+            </Text>
+          </View>
         )}
 
         {/* Footer */}
@@ -175,11 +184,12 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     padding: 16,
+    paddingBottom: 32,
   },
   documentContent: {
     fontSize: 14,
     lineHeight: 22,
-    fontFamily: 'Courier New',
+    fontFamily: 'System',
   },
   loadingContainer: {
     flex: 1,
@@ -219,5 +229,14 @@ const styles = StyleSheet.create({
   footerText: {
     fontSize: 13,
     textAlign: 'center',
+  },
+  emptyContainer: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 16,
+  },
+  emptyText: {
+    fontSize: 16,
   },
 }); 

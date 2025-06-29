@@ -126,7 +126,7 @@ export const MessageList: React.FC<MessageListProps> = ({ groupId }) => {
             <TouchableOpacity
               style={[
                 styles.documentContainer, 
-                { backgroundColor: theme.colors.background + '20' },
+                { backgroundColor: isOwnMessage ? theme.colors.background + '40' : theme.colors.background + '20' },
                 item.text_content?.includes('[Deleted]') && styles.deletedDocumentContainer
               ]}
               activeOpacity={item.text_content?.includes('[Deleted]') ? 1 : 0.9}
@@ -135,7 +135,7 @@ export const MessageList: React.FC<MessageListProps> = ({ groupId }) => {
               <MaterialIcons 
                 name={item.text_content?.includes('[Deleted]') ? "delete" : "description"} 
                 size={32} 
-                color={item.text_content?.includes('[Deleted]') ? theme.colors.placeholder : theme.colors.accent} 
+                color={item.text_content?.includes('[Deleted]') ? theme.colors.placeholder : (isOwnMessage ? '#FFFFFF' : theme.colors.accent)} 
               />
               <View style={styles.documentInfo}>
                 <Text

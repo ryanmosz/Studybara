@@ -60,7 +60,7 @@ export const sendMessage = async (
       }
       messageData.document_id = content.documentId;
       // Auto-generated text for document messages
-      messageData.text_content = `📄 ${content.documentName || 'document'}`;
+      messageData.text_content = content.documentName || 'document';
     }
 
     // Insert message

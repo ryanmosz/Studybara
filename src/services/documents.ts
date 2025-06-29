@@ -152,7 +152,7 @@ export async function deleteDocument(
       .from('messages')
       .update({ 
         document_id: null,
-        text_content: `📄 [Deleted] ${document.filename}`
+        text_content: `[Deleted] ${document.filename}`
       })
       .eq('document_id', documentId);
 
