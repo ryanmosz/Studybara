@@ -166,7 +166,7 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
           }).start(() => {
             setShowSendingOverlay(false);
           });
-        }, 2000);
+        }, 1200);
       }, 1000);
     } else {
       // Save to gallery
@@ -229,7 +229,7 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
         }).start(() => {
           setShowSendingOverlay(false);
         });
-      }, 2500);
+      }, 1500);
     }, 1000);
   };
   
@@ -744,19 +744,30 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
   sendingOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'center',
+    position: 'absolute',
+    bottom: 150,
+    left: 0,
+    right: 0,
     alignItems: 'center',
   },
   sendingContainer: {
-    padding: 24,
-    borderRadius: 12,
+    padding: 16,
+    paddingHorizontal: 24,
+    borderRadius: 20,
+    flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: 8,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5,
   },
   sendingText: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: '500',
   },
 }); 
