@@ -4,15 +4,10 @@
  * @module services/rag-langchain
  */
 
-import { Pinecone } from '@pinecone-database/pinecone';
-import { PineconeStore } from '@langchain/pinecone';
+import { pineconeClient } from './pinecone-client';
 import { OpenAIEmbeddings, ChatOpenAI } from '@langchain/openai';
 import { RecursiveCharacterTextSplitter } from '@langchain/textsplitters';
 import { Document as LangChainDocument } from '@langchain/core/documents';
-import { 
-  ConversationalRetrievalQAChain,
-  RetrievalQAChain,
-} from 'langchain/chains';
 import { BufferMemory } from 'langchain/memory';
 import { 
   ChatPromptTemplate,
@@ -21,14 +16,6 @@ import {
 } from '@langchain/core/prompts';
 import { StringOutputParser } from '@langchain/core/output_parsers';
 import { RunnableSequence } from '@langchain/core/runnables';
-
-// Initialize Pinecone
-const pinecone = new Pinecone({
-  apiKey: process.env.EXPO_PUBLIC_PINECONE_API_KEY!,
-});
-
-// Get Pinecone index - Using the 1536 dimension index for OpenAI embeddings
-const pineconeIndex = pinecone.Index(process.env.EXPO_PUBLIC_PINECONE_INDEX_TWO || 'pinecone-index-1536');
 
 // Initialize OpenAI embeddings
 const embeddings = new OpenAIEmbeddings({
@@ -88,76 +75,30 @@ export async function processDocument(
     const chunks = await textSplitter.splitDocuments([doc]);
     console.log(`[RAG] Split into ${chunks.length} chunks`);
 
-    // Add chunk-specific metadata
-    const chunksWithMetadata = chunks.map((chunk, index) => ({
-      ...chunk,
+    // Generate embeddings for all chunks
+    const texts = chunks.map(chunk => chunk.pageContent);
+    const chunkEmbeddings = await embeddings.embedDocuments(texts);
+
+    // Prepare vectors for Pinecone
+    const vectors = chunks.map((chunk, index) => ({
+      id: `${metadata.documentId}_chunk_${index}`,
+      values: chunkEmbeddings[index],
       metadata: {
         ...chunk.metadata,
         chunkIndex: index,
         totalChunks: chunks.length,
+        text: chunk.pageContent, // Store text in metadata for retrieval
       },
     }));
 
     // Store in Pinecone with namespace for group isolation
-    await PineconeStore.fromDocuments(
-      chunksWithMetadata,
-      embeddings,
-      {
-        pineconeIndex,
-        namespace: metadata.groupId, // Group isolation via namespace
-        textKey: 'pageContent',
-      }
-    );
+    await pineconeClient.upsert(vectors, metadata.groupId);
 
     console.log('[RAG] Document processed and stored successfully');
   } catch (error) {
     console.error('[RAG] Error processing document:', error);
     throw error;
   }
-}
-
-/**
- * Create a conversational retrieval chain for Q&A
- * @param groupId - The group ID to scope the search
- * @param sessionId - Optional session ID for conversation memory
- * @returns Conversational retrieval chain
- */
-export function createConversationalChain(groupId: string, sessionId?: string) {
-  // Create vector store retriever scoped to group
-  const vectorStore = new PineconeStore(embeddings, {
-    pineconeIndex,
-    namespace: groupId,
-    textKey: 'pageContent',
-  });
-
-  const retriever = vectorStore.asRetriever({
-    k: 5, // Retrieve top 5 relevant chunks
-    // No filter needed - namespace already provides group isolation
-  });
-
-  // Create memory for conversation
-  const memory = new BufferMemory({
-    memoryKey: 'chat_history',
-    returnMessages: true,
-    outputKey: 'text',
-  });
-
-  // Create the conversational chain
-  const chain = ConversationalRetrievalQAChain.fromLLM(
-    chatModel,
-    retriever,
-    {
-      memory,
-      returnSourceDocuments: true,
-      verbose: true, // For LangSmith debugging
-    }
-  );
-
-  // Add session tracking for LangSmith
-  return chain.withConfig({
-    runName: 'Studybara Q&A',
-    tags: ['conversational-qa', `group:${groupId}`, sessionId ? `session:${sessionId}` : ''],
-  });
 }
 
 /**
@@ -178,25 +119,63 @@ export async function answerQuestion(
   try {
     console.log('[RAG] Answering question:', question);
     
-    const chain = createConversationalChain(groupId, sessionId);
+    // Generate embedding for the question
+    const questionEmbedding = await embeddings.embedQuery(question);
     
-    const response = await chain.invoke({
+    // Query Pinecone
+    const queryResponse = await pineconeClient.query(questionEmbedding, 5, groupId);
+    
+    // Extract relevant documents from matches
+    const relevantDocs = queryResponse.matches.map((match: any) => ({
+      pageContent: match.metadata.text || '',
+      metadata: match.metadata,
+    }));
+    
+    if (relevantDocs.length === 0) {
+      return {
+        answer: "I couldn't find any relevant information in the documents to answer your question.",
+        sources: [],
+      };
+    }
+    
+    // Create context from relevant documents
+    const context = relevantDocs.map(doc => doc.pageContent).join('\n\n');
+    
+    // Create prompt
+    const prompt = ChatPromptTemplate.fromMessages([
+      SystemMessagePromptTemplate.fromTemplate(
+        `You are a helpful assistant answering questions based on provided documents. 
+        Answer the question based only on the context provided. If the answer is not in the context, say so.`
+      ),
+      HumanMessagePromptTemplate.fromTemplate(
+        `Context:\n{context}\n\nQuestion: {question}\n\nAnswer:`
+      ),
+    ]);
+    
+    // Create chain
+    const chain = RunnableSequence.from([
+      prompt,
+      chatModel,
+      new StringOutputParser(),
+    ]).withConfig({
+      runName: 'Studybara Q&A',
+      tags: ['qa', `group:${groupId}`, sessionId ? `session:${sessionId}` : ''],
+    });
+    
+    // Get answer
+    const answer = await chain.invoke({
+      context,
       question,
     });
-
+    
     // Extract sources
-    const sources = response.sourceDocuments?.map((doc: any) => ({
+    const sources = relevantDocs.map(doc => ({
       filename: doc.metadata.filename || 'Unknown',
       content: doc.pageContent.substring(0, 200) + '...',
-    })) || [];
+    }));
     
-    // If no sources found, add a note about indexing delay
-    if (sources.length === 0 && response.text) {
-      console.log('[RAG] No sources found - possible Pinecone indexing delay');
-    }
-
     return {
-      answer: response.text,
+      answer,
       sources,
     };
   } catch (error) {
@@ -218,19 +197,21 @@ export async function generateStudyGuide(
   try {
     console.log('[RAG] Generating study guide for group:', groupId);
     
-    // Create retriever for the group
-    const vectorStore = new PineconeStore(embeddings, {
-      pineconeIndex,
-      namespace: groupId,
-      textKey: 'pageContent',
-    });
-
-    // Retrieve more chunks for comprehensive guide
-    const retriever = vectorStore.asRetriever({
-      k: 15, // Get more content for study guide
-      // Note: Pinecone metadata filtering syntax may vary
-    });
-
+    // Create a broad query to get relevant content
+    const queryText = "key concepts main topics important information summary";
+    const queryEmbedding = await embeddings.embedQuery(queryText);
+    
+    // Query Pinecone for more content
+    const queryResponse = await pineconeClient.query(queryEmbedding, 15, groupId);
+    
+    // Extract documents
+    const documents = queryResponse.matches.map((match: any) => match.metadata.text || '');
+    const context = documents.join('\n\n---\n\n');
+    
+    if (documents.length === 0) {
+      throw new Error('No documents found to generate study guide');
+    }
+    
     // Create study guide prompt
     const prompt = ChatPromptTemplate.fromMessages([
       SystemMessagePromptTemplate.fromTemplate(
@@ -254,12 +235,6 @@ export async function generateStudyGuide(
 
     // Create the chain
     const chain = RunnableSequence.from([
-      {
-        context: async (input: any) => {
-          const docs = await retriever.getRelevantDocuments('study guide generation');
-          return docs.map(doc => doc.pageContent).join('\n\n---\n\n');
-        },
-      },
       prompt,
       chatModel,
       new StringOutputParser(),
@@ -268,7 +243,7 @@ export async function generateStudyGuide(
       tags: ['study-guide', `group:${groupId}`],
     });
 
-    const studyGuide = await chain.invoke({});
+    const studyGuide = await chain.invoke({ context });
     
     console.log('[RAG] Study guide generated successfully');
     return studyGuide;
@@ -301,22 +276,21 @@ export async function generateQuizQuestions(
   try {
     console.log('[RAG] Generating quiz questions');
     
-    // Create retriever
-    const vectorStore = new PineconeStore(embeddings, {
-      pineconeIndex,
-      namespace: groupId,
-      textKey: 'pageContent',
-    });
-
-    const retriever = vectorStore.asRetriever({
-      k: 10,
-    });
-
-    // Retrieve relevant content
-    const searchQuery = topic || 'course content for quiz questions';
-    const relevantDocs = await retriever.getRelevantDocuments(searchQuery);
-    const context = relevantDocs.map(doc => doc.pageContent).join('\n\n');
-
+    // Query for relevant content
+    const queryText = topic || 'course content key concepts';
+    const queryEmbedding = await embeddings.embedQuery(queryText);
+    
+    // Query Pinecone
+    const queryResponse = await pineconeClient.query(queryEmbedding, 10, groupId);
+    
+    // Extract content
+    const documents = queryResponse.matches.map((match: any) => match.metadata.text || '');
+    const context = documents.join('\n\n');
+    
+    if (documents.length === 0) {
+      return [];
+    }
+    
     // Create quiz generation prompt with Socratic method focus
     const excludePrompt = excludeQuestions && excludeQuestions.length > 0
       ? `\n\nDo NOT ask these questions again:\n${excludeQuestions.join('\n')}`
@@ -410,21 +384,42 @@ export async function searchDocuments(
   score: number;
 }>> {
   try {
-    const vectorStore = new PineconeStore(embeddings, {
-      pineconeIndex,
-      namespace: groupId,
-      textKey: 'pageContent',
-    });
-
-    const results = await vectorStore.similaritySearchWithScore(query, limit);
+    // Generate embedding for query
+    const queryEmbedding = await embeddings.embedQuery(query);
     
-    return results.map(([doc, score]) => ({
-      content: doc.pageContent,
-      filename: doc.metadata.filename || 'Unknown',
-      score,
+    // Query Pinecone
+    const queryResponse = await pineconeClient.query(queryEmbedding, limit, groupId);
+    
+    return queryResponse.matches.map((match: any) => ({
+      content: match.metadata.text || '',
+      filename: match.metadata.filename || 'Unknown',
+      score: match.score,
     }));
   } catch (error) {
     console.error('[RAG] Error searching documents:', error);
     throw error;
   }
+}
+
+// Memory storage for conversations (in-memory for now)
+const conversationMemories = new Map<string, BufferMemory>();
+
+/**
+ * Create a conversational retrieval chain for Q&A
+ * @param groupId - The group ID to scope the search
+ * @param sessionId - Optional session ID for conversation memory
+ * @returns Conversational retrieval chain
+ */
+export function createConversationalChain(groupId: string, sessionId?: string) {
+  // Get or create memory for this session
+  const memoryKey = `${groupId}_${sessionId || 'default'}`;
+  if (!conversationMemories.has(memoryKey)) {
+    conversationMemories.set(memoryKey, new BufferMemory({
+      memoryKey: 'chat_history',
+      returnMessages: true,
+      outputKey: 'text',
+    }));
+  }
+  
+  return conversationMemories.get(memoryKey)!;
 } 

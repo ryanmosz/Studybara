@@ -36,14 +36,6 @@ if (typeof crypto === 'undefined') {
 
 // Import stream modules
 import { Readable, Writable, Transform, Duplex, Stream } from 'readable-stream';
-import { polyfillGlobal } from 'react-native-polyfill-globals/src/utils';
-
-// Polyfill streams
-polyfillGlobal('Readable', () => Readable);
-polyfillGlobal('Writable', () => Writable);
-polyfillGlobal('Transform', () => Transform);
-polyfillGlobal('Duplex', () => Duplex);
-polyfillGlobal('Stream', () => Stream);
 
 // Create comprehensive stream module
 const streamModule = {
@@ -57,30 +49,14 @@ const streamModule = {
   finished: Stream.finished || function() {},
 };
 
-// Polyfill stream module
-polyfillGlobal('stream', () => streamModule);
+// Set stream on global
+global.stream = streamModule;
 
-// Mock require for node: modules
-if (!global.require) {
-  global.require = function(moduleName) {
-    if (moduleName === 'stream' || moduleName === 'node:stream') {
-      return streamModule;
-    }
-    if (moduleName === 'buffer' || moduleName === 'node:buffer') {
-      return { Buffer: global.Buffer };
-    }
-    if (moduleName === 'process' || moduleName === 'node:process') {
-      return global.process;
-    }
-    if (moduleName === 'util' || moduleName === 'node:util') {
-      return require('util');
-    }
-    if (moduleName === 'events' || moduleName === 'node:events') {
-      return require('events');
-    }
-    // Fallback to actual require
-    return require(moduleName);
-  };
-}
+// Also make individual stream classes available globally
+global.Readable = Readable;
+global.Writable = Writable;
+global.Transform = Transform;
+global.Duplex = Duplex;
+global.Stream = Stream;
 
 console.log('React Native polyfills loaded successfully'); 
