@@ -323,60 +323,51 @@ EXPO_PUBLIC_LANGCHAIN_PROJECT=Studybara
 
 ## Status Update
 
-### Current Branch: T401-openai-integration
+### Current Branch: T402-activate-assistant-tab
 
 ### What Was Done Today
 
-1. **Completed T401 - Set Up OpenAI Integration** ✅
-   - Created comprehensive OpenAI service wrapper (`src/services/openai.ts`)
-   - Implemented Pinecone + LangChain RAG service (`src/services/rag-langchain.ts`)
-   - Configured LangSmith for development debugging
-   - Updated document service to auto-generate embeddings on upload
-   - Created test scripts verifying all integrations work
+1. **Completed T402 - Activate Assistant Tab** ✅
+   - Connected AssistantTab to RAG service for real Q&A
+   - Implemented study guide generation that saves as shared documents
+   - Created Socratic learning method (not quizzes)
+   - Added AI file exclusion for generated study guides
+   - Fixed o3-mini model compatibility (no temperature parameter)
 
-2. **Key Technical Decisions**
-   - Chose Pinecone over pgvector for vector storage (learning opportunity)
-   - Using LangChain for RAG orchestration (better debugging with LangSmith)
-   - Implemented group isolation using Pinecone namespaces
-   - Using OpenAI's "o3-mini" model per user preference
-   - Using 1536-dimension Pinecone index for OpenAI embeddings
+2. **Key Features Implemented**
+   - **Q&A Chat**: Real-time answers from uploaded documents with source citations
+   - **Study Guide Generation**: Creates and saves as "{User}'s {Subject} Study Guide AI.txt"
+   - **Socratic Learning**: Thought-provoking questions with variety tracking
+   - **Document Display**: AI-generated files show special "AI" badge
+   - **Loading States**: Processing indicators and error handling
 
-3. **Environment Variables Configured**
-   ```
-   EXPO_PUBLIC_OPENAI_API_KEY=sk-proj-...
-   EXPO_PUBLIC_PINECONE_API_KEY=pc-...
-   EXPO_PUBLIC_PINECONE_INDEX_TWO=pinecone-index-1536
-   EXPO_PUBLIC_LANGCHAIN_API_KEY=lsv2_pt_...
-   EXPO_PUBLIC_LANGCHAIN_TRACING_V2=true
-   EXPO_PUBLIC_LANGCHAIN_PROJECT=Studybara
-   ```
+3. **Technical Details**
+   - AI-generated files ending in "Study Guide AI.txt" are excluded from RAG
+   - Each group's documents are isolated using Pinecone namespaces
+   - Session tracking for conversation continuity
+   - Question history tracking to ensure variety in Socratic learning
 
-### Test Coverage
-- ✅ OpenAI API connectivity
-- ✅ Embedding generation
-- ✅ Chat completions
-- ✅ Study guide generation
-- ✅ Quiz question generation
-- ✅ Pinecone connectivity and operations
-- ✅ LangSmith tracing
-- ✅ Complete RAG pipeline
+### Test Results
+- ✅ Q&A functionality working with o3-mini model
+- ✅ AI file exclusion working correctly
+- ✅ Study guide generation functioning
+- ⚠️ Document retrieval timing needs adjustment (Pinecone indexing delay)
 
-### Next Steps: T402 - Activate Assistant Tab
-Ready to connect the existing Assistant UI to the RAG backend:
-- Wire up chat interface to `answerQuestion()`
-- Implement conversation state management
-- Add loading states and error handling
-- Test with real uploaded documents
+### Next Steps: T403 & T404
+- T403: Study Guide Generator UI improvements
+- T404: Practice Questions refinement
+- Note: Core functionality is complete, next tasks are UI polish
+
+### Known Issues
+- Pinecone indexing can take 5-10 seconds - may need loading indicator
+- Quiz question generation needs better prompting for o3-mini model
+- Consider adding "Continue Learning" button for more Socratic questions
 
 ### Technical Context
-- **RAG Service**: `src/services/rag-langchain.ts` exports:
-  - `processDocument()` - Called automatically by document upload
-  - `answerQuestion()` - For chat Q&A
-  - `generateStudyGuide()` - For study guide creation
-  - `generateQuizQuestions()` - For practice questions
-  - `searchDocuments()` - For similarity search
-- **Group Isolation**: Each group's documents are stored in separate Pinecone namespaces
-- **LangSmith**: All LangChain operations are traced for debugging at https://smith.langchain.com
+- **AssistantTab.tsx**: Fully connected to RAG with all features
+- **DocumentsList.tsx**: Shows AI badge for generated study guides
+- **rag-langchain.ts**: Excludes AI files, supports question variety
+- **openai.ts**: Fixed for o3-mini (no temperature parameter)
 
 ### Current Task List Status
 - [x] T401 Set Up OpenAI Integration
@@ -385,6 +376,6 @@ Ready to connect the existing Assistant UI to the RAG backend:
   - [x] T401.3 Implement document vectorization
   - [x] T401.4 Set up RAG retrieval logic
   - [x] T401.5 Test basic API connectivity
-- [ ] T402 Activate Assistant Tab (Next)
-- [ ] T403 Activate Study Guide Generator
-- [ ] T404 Activate Practice Questions 
+- [x] T402 Activate Assistant Tab
+- [ ] T403 Study Guide Generator
+- [ ] T404 Practice Questions 

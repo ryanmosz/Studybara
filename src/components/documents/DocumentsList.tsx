@@ -123,28 +123,41 @@ export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
     );
   };
 
-  const renderDocument = ({ item }: { item: any }) => (
-    <TouchableOpacity
-      style={[styles.documentItem, { backgroundColor: theme.colors.card }]}
-      onPress={() => handleDocumentPress(item)}
-      activeOpacity={0.7}
-    >
-      <View style={[styles.iconContainer, { backgroundColor: theme.colors.accent + '20' }]}>
-        <MaterialIcons
-          name={getDocumentIcon('txt')}
-          size={28}
-          color={theme.colors.accent}
-        />
-      </View>
-      
-      <View style={styles.documentInfo}>
-        <Text
-          style={[styles.documentName, { color: theme.colors.text }]}
-          numberOfLines={1}
-          ellipsizeMode="middle"
-        >
-          {item.filename}
-        </Text>
+  const renderDocument = ({ item }: { item: any }) => {
+    const isAIGenerated = item.filename.endsWith('Study Guide AI.txt');
+    
+    return (
+      <TouchableOpacity
+        style={[styles.documentItem, { backgroundColor: theme.colors.card }]}
+        onPress={() => handleDocumentPress(item)}
+        activeOpacity={0.7}
+      >
+        <View style={[
+          styles.iconContainer, 
+          { backgroundColor: isAIGenerated ? theme.colors.accent + '40' : theme.colors.accent + '20' }
+        ]}>
+          <MaterialIcons
+            name={isAIGenerated ? 'auto-awesome' : getDocumentIcon('txt')}
+            size={28}
+            color={theme.colors.accent}
+          />
+        </View>
+        
+        <View style={styles.documentInfo}>
+          <View style={styles.nameRow}>
+            <Text
+              style={[styles.documentName, { color: theme.colors.text }]}
+              numberOfLines={1}
+              ellipsizeMode="middle"
+            >
+              {item.filename}
+            </Text>
+            {isAIGenerated && (
+              <View style={[styles.aiTag, { backgroundColor: theme.colors.accent + '20' }]}>
+                <Text style={[styles.aiTagText, { color: theme.colors.accent }]}>AI</Text>
+              </View>
+            )}
+          </View>
         
         <View style={styles.metaRow}>
           <Text style={[styles.metaText, { color: theme.colors.placeholder }]}>
@@ -161,13 +174,14 @@ export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
         </View>
       </View>
       
-      <MaterialIcons
-        name="more-vert"
-        size={24}
-        color={theme.colors.placeholder}
-      />
-    </TouchableOpacity>
-  );
+        <MaterialIcons
+          name="more-vert"
+          size={24}
+          color={theme.colors.placeholder}
+        />
+      </TouchableOpacity>
+    );
+  };
 
   const renderHeader = () => (
     <View style={styles.header}>
@@ -335,9 +349,24 @@ const styles = StyleSheet.create({
     flex: 1,
     gap: 4,
   },
+  nameRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
   documentName: {
     fontSize: 16,
     fontWeight: '500',
+    flex: 1,
+  },
+  aiTag: {
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 4,
+  },
+  aiTagText: {
+    fontSize: 11,
+    fontWeight: '600',
   },
   metaRow: {
     flexDirection: 'row',

@@ -40,7 +40,7 @@ const embeddings = new OpenAIEmbeddings({
 const chatModel = new ChatOpenAI({
   openAIApiKey: process.env.EXPO_PUBLIC_OPENAI_API_KEY!,
   modelName: 'o3-mini',
-  temperature: 0.7,
+  // temperature not supported with o3-mini
 });
 
 // Text splitter configuration
@@ -68,6 +68,12 @@ export async function processDocument(
 ): Promise<void> {
   try {
     console.log('[RAG] Processing document:', metadata.filename);
+    
+    // Skip AI-generated study guides
+    if (metadata.filename.endsWith('Study Guide AI.txt')) {
+      console.log('[RAG] Skipping AI-generated study guide:', metadata.filename);
+      return;
+    }
     
     // Create LangChain document
     const doc = new LangChainDocument({
@@ -272,16 +278,18 @@ export async function generateStudyGuide(
 }
 
 /**
- * Generate practice questions from documents
+ * Generate practice questions from documents (Socratic method)
  * @param groupId - Group ID for document scope
  * @param count - Number of questions to generate
  * @param topic - Optional specific topic focus
+ * @param excludeQuestions - Previously asked questions to avoid
  * @returns Array of quiz questions
  */
 export async function generateQuizQuestions(
   groupId: string,
   count: number = 5,
-  topic?: string
+  topic?: string,
+  excludeQuestions?: string[]
 ): Promise<Array<{
   type: 'multiple-choice' | 'fill-in-the-blank' | 'open-ended';
   question: string;
@@ -308,22 +316,32 @@ export async function generateQuizQuestions(
     const relevantDocs = await retriever.getRelevantDocuments(searchQuery);
     const context = relevantDocs.map(doc => doc.pageContent).join('\n\n');
 
-    // Create quiz generation prompt
-    const prompt = `Based on the following course materials, generate ${count} practice questions.
-    ${topic ? `Focus on the topic: "${topic}".` : 'Cover various topics from the content.'}
+    // Create quiz generation prompt with Socratic method focus
+    const excludePrompt = excludeQuestions && excludeQuestions.length > 0
+      ? `\n\nDo NOT ask these questions again:\n${excludeQuestions.join('\n')}`
+      : '';
+    
+    const prompt = `You are using the Socratic method to help a student learn. Generate ${count} thought-provoking question(s) that guide discovery and understanding.
+    ${topic ? `Focus on the topic: "${topic}".` : 'Cover various topics from the content, ensuring broad coverage.'}
     
     Materials:
     ${context}
+    ${excludePrompt}
     
-    Generate a mix of question types (multiple choice, fill-in-the-blank, open-ended).
+    Create open-ended questions that:
+    - Encourage critical thinking
+    - Build on fundamental concepts
+    - Guide students to discover answers themselves
+    - Are diverse and cover different aspects of the material
+    
     Return ONLY a valid JSON array with this exact format:
     [
       {
-        "type": "multiple-choice",
-        "question": "Question text?",
-        "options": ["A", "B", "C", "D"],
-        "correctAnswer": "B",
-        "explanation": "Explanation of why B is correct"
+        "type": "open-ended",
+        "question": "Thought-provoking question that guides learning?",
+        "options": [],
+        "correctAnswer": "Key points the student should discover",
+        "explanation": "Guidance on the concept being explored"
       }
     ]`;
 

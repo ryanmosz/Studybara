@@ -129,11 +129,11 @@
   - [x] T401.3 Implement document vectorization
   - [x] T401.4 Set up RAG retrieval logic
   - [x] T401.5 Test basic API connectivity
-- [ ] T402 Activate Assistant Tab
-  - [ ] T402.1 Connect chat interface to OpenAI
-  - [ ] T402.2 Implement group-scoped RAG queries
-  - [ ] T402.3 Wire up loading states
-  - [ ] T402.4 Test Q&A functionality
+- [x] T402 Activate Assistant Tab ✅ COMPLETE
+  - [x] T402.1 Connect chat interface to OpenAI
+  - [x] T402.2 Implement group-scoped RAG queries
+  - [x] T402.3 Wire up loading states
+  - [x] T402.4 Test Q&A functionality
 - [ ] T403 Activate Study Guide Generator
   - [ ] T403.1 Connect document selection to backend
   - [ ] T403.2 Implement guide generation logic

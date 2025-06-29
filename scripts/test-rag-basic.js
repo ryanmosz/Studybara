@@ -33,7 +33,7 @@ async function testBasicRAG() {
     const chatModel = new ChatOpenAI({
       openAIApiKey: process.env.EXPO_PUBLIC_OPENAI_API_KEY,
       modelName: 'o3-mini',
-      temperature: 0.7,
+      // temperature not supported with o3-mini
     });
     
     // Test namespace
