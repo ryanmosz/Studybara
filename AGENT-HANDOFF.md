@@ -433,12 +433,13 @@ Please confirm all tests pass! 🎉
 3. **T104 fully implemented** - All UI components built and integrated
 4. **Fixed toast positioning** - Both "Sending to..." and "Sent to [group]!" toasts now appear at the same vertical position (bottom: 125px)
 5. **Second commit created** - Toast fix saved (commit: f089dc5)
+6. **Toast positioning confirmed working** - Required Expo reload for prop changes (commit: 0f608a7)
 
 ### Ready for Testing:
 - Complete T104 verification checklist above
 - Focus on camera caption send (the big fix!)
 - All UI should be functional (with mock data)
-- Toast messages should no longer overlap the photo
+- Toast messages now properly aligned (no overlapping)
 
 ### Next Task:
 - After T104 verification passes → Start T201 (Group Management Backend)

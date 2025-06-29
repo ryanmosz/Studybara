@@ -15,6 +15,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   Alert,
+  ScrollView,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
@@ -91,6 +92,11 @@ interface AssistantTabProps {
 
 /**
  * AI Assistant tab component
+ * 
+ * NOTE: Input area is wrapped in ScrollView with keyboardShouldPersistTaps="always"
+ * to fix iOS double-tap issue. Without this, the first tap on the send button
+ * would only blur the keyboard, requiring a second tap to actually send.
+ * 
  * @param {AssistantTabProps} props - Component props
  * @returns {JSX.Element} Assistant tab interface
  */
@@ -244,8 +250,13 @@ export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
         />
       )}
 
-      {/* Input Area */}
-      <View style={[styles.inputContainer, { backgroundColor: theme.colors.background }]}>
+      {/* Input Area - Wrapped in ScrollView to fix iOS double-tap issue */}
+      <ScrollView
+        horizontal
+        scrollEnabled={false}
+        keyboardShouldPersistTaps="always"
+        contentContainerStyle={[styles.inputContainer, { backgroundColor: theme.colors.background }]}
+      >
         <TouchableOpacity
           style={[styles.toolsButton, { backgroundColor: theme.colors.card }]}
           onPress={() => setShowTools(!showTools)}
@@ -273,6 +284,7 @@ export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
           multiline
           maxLength={500}
           editable={!showTools}
+          blurOnSubmit={false}  // Keep focus when tapping send button
         />
 
         <TouchableOpacity
@@ -296,7 +308,7 @@ export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
             }
           />
         </TouchableOpacity>
-      </View>
+      </ScrollView>
     </KeyboardAvoidingView>
   );
 };
