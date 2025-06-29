@@ -116,7 +116,7 @@
   - [x] T302.3 Wire up document list display
   - [x] T302.4 Implement auto-message generation
   - [x] T302.5 Add document viewer functionality
-  - [ ] T302.6 Test document management flow
+  - [x] T302.6 Test document management flow
 - [ ] T303 Complete Response Flow
   - [ ] T303.1 Finalize respond button behavior
   - [ ] T303.2 Implement group pre-selection
