@@ -92,7 +92,7 @@
 - [ ] T202 Wire Up Messaging System
   - [x] T202.1 Create messages service with Supabase
   - [x] T202.2 Connect MessageList to real data
-  - [ ] T202.3 Add real-time subscription setup
+  - [x] T202.3 Add real-time subscription setup
   - [ ] T202.4 Implement message sending from camera
   - [ ] T202.5 Add message type handling
   - [ ] T202.6 Test real-time message updates

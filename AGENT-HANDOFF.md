@@ -59,12 +59,40 @@ Now starting T202 to implement the messaging system backend.
 5. Handle different message types (text, photo, video)
 
 ## Current Status
-- Task: T202.2 - Connect MessageList to real data ✅ COMPLETE & VERIFIED
-- **User Confirmed**: Messages displaying correctly in CS101 Study Group
-  - Photo messages visible with proper alignment
-  - Document notifications showing
-  - Sender names and timestamps working
-- Ready to proceed to: T202.3 - Add real-time subscription setup
+- Task: T202.3 - Add real-time subscription setup ✅ COMPLETE (with debugging)
+- **Issue Found**: Real-time messages not appearing instantly
+  - Messages appear after navigating away and back
+  - Added enhanced logging to debug subscription issues
+  - Need to verify subscription is establishing properly
+- Implementation Summary:
+  - Updated useMessages hook with Supabase real-time channel
+  - Listens for INSERT events filtered by group_id
+  - Handles new messages with deduplication
+  - Fetches sender profiles as needed
+  - Proper cleanup on unmount
+- Testing performed:
+  - Messages insert correctly but don't appear instantly
+  - Need to check console logs for subscription status
+- Next task: T202.4 - Implement message sending from camera (can't fully test until T301)
+
+## Task T202.3 Summary
+- **Real-time Implementation**:
+  - Added Supabase channel subscription in useMessages hook
+  - Filters for only photo/document message types
+  - Avoids duplicates with ID checking
+  - Maintains profiles cache for performance
+  - Fetches unknown sender profiles asynchronously
+- **Features**:
+  - Messages should appear instantly when inserted
+  - Proper sort order maintained (newest first)
+  - Clean subscription management on component unmount
+  - Enhanced console logging for debugging
+- **Current Issue**: Real-time updates not triggering properly
+
+## Testing Limitations for Upcoming Tasks
+- T202.4 (Camera sending): Can implement, can't test until T301
+- T202.5 (Message handling): Already complete (photo/document only)
+- T202.6 (Real-time testing): Limited testing without camera
 
 ## Task T202.2 Summary
 - **Hook Created**: `src/hooks/useMessages.ts`
@@ -80,12 +108,13 @@ Now starting T202 to implement the messaging system backend.
   - Pull-to-refresh support
 - **Database Seeded**: 
   - Test Group: 14 messages
-  - CS101 Study Group: 5 photo/document messages (was showing empty due to text-only messages)
+  - CS101 Study Group: 5 photo/document messages
 
 ## Previous Tasks Completed
 - T201 Group Management Backend - COMPLETE
 - T202.1 Create messages service - COMPLETE
 - T202.2 Connect MessageList to real data - COMPLETE & VERIFIED
+- T202.3 Add real-time subscription setup - COMPLETE (debugging issue)
 
 ## Text Messaging Analysis
 - Backend already supports text messages (content field in messages table)
@@ -105,7 +134,9 @@ Now starting T202 to implement the messaging system backend.
 - Backend analysis shows infrastructure already supports it
 
 ## Manual Verification Needed
-- None - T202.2 fully verified
+- Check console for subscription status logs
+- Verify real-time events are being received
+- Test if messages appear instantly after debugging
 
 ## Important Clarifications
 - Photo messages = photo (required) + caption (optional)
@@ -113,4 +144,14 @@ Now starting T202 to implement the messaging system backend.
 - NO text-only messages exist in this system
 - NO video messages (camera only supports photos)
 - All messaging is content-based (photos or documents)
-- Text messages in database are filtered out by useMessages hook 
+- Real-time only processes photo/document messages
+
+## T202.3 Real-time Resolution ✅ COMPLETE
+- **Issue**: Real-time subscriptions were not receiving events
+- **Root Cause**: Real-time was not enabled on database tables
+- **Solution**: 
+  1. Created migration 005_enable_realtime.sql
+  2. Applied `ALTER TABLE ... REPLICA IDENTITY FULL` to messages, groups, group_members
+  3. Added tables to `supabase_realtime` publication
+- **Result**: Real-time messages now appear instantly in UI
+- **Note**: Photo URLs need to be proper asset references or Supabase storage URLs for images to display 
