@@ -628,8 +628,8 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
                   </Text>
                 </TouchableOpacity>
                 
-                {/* Enter Test Mode button */}
-                {onExit && (
+                {/* Enter Test Mode button - Commented out for production */}
+                {/* {onExit && (
                   <TouchableOpacity style={styles.controlItem} onPress={onExit}>
                     <MaterialIcons
                       name="science"
@@ -640,7 +640,7 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
                       {isInTestMode ? 'Exit Test Mode' : 'Enter Test Mode'}
                     </Text>
                   </TouchableOpacity>
-                )}
+                )} */}
                 
                 {/* Log Out button */}
                 {onLogout && (

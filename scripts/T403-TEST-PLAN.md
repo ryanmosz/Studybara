@@ -1,84 +1,122 @@
-# T403 Study Guide Generator - Manual Test Plan
+# T403 Study Guide Generator Test Plan
 
-## Prerequisites
-1. Run mock data creation: `python3 scripts/create-mock-course-data.py`
-2. Log in with test user: `a@test.com / 123456`
-3. Navigate to any course group (CS 101, MATH 201, BIO 150, or HIST 201)
+## Test Overview
+Testing the Study Guide Generator feature that allows users to select multiple documents and generate AI-powered study guides.
+
+## Test Environment
+- User: Alice (a@test.com)
+- Group: CS101 Study Group
+- Existing documents in group (from previous testing)
 
 ## Test Cases
 
-### Test 1: Enter Selection Mode
-1. Go to Documents tab in any course group
-2. **Long press** any document (not an AI-generated one)
-3. ✅ Verify: Checkboxes appear
-4. ✅ Verify: Selection header shows "1 selected"
-5. ✅ Verify: AI-generated documents are grayed out
+### 1. Document Selection UI
+**Steps:**
+1. Log in as Alice (a@test.com / 123456)
+2. Navigate to CS101 Study Group
+3. Go to Documents tab
+4. Long press on a non-AI document
 
-### Test 2: Multi-Select Documents
-1. In selection mode, tap 2-3 more documents
-2. ✅ Verify: Selected documents show blue checkboxes
-3. ✅ Verify: Selected documents have blue border
-4. ✅ Verify: Header shows correct count
-5. ✅ Verify: Floating action button appears (book icon)
+**Expected Results:**
+- ✅ Selection mode activates
+- ✅ Checkboxes appear on non-AI documents
+- ✅ AI-generated documents (ending in "Study Guide AI.txt") cannot be selected
+- ✅ Selected document count shows in header
+- ✅ "Select all" / "Deselect all" toggle works
 
-### Test 3: Select All/Deselect All
-1. Tap "Select all" in header
-2. ✅ Verify: All non-AI documents are selected
-3. Tap "Deselect all"
-4. ✅ Verify: All documents are deselected
-5. ✅ Verify: Selection mode exits
-
-### Test 4: Generate Study Guide
-1. Select 2-3 documents from same course
+### 2. Study Guide Generation Flow
+**Steps:**
+1. Select 2-3 documents (e.g., Lecture 1, Assignment 1)
 2. Tap the floating action button (book icon)
-3. ✅ Verify: Study Guide Modal appears
-4. ✅ Verify: Selected documents are listed
-5. ✅ Verify: Subject is auto-detected (e.g., "CS 101")
-6. Tap "Generate"
-7. ✅ Verify: Progress messages appear:
-   - "Preparing documents..."
-   - "Analyzing documents..."
-   - "Formatting study guide..."
-   - "Saving study guide..."
-8. ✅ Verify: Success message appears
-9. ✅ Verify: Modal closes automatically
+3. Verify modal opens with:
+   - Selected documents listed
+   - Subject auto-detected (should show "CS 101" or "Computer Science")
+   - Option to override subject
+4. Tap "Generate" button
 
-### Test 5: Verify Generated Study Guide
-1. After generation, check Documents tab
-2. ✅ Verify: New document appears at top with name format:
-   - "Alice's CS 101 Study Guide AI - Dec 18.txt"
-3. ✅ Verify: Document has AI badge (sparkle icon)
-4. Tap to view the study guide
-5. ✅ Verify: Content includes:
-   - Key topics outline
-   - Detailed summaries
-   - Examples from selected documents
-   - Practice questions
+**Expected Results:**
+- ✅ Modal shows progress: "Preparing documents..." → "Analyzing documents..." → "Formatting study guide..." → "Saving study guide..."
+- ✅ Generation takes 10-20 seconds
+- ✅ Success toast appears
+- ✅ Modal closes automatically
+- ✅ Selection mode exits
 
-### Test 6: Subject Override
-1. Select documents again
-2. In modal, change subject to "Programming"
-3. Generate guide
-4. ✅ Verify: Filename uses "Programming" instead of auto-detected subject
+### 3. Generated Study Guide Verification
+**Steps:**
+1. Look for new document in documents list
+2. Verify naming: "{User}'s {Subject} Study Guide AI - {Date}.txt"
+3. Check for AI badge on the document
+4. Tap to view the study guide content
 
-### Test 7: Error Handling
-1. Turn on airplane mode
-2. Try to generate study guide
-3. ✅ Verify: Error message appears
-4. ✅ Verify: Can close modal and try again
+**Expected Results:**
+- ✅ New study guide appears at top of list (most recent)
+- ✅ Filename follows pattern: "Alice's CS 101 Study Guide AI - Jan 22.txt"
+- ✅ AI badge clearly visible
+- ✅ Document viewer opens and shows generated content
+- ✅ Content includes organized study material from selected documents
 
-## Expected Results
+### 4. Error Handling
+**Test Cases:**
 
-✅ **Selection Mode**: Smooth multi-select with visual feedback
-✅ **Auto-Detection**: Correctly identifies CS 101, MATH 201, etc.
-✅ **Generation**: Takes 5-10 seconds with progress updates
-✅ **Study Guide Quality**: Comprehensive, well-structured content
-✅ **File Naming**: Correct format with user name, subject, and date
-✅ **AI Badge**: Clear visual indicator for generated guides
+a) **No Documents Selected**
+- Try to generate without selecting any documents
+- Expected: Generate button disabled
+
+b) **Network Error**
+- Turn off network mid-generation
+- Expected: Error message appears, modal stays open
+
+c) **Cancel During Generation**
+- Tap Cancel while generating
+- Expected: Process stops, modal closes, no guide created
+
+### 5. Edge Cases
+**Test Cases:**
+
+a) **Subject Detection**
+- Select documents without clear course codes
+- Expected: Subject field empty or generic
+
+b) **Long Document Names**
+- Select documents with very long filenames
+- Expected: Names truncated with ellipsis in modal
+
+c) **Many Documents**
+- Select 5+ documents
+- Expected: All show in scrollable list in modal
+
+### 6. Performance Tests
+**Metrics to Track:**
+- Time from Generate tap to completion
+- UI responsiveness during generation
+- Memory usage with many documents selected
+
+### 7. Theme Testing
+**Steps:**
+1. Switch between Day/Night themes
+2. Test study guide generation in both themes
+
+**Expected:**
+- All UI elements properly themed
+- Loading indicators visible in both themes
+- Success/error states properly colored
+
+## Test Data Needed
+- CS101 Study Group should have:
+  - At least 3-4 regular documents
+  - Mix of lectures, assignments, notes
+  - Some existing AI-generated guides to test filtering
+
+## Success Criteria
+- [ ] Document selection works smoothly
+- [ ] Study guide generates successfully
+- [ ] Generated content is relevant to selected documents
+- [ ] UI provides clear feedback throughout
+- [ ] Errors handled gracefully
+- [ ] Performance acceptable (<30s generation)
+- [ ] Theme consistency maintained
 
 ## Notes
-
-- Study guides are excluded from future selections (can't generate from AI content)
-- Each generation creates a unique document with current date
-- Content should be specific to selected documents, not all group documents
-- Pinecone indexing may add 15-20 second delay for newly uploaded documents 
+- If documents lack substantial content, generation may still work but produce generic guides
+- Pinecone indexing may require 20-30s for new documents before they're searchable
+- Focus on UI/UX flow even if content quality is limited 

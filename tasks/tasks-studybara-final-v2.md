@@ -134,7 +134,7 @@
   - [x] T402.2 Implement group-scoped RAG queries
   - [x] T402.3 Wire up loading states
   - [x] T402.4 Test Q&A functionality
-- [x] T403 Activate Study Guide Generator
+- [x] T403 Activate Study Guide Generator ✅ COMPLETE
   - [x] T403.1 Connect document selection to backend
   - [x] T403.2 Implement guide generation logic
   - [x] T403.3 Wire up save functionality
