@@ -19,6 +19,8 @@ import {
   Keyboard,
   ScrollView,
   Pressable,
+  InputAccessoryView,
+  Button,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
@@ -124,11 +126,8 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
     if (!disabled) {
       captionInputRef.current?.blur(); // Blur input first
       Keyboard.dismiss(); // Dismiss keyboard immediately
-      // Execute action after a tiny delay to ensure keyboard is dismissed
-      setTimeout(() => {
-        // Save to gallery
-        onConfirm(photoUri);
-      }, 100);
+      // Save to gallery
+      onConfirm(photoUri);
     }
   };
 
@@ -137,10 +136,7 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
       // If group is selected, send the photo
       captionInputRef.current?.blur();
       Keyboard.dismiss();
-      // Execute action after a tiny delay
-      setTimeout(() => {
-        onConfirm(photoUri, caption, selectedGroup.id);
-      }, 100);
+      onConfirm(photoUri, caption, selectedGroup.id);
     } else {
       // Show group selection
       setShowGroupSelection(true);
@@ -156,12 +152,9 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
     if (!disabled) {
       captionInputRef.current?.blur(); // Blur input first
       Keyboard.dismiss(); // Dismiss keyboard immediately
-      // Execute action after a tiny delay
-      setTimeout(() => {
-        setCaption(''); // Clear caption on retake
-        setSelectedGroup(null); // Clear group selection
-        onRetake();
-      }, 100);
+      setCaption(''); // Clear caption on retake
+      setSelectedGroup(null); // Clear group selection
+      onRetake();
     }
   };
 
@@ -181,11 +174,16 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
 
         {/* Controls overlay - only show after image loads */}
         {imageLoaded && (
-          <View style={[
-            styles.controlsContainer,
-            { bottom: keyboardHeight > 0 ? keyboardHeight - 20 : 0 }
-          ]}
-          pointerEvents="box-none"
+          <ScrollView
+            style={[
+              styles.controlsContainer,
+              { bottom: keyboardHeight > 0 ? keyboardHeight - 20 : 0 }
+            ]}
+            contentContainerStyle={{ flexGrow: 1, justifyContent: 'flex-end' }}
+            keyboardShouldPersistTaps="always"
+            keyboardDismissMode="none"
+            scrollEnabled={false}
+            showsVerticalScrollIndicator={false}
           >
             <View style={styles.controlsOverlay} pointerEvents="box-none">
               {/* Show selected group if any */}
@@ -230,8 +228,13 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                     multiline
                     maxLength={200}
                     editable={!disabled}
-                    blurOnSubmit={false}
-                    returnKeyType="default"
+                    blurOnSubmit={true}
+                    returnKeyType="send"
+                    onSubmitEditing={() => {
+                      if (caption.length > 0) {
+                        handleSend();
+                      }
+                    }}
                     onFocus={() => setIsInputFocused(true)}
                     onBlur={() => setIsInputFocused(false)}
                   />
@@ -241,33 +244,31 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
               {/* Action buttons */}
               <View style={styles.buttonsRow} pointerEvents="auto">
                 {/* Retake button */}
-                <TouchableOpacity 
-                  style={[
+                <Pressable 
+                  style={({ pressed }) => [
                     styles.actionButton, 
                     { backgroundColor: theme.colors.error },
-                    disabled && styles.disabledButton
+                    disabled && styles.disabledButton,
+                    pressed && { opacity: 0.7 }
                   ]}
-                  onPress={handleRetake}
+                  onPressIn={handleRetake}
                   disabled={disabled}
-                  activeOpacity={0.7}
-                  delayPressIn={0}
                   hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                 >
                   <MaterialIcons name="refresh" size={24} color="#FFFFFF" />
                   <Text style={styles.buttonText}>Retake</Text>
-                </TouchableOpacity>
+                </Pressable>
 
                 {/* Send button */}
-                <TouchableOpacity 
-                  style={[
+                <Pressable 
+                  style={({ pressed }) => [
                     styles.actionButton, 
                     { backgroundColor: mode === 'day' ? theme.colors.primary : theme.colors.secondary },
-                    disabled && styles.disabledButton
+                    disabled && styles.disabledButton,
+                    pressed && { opacity: 0.7 }
                   ]}
-                  onPress={handleSend}
+                  onPressIn={handleSend}
                   disabled={disabled}
-                  activeOpacity={0.7}
-                  delayPressIn={0}
                   hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                 >
                   <MaterialIcons 
@@ -278,20 +279,19 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                   <Text style={styles.buttonText}>
                     {selectedGroup ? 'Send' : 'Send to...'}
                   </Text>
-                </TouchableOpacity>
+                </Pressable>
 
                 {/* Save to Gallery button - only show when no group selected */}
                 {!selectedGroup && (
-                  <TouchableOpacity 
-                    style={[
+                  <Pressable 
+                    style={({ pressed }) => [
                       styles.actionButton, 
                       { backgroundColor: theme.colors.card },
-                      disabled && styles.disabledButton
+                      disabled && styles.disabledButton,
+                      pressed && { opacity: 0.7 }
                     ]}
-                    onPress={handleConfirm}
+                    onPressIn={handleConfirm}
                     disabled={disabled}
-                    activeOpacity={0.7}
-                    delayPressIn={0}
                     hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                   >
                     <MaterialIcons 
@@ -300,11 +300,32 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                       color={theme.colors.text} 
                     />
                     <Text style={[styles.buttonText, { color: theme.colors.text }]}>Save</Text>
-                  </TouchableOpacity>
+                  </Pressable>
                 )}
               </View>
             </View>
-          </View>
+          </ScrollView>
+        )}
+
+        {/* Floating Send button when keyboard is visible and there's text */}
+        {keyboardHeight > 0 && selectedGroup && caption.length > 0 && (
+          <Pressable
+            style={[
+              styles.floatingSendButton,
+              { 
+                bottom: keyboardHeight + 10,
+                backgroundColor: mode === 'day' ? theme.colors.primary : theme.colors.secondary 
+              }
+            ]}
+            onPress={() => {
+              console.log('Floating send button pressed');
+              // Don't dismiss keyboard from floating button
+              onConfirm(photoUri, caption, selectedGroup.id);
+            }}
+          >
+            <MaterialIcons name="send" size={20} color="#FFFFFF" />
+            <Text style={styles.floatingSendText}>Send</Text>
+          </Pressable>
         )}
       </Animated.View>
 
@@ -483,5 +504,26 @@ const styles = StyleSheet.create({
   modalCancelText: {
     fontSize: 16,
     fontWeight: '500',
+  },
+  floatingSendButton: {
+    position: 'absolute',
+    right: 20,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    borderRadius: 25,
+    zIndex: 200,
+    elevation: 5,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+  },
+  floatingSendText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '600',
   },
 }); 
