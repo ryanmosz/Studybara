@@ -60,6 +60,7 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
   const [caption, setCaption] = useState('');
   const [keyboardHeight, setKeyboardHeight] = useState(0);
   const fadeAnim = useRef(new Animated.Value(0)).current;
+  const captionInputRef = useRef<TextInput>(null);
 
   useEffect(() => {
     // Preload the image
@@ -96,6 +97,7 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
 
   const handleConfirm = () => {
     if (!disabled) {
+      captionInputRef.current?.blur(); // Blur input first
       Keyboard.dismiss(); // Dismiss keyboard immediately
       onConfirm(photoUri, caption);
     }
@@ -103,6 +105,7 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
 
   const handleRetake = () => {
     if (!disabled) {
+      captionInputRef.current?.blur(); // Blur input first
       Keyboard.dismiss(); // Dismiss keyboard immediately
       setCaption(''); // Clear caption on retake
       onRetake();
@@ -127,20 +130,15 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
         {imageLoaded && (
           <KeyboardAvoidingView 
             style={styles.controlsContainer}
-            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-            keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
+            behavior={Platform.OS === 'ios' ? 'position' : 'height'}
+            keyboardVerticalOffset={Platform.OS === 'ios' ? -keyboardHeight * 0.3 : 0}
           >
-            <ScrollView
-              contentContainerStyle={[
-                styles.controlsOverlay, 
-                { 
-                  paddingBottom: keyboardHeight > 0 ? 20 : 50,
-                  marginBottom: keyboardHeight > 0 ? 10 : 0 
-                }
-              ]}
-              keyboardShouldPersistTaps="handled"
-              scrollEnabled={false}
-            >
+            <View style={[
+              styles.controlsOverlay, 
+              { 
+                paddingBottom: 50,
+              }
+            ]}>
               {/* Selected group indicator - moved above caption */}
               {isGroupSelected && (
                 <View style={[
@@ -160,6 +158,7 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
               {isGroupSelected && (
                 <View style={[styles.captionContainer, { backgroundColor: theme.colors.background + 'E6' }]}>
                   <TextInput
+                    ref={captionInputRef}
                     style={[styles.captionInput, { color: theme.colors.text }]}
                     placeholder="Add a caption..."
                     placeholderTextColor={theme.colors.placeholder}
@@ -168,6 +167,8 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                     multiline
                     maxLength={200}
                     editable={!disabled}
+                    blurOnSubmit={false}
+                    returnKeyType="default"
                   />
                 </View>
               )}
@@ -183,6 +184,8 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                   ]}
                   onPress={handleRetake}
                   disabled={disabled}
+                  activeOpacity={0.7}
+                  delayPressIn={0}
                 >
                   <MaterialIcons name="refresh" size={24} color="#FFFFFF" />
                   <Text style={styles.buttonText}>Retake</Text>
@@ -198,6 +201,8 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                   ]}
                   onPress={handleConfirm}
                   disabled={disabled}
+                  activeOpacity={0.7}
+                  delayPressIn={0}
                 >
                   <MaterialIcons 
                     name={isGroupSelected ? "send" : "check"} 
@@ -209,7 +214,7 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                   </Text>
                 </TouchableOpacity>
               </View>
-            </ScrollView>
+            </View>
           </KeyboardAvoidingView>
         )}
       </Animated.View>
