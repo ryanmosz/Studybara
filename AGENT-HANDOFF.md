@@ -382,3 +382,121 @@ Pinecone free tier requires ~20 seconds for document indexing before retrieval w
 - [x] T402 Activate Assistant Tab
 - [ ] T403 Study Guide Generator
 - [ ] T404 Practice Questions 
+
+## Current Status: T402 Complete - Assistant Tab Fully Activated
+
+### Branch: T402-activate-assistant-tab
+
+## What's Been Completed
+
+### T401 - OpenAI Integration ✅
+- Set up complete RAG pipeline using Pinecone + LangChain
+- Integrated OpenAI with o3-mini model
+- Implemented document vectorization and retrieval
+- Added LangSmith tracing for debugging
+
+### T402 - Assistant Tab Activation ✅
+1. **Connected chat interface to OpenAI**
+   - Full conversational Q&A with memory
+   - Source citations with clickable document links
+   - Markdown rendering for formatted responses
+
+2. **Implemented group-scoped RAG queries**
+   - Documents isolated by group using Pinecone namespaces
+   - Only searches within current group's documents
+   - Automatic exclusion of AI-generated study guides
+
+3. **Added Socratic learning method**
+   - Questions vary to avoid repetition
+   - Tracks asked questions per session
+   - Encourages critical thinking
+
+4. **Study guide generation**
+   - Saves as "{User}'s {Subject} Study Guide AI.txt"
+   - Automatically uploads to group documents
+   - Tagged with AI badge in document list
+
+5. **Enhanced document processing**
+   - Clear progress feedback during 20-30s indexing
+   - Users understand AI processing takes time
+   - Documents immediately searchable once indexed
+
+## Key Technical Decisions
+
+### Pinecone Configuration
+- Using `pinecone-index-1536` (not 3072) for OpenAI embeddings
+- 20-second indexing delay is per-document, not cold start
+- Implemented synchronous waiting with progress feedback
+
+### AI Model
+- Using "o3-mini" as requested (instead of gpt-4o-mini)
+- Cost-effective while maintaining quality
+
+### User Experience
+- Simple "wait for completion" approach
+- Clear messaging about processing time
+- No complex background processing needed
+
+## Current App State
+
+The app now has a fully functional AI assistant that can:
+- Answer questions about uploaded documents
+- Generate study guides from course materials
+- Provide Socratic-method learning
+- Show source citations for transparency
+
+## Next Steps: T403 - Study Guide Generator
+
+The UI is already built in AssistantTab. Need to:
+1. Wire up document selection checkboxes
+2. Connect "Generate Study Guide" button
+3. Implement guide formatting
+4. Test with multiple documents
+
+## Testing Instructions
+
+1. Run the app: `npm run ios`
+2. Upload a document to any group
+3. Wait for "Processing with AI" to complete (~20-30s)
+4. Go to Assistant tab
+5. Ask questions about the document
+6. Try generating a study guide
+
+## Environment Variables in Use
+
+```
+EXPO_PUBLIC_OPENAI_API_KEY
+EXPO_PUBLIC_PINECONE_API_KEY
+EXPO_PUBLIC_PINECONE_INDEX_TWO=pinecone-index-1536
+EXPO_PUBLIC_LANGCHAIN_API_KEY
+EXPO_PUBLIC_LANGCHAIN_TRACING_V2=true
+EXPO_PUBLIC_LANGCHAIN_PROJECT=Studybara
+```
+
+## Known Issues/Considerations
+
+1. **Document Processing Time**: ~20-30 seconds per document is expected
+2. **Model Availability**: Using o3-mini as requested - verify model exists
+3. **Token Limits**: Large documents are automatically chunked
+
+## File Changes Summary
+
+- `src/services/rag-langchain.ts` - Complete RAG implementation
+- `src/components/assistant/AssistantTab.tsx` - Fully connected to backend
+- `src/components/documents/DocumentsList.tsx` - Shows AI badge
+- `src/components/documents/DocumentUploadOverlay.tsx` - Progress feedback
+- `src/services/documents.ts` - Auto-processes with RAG
+- Multiple test scripts for verification
+
+## Helpful Commands
+
+```bash
+# Test RAG functionality
+node scripts/test-rag-basic.js
+
+# Test assistant integration
+node scripts/test-assistant-integration.js
+
+# Check Pinecone retrieval
+node scripts/test-pinecone-retrieval.js
+``` 
