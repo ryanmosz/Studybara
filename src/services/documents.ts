@@ -344,23 +344,73 @@ export async function getDocumentContent(fileUrl: string): Promise<string | null
     // Extract the file path from the URL
     const urlParts = fileUrl.split('/');
     const bucketName = 'documents';
-    const filePath = urlParts.slice(-2).join('/'); // group_id/filename
     
-    console.log('[getDocumentContent] File path:', filePath);
+    // Try different path extraction strategies
+    let filePath = urlParts.slice(-2).join('/'); // group_id/filename
     
-    // Download the file
-    const { data, error } = await supabase.storage
+    // First attempt: direct download
+    console.log('[getDocumentContent] Trying path:', filePath);
+    let { data, error } = await supabase.storage
       .from(bucketName)
       .download(filePath);
     
-    if (error) {
+    // If direct path fails, try to find the file
+    if (error || !data) {
+      console.log('[getDocumentContent] Direct path failed, searching for file...');
+      
+      // Extract group ID and filename
+      const groupId = urlParts[urlParts.length - 2];
+      const filename = urlParts[urlParts.length - 1];
+      
+      // List files in the group folder
+      const { data: files, error: listError } = await supabase.storage
+        .from(bucketName)
+        .list(groupId, { limit: 1000 });
+        
+      if (!listError && files && files.length > 0) {
+        // Try to find a matching file
+        const cleanFilename = decodeURIComponent(filename);
+        const baseFilename = cleanFilename.replace(/^\d+_/, ''); // Remove timestamp prefix
+        
+        // Look for exact match first
+        let matchingFile = files.find(f => f.name === cleanFilename);
+        
+        // If not found, look for file ending with the base filename
+        if (!matchingFile) {
+          matchingFile = files.find(f => f.name.endsWith(baseFilename));
+        }
+        
+        // If still not found, look for partial match
+        if (!matchingFile) {
+          const nameWithoutExt = baseFilename.replace('.txt', '');
+          matchingFile = files.find(f => 
+            f.name.includes(nameWithoutExt) && f.name.endsWith('.txt')
+          );
+        }
+        
+        if (matchingFile) {
+          console.log('[getDocumentContent] Found matching file:', matchingFile.name);
+          filePath = `${groupId}/${matchingFile.name}`;
+          
+          // Try downloading with the corrected path
+          const result = await supabase.storage
+            .from(bucketName)
+            .download(filePath);
+            
+          data = result.data;
+          error = result.error;
+        }
+      }
+    }
+    
+    if (error || !data) {
       console.error('[getDocumentContent] Error downloading file:', error);
       return null;
     }
     
     // Convert blob to text
     const text = await data.text();
-    console.log('[getDocumentContent] Content length:', text.length);
+    console.log('[getDocumentContent] Content retrieved! Length:', text.length);
     
     return text;
   } catch (error) {
