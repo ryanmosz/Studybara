@@ -4,7 +4,7 @@
  * @module hooks/useGroups
  */
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { supabase } from '../services/supabase';
 import { useAuth } from './useAuth';
 import type { Group, GroupMember, Profile } from '../types/database';
@@ -33,6 +33,10 @@ export const useGroups = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [groupsChannel, setGroupsChannel] = useState<RealtimeChannel | null>(null);
+
+  // Store stable references to fetch functions for use in subscriptions
+  const fetchUserGroupsRef = useRef<() => Promise<void>>();
+  const fetchAllGroupsRef = useRef<() => Promise<void>>();
 
   /**
    * Fetch groups the current user is a member of
@@ -134,6 +138,12 @@ export const useGroups = () => {
       console.error('[useGroups] Error fetching all groups:', err);
     }
   }, []);
+
+  // Update refs whenever callbacks change
+  useEffect(() => {
+    fetchUserGroupsRef.current = fetchUserGroups;
+    fetchAllGroupsRef.current = fetchAllGroups;
+  }, [fetchUserGroups, fetchAllGroups]);
 
   /**
    * Create a new group
@@ -304,7 +314,17 @@ export const useGroups = () => {
 
     console.log('[useGroups] Setting up real-time subscriptions');
 
-    const channel = supabase.channel('groups-changes')
+    // Clean up any existing channel first
+    if (groupsChannel) {
+      console.log('[useGroups] Cleaning up existing channel before creating new one');
+      supabase.removeChannel(groupsChannel);
+      setGroupsChannel(null);
+    }
+
+    // Create a unique channel name for this user
+    const channelName = `groups-changes-${user.id}`;
+    
+    const channel = supabase.channel(channelName)
       .on(
         'postgres_changes',
         {
@@ -314,8 +334,8 @@ export const useGroups = () => {
         },
         (payload: RealtimePostgresChangesPayload<Group>) => {
           console.log('[useGroups] Group change:', payload.eventType, payload.new);
-          fetchUserGroups(); // Refresh on any group change
-          fetchAllGroups(); // Also refresh all groups for discovery
+          fetchUserGroupsRef.current?.(); // Refresh on any group change
+          fetchAllGroupsRef.current?.(); // Also refresh all groups for discovery
         }
       )
       .on(
@@ -327,7 +347,7 @@ export const useGroups = () => {
         },
         (payload: RealtimePostgresChangesPayload<GroupMember>) => {
           console.log('[useGroups] Member change:', payload.eventType);
-          fetchUserGroups(); // Refresh on any member change
+          fetchUserGroupsRef.current?.(); // Refresh on any member change
         }
       )
       .on(
@@ -343,7 +363,7 @@ export const useGroups = () => {
           
           // Simply refresh the groups to get the latest hasUnread status
           // This is more reliable than trying to update state manually
-          await fetchUserGroups();
+          fetchUserGroupsRef.current?.();
         }
       )
       .subscribe((status, error) => {
@@ -362,11 +382,11 @@ export const useGroups = () => {
     return () => {
       console.log('[useGroups] Cleaning up subscriptions');
       if (channel) {
-        console.log('[useGroups] Subscription status:', channel.state);
+        console.log('[useGroups] Channel state before cleanup:', channel.state);
         supabase.removeChannel(channel);
       }
     };
-  }, [user, fetchUserGroups, fetchAllGroups]); // Use stable dependencies
+  }, [user?.id]); // Only re-subscribe when user changes
 
   // Initial data fetch
   useEffect(() => {
