@@ -33,7 +33,7 @@ async function testBasicRAG() {
     const chatModel = new ChatOpenAI({
       openAIApiKey: process.env.EXPO_PUBLIC_OPENAI_API_KEY,
       modelName: 'o3-mini',
-      temperature: 0.7,
+      // temperature not supported with o3-mini
     });
     
     // Test namespace
@@ -90,7 +90,8 @@ async function testBasicRAG() {
     console.log('✅ Documents stored');
     
     // Wait for indexing
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    console.log('\n⏳ Waiting 20 seconds for Pinecone indexing...');
+    await new Promise(resolve => setTimeout(resolve, 20000));
     
     // Create vector store for retrieval
     const vectorStore = new PineconeStore(embeddings, {

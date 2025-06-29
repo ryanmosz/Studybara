@@ -93,12 +93,18 @@ export const generateChatCompletion = async (
         ]
       : messages;
 
-    const response = await openai.chat.completions.create({
+    const completionParams: any = {
       model: CHAT_MODEL,
       messages: messagesWithContext,
       max_tokens: MAX_TOKENS_CHAT,
-      temperature: 0.7,
-    });
+    };
+    
+    // o3-mini doesn't support temperature parameter
+    if (CHAT_MODEL !== 'o3-mini') {
+      completionParams.temperature = 0.7;
+    }
+    
+    const response = await openai.chat.completions.create(completionParams);
 
     return response.choices[0]?.message?.content || 'No response generated';
   } catch (error) {
@@ -131,7 +137,7 @@ ${combinedContent}
 
 Format the response as a well-structured study guide that students can use to review the material.`;
 
-    const response = await openai.chat.completions.create({
+    const completionParams: any = {
       model: CHAT_MODEL,
       messages: [
         {
@@ -144,8 +150,14 @@ Format the response as a well-structured study guide that students can use to re
         }
       ],
       max_tokens: MAX_TOKENS_STUDY_GUIDE,
-      temperature: 0.5,
-    });
+    };
+    
+    // o3-mini doesn't support temperature parameter
+    if (CHAT_MODEL !== 'o3-mini') {
+      completionParams.temperature = 0.5;
+    }
+    
+    const response = await openai.chat.completions.create(completionParams);
 
     return response.choices[0]?.message?.content || 'Failed to generate study guide';
   } catch (error) {
@@ -214,7 +226,7 @@ Return the questions in this exact JSON format:
   }
 ]`;
 
-    const response = await openai.chat.completions.create({
+    const completionParams: any = {
       model: CHAT_MODEL,
       messages: [
         {
@@ -227,9 +239,15 @@ Return the questions in this exact JSON format:
         }
       ],
       max_tokens: MAX_TOKENS_QUIZ,
-      temperature: 0.7,
       response_format: { type: 'json_object' }
-    });
+    };
+    
+    // o3-mini doesn't support temperature parameter
+    if (CHAT_MODEL !== 'o3-mini') {
+      completionParams.temperature = 0.7;
+    }
+    
+    const response = await openai.chat.completions.create(completionParams);
 
     const content = response.choices[0]?.message?.content || '[]';
     

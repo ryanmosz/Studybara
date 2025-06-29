@@ -15,9 +15,19 @@ import {
   KeyboardAvoidingView,
   Platform,
   Alert,
+  ActivityIndicator,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
+import { useAuth } from '../../hooks/useAuth';
+import { useDocuments } from '../../hooks/useDocuments';
+import {
+  answerQuestion,
+  generateStudyGuide,
+  generateQuizQuestions,
+} from '../../services/rag-langchain';
+import * as FileSystem from 'expo-file-system';
+import { encode } from 'base64-arraybuffer';
 
 // Message types for assistant
 export interface AssistantMessage {
@@ -67,21 +77,9 @@ const studyTools: StudyTool[] = [
   },
   {
     id: '2',
-    title: 'Practice Questions',
-    description: 'Generate quiz questions to test your knowledge',
-    icon: 'quiz',
-  },
-  {
-    id: '3',
-    title: 'Key Concepts',
-    description: 'Extract and explain important concepts',
-    icon: 'lightbulb',
-  },
-  {
-    id: '4',
-    title: 'Summary',
-    description: 'Get a concise summary of your documents',
-    icon: 'summarize',
+    title: 'Socratic Learning',
+    description: 'Learn through guided questions and discovery',
+    icon: 'psychology',
   },
 ];
 
@@ -100,10 +98,31 @@ interface AssistantTabProps {
  */
 export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
   const { theme, mode } = useTheme();
-  const [messages, setMessages] = useState<AssistantMessage[]>(mockMessages);
+  const { user } = useAuth();
+  const { documents, uploadFile } = useDocuments(groupId);
+  const [messages, setMessages] = useState<AssistantMessage[]>([]);
   const [inputText, setInputText] = useState('');
   const [showTools, setShowTools] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [sessionId] = useState(() => `session-${Date.now()}`);
+  const [askedQuestions, setAskedQuestions] = useState<Set<string>>(new Set());
+  const [topicsCovered, setTopicsCovered] = useState<Set<string>>(new Set());
   const flatListRef = useRef<FlatList<AssistantMessage>>(null);
+
+  // Initialize with welcome message
+  useEffect(() => {
+    if (messages.length === 0) {
+      const welcomeMessage: AssistantMessage = {
+        id: 'welcome',
+        type: 'assistant',
+        content: documents.length > 0
+          ? `Hi! I'm your study assistant. I can help you understand the ${documents.length} document${documents.length === 1 ? '' : 's'} in this group, answer questions, and create study materials. What would you like to work on today?`
+          : 'Hi! I\'m your study assistant. Upload some documents to get started - I can help you understand course materials, answer questions, and create study guides!',
+        timestamp: new Date(),
+      };
+      setMessages([welcomeMessage]);
+    }
+  }, [documents.length]);
 
   // Auto-scroll to bottom when messages change
   useEffect(() => {
@@ -114,8 +133,18 @@ export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
     }
   }, [messages]);
 
-  const handleSend = () => {
-    if (!inputText.trim()) return;
+  const handleSend = async () => {
+    if (!inputText.trim() || isProcessing) return;
+
+    // Check if documents exist
+    if (documents.length === 0) {
+      Alert.alert(
+        'No Documents',
+        'Please upload some documents first so I can help you study!',
+        [{ text: 'OK' }]
+      );
+      return;
+    }
 
     // Add user message
     const userMessage: AssistantMessage = {
@@ -125,32 +154,181 @@ export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
       timestamp: new Date(),
     };
 
-    setMessages([...messages, userMessage]);
+    setMessages(prev => [...prev, userMessage]);
     setInputText('');
+    setIsProcessing(true);
 
-    // Simulate assistant response
-    setTimeout(() => {
+    try {
+      // Get answer from RAG
+      const response = await answerQuestion(
+        inputText.trim(),
+        groupId,
+        sessionId
+      );
+
+      // Format response with sources
+      let formattedResponse = response.answer;
+      if (response.sources && response.sources.length > 0) {
+        formattedResponse += '\n\n📚 Sources:';
+        response.sources.forEach(source => {
+          formattedResponse += `\n• ${source.filename}`;
+        });
+      } else {
+        // No sources found - might be indexing delay
+        formattedResponse += '\n\n💡 Note: If you just uploaded documents, it may take 15-20 seconds before I can access them. Try again in a moment!';
+      }
+
+      // Add assistant response
       const assistantMessage: AssistantMessage = {
         id: (Date.now() + 1).toString(),
         type: 'assistant',
-        content: 'I\'m analyzing your question... (This will connect to OpenAI in Phase 4)',
+        content: formattedResponse,
         timestamp: new Date(),
       };
       setMessages(prev => [...prev, assistantMessage]);
-    }, 1000);
+    } catch (error) {
+      console.error('Error getting answer:', error);
+      const errorMessage: AssistantMessage = {
+        id: (Date.now() + 1).toString(),
+        type: 'assistant',
+        content: 'I\'m sorry, I encountered an error while processing your question. Please try again.',
+        timestamp: new Date(),
+      };
+      setMessages(prev => [...prev, errorMessage]);
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
-  const handleToolPress = (tool: StudyTool) => {
-    Alert.alert(
-      tool.title,
-      `${tool.description}\n\nThis feature will be implemented in Phase 4.`,
-      [{ text: 'OK' }]
-    );
+  const handleToolPress = async (tool: StudyTool) => {
+    if (documents.length === 0) {
+      Alert.alert(
+        'No Documents',
+        'Please upload some documents first!',
+        [{ text: 'OK' }]
+      );
+      return;
+    }
+
     setShowTools(false);
+    setIsProcessing(true);
+
+    try {
+      if (tool.id === '1') {
+        // Generate Study Guide
+        await handleGenerateStudyGuide();
+      } else if (tool.id === '2') {
+        // Socratic Learning
+        await handleSocraticLearning();
+      }
+    } catch (error) {
+      console.error('Error with tool:', error);
+      Alert.alert('Error', 'Something went wrong. Please try again.');
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  const handleGenerateStudyGuide = async () => {
+    if (!user) return;
+
+    // Add processing message
+    const processingMessage: AssistantMessage = {
+      id: Date.now().toString(),
+      type: 'assistant',
+      content: '📚 Generating your study guide from the available documents...',
+      timestamp: new Date(),
+    };
+    setMessages(prev => [...prev, processingMessage]);
+
+    try {
+      // Generate the study guide
+      const studyGuideContent = await generateStudyGuide(groupId);
+      
+      // Determine subject from documents
+      const subject = documents[0]?.filename.split('.')[0] || 'Course';
+      const filename = `${user.display_name}'s ${subject} Study Guide AI.txt`;
+      
+      // Create temporary file
+      const fileUri = FileSystem.documentDirectory + 'temp_study_guide.txt';
+      await FileSystem.writeAsStringAsync(fileUri, studyGuideContent);
+      
+      // Upload as document
+      await uploadFile({
+        uri: fileUri,
+        name: filename,
+        size: studyGuideContent.length,
+      });
+      
+      // Clean up temp file
+      await FileSystem.deleteAsync(fileUri, { idempotent: true });
+      
+      // Update message
+      const successMessage: AssistantMessage = {
+        id: (Date.now() + 1).toString(),
+        type: 'assistant',
+        content: `✅ I've created your study guide and saved it as "${filename}"!\n\nIt's now available in the Documents tab for everyone in the group to access. The study guide covers all the key concepts from the uploaded materials.`,
+        timestamp: new Date(),
+      };
+      setMessages(prev => prev.map(msg => 
+        msg.id === processingMessage.id ? successMessage : msg
+      ));
+    } catch (error) {
+      console.error('Error generating study guide:', error);
+      const errorMessage: AssistantMessage = {
+        id: (Date.now() + 1).toString(),
+        type: 'assistant',
+        content: 'I encountered an error while generating the study guide. Please try again.',
+        timestamp: new Date(),
+      };
+      setMessages(prev => prev.map(msg => 
+        msg.id === processingMessage.id ? errorMessage : msg
+      ));
+    }
+  };
+
+  const handleSocraticLearning = async () => {
+    try {
+      // Generate questions with variety, excluding previously asked
+      const questions = await generateQuizQuestions(
+        groupId,
+        1, // One question at a time for Socratic method
+        undefined, // Let it choose topic based on coverage
+        Array.from(askedQuestions) // Pass previously asked questions
+      );
+
+      if (questions.length === 0) {
+        throw new Error('No questions generated');
+      }
+
+      const question = questions[0];
+      
+      // Track this question to avoid repetition
+      setAskedQuestions(prev => new Set(prev).add(question.question));
+      
+      // Present as conversational prompt
+      const socraticMessage: AssistantMessage = {
+        id: Date.now().toString(),
+        type: 'assistant',
+        content: `💭 Let's explore this concept:\n\n${question.question}\n\nTake your time to think about it, then share your thoughts. I'll help guide you to understand the concept better!`,
+        timestamp: new Date(),
+      };
+      setMessages(prev => [...prev, socraticMessage]);
+    } catch (error) {
+      console.error('Error generating Socratic question:', error);
+      const errorMessage: AssistantMessage = {
+        id: Date.now().toString(),
+        type: 'assistant',
+        content: 'I had trouble generating a question. Please try again.',
+        timestamp: new Date(),
+      };
+      setMessages(prev => [...prev, errorMessage]);
+    }
   };
 
   const renderMessage = ({ item }: { item: AssistantMessage }) => {
     const isUser = item.type === 'user';
+    const isProcessingMessage = item.content.includes('Generating your study guide');
 
     return (
       <View
@@ -170,33 +348,49 @@ export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
             isUser && styles.userMessageBubble,
           ]}
         >
-          <Text
-            style={[
-              styles.messageText,
-              {
-                color: isUser
-                  ? (mode === 'night' ? '#000000' : '#FFFFFF')
-                  : theme.colors.text,
-              },
-            ]}
-          >
-            {item.content}
-          </Text>
-          <Text
-            style={[
-              styles.timestamp,
-              {
-                color: isUser
-                  ? (mode === 'night' ? '#000000' : '#FFFFFF') + '80'
-                  : theme.colors.placeholder,
-              },
-            ]}
-          >
-            {item.timestamp.toLocaleTimeString('en-US', {
-              hour: 'numeric',
-              minute: '2-digit',
-            })}
-          </Text>
+          {isProcessingMessage && isProcessing ? (
+            <View style={styles.processingContainer}>
+              <ActivityIndicator color={theme.colors.text} size="small" />
+              <Text
+                style={[
+                  styles.messageText,
+                  { color: theme.colors.text, marginLeft: 8 },
+                ]}
+              >
+                {item.content}
+              </Text>
+            </View>
+          ) : (
+            <>
+              <Text
+                style={[
+                  styles.messageText,
+                  {
+                    color: isUser
+                      ? (mode === 'night' ? '#000000' : '#FFFFFF')
+                      : theme.colors.text,
+                  },
+                ]}
+              >
+                {item.content}
+              </Text>
+              <Text
+                style={[
+                  styles.timestamp,
+                  {
+                    color: isUser
+                      ? (mode === 'night' ? '#000000' : '#FFFFFF') + '80'
+                      : theme.colors.placeholder,
+                  },
+                ]}
+              >
+                {item.timestamp.toLocaleTimeString('en-US', {
+                  hour: 'numeric',
+                  minute: '2-digit',
+                })}
+              </Text>
+            </>
+          )}
         </View>
       </View>
     );
@@ -295,6 +489,12 @@ export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
           returnKeyType="send"
           onSubmitEditing={handleSend}
         />
+
+        {isProcessing && (
+          <View style={styles.processingIndicator}>
+            <ActivityIndicator size="small" color={theme.colors.accent} />
+          </View>
+        )}
       </View>
     </KeyboardAvoidingView>
   );
@@ -394,5 +594,14 @@ const styles = StyleSheet.create({
     fontSize: 12,
     textAlign: 'center',
     lineHeight: 16,
+  },
+  processingContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  processingIndicator: {
+    position: 'absolute',
+    right: 24,
+    bottom: 26,
   },
 }); 
