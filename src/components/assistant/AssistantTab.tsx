@@ -173,6 +173,9 @@ export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
         response.sources.forEach(source => {
           formattedResponse += `\n• ${source.filename}`;
         });
+      } else {
+        // No sources found - might be indexing delay
+        formattedResponse += '\n\n💡 Note: If you just uploaded documents, it may take 15-20 seconds before I can access them. Try again in a moment!';
       }
 
       // Add assistant response

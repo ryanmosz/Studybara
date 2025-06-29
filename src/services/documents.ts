@@ -122,6 +122,7 @@ export async function uploadDocument(
       });
       
       console.log('[uploadDocument] RAG processing complete');
+      console.log('[uploadDocument] Note: It may take 15-20 seconds before AI can answer questions about this document');
     } catch (ragError) {
       console.error('[uploadDocument] RAG processing error:', ragError);
       // Don't fail the upload if RAG processing fails - the document is still usable
