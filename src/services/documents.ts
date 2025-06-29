@@ -1,0 +1,213 @@
+/**
+ * @file documents.ts - Document management service for uploading and managing .txt files
+ * @description Handles document upload to Supabase storage, metadata management, and auto-message generation
+ * @module services/documents
+ */
+
+import { supabase } from './supabase';
+import { Document } from '../types/database';
+import { sendDocumentMessage } from './messages';
+
+/**
+ * Upload a document to Supabase storage and create metadata
+ * @param file - File object with uri, name, and size
+ * @param groupId - ID of the group to upload to
+ * @param userId - ID of the user uploading
+ * @returns Document metadata or throws error
+ */
+export async function uploadDocument(
+  file: { uri: string; name: string; size: number },
+  groupId: string,
+  userId: string
+): Promise<Document> {
+  try {
+    // 1. Read file content
+    const response = await fetch(file.uri);
+    const blob = await response.blob();
+
+    // 2. Generate unique filename
+    const timestamp = Date.now();
+    const cleanName = file.name.replace(/[^a-zA-Z0-9.-]/g, '_');
+    const fileName = `${groupId}/${timestamp}_${cleanName}`;
+
+    // 3. Upload to Supabase storage
+    const { data: uploadData, error: uploadError } = await supabase.storage
+      .from('documents')
+      .upload(fileName, blob, {
+        contentType: 'text/plain',
+        cacheControl: '3600',
+      });
+
+    if (uploadError) throw uploadError;
+
+    // 4. Get public URL
+    const { data: { publicUrl } } = supabase.storage
+      .from('documents')
+      .getPublicUrl(fileName);
+
+    // 5. Create document metadata
+    const { data: document, error: dbError } = await supabase
+      .from('documents')
+      .insert({
+        filename: file.name,
+        file_url: publicUrl,
+        file_size: file.size,
+        description: `${file.name} uploaded to group`,
+        group_id: groupId,
+        uploaded_by: userId,
+      })
+      .select()
+      .single();
+
+    if (dbError) {
+      // Clean up uploaded file on database error
+      await supabase.storage.from('documents').remove([fileName]);
+      throw dbError;
+    }
+
+    // 6. Send auto-generated message for the document
+    await sendDocumentMessage(groupId, userId, document);
+
+    return document;
+  } catch (error) {
+    console.error('Error uploading document:', error);
+    throw error;
+  }
+}
+
+/**
+ * Fetch all documents for a group
+ * @param groupId - ID of the group
+ * @returns Array of documents with uploader profiles
+ */
+export async function getGroupDocuments(groupId: string) {
+  try {
+    // First get documents
+    const { data: documents, error: docError } = await supabase
+      .from('documents')
+      .select('*')
+      .eq('group_id', groupId)
+      .order('created_at', { ascending: false });
+
+    if (docError) throw docError;
+    if (!documents || documents.length === 0) return [];
+
+    // Get unique uploader IDs
+    const uploaderIds = [...new Set(documents.map(doc => doc.uploaded_by).filter(Boolean))];
+
+    // Fetch profiles for uploaders
+    const { data: profiles, error: profileError } = await supabase
+      .from('profiles')
+      .select('id, display_name, email')
+      .in('id', uploaderIds);
+
+    if (profileError) {
+      console.error('Error fetching uploader profiles:', profileError);
+      // Return documents without uploader info if profiles fail
+      return documents;
+    }
+
+    // Map profiles by ID for quick lookup
+    const profileMap = new Map(profiles?.map(p => [p.id, p]) || []);
+
+    // Combine documents with uploader info
+    return documents.map(doc => ({
+      ...doc,
+      uploader: doc.uploaded_by ? profileMap.get(doc.uploaded_by) : undefined,
+    }));
+  } catch (error) {
+    console.error('Error fetching documents:', error);
+    throw error;
+  }
+}
+
+/**
+ * Delete a document from storage and database
+ * @param documentId - ID of the document to delete
+ * @param userId - ID of the user deleting (for permission check)
+ * @returns true if deleted, false if not authorized
+ */
+export async function deleteDocument(
+  documentId: string,
+  userId: string
+): Promise<boolean> {
+  try {
+    // 1. Get document details
+    const { data: document, error: fetchError } = await supabase
+      .from('documents')
+      .select('*')
+      .eq('id', documentId)
+      .single();
+
+    if (fetchError) throw fetchError;
+
+    // 2. Check if user has permission (uploader or group admin)
+    if (document.uploaded_by !== userId) {
+      // Could add group admin check here
+      return false;
+    }
+
+    // 3. Delete from storage
+    const fileName = document.file_url.split('/').slice(-2).join('/');
+    await supabase.storage.from('documents').remove([fileName]);
+
+    // 4. Delete from database
+    const { error: deleteError } = await supabase
+      .from('documents')
+      .delete()
+      .eq('id', documentId);
+
+    if (deleteError) throw deleteError;
+
+    return true;
+  } catch (error) {
+    console.error('Error deleting document:', error);
+    throw error;
+  }
+}
+
+/**
+ * Subscribe to real-time document updates for a group
+ * @param groupId - ID of the group
+ * @param onDocumentAdded - Callback when document is added
+ * @param onDocumentDeleted - Callback when document is deleted
+ * @returns Unsubscribe function
+ */
+export function subscribeToDocuments(
+  groupId: string,
+  onDocumentAdded: (document: Document) => void,
+  onDocumentDeleted: (documentId: string) => void
+) {
+  const channel = supabase
+    .channel(`documents:${groupId}`)
+    .on(
+      'postgres_changes',
+      {
+        event: 'INSERT',
+        schema: 'public',
+        table: 'documents',
+        filter: `group_id=eq.${groupId}`,
+      },
+      (payload) => {
+        onDocumentAdded(payload.new as Document);
+      }
+    )
+    .on(
+      'postgres_changes',
+      {
+        event: 'DELETE',
+        schema: 'public',
+        table: 'documents',
+        filter: `group_id=eq.${groupId}`,
+      },
+      (payload) => {
+        onDocumentDeleted(payload.old.id);
+      }
+    )
+    .subscribe();
+
+  // Return unsubscribe function
+  return () => {
+    supabase.removeChannel(channel);
+  };
+} 

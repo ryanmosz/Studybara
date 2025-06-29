@@ -12,75 +12,19 @@ import {
   FlatList,
   TouchableOpacity,
   Alert,
+  ActivityIndicator,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
+import { useDocuments } from '../../hooks/useDocuments';
 import { LoadingIndicator } from '../ui/status/LoadingIndicator';
-
-// Document interface
-export interface Document {
-  id: string;
-  name: string;
-  type: 'txt';
-  size: number; // in bytes
-  uploadedAt: Date;
-  uploadedBy: string;
-  url: string;
-}
-
-// Mock documents for UI development
-const mockDocuments: Document[] = [
-  {
-    id: '1',
-    name: 'Chapter_5_Notes.txt',
-    type: 'txt',
-    size: 102400, // 100KB
-    uploadedAt: new Date(Date.now() - 2 * 60 * 60 * 1000), // 2 hours ago
-    uploadedBy: 'Alice Johnson',
-    url: 'https://example.com/doc1.txt',
-  },
-  {
-    id: '2',
-    name: 'Study_Guide_Midterm.txt',
-    type: 'txt',
-    size: 51200, // 50KB
-    uploadedAt: new Date(Date.now() - 24 * 60 * 60 * 1000), // 1 day ago
-    uploadedBy: 'You',
-    url: 'https://example.com/doc2.txt',
-  },
-  {
-    id: '3',
-    name: 'Lecture_Notes_Week3.txt',
-    type: 'txt',
-    size: 204800, // 200KB
-    uploadedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000), // 3 days ago
-    uploadedBy: 'Bob Smith',
-    url: 'https://example.com/doc3.txt',
-  },
-  {
-    id: '4',
-    name: 'Formula_Reference.txt',
-    type: 'txt',
-    size: 25600, // 25KB
-    uploadedAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000), // 1 week ago
-    uploadedBy: 'Carol Davis',
-    url: 'https://example.com/doc4.txt',
-  },
-  {
-    id: '5',
-    name: 'Exam_Topics.txt',
-    type: 'txt',
-    size: 76800, // 75KB
-    uploadedAt: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000), // 2 weeks ago
-    uploadedBy: 'David Lee',
-    url: 'https://example.com/doc5.txt',
-  },
-];
+import { DocumentUploadOverlay } from './DocumentUploadOverlay';
+import { DocumentViewer } from './DocumentViewer';
 
 /**
  * Get icon for document type
  */
-const getDocumentIcon = (type: Document['type']): string => {
+const getDocumentIcon = (type: string): string => {
   return 'description';
 };
 
@@ -96,15 +40,17 @@ const formatFileSize = (bytes: number): string => {
 /**
  * Format upload date for display
  */
-const formatUploadDate = (date: Date): string => {
+const formatUploadDate = (date: string | Date): string => {
+  const uploadDate = typeof date === 'string' ? new Date(date) : date;
   const now = new Date();
-  const diff = now.getTime() - date.getTime();
+  const diff = now.getTime() - uploadDate.getTime();
   const days = Math.floor(diff / (24 * 60 * 60 * 1000));
   
   if (days === 0) {
     const hours = Math.floor(diff / (60 * 60 * 1000));
     if (hours === 0) {
       const minutes = Math.floor(diff / (60 * 1000));
+      if (minutes < 1) return 'Just now';
       return `${minutes}m ago`;
     }
     return `${hours}h ago`;
@@ -113,7 +59,7 @@ const formatUploadDate = (date: Date): string => {
   if (days < 7) return `${days} days ago`;
   if (days < 30) return `${Math.floor(days / 7)} weeks ago`;
   
-  return date.toLocaleDateString();
+  return uploadDate.toLocaleDateString();
 };
 
 interface DocumentsListProps {
@@ -127,37 +73,55 @@ interface DocumentsListProps {
  */
 export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
   const { theme, mode } = useTheme();
-  const [refreshing, setRefreshing] = useState(false);
-  const [isLoading, setIsLoading] = useState(false); // Initial loading state
+  const { documents, isLoading, isUploading, uploadFile, deleteDoc, refresh } = useDocuments(groupId);
+  const [showUploadOverlay, setShowUploadOverlay] = useState(false);
+  const [selectedDoc, setSelectedDoc] = useState<any>(null);
+  const [showDocumentViewer, setShowDocumentViewer] = useState(false);
+
+  // Extract group name from somewhere - for now, just use a placeholder
+  const groupName = 'Current Group'; // TODO: Pass this from parent
 
   const handleUpload = () => {
-    // Placeholder for upload functionality
-    Alert.alert(
-      'Upload Text File',
-      'Text file upload (.txt) will be implemented in Phase 3',
-      [{ text: 'OK' }]
-    );
+    setShowUploadOverlay(true);
   };
 
-  const handleDocumentPress = (doc: Document) => {
-    // Placeholder for document viewing
+  const handleUploadFile = async (file: { uri: string; name: string; size: number }) => {
+    await uploadFile(file);
+    setShowUploadOverlay(false);
+  };
+
+  const handleDocumentPress = (doc: any) => {
+    setSelectedDoc(doc);
     Alert.alert(
-      doc.name,
-      `Size: ${formatFileSize(doc.size)}\nUploaded by: ${doc.uploadedBy}\nDate: ${formatUploadDate(doc.uploadedAt)}`,
+      doc.filename,
+      `Size: ${formatFileSize(doc.file_size || 0)}\nUploaded by: ${doc.uploader?.display_name || 'Unknown'}\nDate: ${formatUploadDate(doc.created_at)}`,
       [
-        { text: 'View', onPress: () => console.log('View document:', doc.name) },
+        { text: 'View', onPress: () => viewDocument(doc) },
+        ...(doc.uploaded_by === doc.uploader?.id ? [
+          { text: 'Delete', onPress: () => confirmDelete(doc), style: 'destructive' as const }
+        ] : []),
         { text: 'Cancel', style: 'cancel' },
       ]
     );
   };
 
-  const handleRefresh = () => {
-    setRefreshing(true);
-    // Simulate refresh
-    setTimeout(() => setRefreshing(false), 1000);
+  const viewDocument = (doc: any) => {
+    setSelectedDoc(doc);
+    setShowDocumentViewer(true);
   };
 
-  const renderDocument = ({ item }: { item: Document }) => (
+  const confirmDelete = (doc: any) => {
+    Alert.alert(
+      'Delete Document',
+      `Are you sure you want to delete "${doc.filename}"?`,
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Delete', style: 'destructive', onPress: () => deleteDoc(doc.id) },
+      ]
+    );
+  };
+
+  const renderDocument = ({ item }: { item: any }) => (
     <TouchableOpacity
       style={[styles.documentItem, { backgroundColor: theme.colors.card }]}
       onPress={() => handleDocumentPress(item)}
@@ -165,7 +129,7 @@ export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
     >
       <View style={[styles.iconContainer, { backgroundColor: theme.colors.accent + '20' }]}>
         <MaterialIcons
-          name={getDocumentIcon(item.type)}
+          name={getDocumentIcon('txt')}
           size={28}
           color={theme.colors.accent}
         />
@@ -177,20 +141,20 @@ export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
           numberOfLines={1}
           ellipsizeMode="middle"
         >
-          {item.name}
+          {item.filename}
         </Text>
         
         <View style={styles.metaRow}>
           <Text style={[styles.metaText, { color: theme.colors.placeholder }]}>
-            {formatFileSize(item.size)}
+            {formatFileSize(item.file_size || 0)}
           </Text>
           <Text style={[styles.metaDot, { color: theme.colors.placeholder }]}>•</Text>
           <Text style={[styles.metaText, { color: theme.colors.placeholder }]}>
-            {item.uploadedBy}
+            {item.uploader?.display_name || 'Unknown'}
           </Text>
           <Text style={[styles.metaDot, { color: theme.colors.placeholder }]}>•</Text>
           <Text style={[styles.metaText, { color: theme.colors.placeholder }]}>
-            {formatUploadDate(item.uploadedAt)}
+            {formatUploadDate(item.created_at)}
           </Text>
         </View>
       </View>
@@ -206,21 +170,40 @@ export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
   const renderHeader = () => (
     <View style={styles.header}>
       <TouchableOpacity
-        style={[styles.uploadButton, { backgroundColor: theme.colors.accent }]}
+        style={[
+          styles.uploadButton, 
+          { backgroundColor: theme.colors.accent },
+          isUploading && styles.uploadButtonDisabled
+        ]}
         onPress={handleUpload}
         activeOpacity={0.8}
+        disabled={isUploading}
       >
-        <MaterialIcons
-          name="cloud-upload"
-          size={24}
-          color={mode === 'night' ? '#000000' : '#FFFFFF'}
-        />
-        <Text style={[
-          styles.uploadButtonText,
-          { color: mode === 'night' ? '#000000' : '#FFFFFF' }
-        ]}>
-          Upload Text File
-        </Text>
+        {isUploading ? (
+          <>
+            <ActivityIndicator size="small" color={mode === 'night' ? '#000000' : '#FFFFFF'} />
+            <Text style={[
+              styles.uploadButtonText,
+              { color: mode === 'night' ? '#000000' : '#FFFFFF' }
+            ]}>
+              Uploading...
+            </Text>
+          </>
+        ) : (
+          <>
+            <MaterialIcons
+              name="cloud-upload"
+              size={24}
+              color={mode === 'night' ? '#000000' : '#FFFFFF'}
+            />
+            <Text style={[
+              styles.uploadButtonText,
+              { color: mode === 'night' ? '#000000' : '#FFFFFF' }
+            ]}>
+              Upload Text File
+            </Text>
+          </>
+        )}
       </TouchableOpacity>
       
       <View style={[styles.uploadHint, { backgroundColor: theme.colors.card }]}>
@@ -230,7 +213,7 @@ export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
           color={theme.colors.placeholder}
         />
         <Text style={[styles.hintText, { color: theme.colors.placeholder }]}>
-          Text files only (.txt)
+          Text files only (.txt) - Auto-generates a message in the group
         </Text>
       </View>
     </View>
@@ -257,20 +240,39 @@ export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
   }
 
   return (
-    <FlatList
-      data={mockDocuments}
-      renderItem={renderDocument}
-      keyExtractor={(item) => item.id}
-      ListHeaderComponent={renderHeader}
-      ListEmptyComponent={renderEmpty}
-      contentContainerStyle={[
-        styles.container,
-        mockDocuments.length === 0 && styles.emptyListContainer,
-      ]}
-      refreshing={refreshing}
-      onRefresh={handleRefresh}
-      showsVerticalScrollIndicator={false}
-    />
+    <>
+      <FlatList
+        data={documents}
+        renderItem={renderDocument}
+        keyExtractor={(item) => item.id}
+        ListHeaderComponent={renderHeader}
+        ListEmptyComponent={renderEmpty}
+        contentContainerStyle={[
+          styles.container,
+          documents.length === 0 && styles.emptyListContainer,
+        ]}
+        refreshing={false}
+        onRefresh={refresh}
+        showsVerticalScrollIndicator={false}
+      />
+
+      <DocumentUploadOverlay
+        visible={showUploadOverlay}
+        groupId={groupId}
+        groupName={groupName}
+        onClose={() => setShowUploadOverlay(false)}
+        onUpload={handleUploadFile}
+      />
+
+      <DocumentViewer
+        visible={showDocumentViewer}
+        document={selectedDoc}
+        onClose={() => {
+          setShowDocumentViewer(false);
+          setSelectedDoc(null);
+        }}
+      />
+    </>
   );
 };
 
@@ -292,6 +294,9 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     borderRadius: 12,
     gap: 8,
+  },
+  uploadButtonDisabled: {
+    opacity: 0.7,
   },
   uploadButtonText: {
     fontSize: 16,

@@ -110,12 +110,12 @@
   - [x] T301.4 Connect send button to message service
   - [x] T301.5 Add theme toggle functionality
   - [x] T301.6 Test photo/video capture and sending
-- [ ] T302 Activate Documents Feature
-  - [ ] T302.1 Implement document upload service
-  - [ ] T302.2 Connect upload UI to backend
-  - [ ] T302.3 Wire up document list display
-  - [ ] T302.4 Implement auto-message generation
-  - [ ] T302.5 Add document viewer functionality
+- [x] T302 Activate Documents Feature
+  - [x] T302.1 Implement document upload service
+  - [x] T302.2 Connect upload UI to backend
+  - [x] T302.3 Wire up document list display
+  - [x] T302.4 Implement auto-message generation
+  - [x] T302.5 Add document viewer functionality
   - [ ] T302.6 Test document management flow
 - [ ] T303 Complete Response Flow
   - [ ] T303.1 Finalize respond button behavior
