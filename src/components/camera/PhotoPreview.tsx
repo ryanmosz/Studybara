@@ -18,6 +18,7 @@ import {
   Platform,
   Keyboard,
   ScrollView,
+  Pressable,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
@@ -103,8 +104,11 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
     if (!disabled) {
       captionInputRef.current?.blur(); // Blur input first
       Keyboard.dismiss(); // Dismiss keyboard immediately
-      // Save to gallery
-      onConfirm(photoUri);
+      // Execute action after a tiny delay to ensure keyboard is dismissed
+      setTimeout(() => {
+        // Save to gallery
+        onConfirm(photoUri);
+      }, 100);
     }
   };
 
@@ -113,7 +117,10 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
       // If group is selected, send the photo
       captionInputRef.current?.blur();
       Keyboard.dismiss();
-      onConfirm(photoUri, caption, selectedGroup.id);
+      // Execute action after a tiny delay
+      setTimeout(() => {
+        onConfirm(photoUri, caption, selectedGroup.id);
+      }, 100);
     } else {
       // Show group selection
       setShowGroupSelection(true);
@@ -129,9 +136,12 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
     if (!disabled) {
       captionInputRef.current?.blur(); // Blur input first
       Keyboard.dismiss(); // Dismiss keyboard immediately
-      setCaption(''); // Clear caption on retake
-      setSelectedGroup(null); // Clear group selection
-      onRetake();
+      // Execute action after a tiny delay
+      setTimeout(() => {
+        setCaption(''); // Clear caption on retake
+        setSelectedGroup(null); // Clear group selection
+        onRetake();
+      }, 100);
     }
   };
 
@@ -140,26 +150,24 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
       {/* Keep camera view visible until image loads to prevent black flash */}
       <Animated.View style={[StyleSheet.absoluteFill, { opacity: fadeAnim }]}>
         {/* Photo Display - full screen to match camera view */}
-        <Image 
-          source={{ uri: photoUri }} 
-          style={styles.photo}
-          resizeMode="cover"
-          onLoadEnd={() => setImageLoaded(true)}
-        />
+        <Pressable style={StyleSheet.absoluteFill} onPress={Keyboard.dismiss}>
+          <Image 
+            source={{ uri: photoUri }} 
+            style={styles.photo}
+            resizeMode="cover"
+            onLoadEnd={() => setImageLoaded(true)}
+          />
+        </Pressable>
 
         {/* Controls overlay - only show after image loads */}
         {imageLoaded && (
-          <KeyboardAvoidingView 
-            style={styles.controlsContainer}
-            behavior={Platform.OS === 'ios' ? 'position' : 'height'}
-            keyboardVerticalOffset={Platform.OS === 'ios' ? -keyboardHeight * 0.3 : 0}
+          <View style={[
+            styles.controlsContainer,
+            { bottom: keyboardHeight > 0 ? keyboardHeight : 0 }
+          ]}
+          pointerEvents="box-none"
           >
-            <View style={[
-              styles.controlsOverlay, 
-              { 
-                paddingBottom: 50,
-              }
-            ]}>
+            <View style={styles.controlsOverlay} pointerEvents="box-none">
               {/* Show selected group if any */}
               {selectedGroup && (
                 <View style={[
@@ -195,7 +203,7 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
               )}
               
               {/* Action buttons */}
-              <View style={styles.buttonsRow}>
+              <View style={styles.buttonsRow} pointerEvents="auto">
                 {/* Retake button */}
                 <TouchableOpacity 
                   style={[
@@ -207,6 +215,7 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                   disabled={disabled}
                   activeOpacity={0.7}
                   delayPressIn={0}
+                  hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                 >
                   <MaterialIcons name="refresh" size={24} color="#FFFFFF" />
                   <Text style={styles.buttonText}>Retake</Text>
@@ -223,6 +232,7 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                   disabled={disabled}
                   activeOpacity={0.7}
                   delayPressIn={0}
+                  hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                 >
                   <MaterialIcons 
                     name="send" 
@@ -234,28 +244,31 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                   </Text>
                 </TouchableOpacity>
 
-                {/* Save to Gallery button */}
-                <TouchableOpacity 
-                  style={[
-                    styles.actionButton, 
-                    { backgroundColor: theme.colors.card },
-                    disabled && styles.disabledButton
-                  ]}
-                  onPress={handleConfirm}
-                  disabled={disabled}
-                  activeOpacity={0.7}
-                  delayPressIn={0}
-                >
-                  <MaterialIcons 
-                    name="save-alt" 
-                    size={20} 
-                    color={theme.colors.text} 
-                  />
-                  <Text style={[styles.buttonText, { color: theme.colors.text }]}>Save</Text>
-                </TouchableOpacity>
+                {/* Save to Gallery button - only show when no group selected */}
+                {!selectedGroup && (
+                  <TouchableOpacity 
+                    style={[
+                      styles.actionButton, 
+                      { backgroundColor: theme.colors.card },
+                      disabled && styles.disabledButton
+                    ]}
+                    onPress={handleConfirm}
+                    disabled={disabled}
+                    activeOpacity={0.7}
+                    delayPressIn={0}
+                    hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                  >
+                    <MaterialIcons 
+                      name="save-alt" 
+                      size={20} 
+                      color={theme.colors.text} 
+                    />
+                    <Text style={[styles.buttonText, { color: theme.colors.text }]}>Save</Text>
+                  </TouchableOpacity>
+                )}
               </View>
             </View>
-          </KeyboardAvoidingView>
+          </View>
         )}
       </Animated.View>
 
@@ -321,9 +334,11 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
+    zIndex: 100,
   },
   controlsOverlay: {
     paddingHorizontal: 20,
+    paddingBottom: 50,
   },
   captionContainer: {
     marginBottom: 16,
