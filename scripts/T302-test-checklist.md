@@ -88,6 +88,7 @@
 - [x] Blue dot not updating in real-time - FIXED (force update trigger + await fetchUserGroups)
 - [x] Real-time subscription mismatch error - FIXED (simplified approach)
 - [x] Duplicate key warning in DocumentsList - FIXED (deduplication + removed immediate state update)
+- [x] Loading indicator flashing on real-time updates - FIXED (added silent refresh option)
 
 ## Current Status
 - Real-time message insertion works ✅
