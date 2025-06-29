@@ -139,14 +139,16 @@ export const GroupDetailScreen: React.FC<GroupDetailScreenProps> = ({
         {renderTabContent()}
       </View>
 
-      {/* Floating Respond Button */}
-      <TouchableOpacity
-        style={[styles.respondButton, { backgroundColor: theme.colors.accent }]}
-        onPress={() => console.log('Navigate to camera with group selected')}
-      >
-        <MaterialIcons name="camera-alt" size={24} color={mode === 'night' ? '#000000' : '#FFFFFF'} />
-        <Text style={[styles.respondButtonText, { color: mode === 'night' ? '#000000' : '#FFFFFF' }]}>Respond</Text>
-      </TouchableOpacity>
+      {/* Floating Respond Button - Only in Messages tab */}
+      {activeTab === 'messages' && (
+        <TouchableOpacity
+          style={[styles.respondButton, { backgroundColor: theme.colors.accent }]}
+          onPress={() => console.log('Navigate to camera with group selected')}
+        >
+          <MaterialIcons name="camera-alt" size={24} color={mode === 'night' ? '#000000' : '#FFFFFF'} />
+          <Text style={[styles.respondButtonText, { color: mode === 'night' ? '#000000' : '#FFFFFF' }]}>Respond</Text>
+        </TouchableOpacity>
+      )}
     </SafeAreaView>
   );
 };
