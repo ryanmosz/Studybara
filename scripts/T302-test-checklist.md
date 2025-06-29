@@ -84,6 +84,7 @@
 - [x] Empty file uploads - FIXED (using base64-arraybuffer)
 - [x] Document viewer shows empty - FIXED
 - [x] Blue-on-blue visibility - FIXED
+- [x] Real-time deletion not updating messages - FIXED (added UPDATE event subscription)
 
 ## Performance Checks
 - [ ] Documents list loads quickly
