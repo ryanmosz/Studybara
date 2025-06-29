@@ -24,6 +24,7 @@ import { useDocuments } from '../../hooks/useDocuments';
 import { generateStudyGuide } from '../../services/rag-langchain';
 import { uploadDocument } from '../../services/documents';
 import { Toast } from '../ui/Toast';
+import * as FileSystem from 'expo-file-system';
 
 interface StudyGuideModalProps {
   visible: boolean;
@@ -95,6 +96,14 @@ export const StudyGuideModal: React.FC<StudyGuideModalProps> = ({
         Array.from(selectedDocIds)  // Pass selected document IDs
       );
 
+      // Check if we got the "no documents found" error
+      if (content.includes('Study Guide Not Available')) {
+        setError('No documents with embeddings found. Please wait a moment for documents to process or try again.');
+        setProgress('');
+        setIsGenerating(false);
+        return;
+      }
+
       setProgress('Formatting study guide...');
       setGeneratedContent(content);
 
@@ -109,13 +118,26 @@ export const StudyGuideModal: React.FC<StudyGuideModalProps> = ({
       // Save as document
       setProgress('Saving study guide...');
       
+      // Create a temporary file
+      const tempFileUri = `${FileSystem.documentDirectory}${filename}`;
+      await FileSystem.writeAsStringAsync(tempFileUri, content, {
+        encoding: FileSystem.EncodingType.UTF8,
+      });
+
       const file = {
-        uri: `data:text/plain;base64,${btoa(content)}`,
+        uri: tempFileUri,
         name: filename,
         size: content.length,
       };
 
       await uploadDocument(file, groupId, user.id);
+      
+      // Clean up temp file
+      try {
+        await FileSystem.deleteAsync(tempFileUri, { idempotent: true });
+      } catch (cleanupError) {
+        console.log('Temp file cleanup error:', cleanupError);
+      }
       
       // Refresh documents list
       await refresh();
