@@ -42,6 +42,23 @@ export default function UIMockupScreen({ onExit }: UIMockupScreenProps) {
     return '#000'; // Camera
   };
 
+  // Get page indicator colors based on current page and mode
+  const getPageIndicatorColors = () => {
+    if (currentPage === 0) {
+      // Social page - always night theme (yellow)
+      return { active: '#FFFC00', inactive: '#FFFC00' };
+    } else if (currentPage === 2) {
+      // Classes page - always day theme (blue)
+      return { active: dayTheme.colors.accent, inactive: dayTheme.colors.accent };
+    } else {
+      // Camera page - based on current mode
+      return {
+        active: mode === 'day' ? dayTheme.colors.accent : '#FFFC00',
+        inactive: mode === 'day' ? dayTheme.colors.accent : '#FFFC00'
+      };
+    }
+  };
+
   return (
     <ScreenContainer 
       backgroundColor={getBackgroundColor()} 
@@ -62,6 +79,7 @@ export default function UIMockupScreen({ onExit }: UIMockupScreenProps) {
           onNavigateLeft={() => navigateToPage(0)}
           onNavigateRight={() => navigateToPage(2)}
           onExit={onExit}
+          isInTestMode={true}
         />
 
         {/* Classes View (Right) */}
@@ -72,6 +90,8 @@ export default function UIMockupScreen({ onExit }: UIMockupScreenProps) {
       <PageIndicator 
         currentIndex={currentPage} 
         total={3}
+        activeColor={getPageIndicatorColors().active}
+        inactiveColor={getPageIndicatorColors().inactive}
         style={styles.pageIndicator}
       />
     </ScreenContainer>
