@@ -135,6 +135,21 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                 marginBottom: keyboardHeight > 0 ? 10 : 0 
               }
             ]}>
+              {/* Selected group indicator - moved above caption */}
+              {isGroupSelected && (
+                <View style={[
+                  styles.groupIndicator, 
+                  { backgroundColor: theme.colors.background + 'CC' }
+                ]}>
+                  <Text style={[
+                    styles.groupIndicatorText, 
+                    { color: mode === 'day' ? theme.colors.primary : theme.colors.secondary }
+                  ]}>
+                    Sending to: {selectedGroupName}
+                  </Text>
+                </View>
+              )}
+              
               {/* Caption input */}
               {isGroupSelected && (
                 <View style={[styles.captionContainer, { backgroundColor: theme.colors.background + 'E6' }]}>
@@ -188,21 +203,6 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                   </Text>
                 </TouchableOpacity>
               </View>
-              
-              {/* Selected group indicator */}
-              {isGroupSelected && (
-                <View style={[
-                  styles.groupIndicator, 
-                  { backgroundColor: theme.colors.background + 'CC' }
-                ]}>
-                  <Text style={[
-                    styles.groupIndicatorText, 
-                    { color: mode === 'day' ? theme.colors.primary : theme.colors.secondary }
-                  ]}>
-                    Sending to: {selectedGroupName}
-                  </Text>
-                </View>
-              )}
             </View>
           </KeyboardAvoidingView>
         )}
@@ -266,7 +266,7 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   groupIndicator: {
-    marginTop: 12,
+    marginBottom: 12,
     alignItems: 'center',
     paddingHorizontal: 16,
     paddingVertical: 8,
