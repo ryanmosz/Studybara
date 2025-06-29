@@ -1,37 +1,47 @@
 # Agent Handoff Document
 
-## Current Task: T202 - Wire Up Messaging System ✅ COMPLETE
+## Current Task: T302 - Activate Documents Feature
 
-### Status: T202 fully implemented and tested
+### Status: Starting T302 implementation
 
 ### Context
-T201 is complete! Group management backend is fully implemented and tested:
-- ✅ useGroups hook created with all CRUD operations
-- ✅ All UI components connected to backend
-- ✅ Automated tests passed (100% success rate)
-- ✅ Easy test users created for manual testing
-- ⚠️ Real-time subscriptions setup but not fully working (will fix in T202.3)
+T301 Camera functionality is complete! Photos upload successfully and all features work:
+- ✅ Photo capture and upload (fixed 0-byte issue)
+- ✅ Both navigation paths work (Respond button and direct camera)
+- ✅ Real-time messaging displays photos correctly
+- ✅ Group selection from modal uses real UUIDs
 
-Now starting T202 to implement the messaging system backend.
+Now starting T302 to implement document upload and management.
 
-### What's Working After T201:
-- ✅ Group creation, joining, leaving
-- ✅ Group list displays with member counts
-- ✅ All Groups section for discovery
-- ✅ Basic unread indicators (but no messages yet)
-- ✅ Navigation between screens
-- ✅ Easy test users (a@test.com through e@test.com, password: 123456)
+### What's Working:
+- ✅ All group management features
+- ✅ Complete messaging system with real-time updates
+- ✅ Camera photo capture and upload
+- ✅ Photo messages with captions
+- ✅ Photo viewer (tap to expand)
+- ✅ Theme toggle (Day/Night)
+- ✅ Navigation between all screens
 
-### Known Issues:
-- ⚠️ Real-time subscriptions are set up but not working properly
-  - Changes require logout/login to see
-  - Will be fixed in T202.3 when implementing message subscriptions
+### T302 Sub-tasks:
+- [ ] T302.1 Implement document upload service
+- [ ] T302.2 Connect upload UI to backend
+- [ ] T302.3 Wire up document list display
+- [ ] T302.4 Implement auto-message generation
+- [ ] T302.5 Add document viewer functionality
+- [ ] T302.6 Test document management flow
+
+### Implementation Notes:
+- Document storage already configured (documents bucket exists)
+- Only .txt files supported initially
+- Auto-generates message when document uploaded
+- Document viewer should display text content
+- Messages show document icon with filename
 
 ### Test Data Available:
 - Easy test users: a@test.com through e@test.com (password: 123456)
-- Users a,b,c are in groups with test messages
-- Users d,e are fresh for testing join flow
-- Several test groups exist in database
+- CS101 Study Group has photo messages
+- Several other groups available for testing
+- Bob (b@test.com) is in CS101 Study Group
 
 ## Previous Work Completed
 - ✅ T104: Complete UI Structure (all screens and navigation)
@@ -129,23 +139,21 @@ The navigation features were already fully implemented! Testing confirmed:
 - `scripts/cleanup-invalid-messages.js` - Removes messages with invalid URLs
 - `scripts/test-manual-upload.js` - Tests upload from Node.js (works perfectly)
 
-## Next Task: T302 - Activate Documents Feature
 
-### T302 Sub-tasks:
-- [ ] T302.1 Implement document upload service
-- [ ] T302.2 Connect upload UI to backend
-- [ ] T302.3 Wire up document list display
-- [ ] T302.4 Implement auto-message generation
-- [ ] T302.5 Add document viewer functionality
-- [ ] T302.6 Test document management flow
 
-## Important Clarifications
-- Photo messages = photo (required) + caption (optional)
-- Document messages = auto-notification when .txt file uploaded
-- NO text-only messages exist in this system
-- NO video messages (camera only supports photos)
-- All messaging is content-based (photos or documents)
-- Real-time only processes photo/document messages
+## Previous Work Completed
+- ✅ T104: Complete UI Structure (all screens and navigation)
+- ✅ T201: Group Management Backend (create, join, leave groups)
+  - useGroups hook implemented
+  - All UI components connected
+  - Automated tests passed
+  - Real-time subscriptions fixed
+- ✅ T202: Wire Up Messaging System
+  - Messages service created with Supabase
+  - MessageList connected to real data
+  - Real-time messaging working perfectly
+  - Camera photo sending implemented
+  - Storage bucket configured for media uploads
 
 ## Migrations Created
 1. **005_enable_realtime.sql** - Enables real-time on messages, groups, group_members tables
@@ -159,4 +167,12 @@ The navigation features were already fully implemented! Testing confirmed:
   2. Applied `ALTER TABLE ... REPLICA IDENTITY FULL` to messages, groups, group_members
   3. Added tables to `supabase_realtime` publication
 - **Result**: Real-time messages now appear instantly in UI
-- **Note**: Photo URLs need to be proper asset references or Supabase storage URLs for images to display 
+- **Note**: Photo URLs need to be proper asset references or Supabase storage URLs for images to display
+
+## Important Clarifications
+- Photo messages = photo (required) + caption (optional)
+- Document messages = auto-notification when .txt file uploaded
+- NO text-only messages exist in this system
+- NO video messages (camera only supports photos)
+- All messaging is content-based (photos or documents)
+- Real-time only processes photo/document messages 
