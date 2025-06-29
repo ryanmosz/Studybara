@@ -16,6 +16,7 @@ import {
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
+import { MessageList } from '../../components/messages/MessageList';
 
 const { width: screenWidth } = Dimensions.get('window');
 
@@ -43,16 +44,7 @@ export const GroupDetailScreen: React.FC<GroupDetailScreenProps> = ({
   const renderTabContent = () => {
     switch (activeTab) {
       case 'messages':
-        return (
-          <View style={styles.tabContent}>
-            <Text style={[styles.placeholderText, { color: theme.colors.placeholder }]}>
-              Messages will appear here
-            </Text>
-            <Text style={[styles.placeholderSubtext, { color: theme.colors.placeholder }]}>
-              Coming in T104.4
-            </Text>
-          </View>
-        );
+        return <MessageList groupId={groupId} />;
       
       case 'documents':
         return (
@@ -159,9 +151,9 @@ export const GroupDetailScreen: React.FC<GroupDetailScreenProps> = ({
       </View>
 
       {/* Tab Content */}
-      <ScrollView style={styles.contentContainer}>
+      <View style={styles.contentContainer}>
         {renderTabContent()}
-      </ScrollView>
+      </View>
 
       {/* Floating Respond Button */}
       <TouchableOpacity
