@@ -20,7 +20,7 @@ import { useTheme } from '../../hooks/useTheme';
 export interface Document {
   id: string;
   name: string;
-  type: 'pdf' | 'doc' | 'image' | 'spreadsheet' | 'other';
+  type: 'txt' | 'md' | 'text';
   size: number; // in bytes
   uploadedAt: Date;
   uploadedBy: string;
@@ -31,48 +31,48 @@ export interface Document {
 const mockDocuments: Document[] = [
   {
     id: '1',
-    name: 'Chapter_5_Notes.pdf',
-    type: 'pdf',
-    size: 1024000, // 1MB
+    name: 'Chapter_5_Notes.txt',
+    type: 'txt',
+    size: 102400, // 100KB
     uploadedAt: new Date(Date.now() - 2 * 60 * 60 * 1000), // 2 hours ago
     uploadedBy: 'Alice Johnson',
-    url: 'https://example.com/doc1.pdf',
+    url: 'https://example.com/doc1.txt',
   },
   {
     id: '2',
-    name: 'Study_Guide_Midterm.docx',
-    type: 'doc',
-    size: 512000, // 500KB
+    name: 'Study_Guide_Midterm.md',
+    type: 'md',
+    size: 51200, // 50KB
     uploadedAt: new Date(Date.now() - 24 * 60 * 60 * 1000), // 1 day ago
     uploadedBy: 'You',
-    url: 'https://example.com/doc2.docx',
+    url: 'https://example.com/doc2.md',
   },
   {
     id: '3',
-    name: 'Formula_Sheet.jpg',
-    type: 'image',
-    size: 2048000, // 2MB
+    name: 'Lecture_Notes_Week3.txt',
+    type: 'txt',
+    size: 204800, // 200KB
     uploadedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000), // 3 days ago
     uploadedBy: 'Bob Smith',
-    url: 'https://example.com/img1.jpg',
+    url: 'https://example.com/doc3.txt',
   },
   {
     id: '4',
-    name: 'Grade_Calculator.xlsx',
-    type: 'spreadsheet',
-    size: 256000, // 256KB
+    name: 'Formula_Reference.txt',
+    type: 'txt',
+    size: 25600, // 25KB
     uploadedAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000), // 1 week ago
     uploadedBy: 'Carol Davis',
-    url: 'https://example.com/sheet1.xlsx',
+    url: 'https://example.com/doc4.txt',
   },
   {
     id: '5',
-    name: 'Lecture_Recording_Week3.mp4',
-    type: 'other',
-    size: 10240000, // 10MB
+    name: 'Exam_Topics.md',
+    type: 'md',
+    size: 76800, // 75KB
     uploadedAt: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000), // 2 weeks ago
     uploadedBy: 'David Lee',
-    url: 'https://example.com/video1.mp4',
+    url: 'https://example.com/doc5.md',
   },
 ];
 
@@ -81,16 +81,12 @@ const mockDocuments: Document[] = [
  */
 const getDocumentIcon = (type: Document['type']): string => {
   switch (type) {
-    case 'pdf':
-      return 'picture-as-pdf';
-    case 'doc':
-      return 'description';
-    case 'image':
-      return 'image';
-    case 'spreadsheet':
-      return 'table-chart';
+    case 'md':
+      return 'code';
+    case 'txt':
+    case 'text':
     default:
-      return 'insert-drive-file';
+      return 'description';
   }
 };
 
@@ -142,8 +138,8 @@ export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
   const handleUpload = () => {
     // Placeholder for upload functionality
     Alert.alert(
-      'Upload Document',
-      'Document upload will be implemented in Phase 3',
+      'Upload Text File',
+      'Text file upload (.txt, .md) will be implemented in Phase 3',
       [{ text: 'OK' }]
     );
   };
@@ -228,7 +224,7 @@ export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
           styles.uploadButtonText,
           { color: mode === 'night' ? '#000000' : '#FFFFFF' }
         ]}>
-          Upload Document
+          Upload Text File
         </Text>
       </TouchableOpacity>
       
@@ -239,7 +235,7 @@ export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
           color={theme.colors.placeholder}
         />
         <Text style={[styles.hintText, { color: theme.colors.placeholder }]}>
-          PDFs, Word docs, images, and spreadsheets supported
+          Text files only (.txt, .md) for AI study assistance
         </Text>
       </View>
     </View>
@@ -256,7 +252,7 @@ export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
         No documents yet
       </Text>
       <Text style={[styles.emptySubtext, { color: theme.colors.placeholder }]}>
-        Upload study materials to share with the group
+        Upload text files (.txt, .md) for AI-powered study help
       </Text>
     </View>
   );

@@ -154,6 +154,25 @@ T103 complete. Ready to mark task as done and proceed to T104.
 - ✅ T104.2 Build GroupListScreen UI with mock data 
 - ✅ T104.3 Create GroupDetailScreen with 3-tab layout
 - ✅ T104.4 Design Messages tab interface
+- ✅ T104.5 Design Documents tab interface
+
+### T104.5 What was accomplished:
+1. **Created DocumentsList Component** (`src/components/documents/DocumentsList.tsx`)
+   - Upload button with accent color and readable text
+   - Document list with rich metadata:
+     - File type icons (PDF, Word, images, spreadsheets, etc.)
+     - File names with ellipsis for long names
+     - File sizes (formatted as KB/MB)
+     - Upload date/time (smart formatting: "2h ago", "Yesterday", etc.)
+     - Uploader name
+   - Pull-to-refresh functionality
+   - Empty state with helpful message and icon
+   - Tap document for info alert (placeholder for Phase 3 viewer)
+   - Upload hint showing supported file types
+   - Mock data showing variety of document types
+
+2. **Updated GroupDetailScreen**
+   - Replaced documents tab placeholder with actual DocumentsList component
 
 ### T104.4 What was accomplished:
 1. **Created MessageList Component** (`src/components/messages/MessageList.tsx`)
@@ -190,6 +209,7 @@ T103 complete. Ready to mark task as done and proceed to T104.
    - Floating "Respond" button
    - Header with back navigation
    - Messages tab now shows actual message list
+   - Documents tab now shows actual documents list
 
 3. **Updated GroupListScreen**
    - Full UI with mock data (groups and direct messages)
@@ -208,13 +228,14 @@ T103 complete. Ready to mark task as done and proceed to T104.
 
 ### Key Implementation Details:
 - MessageList uses FlatList with inverted prop for chat-like behavior
-- Message bubbles have proper rounded corners (sharp corner on sender side)
-- Support for media messages ready for Phase 3 implementation
-- All message types properly themed for both day/night modes
+- DocumentsList uses FlatList with pull-to-refresh
+- Both lists properly themed for day/night modes
+- Empty states provide helpful guidance
+- Mock data ready for backend integration in Phase 2
 
-### Next Task: T104.5
-- Design Documents tab interface
-- Create document list and upload components
+### Next Task: T104.6
+- Design Assistant tab interface
+- Create AI chat interface and study tools
 
 ### Storage Setup Complete:
 - ✅ Supabase storage buckets created:
@@ -236,6 +257,7 @@ T103 complete. Ready to mark task as done and proceed to T104.
 - [x] Black shutter animation on capture
 - [x] Photo maintains scale in preview
 - [x] Messages tab displays all message types
+- [x] Documents tab with upload UI and document list
 - [ ] Test on physical iPhone for performance
 
 ---
