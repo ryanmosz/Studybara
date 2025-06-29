@@ -38,14 +38,18 @@ export const useGroups = () => {
   /**
    * Fetch groups the current user is a member of
    */
-  const fetchUserGroups = useCallback(async () => {
+  const fetchUserGroups = useCallback(async (silent = false) => {
     if (!user) {
       console.log('[useGroups] No user, skipping fetch');
       return;
     }
 
     console.log('[useGroups] Fetching user groups for:', user.id);
-    setLoading(true);
+    
+    // Only show loading indicator if not a silent refresh
+    if (!silent) {
+      setLoading(true);
+    }
     setError(null);
 
     try {
@@ -175,7 +179,7 @@ export const useGroups = () => {
           
           // Just call fetchUserGroups directly - it's memoized with useCallback
           console.log('[useGroups] Refreshing groups...');
-          await fetchUserGroups();
+          await fetchUserGroups(true); // Silent refresh - no loading indicator
           
           // Force a state update to ensure React re-renders
           setUpdateTrigger(prev => prev + 1);
@@ -203,7 +207,7 @@ export const useGroups = () => {
 
     // Poll for group changes less frequently
     const interval = setInterval(() => {
-      fetchUserGroups();
+      fetchUserGroups(true); // Silent refresh
       fetchAllGroups();
     }, 30000); // Every 30 seconds
 
