@@ -66,7 +66,7 @@ export async function uploadDocument(
     }
 
     // 6. Send auto-generated message for the document
-    await sendDocumentMessage(groupId, userId, document);
+    await sendDocumentMessage(groupId, document.id, document.filename);
 
     return document;
   } catch (error) {

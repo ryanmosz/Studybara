@@ -60,12 +60,7 @@ export const sendMessage = async (
       }
       messageData.document_id = content.documentId;
       // Auto-generated text for document messages
-      const displayName = await getUserDisplayName(user.id);
-      const time = new Date().toLocaleTimeString('en-US', { 
-        hour: 'numeric', 
-        minute: '2-digit' 
-      });
-      messageData.text_content = `${displayName} uploaded 📄 ${content.documentName || 'document'} at ${time}`;
+      messageData.text_content = `📄 Uploaded document: ${content.documentName || 'document'}`;
     }
 
     // Insert message
