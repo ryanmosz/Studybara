@@ -104,7 +104,8 @@ export const MessageList: React.FC<MessageListProps> = ({ groupId }) => {
                 source={{ uri: item.media_url || '' }} 
                 style={styles.messageImage}
                 onError={(e) => {
-                  console.error('Image failed to load:', item.media_url, e.nativeEvent.error);
+                  console.log('Image failed to load:', item.media_url);
+                  // Don't log the full error object to avoid console spam
                 }}
                 defaultSource={require('../../../assets/icon.png')} // Fallback image
               />
