@@ -150,10 +150,13 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
         style={styles.scrollContainer}
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
-        extraScrollHeight={100}
+        extraScrollHeight={Platform.OS === 'ios' ? 200 : 100}
         enableOnAndroid={true}
         enableAutomaticScroll={true}
         bounces={false}
+        keyboardOpeningTime={0}
+        viewIsInsideTabBar={false}
+        enableResetScrollToCoords={false}
       >
         {/* Controls */}
         {imageLoaded && (
@@ -206,7 +209,7 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
               )}
               
               {/* Action buttons */}
-              <View style={styles.buttonsRow}>
+              <View style={[styles.buttonsRow, selectedGroup && { marginBottom: 20 }]}>
                 {/* Retake button */}
                 <Pressable 
                   style={({ pressed }) => [
@@ -352,6 +355,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     minHeight: screenHeight,
     justifyContent: 'flex-end',
+    paddingBottom: Platform.OS === 'ios' ? 50 : 20,
   },
   photo: {
     width: screenWidth,
@@ -370,7 +374,7 @@ const styles = StyleSheet.create({
   },
   controlsContainer: {
     padding: 20,
-    paddingBottom: 50,
+    paddingBottom: Platform.OS === 'ios' ? 100 : 80,
   },
   groupIndicator: {
     marginBottom: 12,

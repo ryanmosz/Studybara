@@ -310,6 +310,10 @@ const MainTabs = () => {
           onNavigateRight={() => console.log('Navigate right')}
           onExit={() => setIsTestMode(true)}
           onLogout={handleLogout}
+          onPhotoSent={() => {
+            // Clear preselected group after sending
+            setPreselectedGroup(null);
+          }}
         />
       </SwipeableScreens>
       

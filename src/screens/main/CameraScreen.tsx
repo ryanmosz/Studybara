@@ -26,9 +26,10 @@ interface CameraScreenProps {
   isInTestMode?: boolean;
   preselectedGroupId?: string;
   preselectedGroupName?: string;
+  onPhotoSent?: () => void;
 }
 
-export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRight, onExit, onLogout, isInTestMode = false, preselectedGroupId, preselectedGroupName }: CameraScreenProps) => {
+export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRight, onExit, onLogout, isInTestMode = false, preselectedGroupId, preselectedGroupName, onPhotoSent }: CameraScreenProps) => {
   const [showControls, setShowControls] = useState(false);
   const [showCameraSubmenu, setShowCameraSubmenu] = useState(false);
   const [showSendingOverlay, setShowSendingOverlay] = useState(false);
@@ -146,7 +147,7 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
     
     if (groupId) {
       // Send to group (mock for now)
-      const groupName = mockGroups.find(g => g.id === groupId)?.name || '';
+      const groupName = mockGroups.find(g => g.id === groupId)?.name || preselectedGroupName || '';
       setSendingGroupName(groupName);
       console.log(`Sending photo to ${groupName} with caption: ${caption}`);
       
@@ -162,6 +163,9 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
       setTimeout(() => {
         setCapturedPhoto(null);
         setIsSaving(false);
+        
+        // Clear preselected group after sending
+        onPhotoSent?.();
         
         // Hide overlay after 2000ms (2 seconds)
         setTimeout(() => {
@@ -279,8 +283,8 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
       {/* Only show UI controls when not in preview mode */}
       {!capturedPhoto && (
         <>
-          {/* Preselected group indicator */}
-          {preselectedGroupName && (
+          {/* Preselected group indicator - only show when camera is ready */}
+          {preselectedGroupName && isCameraReady && (
             <View style={[styles.preselectedGroupBadge, { backgroundColor: theme.colors.accent }]}>
               <MaterialIcons name="send" size={16} color={mode === 'night' ? '#000000' : '#FFFFFF'} />
               <Text style={[styles.preselectedGroupText, { color: mode === 'night' ? '#000000' : '#FFFFFF' }]}>
