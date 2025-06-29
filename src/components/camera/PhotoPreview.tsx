@@ -20,6 +20,7 @@ import {
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useGroups } from '../../hooks/useGroups';
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
@@ -55,9 +56,10 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
   preselectedGroupName,
 }) => {
   const { theme, mode } = useTheme();
+  const { groups } = useGroups();
   const [imageLoaded, setImageLoaded] = useState(false);
   const [selectedGroup, setSelectedGroup] = useState<{ id: string; name: string } | null>(
-    preselectedGroupId && preselectedGroupName 
+    preselectedGroupId && preselectedGroupName
       ? { id: preselectedGroupId, name: preselectedGroupName }
       : null
   );
@@ -70,17 +72,6 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const captionInputRef = useRef<TextInput>(null);
   const insets = useSafeAreaInsets();
-
-  // Mock groups data for now - MUST match IDs from GroupListScreen
-  const mockGroups = [
-    { id: '1', name: 'CS 101 Study Group', memberCount: 8 },
-    { id: '2', name: 'John Doe', memberCount: 1 },
-    { id: '3', name: 'Math 201 Group', memberCount: 5 },
-    { id: '4', name: 'Sarah Wilson', memberCount: 1 },
-    { id: '5', name: 'Physics 301', memberCount: 12 },
-    { id: '6', name: 'Chemistry Lab Partners', memberCount: 4 },
-    { id: '7', name: 'Study Cafe Regulars', memberCount: 15 },
-  ];
 
   useEffect(() => {
     // Preload the image
@@ -355,14 +346,14 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
               Select Group
             </Text>
             
-            {mockGroups.map((group) => (
+            {groups.map((group) => (
               <Pressable
                 key={group.id}
                 style={({ pressed }) => [
                   styles.groupItem,
                   pressed && { opacity: 0.7 }
                 ]}
-                onPress={() => handleGroupSelect(group)}
+                onPress={() => handleGroupSelect({ id: group.id, name: group.name || 'Group' })}
               >
                 <View style={[styles.radioButton, { borderColor: theme.colors.placeholder }]}>
                   {tempSelectedGroup?.id === group.id && (
@@ -371,7 +362,7 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                 </View>
                 <View style={styles.groupInfo}>
                   <Text style={[styles.groupName, { color: theme.colors.text }]}>
-                    {group.name}
+                    {group.name || 'Group'}
                   </Text>
                   <Text style={[styles.groupMembers, { color: theme.colors.placeholder }]}>
                     {group.memberCount} members
