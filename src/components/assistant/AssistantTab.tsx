@@ -15,7 +15,6 @@ import {
   KeyboardAvoidingView,
   Platform,
   Alert,
-  ScrollView,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
@@ -93,9 +92,9 @@ interface AssistantTabProps {
 /**
  * AI Assistant tab component
  * 
- * NOTE: Input area is wrapped in ScrollView with keyboardShouldPersistTaps="always"
- * to fix iOS double-tap issue. Without this, the first tap on the send button
- * would only blur the keyboard, requiring a second tap to actually send.
+ * NOTE: Uses keyboard Send key instead of separate button to fix iOS double-tap issue.
+ * returnKeyType="send" with onSubmitEditing handles message sending.
+ * This prevents the keyboard blur/tap issue that occurs with separate buttons.
  * 
  * @param {AssistantTabProps} props - Component props
  * @returns {JSX.Element} Assistant tab interface
@@ -250,13 +249,8 @@ export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
         />
       )}
 
-      {/* Input Area - Wrapped in ScrollView to fix iOS double-tap issue */}
-      <ScrollView
-        horizontal
-        scrollEnabled={false}
-        keyboardShouldPersistTaps="always"
-        contentContainerStyle={[styles.inputContainer, { backgroundColor: theme.colors.background }]}
-      >
+      {/* Input Area */}
+      <View style={[styles.inputContainer, { backgroundColor: theme.colors.background }]}>
         <TouchableOpacity
           style={[styles.toolsButton, { backgroundColor: theme.colors.card }]}
           onPress={() => setShowTools(!showTools)}
@@ -275,6 +269,7 @@ export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
             {
               backgroundColor: theme.colors.card,
               color: theme.colors.text,
+              paddingRight: 16,  // Remove extra padding since no button
             },
           ]}
           value={inputText}
@@ -284,31 +279,11 @@ export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
           multiline
           maxLength={500}
           editable={!showTools}
-          blurOnSubmit={false}  // Keep focus when tapping send button
+          blurOnSubmit={false}
+          returnKeyType="send"
+          onSubmitEditing={handleSend}
         />
-
-        <TouchableOpacity
-          style={[
-            styles.sendButton,
-            {
-              backgroundColor: inputText.trim() ? theme.colors.accent : theme.colors.card,
-            },
-          ]}
-          onPress={handleSend}
-          disabled={!inputText.trim() || showTools}
-          activeOpacity={0.7}
-        >
-          <MaterialIcons
-            name="send"
-            size={24}
-            color={
-              inputText.trim()
-                ? (mode === 'night' ? '#000000' : '#FFFFFF')
-                : theme.colors.placeholder
-            }
-          />
-        </TouchableOpacity>
-      </ScrollView>
+      </View>
     </KeyboardAvoidingView>
   );
 };
@@ -370,13 +345,6 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderRadius: 22,
     fontSize: 16,
-  },
-  sendButton: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   toolsContainer: {
     flex: 1,

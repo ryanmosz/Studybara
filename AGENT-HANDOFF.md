@@ -434,10 +434,16 @@ Please confirm all tests pass! 🎉
 4. **Fixed toast positioning** - Both "Sending to..." and "Sent to [group]!" toasts now appear at the same vertical position (bottom: 125px)
 5. **Second commit created** - Toast fix saved (commit: f089dc5)
 6. **Toast positioning confirmed working** - Required Expo reload for prop changes (commit: 0f608a7)
+7. **Applied keyboard fix to AssistantTab** - Same double-tap issue fixed in chat interface (commit: a599324)
+
+### Keyboard Double-Tap Fix Applied To:
+- ✅ **PhotoPreview** - Uses keyboard Send key with blurOnSubmit={false}
+- ✅ **AssistantTab** - Uses ScrollView with keyboardShouldPersistTaps="always"
+- ✅ **CreateGroupModal** - Already protected with KeyboardAwareScrollView
 
 ### Ready for Testing:
 - Complete T104 verification checklist above
-- Focus on camera caption send (the big fix!)
+- Test both camera caption send AND assistant chat send
 - All UI should be functional (with mock data)
 - Toast messages now properly aligned (no overlapping)
 
