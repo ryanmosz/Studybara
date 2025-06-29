@@ -138,11 +138,7 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
   };
 
   return (
-    <KeyboardAvoidingView 
-      style={styles.container} 
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
-    >
+    <View style={styles.container}>
       {/* Photo Display - Always full screen */}
       <Animated.View style={[styles.photoContainer, { opacity: fadeAnim }]}>
         <Image 
@@ -153,137 +149,123 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
         />
       </Animated.View>
 
-      {/* Controls in scrollable area */}
-      <KeyboardAwareScrollView
-        style={styles.scrollContainer}
-        contentContainerStyle={styles.scrollContent}
-        keyboardShouldPersistTaps="handled"
-        extraScrollHeight={Platform.OS === 'ios' ? 350 : 100}
-        extraHeight={150}
-        enableOnAndroid={true}
-        enableAutomaticScroll={true}
-        bounces={false}
-        keyboardOpeningTime={0}
-        viewIsInsideTabBar={false}
-        enableResetScrollToCoords={false}
+      {/* Controls overlay */}
+      <KeyboardAvoidingView 
+        style={styles.controlsOverlay}
+        behavior={Platform.OS === 'ios' ? 'position' : undefined}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 20 : 0}
       >
         {/* Controls */}
         {imageLoaded && (
-          <View style={styles.controlsWrapper}>
-            <View style={styles.controlsContainer}>
-              {/* Show selected group if any */}
-              {selectedGroup && (
-                <View style={[
-                  styles.groupIndicator, 
-                  { backgroundColor: theme.colors.background + 'CC' }
+          <View style={styles.controlsContainer}>
+            {/* Show selected group if any */}
+            {selectedGroup && (
+              <View style={[
+                styles.groupIndicator, 
+                { backgroundColor: theme.colors.background + 'CC' }
+              ]}>
+                <Text style={[
+                  styles.groupIndicatorText, 
+                  { color: mode === 'day' ? theme.colors.primary : theme.colors.secondary }
                 ]}>
-                  <Text style={[
-                    styles.groupIndicatorText, 
-                    { color: mode === 'day' ? theme.colors.primary : theme.colors.secondary }
-                  ]}>
-                    Sending to: {selectedGroup.name}
-                  </Text>
-                </View>
-              )}
-              
-              {/* Action buttons - show FIRST when group is selected */}
-              <View style={[styles.buttonsRow, selectedGroup && { marginBottom: 12 }]}>
-                {/* Retake button */}
-                <Pressable 
-                  style={({ pressed }) => [
-                    styles.actionButton, 
-                    { backgroundColor: theme.colors.error },
-                    disabled && styles.disabledButton,
-                    pressed && { opacity: 0.7 }
-                  ]}
-                  onPress={handleRetake}
-                  disabled={disabled}
-                >
-                  <MaterialIcons name="refresh" size={24} color="#FFFFFF" />
-                  <Text style={styles.buttonText}>Retake</Text>
-                </Pressable>
+                  Sending to: {selectedGroup.name}
+                </Text>
+              </View>
+            )}
+            
+            {/* Caption input - when group is selected */}
+            {selectedGroup && (
+              <View style={[
+                styles.captionContainer,
+                { 
+                  backgroundColor: theme.colors.background + 'E6',
+                  borderColor: theme.colors.accent,
+                  borderWidth: 2,
+                }
+              ]}>
+                <TextInput
+                  ref={captionInputRef}
+                  style={[styles.captionInput, { color: theme.colors.text }]}
+                  placeholder="Add a caption (optional)..."
+                  placeholderTextColor={theme.colors.placeholder}
+                  value={caption}
+                  onChangeText={setCaption}
+                  multiline
+                  maxLength={200}
+                  editable={!disabled}
+                  blurOnSubmit={true}
+                  returnKeyType="send"
+                  onSubmitEditing={() => {
+                    if (!disabled) {
+                      handleSend();
+                    }
+                  }}
+                />
+              </View>
+            )}
+            
+            {/* Action buttons */}
+            <View style={styles.buttonsRow}>
+              {/* Retake button */}
+              <Pressable 
+                style={({ pressed }) => [
+                  styles.actionButton, 
+                  { backgroundColor: theme.colors.error },
+                  disabled && styles.disabledButton,
+                  pressed && { opacity: 0.7 }
+                ]}
+                onPress={handleRetake}
+                disabled={disabled}
+              >
+                <MaterialIcons name="refresh" size={24} color="#FFFFFF" />
+                <Text style={styles.buttonText}>Retake</Text>
+              </Pressable>
 
-                {/* Send button */}
+              {/* Send button */}
+              <Pressable 
+                style={({ pressed }) => [
+                  styles.actionButton, 
+                  { backgroundColor: theme.colors.accent },
+                  disabled && styles.disabledButton,
+                  pressed && { opacity: 0.7 }
+                ]}
+                onPress={handleSend}
+                disabled={disabled}
+              >
+                <MaterialIcons 
+                  name="send" 
+                  size={24} 
+                  color={mode === 'night' ? '#000000' : '#FFFFFF'} 
+                />
+                <Text style={[styles.buttonText, { color: mode === 'night' ? '#000000' : '#FFFFFF' }]}>
+                  {selectedGroup ? 'Send' : 'Send to...'}
+                </Text>
+              </Pressable>
+
+              {/* Save to Gallery button - only show if no group is selected */}
+              {!selectedGroup && (
                 <Pressable 
                   style={({ pressed }) => [
                     styles.actionButton, 
-                    { backgroundColor: theme.colors.accent },
+                    { backgroundColor: theme.colors.card },
                     disabled && styles.disabledButton,
                     pressed && { opacity: 0.7 }
                   ]}
-                  onPress={handleSend}
+                  onPress={handleConfirm}
                   disabled={disabled}
                 >
                   <MaterialIcons 
-                    name="send" 
-                    size={24} 
-                    color={mode === 'night' ? '#000000' : '#FFFFFF'} 
+                    name="save-alt" 
+                    size={20} 
+                    color={theme.colors.text} 
                   />
-                  <Text style={[styles.buttonText, { color: mode === 'night' ? '#000000' : '#FFFFFF' }]}>
-                    {selectedGroup ? 'Send' : 'Send to...'}
-                  </Text>
+                  <Text style={[styles.buttonText, { color: theme.colors.text }]}>Save</Text>
                 </Pressable>
-
-                {/* Save to Gallery button - only show if no group is selected */}
-                {!selectedGroup && (
-                  <Pressable 
-                    style={({ pressed }) => [
-                      styles.actionButton, 
-                      { backgroundColor: theme.colors.card },
-                      disabled && styles.disabledButton,
-                      pressed && { opacity: 0.7 }
-                    ]}
-                    onPress={handleConfirm}
-                    disabled={disabled}
-                  >
-                    <MaterialIcons 
-                      name="save-alt" 
-                      size={20} 
-                      color={theme.colors.text} 
-                    />
-                    <Text style={[styles.buttonText, { color: theme.colors.text }]}>Save</Text>
-                  </Pressable>
-                )}
-              </View>
-              
-              {/* Caption input - show AFTER buttons when group is selected */}
-              {selectedGroup && (
-                <>
-                  <View style={[
-                    styles.captionContainer,
-                    { 
-                      backgroundColor: theme.colors.background + 'E6',
-                      borderColor: theme.colors.accent,
-                      borderWidth: 2,
-                    }
-                  ]}>
-                    <TextInput
-                      ref={captionInputRef}
-                      style={[styles.captionInput, { color: theme.colors.text }]}
-                      placeholder="Add a caption (optional)..."
-                      placeholderTextColor={theme.colors.placeholder}
-                      value={caption}
-                      onChangeText={setCaption}
-                      multiline
-                      maxLength={200}
-                      editable={!disabled}
-                      blurOnSubmit={true}
-                      returnKeyType="send"
-                      onSubmitEditing={() => {
-                        if (!disabled) {
-                          handleSend();
-                        }
-                      }}
-                    />
-                  </View>
-                  {/* Spacer for keyboard on iOS */}
-                  {Platform.OS === 'ios' && <View style={{ height: 200 }} />}
-                </>
               )}
             </View>
           </View>
         )}
-      </KeyboardAwareScrollView>
+      </KeyboardAvoidingView>
 
       {/* Group Selection Modal */}
       {showGroupSelection && (
@@ -347,7 +329,7 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
           </Pressable>
         </Pressable>
       )}
-    </KeyboardAvoidingView>
+    </View>
   );
 };
 
@@ -356,19 +338,12 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#000',
   },
-  scrollContainer: {
+  controlsOverlay: {
     position: 'absolute',
-    top: 0,
     left: 0,
     right: 0,
     bottom: 0,
     zIndex: 2,
-  },
-  scrollContent: {
-    flexGrow: 1,
-    minHeight: screenHeight,
-    justifyContent: 'flex-end',
-    paddingBottom: 20,
   },
   photo: {
     width: screenWidth,
@@ -382,12 +357,10 @@ const styles = StyleSheet.create({
     height: screenHeight,
     zIndex: 1,
   },
-  controlsWrapper: {
-    // Remove absolute positioning - now relative inside scrollview
-  },
   controlsContainer: {
+    backgroundColor: 'transparent',
     padding: 20,
-    paddingBottom: 40,
+    paddingBottom: Platform.OS === 'ios' ? 40 : 20,
   },
   groupIndicator: {
     marginBottom: 12,
