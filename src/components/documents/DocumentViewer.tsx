@@ -63,6 +63,18 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
       
       const response = await fetch(document.file_url);
       if (!response.ok) {
+        // Special handling for 400 errors (file not found in storage)
+        if (response.status === 400 || response.status === 404) {
+          console.log('[DocumentViewer] File not found in storage, showing placeholder content');
+          
+          // Generate placeholder content based on filename
+          const placeholderContent = generatePlaceholderContent(document.filename);
+          setContent(placeholderContent);
+          setError(null);
+          setIsLoading(false);
+          return;
+        }
+        
         throw new Error(`Failed to load document: ${response.status}`);
       }
       
@@ -84,6 +96,78 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const generatePlaceholderContent = (filename: string): string => {
+    // Generate appropriate placeholder content based on filename
+    if (filename.includes('Lecture')) {
+      return `${filename.replace('.txt', '')}
+
+[This is sample content for testing purposes]
+
+📚 Course Material Preview
+
+This document would normally contain detailed lecture notes covering important topics for this course.
+
+Key Topics Typically Covered:
+• Introduction and overview
+• Core concepts and definitions  
+• Examples and practice problems
+• Summary and key takeaways
+
+💡 Note: This is placeholder content shown because the actual file is not yet available in storage. When the real document is uploaded, you'll see the complete lecture notes here.
+
+For testing purposes, you can:
+1. Upload a new document to see the full upload/view flow
+2. Use the AI Assistant to ask questions about course materials
+3. Generate study guides from multiple documents`;
+    }
+    
+    if (filename.includes('Assignment') || filename.includes('Homework')) {
+      return `${filename.replace('.txt', '')}
+
+[This is sample content for testing purposes]
+
+📝 Assignment Details
+
+This document would normally contain:
+• Assignment objectives
+• Detailed requirements
+• Grading criteria
+• Submission instructions
+• Due dates
+
+💡 Note: This is placeholder content. The actual assignment file will be available once uploaded to the system.`;
+    }
+    
+    if (filename.includes('Study Guide') || filename.includes('Notes')) {
+      return `${filename.replace('.txt', '')}
+
+[This is sample content for testing purposes]
+
+📖 Study Material
+
+This document would typically include:
+• Key concepts to remember
+• Important formulas or definitions
+• Practice questions
+• Study tips and strategies
+
+💡 Note: This is placeholder content for testing. Real study materials will appear here once uploaded.`;
+    }
+    
+    // Default placeholder
+    return `${filename.replace('.txt', '')}
+
+[This is sample content for testing purposes]
+
+📄 Document Preview
+
+This document is part of your course materials but the actual content is not yet available in storage.
+
+This placeholder is shown to demonstrate the document viewing functionality. When real documents are uploaded, they will appear here with their full content.
+
+💡 For testing: Try uploading a new .txt file to see how documents are stored and displayed in the app.`;
   };
 
   if (!document) return null;
