@@ -148,7 +148,7 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
       setShowSendingOverlay(true);
       Animated.timing(sendingOpacity, {
         toValue: 1,
-        duration: 300,
+        duration: 150,
         useNativeDriver: true,
       }).start();
       
@@ -157,16 +157,16 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
         setCapturedPhoto(null);
         setIsSaving(false);
         
-        // Hide overlay after a bit
+        // Hide overlay after 500ms
         setTimeout(() => {
           Animated.timing(sendingOpacity, {
             toValue: 0,
-            duration: 200,
+            duration: 150,
             useNativeDriver: true,
           }).start(() => {
             setShowSendingOverlay(false);
           });
-        }, 600);
+        }, 500);
       }, 1000);
     } else {
       // Save to gallery
@@ -207,30 +207,28 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
   const handleGroupSelect = (groupId: string, groupName: string) => {
     setSelectedGroup(groupId);
     
-    // Show overlay and auto-close menu after 1 second
+    // Close menu immediately and show toast right away
+    setShowGroupsSubmenu(false);
+    setShowControls(false);
+    
+    // Show sending overlay immediately
+    setShowSendingOverlay(true);
+    Animated.timing(sendingOpacity, {
+      toValue: 1,
+      duration: 150,
+      useNativeDriver: true,
+    }).start();
+    
+    // Hide overlay after just 500ms
     setTimeout(() => {
-      setShowGroupsSubmenu(false);
-      setShowControls(false);
-      
-      // Show sending overlay
-      setShowSendingOverlay(true);
       Animated.timing(sendingOpacity, {
-        toValue: 1,
-        duration: 300,
+        toValue: 0,
+        duration: 150,
         useNativeDriver: true,
-      }).start();
-      
-      // Hide overlay after 2-3 seconds
-      setTimeout(() => {
-        Animated.timing(sendingOpacity, {
-          toValue: 0,
-          duration: 200,
-          useNativeDriver: true,
-        }).start(() => {
-          setShowSendingOverlay(false);
-        });
-      }, 750);
-    }, 1000);
+      }).start(() => {
+        setShowSendingOverlay(false);
+      });
+    }, 500);
   };
   
   return (
@@ -745,10 +743,11 @@ const styles = StyleSheet.create({
   },
   sendingOverlay: {
     position: 'absolute',
-    bottom: 100,
+    bottom: 130,
     left: 0,
     right: 0,
     alignItems: 'center',
+    zIndex: 1000,
   },
   sendingContainer: {
     padding: 16,

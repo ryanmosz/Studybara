@@ -124,11 +124,17 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
         {/* Controls overlay - only show after image loads */}
         {imageLoaded && (
           <KeyboardAvoidingView 
-            style={[styles.controlsContainer, { paddingBottom: keyboardHeight > 0 ? keyboardHeight : 50 }]}
-            behavior={Platform.OS === 'ios' ? 'position' : 'height'}
-            keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
+            style={styles.controlsContainer}
+            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
           >
-            <View style={styles.controlsOverlay}>
+            <View style={[
+              styles.controlsOverlay, 
+              { 
+                paddingBottom: keyboardHeight > 0 ? 20 : 50,
+                marginBottom: keyboardHeight > 0 ? 10 : 0 
+              }
+            ]}>
               {/* Caption input */}
               {isGroupSelected && (
                 <View style={[styles.captionContainer, { backgroundColor: theme.colors.background + 'E6' }]}>
