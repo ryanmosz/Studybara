@@ -32,7 +32,7 @@ async function testBasicRAG() {
     
     const chatModel = new ChatOpenAI({
       openAIApiKey: process.env.EXPO_PUBLIC_OPENAI_API_KEY,
-      modelName: 'gpt-4o-mini',
+      modelName: 'o3-mini',
       temperature: 0.7,
     });
     

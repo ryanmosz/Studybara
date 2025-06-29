@@ -15,7 +15,7 @@ const openai = new OpenAI({
 
 // Constants
 const EMBEDDING_MODEL = 'text-embedding-ada-002';
-const CHAT_MODEL = 'gpt-4o-mini';
+const CHAT_MODEL = 'o3-mini';
 const MAX_TOKENS_CHAT = 2000;
 const MAX_TOKENS_STUDY_GUIDE = 3000;
 const MAX_TOKENS_QUIZ = 1500;
