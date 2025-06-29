@@ -55,8 +55,10 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
   const [caption, setCaption] = useState('');
   const [selectedGroup, setSelectedGroup] = useState<{ id: string; name: string } | null>(null);
   const [showGroupSelection, setShowGroupSelection] = useState(false);
+  const [isInputFocused, setIsInputFocused] = useState(false);
   const [keyboardHeight, setKeyboardHeight] = useState(0);
   const fadeAnim = useRef(new Animated.Value(0)).current;
+  const captionAnim = useRef(new Animated.Value(0)).current;
   const captionInputRef = useRef<TextInput>(null);
 
   // Mock groups data for now
@@ -99,6 +101,24 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
       keyboardWillHide.remove();
     };
   }, []);
+
+  // Auto-focus effect when selectedGroup changes
+  useEffect(() => {
+    if (selectedGroup && captionInputRef.current) {
+      // Animate caption container in
+      Animated.timing(captionAnim, {
+        toValue: 1,
+        duration: 200,
+        useNativeDriver: true,
+      }).start(() => {
+        // Focus after animation completes
+        captionInputRef.current?.focus();
+      });
+    } else {
+      // Hide caption container
+      captionAnim.setValue(0);
+    }
+  }, [selectedGroup]);
 
   const handleConfirm = () => {
     if (!disabled) {
@@ -163,7 +183,7 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
         {imageLoaded && (
           <View style={[
             styles.controlsContainer,
-            { bottom: keyboardHeight > 0 ? keyboardHeight : 0 }
+            { bottom: keyboardHeight > 0 ? keyboardHeight - 20 : 0 }
           ]}
           pointerEvents="box-none"
           >
@@ -185,11 +205,25 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
               
               {/* Caption input - only show when group is selected */}
               {selectedGroup && (
-                <View style={[styles.captionContainer, { backgroundColor: theme.colors.background + 'E6' }]}>
+                <Animated.View style={[
+                  styles.captionContainer,
+                  { 
+                    backgroundColor: theme.colors.background + 'E6',
+                    borderColor: isInputFocused ? theme.colors.accent : 'transparent',
+                    borderWidth: 2,
+                    opacity: captionAnim,
+                    transform: [{
+                      translateY: captionAnim.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [20, 0],
+                      }),
+                    }],
+                  }
+                ]}>
                   <TextInput
                     ref={captionInputRef}
                     style={[styles.captionInput, { color: theme.colors.text }]}
-                    placeholder="Add a caption..."
+                    placeholder="Type your message..."
                     placeholderTextColor={theme.colors.placeholder}
                     value={caption}
                     onChangeText={setCaption}
@@ -198,8 +232,10 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                     editable={!disabled}
                     blurOnSubmit={false}
                     returnKeyType="default"
+                    onFocus={() => setIsInputFocused(true)}
+                    onBlur={() => setIsInputFocused(false)}
                   />
-                </View>
+                </Animated.View>
               )}
               
               {/* Action buttons */}
@@ -343,7 +379,7 @@ const styles = StyleSheet.create({
   captionContainer: {
     marginBottom: 16,
     borderRadius: 12,
-    padding: 12,
+    padding: 10,
     maxHeight: 100,
   },
   captionInput: {
