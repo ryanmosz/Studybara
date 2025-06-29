@@ -358,10 +358,13 @@ EXPO_PUBLIC_LANGCHAIN_PROJECT=Studybara
 - T404: Practice Questions refinement
 - Note: Core functionality is complete, next tasks are UI polish
 
-### Known Issues
-- Pinecone indexing can take 5-10 seconds - may need loading indicator
-- Quiz question generation needs better prompting for o3-mini model
-- Consider adding "Continue Learning" button for more Socratic questions
+### Known Issues - RESOLVED
+- ✅ Pinecone indexing requires 15-20 seconds wait (fixed with proper timing)
+- ⚠️ Quiz question generation needs better prompting for o3-mini model
+- 💡 Consider adding "Continue Learning" button for more Socratic questions
+
+### Important Discovery
+Pinecone free tier requires ~20 seconds for document indexing before retrieval works. Tests now wait appropriately and users are notified about the delay.
 
 ### Technical Context
 - **AssistantTab.tsx**: Fully connected to RAG with all features

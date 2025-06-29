@@ -16,13 +16,13 @@ import { MaterialIcons } from '@expo/vector-icons';
 import * as DocumentPicker from 'expo-document-picker';
 import { useTheme } from '../../hooks/useTheme';
 import { Toast } from '../ui/Toast';
+import { useDocuments } from '../../hooks/useDocuments';
 
 interface DocumentUploadOverlayProps {
   visible: boolean;
   groupId: string;
   groupName: string;
   onClose: () => void;
-  onUpload: (file: { uri: string; name: string; size: number }) => Promise<void>;
 }
 
 export const DocumentUploadOverlay: React.FC<DocumentUploadOverlayProps> = ({
@@ -30,11 +30,12 @@ export const DocumentUploadOverlay: React.FC<DocumentUploadOverlayProps> = ({
   groupId,
   groupName,
   onClose,
-  onUpload,
 }) => {
   const { theme } = useTheme();
+  const { uploadDocument } = useDocuments();
   const [isUploading, setIsUploading] = useState(false);
-  const [selectedFile, setSelectedFile] = useState<{ name: string; size: number } | null>(null);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [uploadStatus, setUploadStatus] = useState<string>('');
   const [showToast, setShowToast] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
   const [toastType, setToastType] = useState<'success' | 'error'>('success');
@@ -42,45 +43,49 @@ export const DocumentUploadOverlay: React.FC<DocumentUploadOverlayProps> = ({
   const handlePickDocument = async () => {
     try {
       const result = await DocumentPicker.getDocumentAsync({
-        type: 'text/plain',
+        type: ['application/pdf', 'text/plain', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'],
         copyToCacheDirectory: true,
       });
 
       if (!result.canceled && result.assets[0]) {
-        const file = result.assets[0];
-        setSelectedFile({
-          name: file.name,
-          size: file.size || 0,
-        });
-
-        // Auto-upload after selection
-        handleUpload(file);
+        setIsUploading(true);
+        const asset = result.assets[0];
+        
+        // Show initial status
+        setUploadProgress(0.1);
+        setUploadStatus('Reading file...');
+        
+        // Simulate progress during upload
+        setTimeout(() => {
+          setUploadProgress(0.3);
+          setUploadStatus('Uploading to cloud...');
+        }, 500);
+        
+        setTimeout(() => {
+          setUploadProgress(0.5);
+          setUploadStatus('Processing with AI (this may take 20-30 seconds)...');
+        }, 1500);
+        
+        // Actually upload the document
+        await uploadDocument(
+          asset.uri,
+          asset.name,
+          asset.mimeType || 'application/octet-stream',
+          groupId
+        );
+        
+        showToastMessage('Document uploaded successfully!', 'success');
+        setTimeout(() => {
+          onClose();
+        }, 1500);
       }
     } catch (error) {
-      console.error('Error picking document:', error);
-      showToastMessage('Failed to select file', 'error');
-    }
-  };
-
-  const handleUpload = async (file: any) => {
-    setIsUploading(true);
-    try {
-      await onUpload({
-        uri: file.uri,
-        name: file.name,
-        size: file.size || 0,
-      });
-      
-      showToastMessage('Document uploaded successfully!', 'success');
-      setTimeout(() => {
-        onClose();
-        setSelectedFile(null);
-      }, 1500);
-    } catch (error) {
-      console.error('Error uploading document:', error);
+      console.error('Document upload error:', error);
       showToastMessage('Failed to upload document', 'error');
     } finally {
       setIsUploading(false);
+      setUploadProgress(0);
+      setUploadStatus('');
     }
   };
 
@@ -88,12 +93,6 @@ export const DocumentUploadOverlay: React.FC<DocumentUploadOverlayProps> = ({
     setToastMessage(message);
     setToastType(type);
     setShowToast(true);
-  };
-
-  const formatFileSize = (bytes: number) => {
-    if (bytes < 1024) return bytes + ' B';
-    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
   };
 
   return (
@@ -105,41 +104,43 @@ export const DocumentUploadOverlay: React.FC<DocumentUploadOverlayProps> = ({
         onRequestClose={onClose}
       >
         <View style={styles.overlay}>
-          <View style={[styles.content, { backgroundColor: theme.colors.background }]}>
+          <View style={[styles.content, { backgroundColor: theme.background }]}>
             {/* Header */}
             <View style={styles.header}>
-              <MaterialIcons name="upload-file" size={48} color={theme.colors.primary} />
-              <Text style={[styles.title, { color: theme.colors.text }]}>
+              <MaterialIcons name="upload-file" size={48} color={theme.primary} />
+              <Text style={[styles.title, { color: theme.text }]}>
                 Upload Document
               </Text>
-              <Text style={[styles.subtitle, { color: theme.colors.placeholder }]}>
+              <Text style={[styles.subtitle, { color: theme.textSecondary }]}>
                 Share a text file with {groupName}
               </Text>
             </View>
 
-            {/* File info or upload button */}
+            {/* Upload button or loading state */}
             {isUploading ? (
               <View style={styles.uploadingContainer}>
-                <ActivityIndicator size="large" color={theme.colors.primary} />
-                <Text style={[styles.uploadingText, { color: theme.colors.text }]}>
-                  Uploading {selectedFile?.name}...
+                <ActivityIndicator size="large" color={theme.primary} />
+                <Text style={[styles.uploadingText, { color: theme.text }]}>
+                  {uploadStatus || 'Processing document...'}
                 </Text>
-              </View>
-            ) : selectedFile ? (
-              <View style={[styles.fileInfo, { backgroundColor: theme.colors.card }]}>
-                <MaterialIcons name="insert-drive-file" size={32} color={theme.colors.primary} />
-                <View style={styles.fileDetails}>
-                  <Text style={[styles.fileName, { color: theme.colors.text }]} numberOfLines={1}>
-                    {selectedFile.name}
-                  </Text>
-                  <Text style={[styles.fileSize, { color: theme.colors.placeholder }]}>
-                    {formatFileSize(selectedFile.size)}
-                  </Text>
+                <View style={styles.progressBarContainer}>
+                  <View 
+                    style={[
+                      styles.progressBar, 
+                      { 
+                        backgroundColor: theme.primary,
+                        width: `${uploadProgress * 100}%`
+                      }
+                    ]} 
+                  />
                 </View>
+                <Text style={[styles.progressHint, { color: theme.textTertiary }]}>
+                  Documents are indexed for AI search - this ensures accurate answers
+                </Text>
               </View>
             ) : (
               <TouchableOpacity
-                style={[styles.uploadButton, { backgroundColor: theme.colors.primary }]}
+                style={[styles.uploadButton, { backgroundColor: theme.primary }]}
                 onPress={handlePickDocument}
                 activeOpacity={0.7}
               >
@@ -149,18 +150,18 @@ export const DocumentUploadOverlay: React.FC<DocumentUploadOverlayProps> = ({
             )}
 
             {/* Info text */}
-            <Text style={[styles.infoText, { color: theme.colors.placeholder }]}>
-              Only .txt files are supported
+            <Text style={[styles.infoText, { color: theme.textSecondary }]}>
+              Supports PDF, TXT, DOC, and DOCX files
             </Text>
 
             {/* Cancel button */}
             {!isUploading && (
               <TouchableOpacity
-                style={[styles.cancelButton, { borderColor: theme.colors.border }]}
+                style={[styles.cancelButton, { borderColor: theme.border }]}
                 onPress={onClose}
                 activeOpacity={0.7}
               >
-                <Text style={[styles.cancelButtonText, { color: theme.colors.text }]}>
+                <Text style={[styles.cancelButtonText, { color: theme.text }]}>
                   Cancel
                 </Text>
               </TouchableOpacity>
@@ -226,30 +227,30 @@ const styles = StyleSheet.create({
   uploadingContainer: {
     alignItems: 'center',
     marginBottom: 24,
+    width: '100%',
   },
   uploadingText: {
     fontSize: 16,
     marginTop: 16,
+    marginBottom: 12,
+    textAlign: 'center',
   },
-  fileInfo: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 16,
-    borderRadius: 12,
+  progressBarContainer: {
     width: '100%',
-    marginBottom: 16,
-    gap: 12,
+    height: 4,
+    backgroundColor: 'rgba(128, 128, 128, 0.2)',
+    borderRadius: 2,
+    overflow: 'hidden',
   },
-  fileDetails: {
-    flex: 1,
+  progressBar: {
+    height: '100%',
+    borderRadius: 2,
   },
-  fileName: {
-    fontSize: 16,
-    fontWeight: '500',
-  },
-  fileSize: {
-    fontSize: 14,
-    marginTop: 2,
+  progressHint: {
+    fontSize: 12,
+    marginTop: 12,
+    textAlign: 'center',
+    paddingHorizontal: 20,
   },
   infoText: {
     fontSize: 14,
