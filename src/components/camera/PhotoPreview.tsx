@@ -191,7 +191,10 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
               
               {/* Selected group indicator */}
               {isGroupSelected && (
-                <View style={styles.groupIndicator}>
+                <View style={[
+                  styles.groupIndicator, 
+                  { backgroundColor: theme.colors.background + 'CC' }
+                ]}>
                   <Text style={[
                     styles.groupIndicatorText, 
                     { color: mode === 'day' ? theme.colors.primary : theme.colors.secondary }
@@ -265,8 +268,12 @@ const styles = StyleSheet.create({
   groupIndicator: {
     marginTop: 12,
     alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 16,
   },
   groupIndicatorText: {
     fontSize: 14,
+    fontWeight: '500',
   },
 }); 
