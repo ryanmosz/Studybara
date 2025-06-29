@@ -85,6 +85,7 @@
 - [x] Document viewer shows empty - FIXED
 - [x] Blue-on-blue visibility - FIXED
 - [x] Real-time deletion not updating messages - FIXED (added UPDATE event subscription)
+- [x] Blue dot not updating in real-time - FIXED (simplified to refresh groups on new messages)
 
 ## Performance Checks
 - [ ] Documents list loads quickly
