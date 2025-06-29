@@ -434,12 +434,17 @@ Please confirm all tests pass! 🎉
 4. **Fixed toast positioning** - Both "Sending to..." and "Sent to [group]!" toasts now appear at the same vertical position (bottom: 125px)
 5. **Second commit created** - Toast fix saved (commit: f089dc5)
 6. **Toast positioning confirmed working** - Required Expo reload for prop changes (commit: 0f608a7)
-7. **Applied keyboard fix to AssistantTab** - Same double-tap issue fixed in chat interface (commit: a599324)
+7. **Applied keyboard fix to AssistantTab** - Same double-tap issue fixed in chat interface (commit: a599324 - wrong fix)
+8. **Corrected AssistantTab fix** - Applied the WORKING fix: removed send button, use keyboard Send key (commit: fb6573f)
 
 ### Keyboard Double-Tap Fix Applied To:
 - ✅ **PhotoPreview** - Uses keyboard Send key with blurOnSubmit={false}
-- ✅ **AssistantTab** - Uses ScrollView with keyboardShouldPersistTaps="always"
+- ✅ **AssistantTab** - Uses keyboard Send key with blurOnSubmit={false} (SAME as PhotoPreview)
 - ✅ **CreateGroupModal** - Already protected with KeyboardAwareScrollView
+
+### Important Note on the Fix:
+The ScrollView with keyboardShouldPersistTaps="always" approach DOES NOT WORK for this issue.
+The only working solution is to remove the separate button and use the keyboard's Send key.
 
 ### Ready for Testing:
 - Complete T104 verification checklist above

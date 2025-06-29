@@ -269,7 +269,7 @@ export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
             {
               backgroundColor: theme.colors.card,
               color: theme.colors.text,
-              paddingRight: 16,  // Remove extra padding since no button
+              paddingRight: 16,
             },
           ]}
           value={inputText}
@@ -279,9 +279,10 @@ export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
           multiline
           maxLength={500}
           editable={!showTools}
-          blurOnSubmit={false}
+          blurOnSubmit={true}  // This makes it send instead of newline
           returnKeyType="send"
           onSubmitEditing={handleSend}
+          enablesReturnKeyAutomatically={true}
         />
       </View>
     </KeyboardAvoidingView>
