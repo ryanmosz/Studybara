@@ -288,17 +288,30 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
           console.log('Final blob ready for upload, size:', blob.size, 'type:', blob.type);
           console.log('Uploading blob to Supabase, size:', blob.size);
           
-          const { data: uploadData, error: uploadError } = await supabase.storage
-            .from('media')
-            .upload(fileName, blob, {
-              contentType: 'image/jpeg',
-              cacheControl: '3600',
-              upsert: false,
-            });
+          // Use raw fetch API instead of Supabase SDK for blob upload
+          const session = await supabase.auth.getSession();
+          const supabaseUrl = (supabase as any).supabaseUrl || 'https://hordiavathuwzaggjuwy.supabase.co';
           
-          if (uploadError) {
-            throw uploadError;
+          console.log('Using raw fetch API for upload...');
+          const uploadResponse = await fetch(
+            `${supabaseUrl}/storage/v1/object/media/${fileName}`,
+            {
+              method: 'POST',
+              headers: {
+                'Authorization': `Bearer ${session.data.session?.access_token}`,
+                'Content-Type': 'image/jpeg',
+              },
+              body: blob,
+            }
+          );
+          
+          if (!uploadResponse.ok) {
+            const errorText = await uploadResponse.text();
+            console.error('Raw fetch upload failed:', uploadResponse.status, errorText);
+            throw new Error(`Upload failed: ${uploadResponse.status}`);
           }
+          
+          console.log('Raw fetch upload successful!');
           
           // Get public URL
           const { data: urlData } = supabase.storage
