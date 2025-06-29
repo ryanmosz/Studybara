@@ -127,10 +127,14 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
 
       console.log('CameraScreen: Photo captured successfully:', photo.uri);
       console.log('CameraScreen: Base64 data available:', !!photo.base64);
+      console.log('CameraScreen: Base64 length:', photo.base64?.length || 0);
       
       // Store base64 data if available
       if (photo.base64) {
         setCapturedPhotoBase64(photo.base64);
+        console.log('CameraScreen: Stored base64 data, length:', photo.base64.length);
+      } else {
+        console.warn('CameraScreen: No base64 data received from camera!');
       }
       
       // Preload the image before showing preview
@@ -192,28 +196,35 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
       try {
         // Convert local URI to blob for upload
         console.log('Converting photo URI to blob:', photoUri);
+        console.log('Base64 data available:', !!capturedPhotoBase64);
         
         let blob: Blob;
         
         try {
           // First attempt: direct fetch (works in simulator)
+          console.log('Attempting direct fetch...');
           const response = await fetch(photoUri);
           blob = await response.blob();
           console.log('Direct fetch successful, blob size:', blob.size);
+          console.log('Blob type:', blob.type);
         } catch (fetchError) {
           console.log('Direct fetch failed, trying base64 method:', fetchError);
           
           // Second attempt: use stored base64 data if available
           if (capturedPhotoBase64) {
+            console.log('Using base64 fallback, length:', capturedPhotoBase64.length);
             // Convert base64 to blob
-            const byteCharacters = atob(capturedPhotoBase64);
-            const byteNumbers = new Array(byteCharacters.length);
-            for (let i = 0; i < byteCharacters.length; i++) {
-              byteNumbers[i] = byteCharacters.charCodeAt(i);
+            try {
+              // React Native doesn't have atob, so we need to use a different approach
+              // Create a data URL and fetch it
+              const dataUrl = `data:image/jpeg;base64,${capturedPhotoBase64}`;
+              const dataResponse = await fetch(dataUrl);
+              blob = await dataResponse.blob();
+              console.log('Base64 data URL conversion successful, blob size:', blob.size);
+            } catch (base64Error) {
+              console.error('Base64 conversion failed:', base64Error);
+              throw new Error('Failed to convert base64 to blob');
             }
-            const byteArray = new Uint8Array(byteNumbers);
-            blob = new Blob([byteArray], { type: 'image/jpeg' });
-            console.log('Base64 conversion successful, blob size:', blob.size);
           } else {
             throw new Error('No base64 data available and fetch failed');
           }
@@ -221,8 +232,12 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
         
         // Verify blob is not empty
         if (!blob || blob.size === 0) {
+          console.error('Created blob is empty!');
+          console.log('Blob details:', { blob, size: blob?.size, type: blob?.type });
           throw new Error('Created blob is empty');
         }
+        
+        console.log('Final blob ready for upload, size:', blob.size, 'type:', blob.type);
         
         // Upload to Supabase storage
         const fileName = `${user.id}/${Date.now()}-photo.jpg`;
