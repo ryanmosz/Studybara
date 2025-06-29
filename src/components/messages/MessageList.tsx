@@ -185,6 +185,7 @@ export const MessageList: React.FC<MessageListProps> = ({ groupId }) => {
             description="Start the conversation by sending a photo or uploading a document"
           />
         }
+        ListHeaderComponent={<View style={{ height: 50 }} />} // Spacer at bottom (header because inverted)
         onRefresh={refresh}
         refreshing={loading}
       />
