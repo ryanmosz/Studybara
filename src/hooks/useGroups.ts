@@ -92,9 +92,8 @@ export const useGroups = () => {
           const latestMessage = messages?.[0];
 
           // Check if there are unread messages
-          const hasUnread = latestMessage && lastRead 
-            ? new Date(latestMessage.created_at) > new Date(lastRead)
-            : false;
+          // If lastRead is null, user has never read messages, so any message is unread
+          const hasUnread = latestMessage && (!lastRead || new Date(latestMessage.created_at) > new Date(lastRead));
 
           return {
             ...group,
@@ -338,26 +337,20 @@ export const useGroups = () => {
           schema: 'public',
           table: 'messages'
         },
-        (payload: any) => {
-          console.log('[useGroups] New message in group:', payload.new.group_id);
-          // Update hasUnread status and last message for the affected group
-          setGroups(prev => prev.map(group => 
-            group.id === payload.new.group_id 
-              ? { 
-                  ...group, 
-                  hasUnread: true,
-                  lastMessage: {
-                    created_at: payload.new.created_at,
-                    content_type: payload.new.content_type,
-                    text_content: payload.new.text_content
-                  }
-                }
-              : group
-          ));
+        async (payload: any) => {
+          const newMessage = payload.new;
+          console.log('[useGroups] New message in group:', newMessage.group_id);
+          
+          // Simply refresh the groups to get the latest hasUnread status
+          // This is more reliable than trying to update state manually
+          await fetchUserGroups();
         }
       )
-      .subscribe((status) => {
+      .subscribe((status, error) => {
         console.log('[useGroups] Subscription status:', status);
+        if (error) {
+          console.error('[useGroups] Subscription error:', error);
+        }
         if (status === 'SUBSCRIBED') {
           console.log('[useGroups] Successfully subscribed to real-time updates');
         }
@@ -369,10 +362,11 @@ export const useGroups = () => {
     return () => {
       console.log('[useGroups] Cleaning up subscriptions');
       if (channel) {
+        console.log('[useGroups] Subscription status:', channel.state);
         supabase.removeChannel(channel);
       }
     };
-  }, [user, fetchUserGroups]);
+  }, [user, fetchUserGroups, fetchAllGroups]); // Use stable dependencies
 
   // Initial data fetch
   useEffect(() => {
