@@ -150,7 +150,10 @@ export async function deleteDocument(
     // 3. Update any messages that reference this document
     const { error: updateError } = await supabase
       .from('messages')
-      .update({ document_id: null })
+      .update({ 
+        document_id: null,
+        text_content: `📄 [Deleted] ${document.filename}`
+      })
       .eq('document_id', documentId);
 
     if (updateError) {

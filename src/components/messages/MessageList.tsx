@@ -124,15 +124,25 @@ export const MessageList: React.FC<MessageListProps> = ({ groupId }) => {
 
           {item.content_type === 'document' && (
             <TouchableOpacity
-              style={[styles.documentContainer, { backgroundColor: theme.colors.background + '20' }]}
-              activeOpacity={0.9}
+              style={[
+                styles.documentContainer, 
+                { backgroundColor: theme.colors.background + '20' },
+                item.text_content?.includes('[Deleted]') && styles.deletedDocumentContainer
+              ]}
+              activeOpacity={item.text_content?.includes('[Deleted]') ? 1 : 0.9}
+              disabled={item.text_content?.includes('[Deleted]')}
             >
-              <MaterialIcons name="description" size={32} color={theme.colors.accent} />
+              <MaterialIcons 
+                name={item.text_content?.includes('[Deleted]') ? "delete" : "description"} 
+                size={32} 
+                color={item.text_content?.includes('[Deleted]') ? theme.colors.placeholder : theme.colors.accent} 
+              />
               <View style={styles.documentInfo}>
                 <Text
                   style={[
                     styles.documentText,
-                    { color: isOwnMessage ? (mode === 'night' ? '#000000' : '#FFFFFF') : theme.colors.text }
+                    { color: isOwnMessage ? (mode === 'night' ? '#000000' : '#FFFFFF') : theme.colors.text },
+                    item.text_content?.includes('[Deleted]') && styles.deletedDocumentText
                   ]}
                   numberOfLines={2}
                 >
@@ -304,5 +314,11 @@ const styles = StyleSheet.create({
   loadingText: {
     fontSize: 16,
     marginTop: 12,
+  },
+  deletedDocumentContainer: {
+    opacity: 0.6,
+  },
+  deletedDocumentText: {
+    fontStyle: 'italic',
   },
 }); 
