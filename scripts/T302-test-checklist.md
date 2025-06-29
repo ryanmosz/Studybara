@@ -87,6 +87,7 @@
 - [x] Real-time deletion not updating messages - FIXED (added UPDATE event subscription)
 - [x] Blue dot not updating in real-time - FIXED (force update trigger + await fetchUserGroups)
 - [x] Real-time subscription mismatch error - FIXED (simplified approach)
+- [x] Duplicate key warning in DocumentsList - FIXED (deduplication + removed immediate state update)
 
 ## Current Status
 - Real-time message insertion works ✅
