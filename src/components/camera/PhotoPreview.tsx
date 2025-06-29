@@ -157,152 +157,150 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
 
   return (
     <View style={styles.container}>
-      {/* Keep camera view visible until image loads to prevent black flash */}
-      <ScrollView
-        style={StyleSheet.absoluteFill}
-        contentContainerStyle={styles.scrollContent}
-        keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="none"
-        scrollEnabled={false}
-        showsVerticalScrollIndicator={false}
-      >
-        <Animated.View style={[StyleSheet.absoluteFill, { opacity: fadeAnim }]}>
-          {/* Photo Display - full screen to match camera view */}
-          <Image 
-            source={{ uri: photoUri }} 
-            style={styles.photo}
-            resizeMode="cover"
-            onLoadEnd={() => setImageLoaded(true)}
-          />
+      {/* Photo Display */}
+      <Animated.View style={[StyleSheet.absoluteFill, { opacity: fadeAnim }]}>
+        <Image 
+          source={{ uri: photoUri }} 
+          style={styles.photo}
+          resizeMode="cover"
+          onLoadEnd={() => setImageLoaded(true)}
+        />
+      </Animated.View>
 
-          {/* Controls overlay - only show after image loads */}
-          {imageLoaded && (
-            <View style={[
-              styles.controlsContainer,
-              { bottom: keyboardHeight > 0 ? keyboardHeight - 20 : 0 }
-            ]}>
-              <View style={styles.controlsOverlay}>
-                {/* Show selected group if any */}
-                {selectedGroup && (
-                  <View style={[
-                    styles.groupIndicator, 
-                    { backgroundColor: theme.colors.background + 'CC' }
+      {/* Controls wrapped in ScrollView for keyboard handling */}
+      {imageLoaded && (
+        <ScrollView
+          style={StyleSheet.absoluteFill}
+          contentContainerStyle={styles.scrollContent}
+          keyboardShouldPersistTaps="always"
+          keyboardDismissMode="none"
+          showsVerticalScrollIndicator={false}
+        >
+          <View style={[
+            styles.controlsContainer,
+            { marginBottom: keyboardHeight > 0 ? keyboardHeight - 20 : 0 }
+          ]}>
+            <View style={styles.controlsOverlay}>
+              {/* Show selected group if any */}
+              {selectedGroup && (
+                <View style={[
+                  styles.groupIndicator, 
+                  { backgroundColor: theme.colors.background + 'CC' }
+                ]}>
+                  <Text style={[
+                    styles.groupIndicatorText, 
+                    { color: mode === 'day' ? theme.colors.primary : theme.colors.secondary }
                   ]}>
-                    <Text style={[
-                      styles.groupIndicatorText, 
-                      { color: mode === 'day' ? theme.colors.primary : theme.colors.secondary }
-                    ]}>
-                      Sending to: {selectedGroup.name}
-                    </Text>
-                  </View>
-                )}
-                
-                {/* Caption input - only show when group is selected */}
-                {selectedGroup && (
-                  <Animated.View style={[
-                    styles.captionContainer,
-                    { 
-                      backgroundColor: theme.colors.background + 'E6',
-                      borderColor: isInputFocused ? theme.colors.accent : 'transparent',
-                      borderWidth: 2,
-                      opacity: captionAnim,
-                      transform: [{
-                        translateY: captionAnim.interpolate({
-                          inputRange: [0, 1],
-                          outputRange: [20, 0],
-                        }),
-                      }],
-                    }
-                  ]}>
-                    <TextInput
-                      ref={captionInputRef}
-                      style={[styles.captionInput, { color: theme.colors.text }]}
-                      placeholder="Type your message..."
-                      placeholderTextColor={theme.colors.placeholder}
-                      value={caption}
-                      onChangeText={setCaption}
-                      multiline
-                      maxLength={200}
-                      editable={!disabled}
-                      blurOnSubmit={true}
-                      returnKeyType="send"
-                      onSubmitEditing={() => {
-                        if (caption.length > 0) {
-                          handleSend();
-                        }
-                      }}
-                      onFocus={() => setIsInputFocused(true)}
-                      onBlur={() => setIsInputFocused(false)}
-                    />
-                  </Animated.View>
-                )}
-                
-                {/* Action buttons */}
-                <View style={styles.buttonsRow}>
-                  {/* Retake button */}
+                    Sending to: {selectedGroup.name}
+                  </Text>
+                </View>
+              )}
+              
+              {/* Caption input - only show when group is selected */}
+              {selectedGroup && (
+                <Animated.View style={[
+                  styles.captionContainer,
+                  { 
+                    backgroundColor: theme.colors.background + 'E6',
+                    borderColor: isInputFocused ? theme.colors.accent : 'transparent',
+                    borderWidth: 2,
+                    opacity: captionAnim,
+                    transform: [{
+                      translateY: captionAnim.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [20, 0],
+                      }),
+                    }],
+                  }
+                ]}>
+                  <TextInput
+                    ref={captionInputRef}
+                    style={[styles.captionInput, { color: theme.colors.text }]}
+                    placeholder="Type your message..."
+                    placeholderTextColor={theme.colors.placeholder}
+                    value={caption}
+                    onChangeText={setCaption}
+                    multiline
+                    maxLength={200}
+                    editable={!disabled}
+                    blurOnSubmit={true}
+                    returnKeyType="send"
+                    onSubmitEditing={() => {
+                      if (caption.length > 0) {
+                        handleSend();
+                      }
+                    }}
+                    onFocus={() => setIsInputFocused(true)}
+                    onBlur={() => setIsInputFocused(false)}
+                  />
+                </Animated.View>
+              )}
+              
+              {/* Action buttons */}
+              <View style={styles.buttonsRow}>
+                {/* Retake button */}
+                <TouchableOpacity 
+                  style={[
+                    styles.actionButton, 
+                    { backgroundColor: theme.colors.error },
+                    disabled && styles.disabledButton
+                  ]}
+                  onPress={handleRetake}
+                  disabled={disabled}
+                  activeOpacity={0.7}
+                >
+                  <MaterialIcons name="refresh" size={24} color="#FFFFFF" />
+                  <Text style={styles.buttonText}>Retake</Text>
+                </TouchableOpacity>
+
+                {/* Send button */}
+                <TouchableOpacity 
+                  style={[
+                    styles.actionButton, 
+                    { backgroundColor: mode === 'day' ? theme.colors.primary : theme.colors.secondary },
+                    disabled && styles.disabledButton
+                  ]}
+                  onPress={handleSend}
+                  disabled={disabled}
+                  activeOpacity={0.7}
+                >
+                  <MaterialIcons 
+                    name="send" 
+                    size={24} 
+                    color="#FFFFFF" 
+                  />
+                  <Text style={styles.buttonText}>
+                    {selectedGroup ? 'Send' : 'Send to...'}
+                  </Text>
+                </TouchableOpacity>
+
+                {/* Save to Gallery button - only show when no group selected */}
+                {!selectedGroup && (
                   <TouchableOpacity 
                     style={[
                       styles.actionButton, 
-                      { backgroundColor: theme.colors.error },
+                      { backgroundColor: theme.colors.card },
                       disabled && styles.disabledButton
                     ]}
-                    onPress={handleRetake}
-                    disabled={disabled}
-                    activeOpacity={0.7}
-                  >
-                    <MaterialIcons name="refresh" size={24} color="#FFFFFF" />
-                    <Text style={styles.buttonText}>Retake</Text>
-                  </TouchableOpacity>
-
-                  {/* Send button */}
-                  <TouchableOpacity 
-                    style={[
-                      styles.actionButton, 
-                      { backgroundColor: mode === 'day' ? theme.colors.primary : theme.colors.secondary },
-                      disabled && styles.disabledButton
-                    ]}
-                    onPress={handleSend}
+                    onPress={handleConfirm}
                     disabled={disabled}
                     activeOpacity={0.7}
                   >
                     <MaterialIcons 
-                      name="send" 
-                      size={24} 
-                      color="#FFFFFF" 
+                      name="save-alt" 
+                      size={20} 
+                      color={theme.colors.text} 
                     />
-                    <Text style={styles.buttonText}>
-                      {selectedGroup ? 'Send' : 'Send to...'}
-                    </Text>
+                    <Text style={[styles.buttonText, { color: theme.colors.text }]}>Save</Text>
                   </TouchableOpacity>
-
-                  {/* Save to Gallery button - only show when no group selected */}
-                  {!selectedGroup && (
-                    <TouchableOpacity 
-                      style={[
-                        styles.actionButton, 
-                        { backgroundColor: theme.colors.card },
-                        disabled && styles.disabledButton
-                      ]}
-                      onPress={handleConfirm}
-                      disabled={disabled}
-                      activeOpacity={0.7}
-                    >
-                      <MaterialIcons 
-                        name="save-alt" 
-                        size={20} 
-                        color={theme.colors.text} 
-                      />
-                      <Text style={[styles.buttonText, { color: theme.colors.text }]}>Save</Text>
-                    </TouchableOpacity>
-                  )}
-                </View>
+                )}
               </View>
             </View>
-          )}
-        </Animated.View>
-      </ScrollView>
+          </View>
+        </ScrollView>
+      )}
 
-      {/* Group Selection Modal - Outside ScrollView */}
+      {/* Group Selection Modal */}
       {showGroupSelection && (
         <View style={styles.modalOverlay}>
           <View style={[styles.modalContent, { backgroundColor: theme.colors.background }]}>
@@ -360,14 +358,9 @@ const styles = StyleSheet.create({
     height: screenHeight,
   },
   controlsContainer: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    zIndex: 100,
+    paddingHorizontal: 20,
   },
   controlsOverlay: {
-    paddingHorizontal: 20,
     paddingBottom: 50,
   },
   captionContainer: {
@@ -479,6 +472,8 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   scrollContent: {
-    flex: 1,
+    flexGrow: 1,
+    justifyContent: 'flex-end',
+    minHeight: screenHeight,
   },
 }); 
