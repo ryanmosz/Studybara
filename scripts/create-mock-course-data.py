@@ -346,6 +346,71 @@ Office Hours: Tuesdays 2-4 PM if you need help!
 """
             },
             {
+                "filename": "Study Group Notes - Taylor Series.txt",
+                "content": """MATH 201: Taylor Series Study Group Notes
+Compiled by Students
+
+TAYLOR SERIES BASICS
+
+Definition: A Taylor series represents a function as an infinite sum of terms calculated from the function's derivatives at a single point.
+
+General Form (centered at a):
+f(x) = f(a) + f'(a)(x-a) + f''(a)(x-a)²/2! + f'''(a)(x-a)³/3! + ...
+
+MACLAURIN SERIES (Taylor series at a = 0):
+
+1. e^x = 1 + x + x²/2! + x³/3! + x⁴/4! + ...
+   Converges for all x
+
+2. sin(x) = x - x³/3! + x⁵/5! - x⁷/7! + ...
+   Converges for all x
+
+3. cos(x) = 1 - x²/2! + x⁴/4! - x⁶/6! + ...
+   Converges for all x
+
+4. ln(1+x) = x - x²/2 + x³/3 - x⁴/4 + ...
+   Converges for -1 < x ≤ 1
+
+5. 1/(1-x) = 1 + x + x² + x³ + x⁴ + ...
+   Converges for |x| < 1
+
+FINDING TAYLOR SERIES:
+
+Method 1: Direct computation
+- Find f(a), f'(a), f''(a), etc.
+- Plug into general formula
+
+Method 2: Substitution
+- Use known series and substitute
+
+Example: Find series for e^(x²)
+Since e^x = 1 + x + x²/2! + x³/3! + ...
+Replace x with x²:
+e^(x²) = 1 + x² + x⁴/2! + x⁶/3! + ...
+
+Method 3: Integration/Differentiation
+- Differentiate or integrate known series
+
+RADIUS OF CONVERGENCE:
+
+Ratio Test: lim |a(n+1)/a(n)| < 1
+Root Test: lim |a(n)|^(1/n) < 1
+
+EXAM STRATEGY:
+1. Memorize the basic series (Professor Chen always asks for at least 2)
+2. Practice finding radius of convergence
+3. Know how to use substitution method
+4. Taylor polynomial approximations are worth 10-15 points
+
+COMMON MISTAKES:
+- Forgetting factorials in denominators
+- Wrong signs in alternating series
+- Not checking convergence at endpoints
+
+Quick tip from last year's exam: "If you can't find the full series, at least write the first 4 terms for partial credit!"
+"""
+            },
+            {
                 "filename": "Professor Chen's Exam Tips.txt",
                 "content": """MATH 201: Professor Chen's Exam Preparation Guide
 
@@ -555,6 +620,64 @@ Dr. Garcia's Tip: "Start early! Good science writing takes time and multiple dra
 """
             },
             {
+                "filename": "Practice Quiz - Cellular Respiration.txt",
+                "content": """BIO 150: Practice Quiz - Cellular Respiration
+Dr. Garcia
+
+Instructions: Answer all questions. This mirrors the format of the actual exam.
+
+1. What is the overall equation for cellular respiration?
+   Answer: C6H12O6 + 6O2 → 6CO2 + 6H2O + ATP
+
+2. List the three main stages of cellular respiration and their locations:
+   Answer:
+   - Glycolysis (cytoplasm)
+   - Krebs Cycle/Citric Acid Cycle (mitochondrial matrix)
+   - Electron Transport Chain (inner mitochondrial membrane)
+
+3. How many ATP molecules are produced from one glucose molecule?
+   Answer: 36-38 ATP (theoretical maximum)
+   - Glycolysis: 2 ATP (net)
+   - Krebs Cycle: 2 ATP
+   - ETC: 32-34 ATP
+
+4. What is the role of oxygen in cellular respiration?
+   Answer: Final electron acceptor in the electron transport chain
+
+5. Compare aerobic vs anaerobic respiration:
+   Answer:
+   - Aerobic: Uses oxygen, produces 36-38 ATP, complete oxidation
+   - Anaerobic: No oxygen, produces 2 ATP, fermentation occurs
+
+6. What are the products of glycolysis?
+   Answer: 2 pyruvate, 2 ATP (net), 2 NADH
+
+7. Explain chemiosmosis:
+   Answer: Process where ATP is produced using the proton gradient created by the electron transport chain. Protons flow through ATP synthase.
+
+8. What happens to pyruvate before entering the Krebs cycle?
+   Answer: Oxidative decarboxylation - converted to acetyl-CoA, releases CO2, produces NADH
+
+9. Name three electron carriers in cellular respiration:
+   Answer: NAD+/NADH, FAD/FADH2, Cytochrome C
+
+10. Why is cellular respiration considered more efficient than fermentation?
+    Answer: Complete oxidation of glucose yields much more ATP (38 vs 2)
+
+ESSAY QUESTION (10 points):
+Explain how the structure of the mitochondrion is adapted for cellular respiration. Include the importance of the cristae and compartmentalization.
+
+KEY POINTS FOR ESSAY:
+- Double membrane creates compartments
+- Cristae increase surface area for ETC
+- Matrix contains Krebs cycle enzymes
+- Inner membrane impermeable to protons
+- Intermembrane space for proton gradient
+
+Dr. Garcia's Note: "This represents about 25% of Exam 2. Know these processes cold!"
+"""
+            },
+            {
                 "filename": "Study Guide - Cell Organelles.txt",
                 "content": """BIO 150: Cell Organelles Study Guide
 For Exam 2
@@ -737,6 +860,80 @@ ANALYSIS QUESTIONS:
 4. Compare urban vs rural experiences
 
 EXAM TIP: Be able to contextualize these sources within broader New Deal policies.
+"""
+            },
+            {
+                "filename": "Timeline - 20th Century Events.txt",
+                "content": """HIST 201: Key Events Timeline - 20th Century America
+Professor Johnson
+
+PROGRESSIVE ERA (1900-1920)
+1901 - Theodore Roosevelt becomes President
+1906 - Pure Food and Drug Act
+1913 - 16th Amendment (income tax), 17th Amendment (direct election of senators)
+1919 - 18th Amendment (Prohibition)
+1920 - 19th Amendment (women's suffrage)
+
+THE ROARING TWENTIES (1920-1929)
+1920 - First commercial radio broadcast
+1925 - Scopes Trial
+1927 - Lindbergh flies Atlantic
+1929 - Stock Market Crash (October 29)
+
+THE GREAT DEPRESSION (1929-1941)
+1932 - FDR elected
+1933 - New Deal begins, Bank Holiday
+1935 - Social Security Act, Wagner Act
+1937 - "Roosevelt Recession"
+1941 - Pearl Harbor (December 7)
+
+WORLD WAR II (1941-1945)
+1942 - Japanese internment begins
+1944 - D-Day (June 6), GI Bill passed
+1945 - Atomic bombs dropped, UN founded
+
+EARLY COLD WAR (1945-1960)
+1947 - Truman Doctrine, Marshall Plan
+1948 - Berlin Airlift
+1950 - Korean War begins
+1954 - Brown v. Board of Education
+1955 - Montgomery Bus Boycott
+1957 - Little Rock Nine, Sputnik
+
+THE SIXTIES (1960-1970)
+1960 - JFK elected, Sit-ins begin
+1961 - Freedom Rides, Bay of Pigs
+1962 - Cuban Missile Crisis
+1963 - March on Washington, JFK assassinated
+1964 - Civil Rights Act, Gulf of Tonkin
+1965 - Voting Rights Act, Vietnam escalation
+1968 - MLK and RFK assassinated, Tet Offensive
+1969 - Moon landing, Woodstock
+
+SEVENTIES & EIGHTIES (1970-1989)
+1972 - Watergate break-in
+1973 - Roe v. Wade, Oil Crisis
+1974 - Nixon resigns
+1979 - Iran Hostage Crisis
+1980 - Reagan elected
+1987 - Iran-Contra hearings
+1989 - Fall of Berlin Wall
+
+THE NINETIES & BEYOND (1990-2000)
+1991 - Gulf War, Soviet Union collapses
+1992 - LA Riots
+1995 - Oklahoma City bombing
+1998 - Clinton impeachment
+1999 - Columbine shooting
+2000 - Bush v. Gore
+
+EXAM FOCUS:
+- Know dates for major legislation
+- Understand cause-and-effect relationships
+- Be able to place events in broader context
+- Connect domestic and foreign policy
+
+Professor Johnson's Tip: "Don't just memorize dates - understand how events connect to each other. Every cause has an effect, every effect becomes a cause."
 """
             },
             {
@@ -1059,7 +1256,7 @@ def main():
     print("🎉 Mock course data creation complete!")
     print("\nWhat was created:")
     print("- 4 course groups with realistic names")
-    print("- 16+ academic documents with substantial content")
+    print("- 16 academic documents with substantial content")
     print("- Sample messages in each group")
     print("- Documents distributed among different users")
     print("\n✨ Ready for testing RAG features!")

@@ -617,7 +617,7 @@ The study guide functionality is partially implemented:
 
 Successfully created comprehensive academic test data:
 - 4 course groups (CS 101, MATH 201, BIO 150, HIST 201)
-- 13 realistic academic documents with full content
+- 16 realistic academic documents with full content
 - Professor-specific teaching styles
 - Sample student conversations
 - All content indexed and ready for RAG

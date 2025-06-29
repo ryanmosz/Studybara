@@ -17,21 +17,24 @@ Comprehensive academic content for testing AI study features including:
 - Python Best Practices Guide
 
 ### MATH 201 - Calculus II  
-**Professor Chen** | 3 documents
+**Professor Chen** | 4 documents
 - Chapter 5: Integration Techniques
 - Practice Problems: Integration by Parts
+- Study Group Notes: Taylor Series
 - Exam Preparation Tips
 
 ### BIO 150 - Cell Biology
-**Dr. Garcia** | 3 documents
+**Dr. Garcia** | 4 documents
 - Lecture 8: Cell Division and Mitosis
 - Lab Report Guidelines
 - Study Guide: Cell Organelles
+- Practice Quiz: Cellular Respiration
 
 ### HIST 201 - American History (1865-Present)
-**Professor Johnson** | 3 documents
+**Professor Johnson** | 4 documents
 - Lecture Notes: Reconstruction Era
 - Primary Sources: Great Depression
+- Timeline: 20th Century Events
 - Essay Prompt: Civil Rights Movement
 
 ## Document Features
@@ -63,7 +66,7 @@ python3 scripts/create-mock-course-data.py
 ## What Gets Created
 
 1. **Groups**: 4 course-specific groups
-2. **Documents**: 13 academic documents total
+2. **Documents**: 16 academic documents total
 3. **Messages**: Sample conversations in each group
 4. **Members**: All test users added to all groups
 
