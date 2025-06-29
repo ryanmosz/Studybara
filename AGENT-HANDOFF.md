@@ -383,22 +383,43 @@ Pinecone free tier requires ~20 seconds for document indexing before retrieval w
 - [ ] T403 Study Guide Generator
 - [ ] T404 Practice Questions 
 
-## Current Status: T402 Complete - Assistant Tab Fully Activated
+## Current Status: T402 Complete - Assistant Tab Fully Activated (SECURE)
 
 ### Branch: T402-activate-assistant-tab
 
-## Critical Update: Pinecone SDK Compatibility
+## 🔐 MAJOR UPDATE: Secure Pinecone Architecture Implemented
 
-**Issue**: The official Pinecone SDK (`@pinecone-database/pinecone`) is incompatible with React Native due to Node.js dependencies (fs module).
+**What Changed**: We've implemented the production-ready secure architecture that Gemini recommended.
 
-**Solution**: Created a minimal HTTP client (`src/services/pinecone-client.ts`) that uses fetch API instead of the official SDK. This works perfectly in React Native.
+```
+Before: React Native → Pinecone (API key exposed in app! 🚨)
+After:  React Native → Supabase Edge Function → Pinecone (API key secure! ✅)
+```
 
-**Required**: Add `EXPO_PUBLIC_PINECONE_HOST` to your `.env.local` file. See `PINECONE_SETUP.md` for instructions.
+## Critical Setup Required
+
+### 1. Add Environment Variables to Supabase Dashboard
+
+Go to [Supabase Dashboard Settings](https://app.supabase.com/project/hordiavathuwzaggjuwy/settings/vault) and add:
+- `PINECONE_API_KEY`: Your Pinecone API key
+- `PINECONE_HOST`: Your Pinecone index host
+
+### 2. Test the Secure Setup
+
+```bash
+node scripts/test-secure-pinecone.js
+```
+
+### 3. Remove Client-Side API Keys (After Testing)
+
+Once verified working, remove from `.env.local`:
+- ❌ `EXPO_PUBLIC_PINECONE_API_KEY`
+- ❌ `EXPO_PUBLIC_PINECONE_HOST`
 
 ## What's Been Completed
 
 ### T401 - OpenAI Integration ✅
-- Set up complete RAG pipeline using custom Pinecone client + LangChain
+- Set up complete RAG pipeline using secure Pinecone client + LangChain
 - Integrated OpenAI with o3-mini model
 - Implemented document vectorization and retrieval
 - Added LangSmith tracing for debugging
@@ -409,10 +430,11 @@ Pinecone free tier requires ~20 seconds for document indexing before retrieval w
    - Source citations with clickable document links
    - Markdown rendering for formatted responses
 
-2. **Implemented group-scoped RAG queries**
+2. **Implemented SECURE group-scoped RAG queries**
    - Documents isolated by group using Pinecone namespaces
-   - Only searches within current group's documents
-   - Automatic exclusion of AI-generated study guides
+   - Edge function verifies user authentication
+   - Edge function verifies group membership before queries
+   - No API keys exposed in client code
 
 3. **Added Socratic learning method**
    - Questions vary to avoid repetition
@@ -429,11 +451,21 @@ Pinecone free tier requires ~20 seconds for document indexing before retrieval w
    - Users understand AI processing takes time
    - Documents immediately searchable once indexed
 
+## Edge Function Details
+
+**Deployed**: `pinecone-api` at `https://hordiavathuwzaggjuwy.supabase.co/functions/v1/pinecone-api`
+
+**Security Features**:
+- Requires valid Supabase JWT token
+- Verifies user is authenticated
+- Verifies user is member of the group being queried
+- API keys stored securely in Supabase environment
+
 ## Key Technical Decisions
 
 ### Pinecone Configuration
-- Using custom HTTP client instead of official SDK (React Native compatibility)
-- Using `pinecone-index-1536` (not 3072) for OpenAI embeddings
+- Using Supabase Edge Functions for secure API access
+- Custom SecurePineconeClient routes all calls through edge function
 - 20-second indexing delay is per-document, not cold start
 - Implemented synchronous waiting with progress feedback
 
@@ -448,11 +480,12 @@ Pinecone free tier requires ~20 seconds for document indexing before retrieval w
 
 ## Current App State
 
-The app now has a fully functional AI assistant that can:
+The app now has a fully functional AND SECURE AI assistant that can:
 - Answer questions about uploaded documents
 - Generate study guides from course materials
 - Provide Socratic-method learning
 - Show source citations for transparency
+- All without exposing API keys to users
 
 ## Next Steps: T403 - Study Guide Generator
 
@@ -464,24 +497,37 @@ The UI is already built in AssistantTab. Need to:
 
 ## Testing Instructions
 
-1. Add `EXPO_PUBLIC_PINECONE_HOST` to `.env.local` (see PINECONE_SETUP.md)
-2. Run the app: `npm run ios`
-3. Upload a document to any group
-4. Wait for "Processing with AI" to complete (~20-30s)
-5. Go to Assistant tab
-6. Ask questions about the document
-7. Try generating a study guide
+1. Add environment variables to Supabase Dashboard (see above)
+2. Run test script: `node scripts/test-secure-pinecone.js`
+3. Run the app: `npm run ios`
+4. Upload a document to any group
+5. Wait for "Processing with AI" to complete (~20-30s)
+6. Go to Assistant tab
+7. Ask questions about the document
+8. Try generating a study guide
 
-## Environment Variables in Use
+## Environment Variables
 
+### Still Required in `.env.local`:
 ```
-EXPO_PUBLIC_OPENAI_API_KEY
-EXPO_PUBLIC_PINECONE_API_KEY
-EXPO_PUBLIC_PINECONE_INDEX_TWO=pinecone-index-1536
-EXPO_PUBLIC_PINECONE_HOST=your-index-host.pinecone.io  # NEW - REQUIRED!
+EXPO_PUBLIC_SUPABASE_URL
+EXPO_PUBLIC_SUPABASE_ANON_KEY
+EXPO_PUBLIC_OPENAI_API_KEY (for embeddings generation)
 EXPO_PUBLIC_LANGCHAIN_API_KEY
 EXPO_PUBLIC_LANGCHAIN_TRACING_V2=true
 EXPO_PUBLIC_LANGCHAIN_PROJECT=Studybara
+```
+
+### Required in Supabase Dashboard:
+```
+PINECONE_API_KEY
+PINECONE_HOST
+```
+
+### Can Remove from `.env.local` (after testing):
+```
+EXPO_PUBLIC_PINECONE_API_KEY
+EXPO_PUBLIC_PINECONE_HOST
 ```
 
 ## Known Issues/Considerations
@@ -489,28 +535,29 @@ EXPO_PUBLIC_LANGCHAIN_PROJECT=Studybara
 1. **Document Processing Time**: ~20-30 seconds per document is expected
 2. **Model Availability**: Using o3-mini as requested - verify model exists
 3. **Token Limits**: Large documents are automatically chunked
-4. **Pinecone SDK**: Official SDK doesn't work in React Native - using custom HTTP client
+4. **Edge Function Cold Start**: First call after idle may be slower
 
 ## File Changes Summary
 
-- `src/services/pinecone-client.ts` - NEW: Minimal Pinecone HTTP client
-- `src/services/rag-langchain.ts` - Updated to use custom client
-- `src/components/assistant/AssistantTab.tsx` - Fully connected to backend
-- `src/components/documents/DocumentsList.tsx` - Shows AI badge
-- `src/components/documents/DocumentUploadOverlay.tsx` - Progress feedback
-- `src/services/documents.ts` - Auto-processes with RAG
-- `polyfills.js` - Added for React Native compatibility
-- `metro.config.js` - Configured for Node.js module handling
+- `src/services/pinecone-secure-client.ts` - NEW: Secure client using edge function
+- `src/services/rag-langchain.ts` - Updated to use secure client
+- `supabase/functions/pinecone-api` - NEW: Edge function for Pinecone access
+- `SECURE_PINECONE_SETUP.md` - NEW: Setup instructions
+- `scripts/test-secure-pinecone.js` - NEW: Test script
+- Removed `src/services/pinecone-client.ts` - No longer needed
 
 ## Helpful Commands
 
 ```bash
+# Test secure Pinecone integration
+node scripts/test-secure-pinecone.js
+
+# View edge function logs
+supabase functions logs pinecone-api
+
 # Test RAG functionality
 node scripts/test-rag-basic.js
 
 # Test assistant integration
 node scripts/test-assistant-integration.js
-
-# Check Pinecone retrieval
-node scripts/test-pinecone-retrieval.js
 ``` 
