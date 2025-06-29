@@ -37,7 +37,7 @@ export const GroupDetailScreen: React.FC<GroupDetailScreenProps> = ({
   groupName,
   onBack,
 }) => {
-  const { theme } = useTheme();
+  const { theme, mode } = useTheme();
   const [activeTab, setActiveTab] = useState<TabType>('messages');
 
   const renderTabContent = () => {
@@ -107,13 +107,13 @@ export const GroupDetailScreen: React.FC<GroupDetailScreenProps> = ({
           <Text
             style={[
               styles.tabText,
-              { color: activeTab === 'messages' ? theme.colors.primary : theme.colors.placeholder }
+              { color: activeTab === 'messages' ? theme.colors.accent : theme.colors.placeholder }
             ]}
           >
             Messages
           </Text>
           {activeTab === 'messages' && (
-            <View style={[styles.tabIndicator, { backgroundColor: theme.colors.primary }]} />
+            <View style={[styles.tabIndicator, { backgroundColor: theme.colors.accent }]} />
           )}
         </TouchableOpacity>
 
@@ -127,13 +127,13 @@ export const GroupDetailScreen: React.FC<GroupDetailScreenProps> = ({
           <Text
             style={[
               styles.tabText,
-              { color: activeTab === 'documents' ? theme.colors.primary : theme.colors.placeholder }
+              { color: activeTab === 'documents' ? theme.colors.accent : theme.colors.placeholder }
             ]}
           >
             Documents
           </Text>
           {activeTab === 'documents' && (
-            <View style={[styles.tabIndicator, { backgroundColor: theme.colors.primary }]} />
+            <View style={[styles.tabIndicator, { backgroundColor: theme.colors.accent }]} />
           )}
         </TouchableOpacity>
 
@@ -147,13 +147,13 @@ export const GroupDetailScreen: React.FC<GroupDetailScreenProps> = ({
           <Text
             style={[
               styles.tabText,
-              { color: activeTab === 'assistant' ? theme.colors.primary : theme.colors.placeholder }
+              { color: activeTab === 'assistant' ? theme.colors.accent : theme.colors.placeholder }
             ]}
           >
             Assistant
           </Text>
           {activeTab === 'assistant' && (
-            <View style={[styles.tabIndicator, { backgroundColor: theme.colors.primary }]} />
+            <View style={[styles.tabIndicator, { backgroundColor: theme.colors.accent }]} />
           )}
         </TouchableOpacity>
       </View>
@@ -165,11 +165,11 @@ export const GroupDetailScreen: React.FC<GroupDetailScreenProps> = ({
 
       {/* Floating Respond Button */}
       <TouchableOpacity
-        style={[styles.respondButton, { backgroundColor: theme.colors.primary }]}
+        style={[styles.respondButton, { backgroundColor: theme.colors.accent }]}
         onPress={() => console.log('Navigate to camera with group selected')}
       >
-        <MaterialIcons name="camera-alt" size={24} color="#FFFFFF" />
-        <Text style={styles.respondButtonText}>Respond</Text>
+        <MaterialIcons name="camera-alt" size={24} color={mode === 'night' ? '#000000' : '#FFFFFF'} />
+        <Text style={[styles.respondButtonText, { color: mode === 'night' ? '#000000' : '#FFFFFF' }]}>Respond</Text>
       </TouchableOpacity>
     </SafeAreaView>
   );
@@ -242,7 +242,7 @@ const styles = StyleSheet.create({
   },
   respondButton: {
     position: 'absolute',
-    bottom: 24,
+    bottom: 50,
     right: 20,
     flexDirection: 'row',
     alignItems: 'center',
@@ -257,7 +257,6 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   respondButtonText: {
-    color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '600',
   },

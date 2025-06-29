@@ -101,7 +101,7 @@ const formatTimestamp = (date: Date): string => {
  * @returns {JSX.Element} GroupListScreen component
  */
 export const GroupListScreen: React.FC = () => {
-  const { theme } = useTheme();
+  const { theme, mode } = useTheme();
   const [showAllGroups, setShowAllGroups] = useState(false);
   const [selectedGroup, setSelectedGroup] = useState<Group | null>(null);
 
@@ -125,11 +125,11 @@ export const GroupListScreen: React.FC = () => {
       }}
     >
       {/* Avatar/Icon */}
-      <View style={[styles.avatar, { backgroundColor: theme.colors.primary + '20' }]}>
+      <View style={[styles.avatar, { backgroundColor: theme.colors.accent + '20' }]}>
         <MaterialIcons 
           name={item.isDirect ? 'person' : 'group'} 
           size={24} 
-          color={theme.colors.primary} 
+          color={theme.colors.accent} 
         />
       </View>
       
@@ -164,7 +164,7 @@ export const GroupListScreen: React.FC = () => {
       
       {/* Unread Indicator */}
       {item.hasUnread && (
-        <View style={[styles.unreadDot, { backgroundColor: theme.colors.primary }]} />
+        <View style={[styles.unreadDot, { backgroundColor: theme.colors.accent }]} />
       )}
     </TouchableOpacity>
   );
@@ -181,10 +181,10 @@ export const GroupListScreen: React.FC = () => {
       </View>
       
       <TouchableOpacity 
-        style={[styles.joinButton, { backgroundColor: theme.colors.primary }]}
+        style={[styles.joinButton, { backgroundColor: theme.colors.accent }]}
         onPress={() => console.log('Join group:', item.name)}
       >
-        <Text style={styles.joinButtonText}>Join</Text>
+        <Text style={[styles.joinButtonText, { color: mode === 'night' ? '#000000' : '#FFFFFF' }]}>Join</Text>
       </TouchableOpacity>
     </View>
   );
@@ -247,10 +247,10 @@ export const GroupListScreen: React.FC = () => {
       
       {/* Floating Action Button */}
       <TouchableOpacity
-        style={[styles.fab, { backgroundColor: theme.colors.primary }]}
+        style={[styles.fab, { backgroundColor: theme.colors.accent }]}
         onPress={() => console.log('Create new group')}
       >
-        <MaterialIcons name="add" size={28} color="#FFFFFF" />
+        <MaterialIcons name="add" size={28} color={mode === 'night' ? '#000000' : '#FFFFFF'} />
       </TouchableOpacity>
     </SafeAreaView>
   );
@@ -356,13 +356,12 @@ const styles = StyleSheet.create({
     borderRadius: 20,
   },
   joinButtonText: {
-    color: '#FFFFFF',
     fontSize: 14,
     fontWeight: '600',
   },
   fab: {
     position: 'absolute',
-    bottom: 24,
+    bottom: 50,
     right: 20,
     width: 56,
     height: 56,
