@@ -536,6 +536,7 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
         onHide={() => setShowToast(false)}
         type={toastType}
         duration={2000}
+        offset={125}  // Match the sending overlay position
       />
     </View>
   );

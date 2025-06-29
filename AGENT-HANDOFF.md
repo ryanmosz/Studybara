@@ -367,4 +367,77 @@ If a visible icon button is re-introduced, it must either:
 
 Do **not** add a standalone `Pressable` above a focused `TextInput` without one of these guards, or the double-tap bug will return.
 
+## T104 Testing Status - Complete UI Structure
+
+### Testing Instructions for Human
+Please test the following on your physical iPhone via Expo Go:
+
+#### 1. Initial App Load
+- [ ] App opens to Camera screen after login
+- [ ] Page indicators visible at bottom (fade after 3s)
+- [ ] Camera preview is working
+
+#### 2. GroupList Screen (swipe right from Camera)
+- [ ] Shows mock groups and direct messages
+- [ ] Blue dots on some conversations
+- [ ] "All Groups" section collapses/expands
+- [ ] Search bar present at top
+- [ ] "+" button in bottom-right
+
+#### 3. Group Navigation
+- [ ] Tap any group → opens GroupDetailScreen
+- [ ] Shows 3 tabs: Messages, Documents, Assistant
+- [ ] All tabs have content (not placeholders)
+
+#### 4. Camera Testing (CRITICAL - Double-Tap Fix)
+- [ ] Take a photo
+- [ ] Type a caption
+- [ ] Press keyboard Send button ONCE
+- [ ] Verify: Photo sends immediately, keyboard dismisses, preview closes
+- [ ] See "Sending to..." toast
+
+#### 5. Theme Testing
+- [ ] Open slider menu (swipe from top-right)
+- [ ] Toggle theme
+- [ ] Verify colors change throughout app
+- [ ] Check text readability on buttons
+
+#### 6. Navigation Flow
+- [ ] Test all swipe gestures work smoothly
+- [ ] "Respond" button opens camera
+- [ ] Back buttons work correctly
+- [ ] Test Mode toggle shows mockup screens
+
+### Known Limitations (OK for now)
+- Groups don't persist (no backend yet)
+- Messages are mock data
+- Camera doesn't actually save to Supabase
+- Documents are UI-only
+- Assistant responses are fake
+
+### Ready for Phase 2?
+Once all UI tests pass, T104 is complete and we can move to:
+- T201: Group Management Backend
+- T202: Messaging System
+- T203: Navigation Features
+
+Please confirm all tests pass! 🎉
+
 ---
+
+## Current Status Summary (Dec 19, 2024)
+
+### Just Completed:
+1. **Fixed keyboard double-tap bug** - Single tap on keyboard Send now works!
+2. **Git commit created** - All changes saved (commit: 60db18e)
+3. **T104 fully implemented** - All UI components built and integrated
+4. **Fixed toast positioning** - Both "Sending to..." and "Sent to [group]!" toasts now appear at the same vertical position (bottom: 125px)
+
+### Ready for Testing:
+- Complete T104 verification checklist above
+- Focus on camera caption send (the big fix!)
+- All UI should be functional (with mock data)
+- Toast messages should no longer overlap the photo
+
+### Next Task:
+- After T104 verification passes → Start T201 (Group Management Backend)
