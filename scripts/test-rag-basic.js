@@ -90,7 +90,8 @@ async function testBasicRAG() {
     console.log('✅ Documents stored');
     
     // Wait for indexing
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    console.log('\n⏳ Waiting 20 seconds for Pinecone indexing...');
+    await new Promise(resolve => setTimeout(resolve, 20000));
     
     // Create vector store for retrieval
     const vectorStore = new PineconeStore(embeddings, {

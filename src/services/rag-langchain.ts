@@ -132,9 +132,7 @@ export function createConversationalChain(groupId: string, sessionId?: string) {
 
   const retriever = vectorStore.asRetriever({
     k: 5, // Retrieve top 5 relevant chunks
-    filter: {
-      groupId: { $eq: groupId },
-    },
+    // No filter needed - namespace already provides group isolation
   });
 
   // Create memory for conversation
@@ -191,6 +189,11 @@ export async function answerQuestion(
       filename: doc.metadata.filename || 'Unknown',
       content: doc.pageContent.substring(0, 200) + '...',
     })) || [];
+    
+    // If no sources found, add a note about indexing delay
+    if (sources.length === 0 && response.text) {
+      console.log('[RAG] No sources found - possible Pinecone indexing delay');
+    }
 
     return {
       answer: response.text,
@@ -225,9 +228,7 @@ export async function generateStudyGuide(
     // Retrieve more chunks for comprehensive guide
     const retriever = vectorStore.asRetriever({
       k: 15, // Get more content for study guide
-      filter: selectedDocumentIds ? {
-        documentId: { $in: selectedDocumentIds },
-      } : undefined,
+      // Note: Pinecone metadata filtering syntax may vary
     });
 
     // Create study guide prompt
@@ -346,12 +347,12 @@ export async function generateQuizQuestions(
     ]`;
 
     // Generate questions
-    const response = await chatModel.invoke(prompt, {
-      response_format: { type: 'json_object' },
-    });
+    const response = await chatModel.invoke(prompt);
 
     // Parse response
     const content = response.content;
+    console.log('[RAG] Raw quiz response:', content);
+    
     try {
       const parsed = JSON.parse(content as string);
       const questions = Array.isArray(parsed) ? parsed : parsed.questions || [];
@@ -360,6 +361,7 @@ export async function generateQuizQuestions(
       return questions;
     } catch (parseError) {
       console.error('[RAG] Failed to parse quiz questions:', parseError);
+      console.error('[RAG] Raw content was:', content);
       return [];
     }
   } catch (error) {

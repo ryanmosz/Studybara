@@ -61,8 +61,8 @@ async function testAssistantIntegration() {
     console.log('✅ Document processed');
 
     // Wait longer for Pinecone indexing
-    console.log('⏳ Waiting for Pinecone indexing...');
-    await new Promise(resolve => setTimeout(resolve, 5000));
+    console.log('⏳ Waiting 20 seconds for Pinecone indexing...');
+    await new Promise(resolve => setTimeout(resolve, 20000));
 
     // Step 2: Test Q&A
     console.log('\n2️⃣ Testing Q&A functionality...');
