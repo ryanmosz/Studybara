@@ -109,14 +109,23 @@ export const DocumentUploadOverlay: React.FC<DocumentUploadOverlayProps> = ({
         onRequestClose={onClose}
       >
         <View style={styles.overlay}>
-          <View style={[styles.content, { backgroundColor: theme.background }]}>
+          <View style={[styles.content, { backgroundColor: theme.colors.card }]}>
+            {/* Close button at top-right */}
+            <TouchableOpacity
+              style={styles.closeButton}
+              onPress={onClose}
+              activeOpacity={0.7}
+            >
+              <MaterialIcons name="close" size={24} color={theme.colors.text} />
+            </TouchableOpacity>
+            
             {/* Header */}
             <View style={styles.header}>
-              <MaterialIcons name="upload-file" size={48} color={theme.primary} />
-              <Text style={[styles.title, { color: theme.text }]}>
+              <MaterialIcons name="upload-file" size={48} color={theme.colors.accent} />
+              <Text style={[styles.title, { color: theme.colors.text }]}>
                 Upload Document
               </Text>
-              <Text style={[styles.subtitle, { color: theme.textSecondary }]}>
+              <Text style={[styles.subtitle, { color: theme.colors.placeholder }]}>
                 Share a text file with {groupName}
               </Text>
             </View>
@@ -124,8 +133,8 @@ export const DocumentUploadOverlay: React.FC<DocumentUploadOverlayProps> = ({
             {/* Upload button or loading state */}
             {isUploading ? (
               <View style={styles.uploadingContainer}>
-                <ActivityIndicator size="large" color={theme.primary} />
-                <Text style={[styles.uploadingText, { color: theme.text }]}>
+                <ActivityIndicator size="large" color={theme.colors.accent} />
+                <Text style={[styles.uploadingText, { color: theme.colors.text }]}>
                   {uploadStatus || 'Processing document...'}
                 </Text>
                 <View style={styles.progressBarContainer}>
@@ -133,19 +142,19 @@ export const DocumentUploadOverlay: React.FC<DocumentUploadOverlayProps> = ({
                     style={[
                       styles.progressBar, 
                       { 
-                        backgroundColor: theme.primary,
+                        backgroundColor: theme.colors.accent,
                         width: `${uploadProgress * 100}%`
                       }
                     ]} 
                   />
                 </View>
-                <Text style={[styles.progressHint, { color: theme.textTertiary }]}>
+                <Text style={[styles.progressHint, { color: theme.colors.placeholder }]}>
                   Indexing for intelligent search and answers
                 </Text>
               </View>
             ) : (
               <TouchableOpacity
-                style={[styles.uploadButton, { backgroundColor: theme.primary }]}
+                style={[styles.uploadButton, { backgroundColor: theme.colors.accent }]}
                 onPress={handlePickDocument}
                 activeOpacity={0.7}
               >
@@ -155,18 +164,18 @@ export const DocumentUploadOverlay: React.FC<DocumentUploadOverlayProps> = ({
             )}
 
             {/* Info text */}
-            <Text style={[styles.infoText, { color: theme.textSecondary }]}>
+            <Text style={[styles.infoText, { color: theme.colors.placeholder }]}>
               Only .txt files are supported
             </Text>
 
             {/* Cancel button */}
             {!isUploading && (
               <TouchableOpacity
-                style={[styles.cancelButton, { borderColor: theme.border }]}
+                style={[styles.cancelButton, { borderColor: theme.colors.accent, backgroundColor: theme.colors.card }]}
                 onPress={onClose}
                 activeOpacity={0.7}
               >
-                <Text style={[styles.cancelButtonText, { color: theme.text }]}>
+                <Text style={[styles.cancelButtonText, { color: theme.colors.accent }]}>
                   Cancel
                 </Text>
               </TouchableOpacity>
@@ -193,10 +202,12 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
     justifyContent: 'center',
     alignItems: 'center',
+    paddingVertical: 50, // Add padding to prevent modal from being too close to edges
   },
   content: {
     borderRadius: 20,
     padding: 32,
+    paddingBottom: 40, // Extra bottom padding
     width: '85%',
     maxWidth: 350,
     alignItems: 'center',
@@ -259,16 +270,26 @@ const styles = StyleSheet.create({
   },
   infoText: {
     fontSize: 14,
-    marginBottom: 24,
+    marginBottom: 32, // Increased margin
   },
   cancelButton: {
-    paddingHorizontal: 24,
-    paddingVertical: 12,
+    paddingHorizontal: 32, // Wider button
+    paddingVertical: 14, // Taller button
     borderRadius: 12,
     borderWidth: 2,
+    marginTop: 8, // Add top margin for extra spacing
+    minWidth: 120, // Minimum width for better visibility
   },
   cancelButtonText: {
     fontSize: 16,
-    fontWeight: '500',
+    fontWeight: '600', // Bolder text
+    textAlign: 'center',
+  },
+  closeButton: {
+    position: 'absolute',
+    top: 16,
+    right: 16,
+    padding: 8,
+    borderRadius: 12,
   },
 }); 
