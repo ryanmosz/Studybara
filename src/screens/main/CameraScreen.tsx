@@ -230,46 +230,92 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
           }
         }
         
+        // Generate file name
+        const fileName = `${user.id}/${Date.now()}-photo.jpg`;
+        
         // Verify blob is not empty
         if (!blob || blob.size === 0) {
           console.error('Created blob is empty!');
           console.log('Blob details:', { blob, size: blob?.size, type: blob?.type });
-          throw new Error('Created blob is empty');
+          
+          // Try one more approach: FormData with the URI directly
+          console.log('Trying FormData approach with URI...');
+          const formData = new FormData();
+          formData.append('file', {
+            uri: photoUri,
+            type: 'image/jpeg',
+            name: 'photo.jpg',
+          } as any);
+          
+          // Upload using FormData
+          const session = await supabase.auth.getSession();
+          const supabaseUrl = (supabase as any).supabaseUrl || 'https://hordiavathuwzaggjuwy.supabase.co';
+          const uploadResponse = await fetch(
+            `${supabaseUrl}/storage/v1/object/media/${fileName}`,
+            {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${session.data.session?.access_token}`,
+              },
+              body: formData,
+            }
+          );
+          
+          if (!uploadResponse.ok) {
+            const errorText = await uploadResponse.text();
+            console.error('FormData upload failed:', uploadResponse.status, errorText);
+            throw new Error('All upload methods failed');
+          }
+          
+          console.log('FormData upload successful!');
+          
+          // Get public URL
+          const { data: urlData } = supabase.storage
+            .from('media')
+            .getPublicUrl(fileName);
+          
+          const publicUrl = urlData.publicUrl;
+          
+          // Send the message
+          const message = await sendPhotoMessage(groupId, publicUrl, caption);
+          
+          if (!message) {
+            throw new Error('Failed to send message');
+          }
+          
+          console.log('Photo message sent successfully (FormData):', message.id);
+        } else {
+          console.log('Final blob ready for upload, size:', blob.size, 'type:', blob.type);
+          console.log('Uploading blob to Supabase, size:', blob.size);
+          
+          const { data: uploadData, error: uploadError } = await supabase.storage
+            .from('media')
+            .upload(fileName, blob, {
+              contentType: 'image/jpeg',
+              cacheControl: '3600',
+              upsert: false,
+            });
+          
+          if (uploadError) {
+            throw uploadError;
+          }
+          
+          // Get public URL
+          const { data: urlData } = supabase.storage
+            .from('media')
+            .getPublicUrl(fileName);
+          
+          const publicUrl = urlData.publicUrl;
+          
+          // Send the message
+          const message = await sendPhotoMessage(groupId, publicUrl, caption);
+          
+          if (!message) {
+            throw new Error('Failed to send message');
+          }
+          
+          console.log('Photo message sent successfully:', message.id);
         }
-        
-        console.log('Final blob ready for upload, size:', blob.size, 'type:', blob.type);
-        
-        // Upload to Supabase storage
-        const fileName = `${user.id}/${Date.now()}-photo.jpg`;
-        console.log('Uploading blob to Supabase, size:', blob.size);
-        
-        const { data: uploadData, error: uploadError } = await supabase.storage
-          .from('media')
-          .upload(fileName, blob, {
-            contentType: 'image/jpeg',
-            cacheControl: '3600',
-            upsert: false,
-          });
-        
-        if (uploadError) {
-          throw uploadError;
-        }
-        
-        // Get public URL
-        const { data: urlData } = supabase.storage
-          .from('media')
-          .getPublicUrl(fileName);
-        
-        const publicUrl = urlData.publicUrl;
-        
-        // Send the message
-        const message = await sendPhotoMessage(groupId, publicUrl, caption);
-        
-        if (!message) {
-          throw new Error('Failed to send message');
-        }
-        
-        console.log('Photo message sent successfully:', message.id);
         
         // Success animation
         Animated.sequence([
