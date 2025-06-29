@@ -4,7 +4,7 @@
  * @module services/rag-langchain
  */
 
-import { pineconeClient } from './pinecone-client';
+import { securePineconeClient } from './pinecone-secure-client';
 import { OpenAIEmbeddings, ChatOpenAI } from '@langchain/openai';
 import { RecursiveCharacterTextSplitter } from '@langchain/textsplitters';
 import { Document as LangChainDocument } from '@langchain/core/documents';
@@ -92,7 +92,7 @@ export async function processDocument(
     }));
 
     // Store in Pinecone with namespace for group isolation
-    await pineconeClient.upsert(vectors, metadata.groupId);
+    await securePineconeClient.upsert(vectors, metadata.groupId);
 
     console.log('[RAG] Document processed and stored successfully');
   } catch (error) {
@@ -123,7 +123,7 @@ export async function answerQuestion(
     const questionEmbedding = await embeddings.embedQuery(question);
     
     // Query Pinecone
-    const queryResponse = await pineconeClient.query(questionEmbedding, 5, groupId);
+    const queryResponse = await securePineconeClient.query(questionEmbedding, 5, groupId);
     
     // Extract relevant documents from matches
     const relevantDocs = queryResponse.matches.map((match: any) => ({
@@ -202,7 +202,7 @@ export async function generateStudyGuide(
     const queryEmbedding = await embeddings.embedQuery(queryText);
     
     // Query Pinecone for more content
-    const queryResponse = await pineconeClient.query(queryEmbedding, 15, groupId);
+    const queryResponse = await securePineconeClient.query(queryEmbedding, 15, groupId);
     
     // Extract documents
     const documents = queryResponse.matches.map((match: any) => match.metadata.text || '');
@@ -281,7 +281,7 @@ export async function generateQuizQuestions(
     const queryEmbedding = await embeddings.embedQuery(queryText);
     
     // Query Pinecone
-    const queryResponse = await pineconeClient.query(queryEmbedding, 10, groupId);
+    const queryResponse = await securePineconeClient.query(queryEmbedding, 10, groupId);
     
     // Extract content
     const documents = queryResponse.matches.map((match: any) => match.metadata.text || '');
@@ -388,7 +388,7 @@ export async function searchDocuments(
     const queryEmbedding = await embeddings.embedQuery(query);
     
     // Query Pinecone
-    const queryResponse = await pineconeClient.query(queryEmbedding, limit, groupId);
+    const queryResponse = await securePineconeClient.query(queryEmbedding, limit, groupId);
     
     return queryResponse.matches.map((match: any) => ({
       content: match.metadata.text || '',
