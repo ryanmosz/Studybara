@@ -321,13 +321,70 @@ EXPO_PUBLIC_LANGCHAIN_PROJECT=Studybara
 - Document upload flow needs update for LangChain pipeline
 - Assistant tab UI already exists, just needs backend connection
 
-## Current Status Update
-- ✅ T401 - Set Up OpenAI Integration COMPLETE
-- ✅ Created comprehensive RAG implementation plan
-- ✅ LangSmith fully configured and verified working
-- ✅ All LangChain + Pinecone packages installed
-- ✅ Test script confirms LangSmith tracing is active
-- Project name in LangSmith: "Studybara"
-- Ready to refactor OpenAI service to use Pinecone + LangChain
-- Next: Implement document processing pipeline with LangChain
-- Then: Create mock academic documents for testing RAG system 
+## Status Update
+
+### Current Branch: T401-openai-integration
+
+### What Was Done Today
+
+1. **Completed T401 - Set Up OpenAI Integration** ✅
+   - Created comprehensive OpenAI service wrapper (`src/services/openai.ts`)
+   - Implemented Pinecone + LangChain RAG service (`src/services/rag-langchain.ts`)
+   - Configured LangSmith for development debugging
+   - Updated document service to auto-generate embeddings on upload
+   - Created test scripts verifying all integrations work
+
+2. **Key Technical Decisions**
+   - Chose Pinecone over pgvector for vector storage (learning opportunity)
+   - Using LangChain for RAG orchestration (better debugging with LangSmith)
+   - Implemented group isolation using Pinecone namespaces
+   - Using OpenAI's "o3-mini" model per user preference
+   - Using 1536-dimension Pinecone index for OpenAI embeddings
+
+3. **Environment Variables Configured**
+   ```
+   EXPO_PUBLIC_OPENAI_API_KEY=sk-proj-...
+   EXPO_PUBLIC_PINECONE_API_KEY=pc-...
+   EXPO_PUBLIC_PINECONE_INDEX_TWO=pinecone-index-1536
+   EXPO_PUBLIC_LANGCHAIN_API_KEY=lsv2_pt_...
+   EXPO_PUBLIC_LANGCHAIN_TRACING_V2=true
+   EXPO_PUBLIC_LANGCHAIN_PROJECT=Studybara
+   ```
+
+### Test Coverage
+- ✅ OpenAI API connectivity
+- ✅ Embedding generation
+- ✅ Chat completions
+- ✅ Study guide generation
+- ✅ Quiz question generation
+- ✅ Pinecone connectivity and operations
+- ✅ LangSmith tracing
+- ✅ Complete RAG pipeline
+
+### Next Steps: T402 - Activate Assistant Tab
+Ready to connect the existing Assistant UI to the RAG backend:
+- Wire up chat interface to `answerQuestion()`
+- Implement conversation state management
+- Add loading states and error handling
+- Test with real uploaded documents
+
+### Technical Context
+- **RAG Service**: `src/services/rag-langchain.ts` exports:
+  - `processDocument()` - Called automatically by document upload
+  - `answerQuestion()` - For chat Q&A
+  - `generateStudyGuide()` - For study guide creation
+  - `generateQuizQuestions()` - For practice questions
+  - `searchDocuments()` - For similarity search
+- **Group Isolation**: Each group's documents are stored in separate Pinecone namespaces
+- **LangSmith**: All LangChain operations are traced for debugging at https://smith.langchain.com
+
+### Current Task List Status
+- [x] T401 Set Up OpenAI Integration
+  - [x] T401.1 Add OpenAI API key to environment
+  - [x] T401.2 Create OpenAI service wrapper
+  - [x] T401.3 Implement document vectorization
+  - [x] T401.4 Set up RAG retrieval logic
+  - [x] T401.5 Test basic API connectivity
+- [ ] T402 Activate Assistant Tab (Next)
+- [ ] T403 Activate Study Guide Generator
+- [ ] T404 Activate Practice Questions 
