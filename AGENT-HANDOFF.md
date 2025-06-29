@@ -437,6 +437,7 @@ Please confirm all tests pass! 🎉
 7. **Applied keyboard fix to AssistantTab** - Same double-tap issue fixed in chat interface (commit: a599324 - wrong fix)
 8. **Corrected AssistantTab fix** - Applied the WORKING fix: removed send button, use keyboard Send key (commit: fb6573f)
 9. **Fixed Send key behavior** - Changed blurOnSubmit to true so Send actually sends (commit: a92b1be)
+10. **Added auto-scroll to AssistantTab** - Chat now scrolls to show new messages automatically (commit: 18feee2)
 
 ### Keyboard Double-Tap Fix Applied To:
 - ✅ **PhotoPreview** - Uses keyboard Send key with blurOnSubmit={false} (single-line input)
@@ -454,6 +455,7 @@ Please confirm all tests pass! 🎉
 - All UI should be functional (with mock data)
 - Toast messages now properly aligned (no overlapping)
 - Send key in Assistant tab now sends messages (no new lines)
+- Assistant chat auto-scrolls to show new messages
 
 ### Next Task:
 - After T104 verification passes → Start T201 (Group Management Backend)

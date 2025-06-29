@@ -293,9 +293,8 @@ export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
           maxLength={500}
           editable={!showTools}
           blurOnSubmit={true}  // This makes it send instead of newline
-          returnKeyType="send"
+          returnKeyType="send"  // iOS shows "return" with multiline, but it acts as send
           onSubmitEditing={handleSend}
-          enablesReturnKeyAutomatically={true}
         />
       </View>
     </KeyboardAvoidingView>
