@@ -82,16 +82,21 @@ export async function processDocument(
     const chunkEmbeddings = await embeddings.embedDocuments(texts);
 
     // Prepare vectors for Pinecone
-    const vectors = chunks.map((chunk, index) => ({
-      id: `${metadata.documentId}_chunk_${index}`,
-      values: chunkEmbeddings[index],
-      metadata: {
-        ...chunk.metadata,
-        chunkIndex: index,
-        totalChunks: chunks.length,
-        text: chunk.pageContent, // Store text in metadata for retrieval
-      },
-    }));
+    const vectors = chunks.map((chunk, index) => {
+      // Extract only simple metadata fields that Pinecone accepts
+      const { loc, ...simpleMetadata } = chunk.metadata;
+      
+      return {
+        id: `${metadata.documentId}_chunk_${index}`,
+        values: chunkEmbeddings[index],
+        metadata: {
+          ...simpleMetadata,
+          chunkIndex: index,
+          totalChunks: chunks.length,
+          text: chunk.pageContent, // Store text in metadata for retrieval
+        },
+      };
+    });
 
     // Store in Pinecone with namespace for group isolation
     await securePineconeClient.upsert(vectors, metadata.groupId);
