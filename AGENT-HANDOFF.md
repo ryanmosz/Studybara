@@ -1,5 +1,43 @@
 # Agent Handoff Document
 
+## Current Task: T404 - Activate Practice Questions
+
+### Status: Starting T404 implementation on branch `T404-activate-practice-questions`
+
+### T403 - Study Guide Generator ✅ COMPLETE
+
+Successfully completed all T403 sub-tasks:
+- T403.1 ✅ Document selection UI with checkboxes
+- T403.2 ✅ Study guide generation flow with progress indicators
+- T403.3 ✅ Save functionality as shared documents
+- T403.4 ✅ Fixed study guide upload errors
+- T403.5 ✅ Implemented on-demand embedding generation
+- T403.6 ✅ UI improvements and document content fetching fixes
+
+Branch `T403-study-guide-generator` has been merged into main and pushed to GitHub.
+
+### T404 Sub-tasks:
+- [ ] T404.1 Connect quiz UI to OpenAI
+- [ ] T404.2 Implement question generation
+- [ ] T404.3 Wire up feedback system
+- [ ] T404.4 Test complete quiz flow
+
+### What's Working from T403:
+- ✅ Document selection with long-press
+- ✅ AI badge for generated study guides
+- ✅ Study guide generation with real-time progress
+- ✅ On-demand embedding processing
+- ✅ Robust document content fetching
+- ✅ Improved UI/UX for uploads and modals
+
+### Key Technical Improvements:
+- Direct fetch from public URLs for React Native compatibility
+- Removed complex metadata fields for Pinecone compatibility
+- Cancel functionality for all modals and pickers
+- Better error handling throughout
+
+## Previously Completed Tasks
+
 ## Current Task: T401 - Set Up OpenAI Integration ✅ COMPLETE
 
 ### Status: All T401 subtasks successfully completed!
