@@ -35,6 +35,10 @@ export interface PhotoPreviewProps {
   onConfirm: (photoUri: string, caption?: string, groupId?: string) => void;
   /** Whether buttons are disabled (e.g., during save) */
   disabled?: boolean;
+  /** Preselected group ID */
+  preselectedGroupId?: string;
+  /** Preselected group name */
+  preselectedGroupName?: string;
 }
 
 /**
@@ -47,10 +51,16 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
   onRetake,
   onConfirm,
   disabled = false,
+  preselectedGroupId,
+  preselectedGroupName,
 }) => {
   const { theme, mode } = useTheme();
   const [imageLoaded, setImageLoaded] = useState(false);
-  const [selectedGroup, setSelectedGroup] = useState<{ id: string; name: string } | null>(null);
+  const [selectedGroup, setSelectedGroup] = useState<{ id: string; name: string } | null>(
+    preselectedGroupId && preselectedGroupName 
+      ? { id: preselectedGroupId, name: preselectedGroupName }
+      : null
+  );
   const [tempSelectedGroup, setTempSelectedGroup] = useState<{ id: string; name: string } | null>(null);
   const [showGroupSelection, setShowGroupSelection] = useState(false);
   const [caption, setCaption] = useState('');
@@ -195,44 +205,46 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                 </View>
               )}
               
-              {/* Action buttons - HIDE when group is selected */}
-              {!selectedGroup && (
-                <View style={styles.buttonsRow}>
-                  {/* Retake button */}
-                  <Pressable 
-                    style={({ pressed }) => [
-                      styles.actionButton, 
-                      { backgroundColor: theme.colors.error },
-                      disabled && styles.disabledButton,
-                      pressed && { opacity: 0.7 }
-                    ]}
-                    onPress={handleRetake}
-                    disabled={disabled}
-                  >
-                    <MaterialIcons name="refresh" size={24} color="#FFFFFF" />
-                    <Text style={styles.buttonText}>Retake</Text>
-                  </Pressable>
+              {/* Action buttons */}
+              <View style={styles.buttonsRow}>
+                {/* Retake button */}
+                <Pressable 
+                  style={({ pressed }) => [
+                    styles.actionButton, 
+                    { backgroundColor: theme.colors.error },
+                    disabled && styles.disabledButton,
+                    pressed && { opacity: 0.7 }
+                  ]}
+                  onPress={handleRetake}
+                  disabled={disabled}
+                >
+                  <MaterialIcons name="refresh" size={24} color="#FFFFFF" />
+                  <Text style={styles.buttonText}>Retake</Text>
+                </Pressable>
 
-                  {/* Send button */}
-                  <Pressable 
-                    style={({ pressed }) => [
-                      styles.actionButton, 
-                      { backgroundColor: mode === 'day' ? theme.colors.primary : theme.colors.secondary },
-                      disabled && styles.disabledButton,
-                      pressed && { opacity: 0.7 }
-                    ]}
-                    onPress={handleSend}
-                    disabled={disabled}
-                  >
-                    <MaterialIcons 
-                      name="send" 
-                      size={24} 
-                      color="#FFFFFF" 
-                    />
-                    <Text style={styles.buttonText}>Send to...</Text>
-                  </Pressable>
+                {/* Send button */}
+                <Pressable 
+                  style={({ pressed }) => [
+                    styles.actionButton, 
+                    { backgroundColor: theme.colors.accent },
+                    disabled && styles.disabledButton,
+                    pressed && { opacity: 0.7 }
+                  ]}
+                  onPress={handleSend}
+                  disabled={disabled}
+                >
+                  <MaterialIcons 
+                    name="send" 
+                    size={24} 
+                    color={mode === 'night' ? '#000000' : '#FFFFFF'} 
+                  />
+                  <Text style={[styles.buttonText, { color: mode === 'night' ? '#000000' : '#FFFFFF' }]}>
+                    {selectedGroup ? 'Send' : 'Send to...'}
+                  </Text>
+                </Pressable>
 
-                  {/* Save to Gallery button */}
+                {/* Save to Gallery button - only show if no group is selected */}
+                {!selectedGroup && (
                   <Pressable 
                     style={({ pressed }) => [
                       styles.actionButton, 
@@ -250,8 +262,8 @@ export const PhotoPreview: React.FC<PhotoPreviewProps> = ({
                     />
                     <Text style={[styles.buttonText, { color: theme.colors.text }]}>Save</Text>
                   </Pressable>
-                </View>
-              )}
+                )}
+              </View>
             </View>
           </View>
         )}

@@ -212,7 +212,7 @@ export const AssistantTab: React.FC<AssistantTabProps> = ({ groupId }) => {
     <KeyboardAvoidingView
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      keyboardVerticalOffset={100}
+      keyboardVerticalOffset={Platform.OS === 'ios' ? 180 : 0}
     >
       {/* Messages or Tools */}
       {showTools ? (

@@ -4,7 +4,7 @@
  * @module components/messages
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -17,6 +17,8 @@ import {
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
 import { useAuth } from '../../hooks/useAuth';
+import { EmptyState } from '../ui/cards/EmptyState';
+import { PhotoViewerOverlay } from '../ui/media/PhotoViewerOverlay';
 
 const { width: screenWidth } = Dimensions.get('window');
 
@@ -67,7 +69,7 @@ const mockMessages: Message[] = [
     id: '4',
     type: 'document',
     content: 'https://example.com/doc.pdf',
-    documentName: 'Chapter_3_Summary.pdf',
+    documentName: 'Chapter_3_Summary.txt',
     documentSize: 2457600, // 2.4MB
     senderName: 'Carol Davis',
     senderId: 'user3',
@@ -141,6 +143,7 @@ export const MessageList: React.FC<MessageListProps> = ({ groupId }) => {
   const { theme, mode } = useTheme();
   const { user } = useAuth();
   const currentUserId = 'currentUser'; // Mock current user ID
+  const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
 
   const renderMessage = ({ item }: { item: Message }) => {
     const isOwnMessage = item.senderId === currentUserId;
@@ -180,7 +183,10 @@ export const MessageList: React.FC<MessageListProps> = ({ groupId }) => {
           )}
 
           {item.type === 'photo' && (
-            <TouchableOpacity activeOpacity={0.9}>
+            <TouchableOpacity 
+              activeOpacity={0.9}
+              onPress={() => setSelectedPhoto(item.content)}
+            >
               <Image source={{ uri: item.content }} style={styles.messageImage} />
               {item.caption && (
                 <Text
@@ -260,14 +266,30 @@ export const MessageList: React.FC<MessageListProps> = ({ groupId }) => {
   };
 
   return (
-    <FlatList
-      data={mockMessages}
-      renderItem={renderMessage}
-      keyExtractor={(item) => item.id}
-      contentContainerStyle={styles.listContent}
-      inverted
-      showsVerticalScrollIndicator={false}
-    />
+    <>
+      <FlatList
+        data={mockMessages}
+        renderItem={renderMessage}
+        keyExtractor={(item) => item.id}
+        contentContainerStyle={[styles.listContent, mockMessages.length === 0 && styles.emptyContent]}
+        inverted
+        showsVerticalScrollIndicator={false}
+        ListEmptyComponent={
+          <EmptyState
+            icon="chat-bubble-outline"
+            title="No messages yet"
+            description="Start the conversation by sending a photo or message"
+          />
+        }
+      />
+      
+      {/* Photo Viewer Overlay */}
+      <PhotoViewerOverlay
+        visible={!!selectedPhoto}
+        photoUri={selectedPhoto || ''}
+        onClose={() => setSelectedPhoto(null)}
+      />
+    </>
   );
 };
 
@@ -275,6 +297,10 @@ const styles = StyleSheet.create({
   listContent: {
     paddingHorizontal: 16,
     paddingVertical: 16,
+  },
+  emptyContent: {
+    flexGrow: 1,
+    justifyContent: 'center',
   },
   messageContainer: {
     marginVertical: 4,

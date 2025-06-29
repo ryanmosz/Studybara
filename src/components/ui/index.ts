@@ -1,6 +1,6 @@
 /**
  * @file index.ts - UI components barrel export
- * @description Central export point for all UI components
+ * @description Export all UI components from a single location
  */
 
 // Layout components
@@ -36,4 +36,11 @@ export { TimerDisplay } from './status/TimerDisplay';
 // Media components
 export { PhotoThumbnail } from './media/PhotoThumbnail';
 export { OCRBadge } from './media/OCRBadge';
-export { MediaOverlay, OverlayText } from './media/MediaOverlay'; 
+export { MediaOverlay, OverlayText } from './media/MediaOverlay';
+export { PhotoViewerOverlay } from './media/PhotoViewerOverlay';
+
+// Feedback
+export { Toast } from './Toast';
+
+// Legacy (for backwards compatibility)
+export { LoadingSpinner } from './LoadingSpinner'; 

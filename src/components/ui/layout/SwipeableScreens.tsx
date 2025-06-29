@@ -36,17 +36,20 @@ interface SwipeableScreensProps {
  * @param {SwipeableScreensProps} props - Component props
  * @returns {JSX.Element} Swipeable screens container
  */
-export const SwipeableScreens: React.FC<SwipeableScreensProps> = ({
+export const SwipeableScreens = React.forwardRef<ScrollView, SwipeableScreensProps>(({
   children,
   initialIndex = 0,
   onPageChange,
   scrollEnabled = true,
   showScrollIndicator = false,
   style,
-}) => {
+}, ref) => {
   const scrollViewRef = useRef<ScrollView>(null);
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [screenWidth, setScreenWidth] = useState(SCREEN_WIDTH);
+  
+  // Expose ref
+  React.useImperativeHandle(ref, () => scrollViewRef.current as ScrollView);
 
   // Handle layout changes for responsive behavior
   const handleLayout = useCallback((event: LayoutChangeEvent) => {
@@ -118,7 +121,9 @@ export const SwipeableScreens: React.FC<SwipeableScreensProps> = ({
       </ScrollView>
     </View>
   );
-};
+});
+
+SwipeableScreens.displayName = 'SwipeableScreens';
 
 // Export ref type for TypeScript users
 export interface SwipeableScreensRef {

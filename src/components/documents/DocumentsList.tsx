@@ -15,6 +15,7 @@ import {
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
+import { LoadingIndicator } from '../ui/status/LoadingIndicator';
 
 // Document interface
 export interface Document {
@@ -127,6 +128,7 @@ interface DocumentsListProps {
 export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
   const { theme, mode } = useTheme();
   const [refreshing, setRefreshing] = useState(false);
+  const [isLoading, setIsLoading] = useState(false); // Initial loading state
 
   const handleUpload = () => {
     // Placeholder for upload functionality
@@ -249,6 +251,10 @@ export const DocumentsList: React.FC<DocumentsListProps> = ({ groupId }) => {
       </Text>
     </View>
   );
+
+  if (isLoading) {
+    return <LoadingIndicator message="Loading documents..." />;
+  }
 
   return (
     <FlatList

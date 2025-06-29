@@ -14,6 +14,7 @@ import { ModeToggle } from '../../components/camera/ModeToggle';
 import { PhotoPreview } from '../../components/camera/PhotoPreview';
 import { useCamera } from '../../hooks/useCamera';
 import { dayTheme, nightTheme } from '../../constants/themes';
+import { Toast } from '../../components/ui/Toast';
 
 interface CameraScreenProps {
   mode: 'day' | 'night';
@@ -23,9 +24,11 @@ interface CameraScreenProps {
   onExit?: () => void;
   onLogout?: () => void;
   isInTestMode?: boolean;
+  preselectedGroupId?: string;
+  preselectedGroupName?: string;
 }
 
-export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRight, onExit, onLogout, isInTestMode = false }: CameraScreenProps) => {
+export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRight, onExit, onLogout, isInTestMode = false, preselectedGroupId, preselectedGroupName }: CameraScreenProps) => {
   const [showControls, setShowControls] = useState(false);
   const [showCameraSubmenu, setShowCameraSubmenu] = useState(false);
   const [showSendingOverlay, setShowSendingOverlay] = useState(false);
@@ -37,6 +40,9 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
   const [isSaving, setIsSaving] = useState(false);
   const [isCameraReady, setIsCameraReady] = useState(false);
   const [sendingGroupName, setSendingGroupName] = useState<string>('');
+  const [showToast, setShowToast] = useState(false);
+  const [toastMessage, setToastMessage] = useState('');
+  const [toastType, setToastType] = useState<'success' | 'error'>('success');
   const theme = mode === 'day' ? dayTheme : nightTheme;
   const cameraRef = useRef<ExpoCamera | null>(null);
   const { isGranted } = useCamera();
@@ -175,6 +181,11 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
         const asset = await MediaLibrary.createAssetAsync(photoUri);
         console.log('Photo saved to gallery:', asset.uri);
         
+        // Show success toast
+        setToastMessage('Photo saved to gallery!');
+        setToastType('success');
+        setShowToast(true);
+        
         // Smooth transition back to camera
         setTimeout(() => {
           setCapturedPhoto(null);
@@ -183,6 +194,12 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
       } catch (error) {
         console.error('Failed to save photo:', error);
         setIsSaving(false);
+        
+        // Show error toast
+        setToastMessage('Failed to save photo');
+        setToastType('error');
+        setShowToast(true);
+        
         // Show error but still go back to camera
         setTimeout(() => {
           setCapturedPhoto(null);
@@ -230,6 +247,8 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
             onRetake={handleRetake}
             onConfirm={handleConfirm}
             disabled={isSaving}
+            preselectedGroupId={preselectedGroupId}
+            preselectedGroupName={preselectedGroupName}
           />
           {/* Loading overlay while saving */}
           {isSaving && (
@@ -260,6 +279,16 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
       {/* Only show UI controls when not in preview mode */}
       {!capturedPhoto && (
         <>
+          {/* Preselected group indicator */}
+          {preselectedGroupName && (
+            <View style={[styles.preselectedGroupBadge, { backgroundColor: theme.colors.accent }]}>
+              <MaterialIcons name="send" size={16} color={mode === 'night' ? '#000000' : '#FFFFFF'} />
+              <Text style={[styles.preselectedGroupText, { color: mode === 'night' ? '#000000' : '#FFFFFF' }]}>
+                Sending to: {preselectedGroupName}
+              </Text>
+            </View>
+          )}
+          
           {/* Sending overlay */}
           {showSendingOverlay && (
             <Animated.View
@@ -472,6 +501,15 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
           </View>
         </>
       )}
+      
+      {/* Toast notification */}
+      <Toast
+        visible={showToast}
+        message={toastMessage}
+        onHide={() => setShowToast(false)}
+        type={toastType}
+        duration={2000}
+      />
     </View>
   );
 };
@@ -629,6 +667,22 @@ const styles = StyleSheet.create({
     elevation: 5,
   },
   sendingText: {
+    fontSize: 14,
+    fontWeight: '500',
+  },
+  preselectedGroupBadge: {
+    position: 'absolute',
+    top: 100,
+    alignSelf: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 20,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    zIndex: 100,
+  },
+  preselectedGroupText: {
     fontSize: 14,
     fontWeight: '500',
   },

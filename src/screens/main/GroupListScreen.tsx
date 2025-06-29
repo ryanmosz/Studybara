@@ -17,6 +17,10 @@ import {
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
 import { GroupDetailScreen } from './GroupDetailScreen';
+import { EmptyState } from '../../components/ui/cards/EmptyState';
+import { LoadingIndicator } from '../../components/ui/status/LoadingIndicator';
+import { CreateGroupModal } from '../../components/groups/CreateGroupModal';
+import { JoinGroupModal } from '../../components/groups/JoinGroupModal';
 
 // Mock data types
 interface Group {
@@ -25,6 +29,7 @@ interface Group {
   hasUnread: boolean;
   isDirect?: boolean;
   memberCount?: number;
+  description?: string;
   lastMessage?: {
     text: string;
     timestamp: Date;
@@ -76,9 +81,27 @@ const mockUserGroups: Group[] = [
 ];
 
 const mockAllGroups: Group[] = [
-  { id: '5', name: 'Physics 301', hasUnread: false, memberCount: 12 },
-  { id: '6', name: 'Chemistry Lab Partners', hasUnread: false, memberCount: 4 },
-  { id: '7', name: 'Study Cafe Regulars', hasUnread: false, memberCount: 15 },
+  { 
+    id: '5', 
+    name: 'Physics 301', 
+    hasUnread: false, 
+    memberCount: 12,
+    description: 'Advanced physics course study group focusing on quantum mechanics and relativity'
+  },
+  { 
+    id: '6', 
+    name: 'Chemistry Lab Partners', 
+    hasUnread: false, 
+    memberCount: 4,
+    description: 'Small group for chemistry lab collaboration and report writing'
+  },
+  { 
+    id: '7', 
+    name: 'Study Cafe Regulars', 
+    hasUnread: false, 
+    memberCount: 15,
+    description: 'Regular meetup group at campus cafe for focused study sessions'
+  },
 ];
 
 /**
@@ -96,14 +119,22 @@ const formatTimestamp = (date: Date): string => {
   return `${days}d`;
 };
 
+interface GroupListScreenProps {
+  onNavigateToCamera?: (groupId?: string, groupName?: string) => void;
+}
+
 /**
  * Main screen displaying user's groups and group discovery
  * @returns {JSX.Element} GroupListScreen component
  */
-export const GroupListScreen: React.FC = () => {
+export const GroupListScreen: React.FC<GroupListScreenProps> = ({ onNavigateToCamera }) => {
   const { theme, mode } = useTheme();
   const [showAllGroups, setShowAllGroups] = useState(false);
   const [selectedGroup, setSelectedGroup] = useState<Group | null>(null);
+  const [isLoading, setIsLoading] = useState(false); // Mock loading state
+  const [showCreateModal, setShowCreateModal] = useState(false);
+  const [showJoinModal, setShowJoinModal] = useState(false);
+  const [selectedJoinGroup, setSelectedJoinGroup] = useState<Group | null>(null);
 
   // If a group is selected, show the detail screen
   if (selectedGroup) {
@@ -112,6 +143,7 @@ export const GroupListScreen: React.FC = () => {
         groupId={selectedGroup.id}
         groupName={selectedGroup.name}
         onBack={() => setSelectedGroup(null)}
+        onNavigateToCamera={onNavigateToCamera}
       />
     );
   }
@@ -182,7 +214,10 @@ export const GroupListScreen: React.FC = () => {
       
       <TouchableOpacity 
         style={[styles.joinButton, { backgroundColor: theme.colors.accent }]}
-        onPress={() => console.log('Join group:', item.name)}
+        onPress={() => {
+          setSelectedJoinGroup(item);
+          setShowJoinModal(true);
+        }}
       >
         <Text style={[styles.joinButtonText, { color: mode === 'night' ? '#000000' : '#FFFFFF' }]}>Join</Text>
       </TouchableOpacity>
@@ -210,6 +245,17 @@ export const GroupListScreen: React.FC = () => {
         </Text>
       </View>
       
+      {isLoading ? (
+        <LoadingIndicator message="Loading groups..." />
+      ) : mockUserGroups.length === 0 && mockAllGroups.length === 0 ? (
+        <View style={styles.emptyContainer}>
+          <EmptyState
+            icon="groups"
+            title="No groups yet"
+            description="Create or join a group to start collaborating"
+          />
+        </View>
+      ) : (
       <SectionList
         sections={sections}
         keyExtractor={(item) => item.id}
@@ -244,14 +290,41 @@ export const GroupListScreen: React.FC = () => {
         stickySectionHeadersEnabled={false}
         contentContainerStyle={styles.listContent}
       />
+      )}
       
       {/* Floating Action Button */}
       <TouchableOpacity
         style={[styles.fab, { backgroundColor: theme.colors.accent }]}
-        onPress={() => console.log('Create new group')}
+        onPress={() => setShowCreateModal(true)}
       >
         <MaterialIcons name="add" size={28} color={mode === 'night' ? '#000000' : '#FFFFFF'} />
       </TouchableOpacity>
+      
+      {/* Modals */}
+      <CreateGroupModal
+        visible={showCreateModal}
+        onClose={() => setShowCreateModal(false)}
+        onCreateGroup={(groupName, description) => {
+          console.log('Creating group:', groupName, 'Description:', description);
+          setShowCreateModal(false);
+          // TODO: Actually create the group
+        }}
+      />
+      
+      <JoinGroupModal
+        visible={showJoinModal}
+        groupName={selectedJoinGroup?.name || ''}
+        groupDescription={selectedJoinGroup?.description}
+        memberCount={selectedJoinGroup?.memberCount}
+        onClose={() => {
+          setShowJoinModal(false);
+          setSelectedJoinGroup(null);
+        }}
+        onJoin={() => {
+          console.log('Joining group:', selectedJoinGroup?.name);
+          // TODO: Actually join the group
+        }}
+      />
     </SafeAreaView>
   );
 };
@@ -373,5 +446,11 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.25,
     shadowRadius: 4,
+  },
+  emptyContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 40,
   },
 }); 

@@ -10,10 +10,11 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { GluestackUIProvider } from '@gluestack-ui/themed';
 import { config } from '@gluestack-ui/config';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { LoginScreen } from './src/screens/auth/LoginScreen';
 import { SignupScreen } from './src/screens/auth/SignupScreen';
 import { RootStackParamList, AuthStackParamList, RootNavigationProp } from './src/types/navigation';
-import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator, ScrollView, Platform, SafeAreaView, Alert, Image, Animated } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator, ScrollView, Platform, SafeAreaView, Alert, Image, Animated, Dimensions } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { ThemeProvider } from './src/contexts/ThemeContext';
 import { AuthProvider } from './src/contexts/AuthContext';
@@ -25,7 +26,7 @@ import { ModeToggle } from './src/components/camera/ModeToggle';
 import * as MediaLibrary from 'expo-media-library';
 import UIMockupScreen from './src/screens/test/UIMockupScreen';
 import { CameraScreen } from './src/screens/main/CameraScreen';
-import { SwipeableScreens } from './src/components/ui/layout/SwipeableScreens';
+import { SwipeableScreens, SwipeableScreensWithRef, SwipeableScreensRef } from './src/components/ui/layout/SwipeableScreens';
 import { GroupListScreen } from './src/screens/main/GroupListScreen';
 import { PageIndicator } from './src/components/ui/layout/PageIndicator';
 
@@ -99,8 +100,10 @@ const MainTabs = () => {
   const [showOriginalMain, setShowOriginalMain] = React.useState(false);
   const [currentPage, setCurrentPage] = React.useState(1); // Start on Camera
   const [showIndicators, setShowIndicators] = React.useState(true);
+  const [preselectedGroup, setPreselectedGroup] = React.useState<{id: string, name: string} | null>(null);
   const fadeTimeoutRef = React.useRef<NodeJS.Timeout | null>(null);
   const indicatorOpacity = React.useRef(new Animated.Value(1)).current;
+  const swipeableRef = React.useRef<ScrollView>(null);
   
   // Auto-hide indicators after 3 seconds
   const startFadeTimer = React.useCallback(() => {
@@ -271,14 +274,39 @@ const MainTabs = () => {
   return (
     <View style={{ flex: 1 }}>
       <SwipeableScreens 
+        ref={swipeableRef}
         initialIndex={1}
         onPageChange={handlePageChange}
       >
-        <GroupListScreen />
+        <GroupListScreen 
+          onNavigateToCamera={(groupId, groupName) => {
+            // Set preselected group if provided
+            if (groupId && groupName) {
+              setPreselectedGroup({ id: groupId, name: groupName });
+            }
+            // Navigate to camera screen (index 1)
+            swipeableRef.current?.scrollTo({
+              x: Dimensions.get('window').width,
+              animated: true,
+            });
+            setCurrentPage(1);
+          }}
+        />
         <CameraScreen
           mode={mode}
           onModeToggle={toggleMode}
-          onNavigateLeft={() => console.log('Navigate left')}
+          preselectedGroupId={preselectedGroup?.id}
+          preselectedGroupName={preselectedGroup?.name}
+          onNavigateLeft={() => {
+            // Clear preselected group when leaving camera
+            setPreselectedGroup(null);
+            // Navigate to groups screen (index 0)
+            swipeableRef.current?.scrollTo({
+              x: 0,
+              animated: true,
+            });
+            setCurrentPage(0);
+          }}
           onNavigateRight={() => console.log('Navigate right')}
           onExit={() => setIsTestMode(true)}
           onLogout={handleLogout}
@@ -619,13 +647,15 @@ export default function App(): React.ReactElement {
   };
   
   return (
-    <GluestackUIProvider config={config}>
-      <AuthProvider>
-        <ThemeProvider>
-          <AppNavigator />
-        </ThemeProvider>
-      </AuthProvider>
-    </GluestackUIProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <GluestackUIProvider config={config}>
+        <AuthProvider>
+          <ThemeProvider>
+            <AppNavigator />
+          </ThemeProvider>
+        </AuthProvider>
+      </GluestackUIProvider>
+    </GestureHandlerRootView>
   );
 }
 

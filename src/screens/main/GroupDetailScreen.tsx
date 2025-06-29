@@ -26,6 +26,7 @@ interface GroupDetailScreenProps {
   groupId: string;
   groupName: string;
   onBack: () => void;
+  onNavigateToCamera?: (groupId: string, groupName: string) => void;
 }
 
 type TabType = 'messages' | 'documents' | 'assistant';
@@ -39,6 +40,7 @@ export const GroupDetailScreen: React.FC<GroupDetailScreenProps> = ({
   groupId,
   groupName,
   onBack,
+  onNavigateToCamera,
 }) => {
   const { theme, mode } = useTheme();
   const [activeTab, setActiveTab] = useState<TabType>('messages');
@@ -143,7 +145,10 @@ export const GroupDetailScreen: React.FC<GroupDetailScreenProps> = ({
       {activeTab === 'messages' && (
         <TouchableOpacity
           style={[styles.respondButton, { backgroundColor: theme.colors.accent }]}
-          onPress={() => console.log('Navigate to camera with group selected')}
+          onPress={() => {
+            console.log('Navigate to camera with group selected:', groupName);
+            onNavigateToCamera?.(groupId, groupName);
+          }}
         >
           <MaterialIcons name="camera-alt" size={24} color={mode === 'night' ? '#000000' : '#FFFFFF'} />
           <Text style={[styles.respondButtonText, { color: mode === 'night' ? '#000000' : '#FFFFFF' }]}>Respond</Text>
