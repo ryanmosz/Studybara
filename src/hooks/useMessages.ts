@@ -131,8 +131,21 @@ export const useMessages = (groupId: string) => {
           filter: `group_id=eq.${groupId}`
         },
         (payload) => {
-          console.log('🔔 Real-time event received:', payload);
+          console.log('🔔 Real-time INSERT event:', payload);
           handleNewMessage(payload);
+        }
+      )
+      .on(
+        'postgres_changes',
+        {
+          event: 'UPDATE',
+          schema: 'public',
+          table: 'messages',
+          filter: `group_id=eq.${groupId}`
+        },
+        (payload) => {
+          console.log('🔔 Real-time UPDATE event:', payload);
+          handleMessageUpdate(payload);
         }
       )
       .subscribe((status) => {
@@ -145,6 +158,31 @@ export const useMessages = (groupId: string) => {
       });
 
     channelRef.current = channel;
+  };
+
+  /**
+   * Handle message update from real-time subscription
+   */
+  const handleMessageUpdate = async (payload: any) => {
+    const updatedMessage = payload.new as Message;
+    const oldMessage = payload.old as Message;
+    
+    console.log('📝 Message updated:', updatedMessage.id);
+    console.log('Old message:', oldMessage);
+    console.log('New message:', updatedMessage);
+
+    // Update the message in our list
+    setMessages(current => 
+      current.map(msg => 
+        msg.id === updatedMessage.id 
+          ? { 
+              ...msg, 
+              ...updatedMessage,
+              sender: msg.sender // Keep the existing sender info
+            }
+          : msg
+      )
+    );
   };
 
   /**
