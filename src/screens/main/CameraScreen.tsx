@@ -41,6 +41,7 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
   const [zoomLevel, setZoomLevel] = useState(0);
   const [cameraFacing, setCameraFacing] = useState<'back' | 'front'>('back');
   const [capturedPhoto, setCapturedPhoto] = useState<string | null>(null);
+  const [capturedPhotoBase64, setCapturedPhotoBase64] = useState<string | null>(null);
   const [isCapturing, setIsCapturing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isCameraReady, setIsCameraReady] = useState(false);
@@ -53,6 +54,7 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
   const cameraRef = useRef<ExpoCamera | null>(null);
   const { isGranted } = useCamera();
   const { user } = useAuth();
+  const { theme: currentTheme } = useTheme();
   
   // Animation values for shutter effect
   const shutterAnimation = useRef(new Animated.Value(0)).current;
@@ -119,11 +121,17 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
     try {
       const photo = await cameraRef.current.takePictureAsync({
         quality: 0.8,
-        base64: false,
+        base64: true,  // Enable base64 to have it as backup
         exif: false,
       });
 
       console.log('CameraScreen: Photo captured successfully:', photo.uri);
+      console.log('CameraScreen: Base64 data available:', !!photo.base64);
+      
+      // Store base64 data if available
+      if (photo.base64) {
+        setCapturedPhotoBase64(photo.base64);
+      }
       
       // Preload the image before showing preview
       Image.prefetch(photo.uri).then(() => {
@@ -144,6 +152,7 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
   const handleRetake = () => {
     // Keep camera ready to prevent re-initialization
     setCapturedPhoto(null);
+    setCapturedPhotoBase64(null);
   };
   
   // Handle confirm - saves to camera roll with loading state or sends to group
@@ -182,15 +191,49 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
       
       try {
         // Convert local URI to blob for upload
-        const response = await fetch(photoUri);
-        const blob = await response.blob();
+        console.log('Converting photo URI to blob:', photoUri);
+        
+        let blob: Blob;
+        
+        try {
+          // First attempt: direct fetch (works in simulator)
+          const response = await fetch(photoUri);
+          blob = await response.blob();
+          console.log('Direct fetch successful, blob size:', blob.size);
+        } catch (fetchError) {
+          console.log('Direct fetch failed, trying base64 method:', fetchError);
+          
+          // Second attempt: use stored base64 data if available
+          if (capturedPhotoBase64) {
+            // Convert base64 to blob
+            const byteCharacters = atob(capturedPhotoBase64);
+            const byteNumbers = new Array(byteCharacters.length);
+            for (let i = 0; i < byteCharacters.length; i++) {
+              byteNumbers[i] = byteCharacters.charCodeAt(i);
+            }
+            const byteArray = new Uint8Array(byteNumbers);
+            blob = new Blob([byteArray], { type: 'image/jpeg' });
+            console.log('Base64 conversion successful, blob size:', blob.size);
+          } else {
+            throw new Error('No base64 data available and fetch failed');
+          }
+        }
+        
+        // Verify blob is not empty
+        if (!blob || blob.size === 0) {
+          throw new Error('Created blob is empty');
+        }
         
         // Upload to Supabase storage
         const fileName = `${user.id}/${Date.now()}-photo.jpg`;
+        console.log('Uploading blob to Supabase, size:', blob.size);
+        
         const { data: uploadData, error: uploadError } = await supabase.storage
           .from('media')
           .upload(fileName, blob, {
             contentType: 'image/jpeg',
+            cacheControl: '3600',
+            upsert: false,
           });
         
         if (uploadError) {
@@ -224,6 +267,9 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
         ]).start(() => {
           setShowSendingOverlay(false);
           setIsSending(false);
+          
+          // Clear base64 data after successful send
+          setCapturedPhotoBase64(null);
           
           // Show success toast
           setToastMessage(`Sent to ${groupName}!`);
@@ -275,6 +321,7 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
         // Go back to camera view after a brief delay
         setTimeout(() => {
           setCapturedPhoto(null);
+          setCapturedPhotoBase64(null);
           setIsSaving(false);
         }, 100);
       } catch (error) {
@@ -474,7 +521,7 @@ export const CameraScreen = ({ mode, onModeToggle, onNavigateLeft, onNavigateRig
             <View style={styles.expandedControlsContainer}>
               <View style={[styles.expandedControls, { backgroundColor: theme.colors.background + 'E6' }]}>
                 
-                {/* Mode toggle */}
+                {/* Theme toggle - Updated label */}
                 <View style={styles.controlItem}>
                   <ModeToggle 
                     style={{ width: 140, height: 32 }}
