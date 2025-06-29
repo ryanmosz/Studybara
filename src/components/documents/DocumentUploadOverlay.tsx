@@ -80,6 +80,9 @@ export const DocumentUploadOverlay: React.FC<DocumentUploadOverlayProps> = ({
         setTimeout(() => {
           onClose();
         }, 1500);
+      } else if (result.canceled) {
+        // User cancelled the document picker - close the modal
+        onClose();
       }
     } catch (error) {
       console.error('Document upload error:', error);
