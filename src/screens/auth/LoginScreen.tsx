@@ -310,6 +310,20 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
                 <Button
                   size="lg"
                   variant="outline"
+                  onPress={() => handleTestUserLogin('a')}
+                  isDisabled={loginLoading || demoLoading}
+                  style={[styles.demoButton, { flex: 1 }]}
+                >
+                  {demoLoading ? (
+                    <LoadingSpinner size="small" color="#00A8E8" />
+                  ) : (
+                    <Text style={styles.demoButtonText}>Demo - Alice</Text>
+                  )}
+                </Button>
+                
+                <Button
+                  size="lg"
+                  variant="outline"
                   onPress={() => handleTestUserLogin('bob')}
                   isDisabled={loginLoading || demoLoading}
                   style={[styles.demoButton, { flex: 1 }]}
@@ -318,20 +332,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
                     <LoadingSpinner size="small" color="#00A8E8" />
                   ) : (
                     <Text style={styles.demoButtonText}>Demo - Bob</Text>
-                  )}
-                </Button>
-                
-                <Button
-                  size="lg"
-                  variant="outline"
-                  onPress={() => handleTestUserLogin('a')}
-                  isDisabled={loginLoading || demoLoading}
-                  style={[styles.demoButton, { flex: 1 }]}
-                >
-                  {demoLoading ? (
-                    <LoadingSpinner size="small" color="#00A8E8" />
-                  ) : (
-                    <Text style={styles.demoButtonText}>Demo - A</Text>
                   )}
                 </Button>
               </HStack>
