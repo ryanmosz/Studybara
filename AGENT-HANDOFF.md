@@ -415,13 +415,16 @@ Please test the following on your physical iPhone via Expo Go:
 - Documents are UI-only
 - Assistant responses are fake
 
-### Ready for Phase 2?
-Once all UI tests pass, T104 is complete and we can move to:
-- T201: Group Management Backend
-- T202: Messaging System
-- T203: Navigation Features
+### Ready for Testing:
+- Complete T104 verification checklist above
+- Test both camera caption send AND assistant chat send
+- All UI should be functional (with mock data)
+- Toast messages now properly aligned (no overlapping)
+- Assistant tab now shows "Send" key (not "return")
+- Assistant chat auto-scrolls to show new messages
 
-Please confirm all tests pass! 🎉
+### Next Task:
+- After T104 verification passes → Start T201 (Group Management Backend)
 
 ---
 
@@ -439,24 +442,25 @@ Please confirm all tests pass! 🎉
 9. **Fixed Send key behavior** - Changed blurOnSubmit to true so Send actually sends (commit: a92b1be)
 10. **Added auto-scroll to AssistantTab** - Chat now scrolls to show new messages automatically (commit: 18feee2)
 11. **Documented iOS keyboard limitation** - Multiline inputs always show "return" on iOS, even though it acts as send (commit: d2d2328)
+12. **Fixed AssistantTab to show Send key** - Made it single-line so keyboard shows "Send" not "return" (commit: fbaf872)
 
 ### Keyboard Double-Tap Fix Applied To:
 - ✅ **PhotoPreview** - Uses keyboard Send key with blurOnSubmit={false} (single-line input)
-- ✅ **AssistantTab** - Uses keyboard Send key with blurOnSubmit={true} (multiline input)
+- ✅ **AssistantTab** - Uses keyboard Send key with blurOnSubmit={false} (single-line input)
 - ✅ **CreateGroupModal** - Already protected with KeyboardAwareScrollView
 
 ### Important Note on the Fix:
-- For single-line inputs: blurOnSubmit={false} works
-- For multiline inputs: blurOnSubmit={true} required to make Send key actually send
+- Both PhotoPreview and AssistantTab now use single-line inputs
+- This ensures the keyboard shows "Send" instead of "return"
+- Single tap on Send key sends the message
 - The ScrollView approach does NOT work for this double-tap issue
-- **iOS Limitation**: With multiline TextInputs, iOS always shows "return" instead of "send" on the keyboard, even with returnKeyType="send". The functionality works correctly (tapping return sends the message), but the visual label cannot be changed. This is a known iOS behavior with no workaround.
 
 ### Ready for Testing:
 - Complete T104 verification checklist above
 - Test both camera caption send AND assistant chat send
 - All UI should be functional (with mock data)
 - Toast messages now properly aligned (no overlapping)
-- Send key in Assistant tab now sends messages (no new lines)
+- Assistant tab now shows "Send" key (not "return")
 - Assistant chat auto-scrolls to show new messages
 
 ### Next Task:
