@@ -13,10 +13,6 @@
   [![TypeScript](https://img.shields.io/badge/TypeScript-5.8.3-blue.svg)](https://www.typescriptlang.org/)
   [![Supabase](https://img.shields.io/badge/Supabase-Backend-green.svg)](https://supabase.com/)
   
-  ---
-  
-  Where students learn better together through shared notes and AI-powered study tools
-  
 </div>
 
 ## 🎯 Why We Built This
