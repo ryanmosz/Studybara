@@ -4,9 +4,9 @@
   
   <img src="assets/studybara-transparent.png" alt="Studybara Logo" width="250" height="250" />
   
-  ### 📸 Study notes are forever, party pics disappear 📚
+  ### 🎓 Collaborative learning powered by group intelligence 🧠
   
-  **A Snapchat clone with education-first features designed for college students**
+  **A study app that combines the collective knowledge of your classmates**
   
   [![React Native](https://img.shields.io/badge/React%20Native-0.79.4-blue.svg)](https://reactnative.dev/)
   [![Expo SDK](https://img.shields.io/badge/Expo%20SDK-53-000.svg)](https://expo.dev/)
@@ -15,95 +15,206 @@
   
   ---
   
-  Studybara intelligently separates academic content (preserved and searchable) from social content (ephemeral)
+  Where students learn better together through shared notes and AI-powered study tools
   
 </div>
 
-## 🎯 Project Goals
+## 🎯 Why We Built This
 
-- **Transform Academic Collaboration**: Make it effortless for students to capture, organize, and share study materials
-- **Preserve What Matters**: Automatically save and organize academic content while keeping social moments ephemeral
-- **Leverage Familiar UX**: Use Snapchat-like interface patterns students already know and love
-- **Build Study Communities**: Create class-specific groups where knowledge sharing thrives
+We built Studybara to solve a real problem in education: no single student captures everything important in class. Some excel at noting key concepts, others catch important examples, and some record the professor's exact words. By combining these different perspectives and using AI to identify what matters most, we create a more complete understanding than any individual could achieve alone.
+
+## 💡 The Power of Group Learning
+
+### Collective Note-Taking
+- Different students naturally capture different important points
+- Some focus on main concepts, others on details, examples, or connections
+- Together, the group creates a more complete picture of the material
+
+### AI-Powered Consensus
+- Our RAG system analyzes all group documents to identify what most students consider important
+- Common themes and repeated concepts are emphasized
+- Differences are noted, especially significant ones, but the "wisdom of the group" guides learning
+- The AI learns what matters based on what multiple students chose to document
+
+### Personalized Understanding
+- Each student can explore topics at their own pace through conversational Q&A
+- The AI adapts explanations based on individual questions and understanding
+- No rigid quiz format - just natural dialogue about the material
 
 ## ✨ Core Features
 
-### 📷 Dual-Mode Camera System
-- **Study Mode** (Blue theme): Content saved permanently with OCR processing
-- **Social Mode** (Dark/vibrant theme): Content disappears after viewing
-- Smart detection suggests appropriate mode based on content
+### 👥 Study Groups
+- Create or join groups for each of your classes
+- Invite classmates with simple group codes
+- All members can contribute and access shared materials
+- Real-time collaboration on building knowledge base
 
-### 👥 Class Groups & Study Vault
-- Create/join class-specific groups (target: 20-50 students per class)
-- Shared vault for all study materials
-- Simple invite codes for viral growth
-- Organized by class and searchable
+### 📚 Document Sharing
+- Upload notes, lectures, slides, and study materials
+- Support for text documents (.txt files)
+- Automatic organization by upload date
+- Every document enriches the group's collective knowledge
 
-### 🔍 OCR & Smart Processing
-- Automatic text extraction from whiteboards, notes, and textbooks
-- Full-text search across all saved materials
-- Auto-categorization and tagging
-- Future: AI-powered summarization
+### 🤖 AI Study Partner (Q&A)
+- Conversational AI that learns from all group documents
+- Ask questions in natural language - no special format needed
+- Get explanations that reference actual uploaded materials
+- Explore topics as deeply or briefly as you want
+- Practice with questions generated from your materials
 
-### 👻 Ephemeral Social Features
-- Disappearing photos, videos, and messages
-- Friend system for social sharing
-- View tracking
-- Familiar Snapchat-style experience
+### 📝 Study Guide Generation
+- AI creates comprehensive study guides from all group documents
+- Identifies key concepts based on what multiple students documented
+- Organizes material into clear, structured formats
+- Saves as shareable documents for the whole group
 
-### 📅 Study Sessions (Coming Soon)
-- Coordinate real-world study meetups
-- Schedule and join group sessions
-- Location-based discovery
+### 💬 Group Messaging
+- Share quick updates and questions with your study group
+- Send photos of whiteboards or textbook pages
+- All content is persistent - no disappearing messages
+- Integrated with document uploads for seamless sharing
 
-## 🚀 Development Status
+## 🚀 Current Features
 
-### ✅ Completed
-- [x] **Authentication System** - Secure login/signup with Supabase
-- [x] **Theme System** - Dual-mode color themes (Study/Social)
-- [x] **Camera Module** - Full camera functionality with permissions
-  - [x] Camera permissions & media library permissions
-  - [x] Photo capture with iOS-style button
-  - [x] Photo preview with retake/confirm
-  - [x] Save photos to device gallery
-- [x] **Mode Toggle System** - Smooth animated toggle between Study/Social modes
-  - [x] Visual mode indicators with theme integration
-  - [x] Mode persistence across app restarts
-  - [x] Clear visual differentiation (Study: blue, Social: vibrant)
-- [x] **UI Planning & Design** - Comprehensive UI component system
-  - [x] Visual elements inventory and screen architecture
-  - [x] Functional UI mockup with swipeable navigation
-  - [x] 20 production-ready UI components (cards, inputs, navigation, etc.)
-  - [x] Theme-aware components with full TypeScript support
+### ✅ Implemented
+- **Authentication System** - Secure email/password login with Supabase
+- **Group Management** - Create, join, and leave study groups
+- **Document System** - Upload, view, and manage study materials
+- **Messaging** - Real-time group chat with photo support
+- **AI Q&A** - RAG-powered conversational study assistant
+- **Study Guide Generator** - AI creates guides from group documents
+- **Practice Questions** - Conversational practice with immediate feedback
+- **Theme System** - Day/night themes for comfortable studying
 
-### 🚧 In Progress
-- [ ] **Groups Feature** - Create and join class groups
-- [ ] **Storage & Messaging** - Save study content, ephemeral social messages
-- [ ] **OCR Processing** - Extract text from photos
-- [ ] **Navigation** - Tab-based navigation system
-
-### 📋 MVP Checklist
-- [x] User authentication
-- [x] Camera with capture functionality
-- [x] Mode toggle (Study/Social)
-- [ ] Basic group creation/joining
-- [ ] Content persistence based on mode
-- [ ] OCR text extraction
-- [ ] Search functionality
-
-## 🛠 Tech Stack
+### 🛠 Tech Stack
 
 - **Frontend**: React Native 0.79.4 + Expo SDK 53
-- **UI Components**: Gluestack UI
-- **Backend**: Supabase (Auth, Database, Storage)
+- **UI Components**: Gluestack UI + Custom components
+- **Backend**: Supabase (Auth, Database, Storage, Realtime)
+- **AI/RAG**: OpenAI + LangChain + Pinecone vector store
 - **Language**: TypeScript
-- **OCR**: Google Vision API (planned)
 - **State Management**: React Context + Hooks
 
-## 📱 Try the App
+## 💻 Running Locally on Mac
 
-**iOS Preview Build**: [Install on iOS](https://expo.dev/accounts/ryan-m-2215/projects/studysnap/builds/04772571-f020-4833-93df-3103bbcbe470)
+### Prerequisites
+1. **Node.js** (v18 or higher)
+   ```bash
+   # Install via Homebrew
+   brew install node
+   ```
 
-Test credentials:
-- Email: `demo@university.edu`
-- Password: `DemoUser123!` 
+2. **Expo CLI**
+   ```bash
+   npm install -g expo-cli
+   ```
+
+3. **iOS Simulator** (via Xcode)
+   - Install Xcode from Mac App Store
+   - Open Xcode > Settings > Platforms > Install iOS Simulator
+
+4. **Git**
+   ```bash
+   # Usually pre-installed, but if not:
+   brew install git
+   ```
+
+### Setup Instructions
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/Studybara.git
+   cd Studybara
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Create environment file**
+   ```bash
+   cp .env.example .env.local
+   ```
+
+4. **Add your API keys to `.env.local`**
+   ```
+   # Supabase (required)
+   EXPO_PUBLIC_SUPABASE_URL=your_supabase_url
+   EXPO_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+   
+   # OpenAI (required for AI features)
+   EXPO_PUBLIC_OPENAI_API_KEY=your_openai_api_key
+   
+   # Pinecone (required for RAG)
+   EXPO_PUBLIC_PINECONE_API_KEY=your_pinecone_api_key
+   EXPO_PUBLIC_PINECONE_INDEX=your_pinecone_index_name
+   
+   # LangSmith (optional, for debugging)
+   EXPO_PUBLIC_LANGCHAIN_API_KEY=your_langsmith_api_key
+   EXPO_PUBLIC_LANGCHAIN_TRACING_V2=true
+   EXPO_PUBLIC_LANGCHAIN_PROJECT=Studybara
+   ```
+
+5. **Start the development server**
+   ```bash
+   npx expo start
+   ```
+
+6. **Run on iOS Simulator**
+   - Press `i` in the terminal after expo starts
+   - Or scan the QR code with Expo Go app on your iPhone
+
+### Running on Physical iPhone
+
+1. **Install Expo Go** from the App Store
+2. **Connect to same WiFi** as your Mac
+3. **Scan QR code** shown in terminal with Camera app
+4. **Open in Expo Go** when prompted
+
+### Troubleshooting
+
+- **Metro bundler issues**: Kill the process on port 8081
+  ```bash
+  lsof -ti:8081 | xargs kill -9
+  ```
+
+- **Clear cache**: If you see stale content
+  ```bash
+  npx expo start -c
+  ```
+
+- **iOS Simulator not found**: Make sure Xcode is installed and opened at least once
+
+## 🔑 Getting API Keys
+
+1. **Supabase**: Create a project at [supabase.com](https://supabase.com)
+2. **OpenAI**: Get API key from [platform.openai.com](https://platform.openai.com)
+3. **Pinecone**: Sign up at [pinecone.io](https://pinecone.io) for vector storage
+4. **LangSmith** (optional): For debugging at [smith.langchain.com](https://smith.langchain.com)
+
+## 📱 How It Works
+
+1. **Create or join a study group** for your class
+2. **Upload your notes** and study materials
+3. **Your classmates upload theirs** too
+4. **The AI learns** from everyone's materials
+5. **Ask questions** about anything you don't understand
+6. **Generate study guides** that reflect the group's collective knowledge
+7. **Practice with questions** in a conversational, supportive way
+
+## 🤝 Contributing
+
+We welcome contributions! Whether it's bug fixes, new features, or documentation improvements, please feel free to make a pull request.
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+---
+
+<div align="center">
+  
+  Built with ❤️ for students who believe in learning together
+  
+</div> 
