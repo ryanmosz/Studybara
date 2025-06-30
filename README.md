@@ -29,8 +29,8 @@ We built Studybara to solve a real problem in education: no single student captu
 ### AI-Powered Consensus
 - Our RAG system analyzes all group documents to identify what most students consider important
 - Common themes and repeated concepts are emphasized
-- Differences are noted, especially significant ones, but the "wisdom of the group" guides learning
-- The AI learns what matters based on what multiple students chose to document
+- Differences are noted, especially significant ones, but the consensus guides learning
+- The AI learns what matters based on what multiple students choose to document
 
 ### Personalized Understanding
 - Each student can explore topics at their own pace through conversational Q&A
