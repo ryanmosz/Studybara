@@ -148,7 +148,7 @@ We built Studybara to solve a real problem in education: no single student captu
    
    # Pinecone (required for RAG)
    EXPO_PUBLIC_PINECONE_API_KEY=your_pinecone_api_key
-   EXPO_PUBLIC_PINECONE_INDEX=your_pinecone_index_name
+   EXPO_PUBLIC_PINECONE_INDEX=your_pinecone_index_name  # Must be 1536 dimensions, cosine metric
    
    # LangSmith (optional, for debugging)
    EXPO_PUBLIC_LANGCHAIN_API_KEY=your_langsmith_api_key
@@ -191,6 +191,11 @@ We built Studybara to solve a real problem in education: no single student captu
 1. **Supabase**: Create a project at [supabase.com](https://supabase.com)
 2. **OpenAI**: Get API key from [platform.openai.com](https://platform.openai.com)
 3. **Pinecone**: Sign up at [pinecone.io](https://pinecone.io) for vector storage
+   - Create an index with these exact settings:
+     - **Dimensions**: 1536 (required for OpenAI embeddings)
+     - **Metric**: cosine
+     - **Cloud**: Any available (AWS preferred)
+   - Use the index name in your `.env.local` file
 4. **LangSmith** (optional): For debugging at [smith.langchain.com](https://smith.langchain.com)
 
 ## 📱 How It Works
