@@ -64,7 +64,7 @@ rm -rf $TMPDIR/react-*
 
 # Start the build
 log_info "Starting iOS production build..."
-log_warn "This will take 20-30 minutes"
+log_warn "This will take 25-35 minutes (with cache clearing)"
 log_warn "You may need to enter your Apple ID password once for keychain access"
 echo ""
 
@@ -72,7 +72,8 @@ set -l build_start_time (date +%s)
 
 # Run the build
 # Note: --non-interactive skips most prompts, but Apple credentials might still be needed
-if not eas build --platform ios --profile production --non-interactive
+# --clear-cache prevents JavaScript bundling errors from stale dependencies
+if not eas build --platform ios --profile production --non-interactive --clear-cache
     log_error "Build failed! Check the logs above"
 end
 
