@@ -1,0 +1,55 @@
+# iOS dependencies (rebuilt by EAS) - saves ~188MB
+ios/Pods/
+ios/build/
+ios/DerivedData/
+
+# Python environment - saves ~26MB
+venv/
+__pycache__/
+*.pyc
+
+# Large test images - saves ~80MB
+# (None of these JPG/JPEG files are used in the code)
+assets/*.JPG
+assets/*.JPEG
+assets/DSC_*.JPG
+assets/*DSC*.JPG
+assets/1495BF1A-*.JPEG
+assets/2433C3A0-*.JPEG
+assets/D6CAB5C9-*.JPEG
+assets/D8E6A179-*.JPEG
+
+# Keep only required app images
+!assets/icon.png
+!assets/splash-icon.png
+!assets/adaptive-icon.png
+!assets/favicon.png
+!assets/studybara-*.png
+
+# Documentation and planning
+project-planning/
+tasks/
+documents/
+*.md
+!README.md
+
+# Scripts
+scripts/
+
+# Version control
+.git/
+.gitignore
+
+# Build outputs
+dist/
+*.ipa
+*.apk
+*.aab
+
+# Logs and temp files
+*.log
+.DS_Store
+
+# Other
+.expo/
+.vscode/ 
