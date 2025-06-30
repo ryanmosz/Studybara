@@ -24,6 +24,15 @@ end
 # Check prerequisites
 echo "🚀 Studybara TestFlight Build Script"
 echo "===================================="
+echo ""
+log_info "This script will:"
+echo "  • Build your app for production (~25 min)"
+echo "  • Submit to TestFlight (~5 min)"
+echo "  • Open App Store Connect"
+echo ""
+log_warn "You'll need to interact 2-3 times for Apple credentials"
+echo ""
+sleep 2
 
 # Check if we're in the right directory
 if not test -f "app.json"
@@ -48,16 +57,21 @@ if not eas whoami &> /dev/null
 end
 
 # Clear any previous builds
-log_info "Clearing Metro cache..."
-npx expo start --clear
+log_info "Clearing caches..."
+rm -rf node_modules/.cache/
+rm -rf $TMPDIR/metro-*
+rm -rf $TMPDIR/react-*
 
 # Start the build
 log_info "Starting iOS production build..."
 log_warn "This will take 20-30 minutes"
+log_warn "You may need to enter your Apple ID password once for keychain access"
+echo ""
 
 set -l build_start_time (date +%s)
 
 # Run the build
+# Note: --non-interactive skips most prompts, but Apple credentials might still be needed
 if not eas build --platform ios --profile production --non-interactive
     log_error "Build failed! Check the logs above"
 end
