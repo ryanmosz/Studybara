@@ -52,4 +52,7 @@ dist/
 
 # Other
 .expo/
-.vscode/ 
+.vscode/
+
+# Include production env file for builds
+!.env.production 
