@@ -45,14 +45,45 @@ dist/
 *.ipa
 *.apk
 *.aab
+ios/build/
+android/build/
 
 # Logs and temp files
 *.log
 .DS_Store
+*.tmp
+*.temp
+*.cache
+.cache/
+tmp/
+temp/
 
 # Other
 .expo/
 .vscode/
+*.sketch
+*.fig
+*.xd
+*.psd
+
+# iOS specific
+ios/studysnap.xcworkspace/
+ios/studysnap.xcodeproj/xcuserdata/
+ios/build/
+
+# Testing
+__tests__/
+test/
+*.test.js
+*.test.ts
+*.spec.js
+*.spec.ts
+
+# Examples and demos
+example/
+examples/
+demo/
+demos/
 
 # Include production env file for builds
 !.env.production 
