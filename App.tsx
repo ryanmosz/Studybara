@@ -24,7 +24,6 @@ import { CameraView } from './src/components/camera/CameraView';
 import { PhotoPreview } from './src/components/camera/PhotoPreview';
 import { ModeToggle } from './src/components/camera/ModeToggle';
 import * as MediaLibrary from 'expo-media-library';
-import UIMockupScreen from './src/screens/test/UIMockupScreen';
 import { CameraScreen } from './src/screens/main/CameraScreen';
 import { SwipeableScreens, SwipeableScreensWithRef, SwipeableScreensRef } from './src/components/ui/layout/SwipeableScreens';
 import { GroupListScreen } from './src/screens/main/GroupListScreen';
@@ -160,8 +159,6 @@ const MainTabs = () => {
     switch (activeTest) {
       case 'theme':
         return <ThemeTestScreen onBack={() => setActiveTest(null)} />;
-      case 'uimockup':
-        return <UIMockupScreen onExit={() => setActiveTest(null)} />;
       default:
         return (
           <View style={styles.testButtonsContainer}>
@@ -185,13 +182,6 @@ const MainTabs = () => {
             
             <TouchableOpacity 
               style={[styles.testButton, { backgroundColor: theme.colors.primary }]}
-              onPress={() => setActiveTest('uimockup')}
-            >
-              <Text style={styles.testButtonText}>UI Mockup Preview</Text>
-            </TouchableOpacity>
-            
-            <TouchableOpacity 
-              style={[styles.testButton, { backgroundColor: theme.colors.primary }]}
               onPress={() => setActiveTest('originalMain')}
             >
               <Text style={styles.testButtonText}>View Original Main Screen</Text>
@@ -207,14 +197,6 @@ const MainTabs = () => {
   if (isTestMode && activeTest === 'camera') {
     // Let CameraTestScreen handle its own rendering
     return <CameraTestScreen onBack={() => {
-      setActiveTest(null);
-      setIsTestMode(false);
-    }} />;
-  }
-  
-  if (isTestMode && activeTest === 'uimockup') {
-    // UI Mockup is fullscreen
-    return <UIMockupScreen onExit={() => {
       setActiveTest(null);
       setIsTestMode(false);
     }} />;
