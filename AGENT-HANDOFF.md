@@ -64,6 +64,31 @@
 - Merged to main and pushed to GitHub
 - Ready for next task
 
+### Latest Update:
+- Updated README.md to reflect current project state
+- Removed all Snapchat/ephemeral content references
+- Added comprehensive Mac setup instructions
+- Emphasized collaborative learning and group intelligence
+- Highlighted RAG-powered features and conversational Q&A
+- Committed and pushed to GitHub
+
+### EAS Build Failure Fix (Latest):
+
+**Issue**: EAS Build was failing with "Unable to resolve module ../../components/documents/DocumentsList"
+
+**Root Cause**: The `.easignore` file had `documents/` pattern which was too broad and excluded `src/components/documents/` during the build process.
+
+**Solution**:
+1. Changed `.easignore` pattern from `documents/` to `/documents/` to only exclude root-level documents directory
+2. Updated packages to match Expo SDK requirements:
+   - @react-native-async-storage/async-storage to 2.1.2
+   - @react-native-community/slider to 4.5.6
+   - react-native-gesture-handler to ~2.24.0
+   - react-native-safe-area-context to 5.4.0
+   - react-native-svg to 15.11.2
+
+**Status**: Fixed and pushed to GitHub. New build should succeed.
+
 ### Development Plan Summary:
 Currently implementing a full practice questions feature to replace the basic Socratic Learning approach. The system will provide:
 - One question at a time with multiple formats (multiple choice, fill-in-blank, open-ended)
