@@ -29,7 +29,8 @@ assets/D8E6A179-*.JPEG
 # Documentation and planning
 project-planning/
 tasks/
-documents/
+# Only exclude the root documents folder (test data), not src/components/documents
+/documents/
 *.md
 !README.md
 
